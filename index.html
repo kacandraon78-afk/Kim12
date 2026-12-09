@@ -157,12 +157,7 @@
     gap: 10px;
   }
 
-  .hot-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
+  .hot-head { display: flex; align-items: center; justify-content: space-between; }
   .hot-title { font-size: 14px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
   .hot-sub { font-size: 11px; color: #fca5a5; font-weight: 600; }
 
@@ -176,16 +171,24 @@
     background: rgba(255,255,255,0.09);
     border: 1px solid rgba(255,255,255,0.14);
     border-radius: 12px;
-    padding: 9px;
+    padding: 8px;
     text-decoration: none;
     color: #fff;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 5px;
+  }
+
+  .hot-thumb {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 8px;
+    object-fit: cover;
+    background: #fff;
   }
 
   .hot-rank { font-size: 10px; font-weight: 800; color: #fbbf24; }
-  .hot-name { font-size: 12px; font-weight: 700; line-height: 1.3; }
+  .hot-name { font-size: 11.5px; font-weight: 700; line-height: 1.3; }
   .hot-hits { font-size: 10px; color: #d1d5db; }
 
   /* Creator Card */
@@ -209,14 +212,14 @@
   .creator-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
 
   .avatar {
-    width: 44px;
-    height: 44px;
+    width: 42px;
+    height: 42px;
     border-radius: 50%;
     background: var(--card-2);
     border: 1px solid var(--border);
     display: grid;
     place-items: center;
-    font-size: 22px;
+    font-size: 20px;
     flex-shrink: 0;
   }
 
@@ -256,16 +259,32 @@
   .pick-row {
     background: var(--card-2);
     border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 11px 12px;
+    border-radius: 14px;
+    padding: 10px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 10px;
+    gap: 11px;
   }
 
-  .pick-info { min-width: 0; }
-  .hook-tags { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 4px; }
+  .prod-img {
+    width: 84px;
+    height: 84px;
+    border-radius: 10px;
+    object-fit: cover;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+
+  .pick-body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .hook-tags { display: flex; gap: 5px; flex-wrap: wrap; }
   .h-tag {
     font-size: 10px;
     font-weight: 700;
@@ -274,26 +293,32 @@
     background: rgba(255, 77, 45, 0.12);
     color: var(--hot);
   }
-  .h-tag.proof {
-    background: rgba(16, 185, 129, 0.12);
-    color: #10b981;
+  .h-tag.proof { background: rgba(16, 185, 129, 0.12); color: #10b981; }
+
+  .pick-title { font-size: 13.5px; font-weight: 700; line-height: 1.3; }
+  .pick-note { font-size: 11.5px; color: var(--dim); line-height: 1.35; }
+
+  .pick-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 2px;
   }
 
-  .pick-title { font-size: 13.5px; font-weight: 700; }
-  .pick-note { font-size: 11.5px; color: var(--dim); margin-top: 2px; }
-  .pick-price { font-family: var(--font-mono); font-size: 12.5px; font-weight: 800; margin-top: 4px; }
+  .pick-price { font-family: var(--font-mono); font-size: 13px; font-weight: 800; }
 
   .pick-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 
   .wish-btn {
     background: var(--card);
     border: 1px solid var(--border);
-    border-radius: 10px;
-    width: 34px;
-    height: 34px;
+    border-radius: 9px;
+    width: 32px;
+    height: 32px;
     display: grid;
     place-items: center;
-    font-size: 15px;
+    font-size: 14px;
     cursor: pointer;
   }
 
@@ -301,8 +326,8 @@
     background: linear-gradient(135deg, #0074e9, #005bb8);
     color: #fff;
     border: none;
-    border-radius: 10px;
-    padding: 9px 12px;
+    border-radius: 9px;
+    padding: 7px 11px;
     font-family: var(--font-ui);
     font-size: 12px;
     font-weight: 700;
@@ -405,6 +430,7 @@
       itemPrice: '79,000원대',
       badge: '🔥 품절주의',
       proof: '오늘 1,420명 확인',
+      img: 'item-keyboard.png',
       cpUrl: 'https://www.coupang.com/np/search?q=무선+기계식+키보드'
     },
     {
@@ -419,6 +445,7 @@
       itemPrice: '32,000원대',
       badge: '⚡ 재입고',
       proof: '오늘 2,180명 확인',
+      img: 'item-cushion.png',
       cpUrl: 'https://www.coupang.com/np/search?q=쿠션+팩트'
     },
     {
@@ -429,10 +456,11 @@
       desc: '1인 가구·자취생 삶의 질 수직 상승템',
       ytUrl: 'https://www.youtube.com/results?search_query=자취+꿀템+추천',
       itemTitle: '스텐 올인원 미니 에어프라이어',
-      itemNote: '설거지 10초 컷! 자취방 필수템 1위',
+      itemNote: '세척 편하고 자리 덜 차지하는 3L 용량',
       itemPrice: '68,000원대',
       badge: '🏆 랭킹 1위',
       proof: '오늘 980명 확인',
+      img: 'item-airfryer.png',
       cpUrl: 'https://www.coupang.com/np/search?q=스텐+에어프라이어'
     },
     {
@@ -447,9 +475,14 @@
       itemPrice: '45,000원대',
       badge: '✨ 가성비갑',
       proof: '오늘 640명 확인',
+      img: 'item-chair.png',
       cpUrl: 'https://www.coupang.com/np/search?q=경량+캠핑+체어'
     }
   ];
+
+  const FALLBACK_IMG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120"><rect width="120" height="120" fill="#f1f3f6"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-size="38">🛍️</text></svg>'
+  );
 
   const CATS = ['전체', '❤️ 찜한템', '테크·가전', '뷰티·패션', '살림·주방', '캠핑·아웃도어'];
 
@@ -459,6 +492,10 @@
   }
 
   let items = loadJson(DATA_KEY, DEFAULT_DATA.slice());
+  // Backfill product images onto older saved default items
+  const defaultMap = Object.fromEntries(DEFAULT_DATA.map(d => [d.id, d.img]));
+  items = items.map(it => (!it.img && defaultMap[it.id]) ? Object.assign({}, it, { img: defaultMap[it.id] }) : it);
+
   let clicks = loadJson(CLICK_KEY, { total: 0, byCat: {} });
   let wishes = loadJson(WISH_KEY, {});
   let activeCat = '전체';
@@ -491,6 +528,7 @@
         <div class="hot-list">
           ${top3.map((it, idx) => `
             <a class="hot-item" href="${esc(it.cpUrl)}" data-track="${esc(it.cat)}" target="_blank" rel="noopener">
+              <img class="hot-thumb" src="${esc(it.img || FALLBACK_IMG)}" alt="${esc(it.itemTitle)}" onerror="this.src='${FALLBACK_IMG}'">
               <span class="hot-rank">TOP ${idx + 1}</span>
               <span class="hot-name">${esc(it.itemTitle)}</span>
               <span class="hot-hits">${esc(it.proof || '인기 상승 중')}</span>
@@ -513,18 +551,21 @@
           <a class="yt-link" href="${esc(it.ytUrl)}" target="_blank" rel="noopener">▶ 채널 보기</a>
         </div>
         <div class="pick-row">
-          <div class="pick-info">
+          <img class="prod-img" src="${esc(it.img || FALLBACK_IMG)}" alt="${esc(it.itemTitle)}" onerror="this.src='${FALLBACK_IMG}'">
+          <div class="pick-body">
             <div class="hook-tags">
               <span class="h-tag">${esc(it.badge || '🔥 추천템')}</span>
               <span class="h-tag proof">${esc(it.proof || '영상 인증템')}</span>
             </div>
             <div class="pick-title">${esc(it.itemTitle)}</div>
             <div class="pick-note">${esc(it.itemNote)}</div>
-            <div class="pick-price">${esc(it.itemPrice)}</div>
-          </div>
-          <div class="pick-actions">
-            <button class="wish-btn" data-wish="${esc(it.id)}">${wishes[it.id] ? '❤️' : '🤍'}</button>
-            <a class="cp-btn" href="${esc(it.cpUrl)}" data-track="${esc(it.cat)}" target="_blank" rel="noopener">최저가 보기</a>
+            <div class="pick-bottom">
+              <span class="pick-price">${esc(it.itemPrice)}</span>
+              <div class="pick-actions">
+                <button class="wish-btn" data-wish="${esc(it.id)}">${wishes[it.id] ? '❤️' : '🤍'}</button>
+                <a class="cp-btn" href="${esc(it.cpUrl)}" data-track="${esc(it.cat)}" target="_blank" rel="noopener">최저가 보기</a>
+              </div>
+            </div>
           </div>
         </div>
       </article>
@@ -562,6 +603,7 @@
         <div class="field"><label>한줄 소개</label><input id="fDesc" required placeholder="예: 솔직한 테크 리뷰어"></div>
         <div class="field"><label>유튜브 채널 URL</label><input id="fYt" required placeholder="https://www.youtube.com/@..."></div>
         <div class="field"><label>추천 상품명</label><input id="fItem" required placeholder="예: 맥세이프 보조배터리"></div>
+        <div class="field"><label>상품 이미지 URL (선택)</label><input id="fImg" placeholder="https://... (비우면 기본 아이콘)"></div>
         <div class="field"><label>가격대</label><input id="fPrice" placeholder="예: 49,000원"></div>
         <div class="field"><label>내 쿠팡 파트너스 단축 URL</label><input id="fCp" required placeholder="https://link.coupang.com/..."></div>
         <button type="submit" class="save-btn">저장하고 큐레이션에 추가</button>
@@ -582,9 +624,12 @@
         itemPrice: document.getElementById('fPrice').value.trim() || '쿠팡에서 가격 확인',
         badge: '🔥 NEW 추천',
         proof: '직접 검증템',
+        img: document.getElementById('fImg').value.trim() || '',
         cpUrl: document.getElementById('fCp').value.trim()
       });
       localStorage.setItem(DATA_KEY, JSON.stringify(items));
+      activeCat = '전체';
+      renderCats();
       setMode('browse');
     });
   }
