@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>크리에이터 픽</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --card-2: #f1f3f6;
+    --border: #e5e8ee;
+    --text: #15181e;
+    --dim: #6b7280;
+    --yt: #ff0033;
+    --cp: #0074e9;
+    --hot: #ff4d2d;
+    --accent: #111827;
+    --font-ui: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1115;
+      --card: #181b22;
+      --card-2: #222630;
+      --border: #2a2f3b;
+      --text: #f3f4f6;
+      --dim: #9ca3af;
+      --accent: #f3f4f6;
+    }
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-ui);
+    min-height: 100dvh;
+  }
+
+  body { padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 14px 10px;
+  }
+
+  .header-top {
+    max-width: 720px;
+    margin: 0 auto 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .logo {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .logo span {
+    font-size: 10px;
+    font-weight: 800;
+    color: #fff;
+    background: var(--hot);
+    padding: 2px 7px;
+    border-radius: 6px;
+  }
+
+  .mode-tabs { display: flex; gap: 6px; }
+
+  .mode-btn {
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    color: var(--dim);
+    border-radius: 999px;
+    padding: 6px 11px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .mode-btn.active {
+    background: var(--accent);
+    color: var(--bg);
+    border-color: var(--accent);
+  }
+
+  .search-wrap { max-width: 720px; margin: 0 auto 10px; }
+
+  .search-input {
+    width: 100%;
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 9px 12px;
+    color: var(--text);
+    font-family: var(--font-ui);
+    font-size: 13px;
+    outline: none;
+  }
+
+  .cat-bar {
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+
+  .cat-chip {
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    color: var(--dim);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .cat-chip.active { background: var(--cp); border-color: var(--cp); color: #fff; }
+
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* Hot Banner */
+  .hot-banner {
+    background: linear-gradient(135deg, #1e1b2e 0%, #2d1624 100%);
+    color: #fff;
+    border-radius: 16px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .hot-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .hot-title { font-size: 14px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+  .hot-sub { font-size: 11px; color: #fca5a5; font-weight: 600; }
+
+  .hot-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .hot-item {
+    background: rgba(255,255,255,0.09);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 12px;
+    padding: 9px;
+    text-decoration: none;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .hot-rank { font-size: 10px; font-weight: 800; color: #fbbf24; }
+  .hot-name { font-size: 12px; font-weight: 700; line-height: 1.3; }
+  .hot-hits { font-size: 10px; color: #d1d5db; }
+
+  /* Creator Card */
+  .creator-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+
+  .creator-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .creator-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+
+  .avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .creator-meta { min-width: 0; }
+  .creator-name {
+    font-size: 15px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .cat-badge {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--cp);
+    background: rgba(0, 116, 233, 0.12);
+    padding: 2px 6px;
+    border-radius: 6px;
+  }
+
+  .creator-sub { font-size: 12px; color: var(--dim); margin-top: 2px; }
+
+  .yt-link {
+    text-decoration: none;
+    background: rgba(255, 0, 51, 0.1);
+    color: var(--yt);
+    border: 1px solid rgba(255, 0, 51, 0.25);
+    border-radius: 10px;
+    padding: 7px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .pick-row {
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 11px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .pick-info { min-width: 0; }
+  .hook-tags { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 4px; }
+  .h-tag {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 5px;
+    background: rgba(255, 77, 45, 0.12);
+    color: var(--hot);
+  }
+  .h-tag.proof {
+    background: rgba(16, 185, 129, 0.12);
+    color: #10b981;
+  }
+
+  .pick-title { font-size: 13.5px; font-weight: 700; }
+  .pick-note { font-size: 11.5px; color: var(--dim); margin-top: 2px; }
+  .pick-price { font-family: var(--font-mono); font-size: 12.5px; font-weight: 800; margin-top: 4px; }
+
+  .pick-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+  .wish-btn {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    font-size: 15px;
+    cursor: pointer;
+  }
+
+  .cp-btn {
+    background: linear-gradient(135deg, #0074e9, #005bb8);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-family: var(--font-ui);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+
+  /* Admin Form */
+  .admin-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .admin-card h3 { margin: 0; font-size: 15px; }
+  .field { display: flex; flex-direction: column; gap: 4px; }
+  .field label { font-size: 11px; font-weight: 700; color: var(--dim); }
+  .field input, .field select {
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 10px;
+    color: var(--text);
+    font-family: var(--font-ui);
+    font-size: 13px;
+  }
+  .save-btn {
+    background: var(--cp);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 11px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .stat-box {
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px;
+  }
+  .stat-box span { font-size: 11px; color: var(--dim); }
+  .stat-box strong { display: block; font-family: var(--font-mono); font-size: 18px; margin-top: 2px; }
+
+  .notice-footer {
+    font-size: 11px;
+    color: var(--dim);
+    text-align: center;
+    line-height: 1.45;
+    padding: 8px 12px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+</style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-top">
+      <div class="logo">크리에이터 픽 <span>HOT</span></div>
+      <div class="mode-tabs">
+        <button class="mode-btn active" id="tabBrowse">큐레이션</button>
+        <button class="mode-btn" id="tabAdmin">⚙️ 링크 관리</button>
+      </div>
+    </div>
+    <div id="browseControls">
+      <div class="search-wrap">
+        <input type="text" class="search-input" id="searchInput" placeholder="영상에서 본 그 제품, 유튜버 검색하기">
+      </div>
+      <div class="cat-bar" id="catBar"></div>
+    </div>
+  </header>
+
+  <main class="container" id="mainContainer"></main>
+
+<script>
+(() => {
+  const DATA_KEY = 'curation_v1_items';
+  const CLICK_KEY = 'curation_v1_clicks';
+  const WISH_KEY = 'curation_v1_wish';
+
+  const DEFAULT_DATA = [
+    {
+      id: 'c1',
+      name: '테크 룸잇',
+      avatar: '💻',
+      cat: '테크·가전',
+      desc: '데스크셋업 & 가성비 IT 기기 리뷰',
+      ytUrl: 'https://www.youtube.com/results?search_query=데스크셋업+추천템',
+      itemTitle: '저소음 무선 기계식 키보드',
+      itemNote: '"이거 쓰고 손목 피로 확 줄었어요" 영상 최다 문의템',
+      itemPrice: '79,000원대',
+      badge: '🔥 품절주의',
+      proof: '오늘 1,420명 확인',
+      cpUrl: 'https://www.coupang.com/np/search?q=무선+기계식+키보드'
+    },
+    {
+      id: 'c2',
+      name: '데일리 파우치',
+      avatar: '💄',
+      cat: '뷰티·패션',
+      desc: '수부지 파운데이션 & 립 조합 큐레이션',
+      ytUrl: 'https://www.youtube.com/results?search_query=데일리+파우치+추천템',
+      itemTitle: '촉촉 밀착 쿠션 팩트 (본품+리필)',
+      itemNote: '광고 없이 3통째 비운 찐템으로 댓글 폭발한 제품',
+      itemPrice: '32,000원대',
+      badge: '⚡ 재입고',
+      proof: '오늘 2,180명 확인',
+      cpUrl: 'https://www.coupang.com/np/search?q=쿠션+팩트'
+    },
+    {
+      id: 'c3',
+      name: '살림 연구소',
+      avatar: '🍳',
+      cat: '살림·주방',
+      desc: '1인 가구·자취생 삶의 질 수직 상승템',
+      ytUrl: 'https://www.youtube.com/results?search_query=자취+꿀템+추천',
+      itemTitle: '스텐 올인원 미니 에어프라이어',
+      itemNote: '설거지 10초 컷! 자취방 필수템 1위',
+      itemPrice: '68,000원대',
+      badge: '🏆 랭킹 1위',
+      proof: '오늘 980명 확인',
+      cpUrl: 'https://www.coupang.com/np/search?q=스텐+에어프라이어'
+    },
+    {
+      id: 'c4',
+      name: '감성 캠퍼',
+      avatar: '⛺',
+      cat: '캠핑·아웃도어',
+      desc: '초보 백패킹 & 감성 차박 장비 모음',
+      ytUrl: 'https://www.youtube.com/results?search_query=감성+캠핑+장비+추천',
+      itemTitle: '초경량 접이식 캠핑 체어',
+      itemNote: '1kg도 안 되는데 120kg까지 버티는 가성비 갑',
+      itemPrice: '45,000원대',
+      badge: '✨ 가성비갑',
+      proof: '오늘 640명 확인',
+      cpUrl: 'https://www.coupang.com/np/search?q=경량+캠핑+체어'
+    }
+  ];
+
+  const CATS = ['전체', '❤️ 찜한템', '테크·가전', '뷰티·패션', '살림·주방', '캠핑·아웃도어'];
+
+  function loadJson(key, fb) {
+    try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fb; }
+    catch (_) { return fb; }
+  }
+
+  let items = loadJson(DATA_KEY, DEFAULT_DATA.slice());
+  let clicks = loadJson(CLICK_KEY, { total: 0, byCat: {} });
+  let wishes = loadJson(WISH_KEY, {});
+  let activeCat = '전체';
+  let query = '';
+  let mode = 'browse';
+
+  function renderCats() {
+    document.getElementById('catBar').innerHTML = CATS.map(c =>
+      `<button class="cat-chip ${activeCat === c ? 'active' : ''}" data-cat="${c}">${c}</button>`
+    ).join('');
+  }
+
+  function renderBrowse() {
+    const container = document.getElementById('mainContainer');
+    const filtered = items.filter(it => {
+      const catOk = activeCat === '전체'
+        || (activeCat === '❤️ 찜한템' ? !!wishes[it.id] : it.cat === activeCat);
+      const q = query.trim().toLowerCase();
+      const qOk = !q || it.name.toLowerCase().includes(q) || it.itemTitle.toLowerCase().includes(q) || it.desc.toLowerCase().includes(q);
+      return catOk && qOk;
+    });
+
+    const top3 = items.slice(0, 3);
+    const hotBanner = (activeCat === '전체' && !query.trim()) ? `
+      <section class="hot-banner">
+        <div class="hot-head">
+          <span class="hot-title">🔥 지금 가장 많이 찾는 영상 속 아이템</span>
+          <span class="hot-sub">실시간 인기</span>
+        </div>
+        <div class="hot-list">
+          ${top3.map((it, idx) => `
+            <a class="hot-item" href="${esc(it.cpUrl)}" data-track="${esc(it.cat)}" target="_blank" rel="noopener">
+              <span class="hot-rank">TOP ${idx + 1}</span>
+              <span class="hot-name">${esc(it.itemTitle)}</span>
+              <span class="hot-hits">${esc(it.proof || '인기 상승 중')}</span>
+            </a>
+          `).join('')}
+        </div>
+      </section>
+    ` : '';
+
+    const cardsHtml = filtered.length ? filtered.map(it => `
+      <article class="creator-card">
+        <div class="creator-head">
+          <div class="creator-left">
+            <div class="avatar">${it.avatar || '🎬'}</div>
+            <div class="creator-meta">
+              <div class="creator-name">${esc(it.name)} <span class="cat-badge">${esc(it.cat)}</span></div>
+              <div class="creator-sub">${esc(it.desc)}</div>
+            </div>
+          </div>
+          <a class="yt-link" href="${esc(it.ytUrl)}" target="_blank" rel="noopener">▶ 채널 보기</a>
+        </div>
+        <div class="pick-row">
+          <div class="pick-info">
+            <div class="hook-tags">
+              <span class="h-tag">${esc(it.badge || '🔥 추천템')}</span>
+              <span class="h-tag proof">${esc(it.proof || '영상 인증템')}</span>
+            </div>
+            <div class="pick-title">${esc(it.itemTitle)}</div>
+            <div class="pick-note">${esc(it.itemNote)}</div>
+            <div class="pick-price">${esc(it.itemPrice)}</div>
+          </div>
+          <div class="pick-actions">
+            <button class="wish-btn" data-wish="${esc(it.id)}">${wishes[it.id] ? '❤️' : '🤍'}</button>
+            <a class="cp-btn" href="${esc(it.cpUrl)}" data-track="${esc(it.cat)}" target="_blank" rel="noopener">최저가 보기</a>
+          </div>
+        </div>
+      </article>
+    `).join('') : `<div class="notice-footer">조건에 맞는 추천템이 없어요.</div>`;
+
+    container.innerHTML = hotBanner + cardsHtml + `
+      <div class="notice-footer">
+        이 앱은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+      </div>
+    `;
+  }
+
+  function renderAdmin() {
+    const container = document.getElementById('mainContainer');
+    const topCat = Object.entries(clicks.byCat).sort((a, b) => b[1] - a[1])[0];
+
+    container.innerHTML = `
+      <div class="stats-grid">
+        <div class="stat-box"><span>누적 쿠팡 링크 클릭</span><strong>${clicks.total}회</strong></div>
+        <div class="stat-box"><span>인기 카테고리</span><strong>${topCat ? esc(topCat[0]) : '-'}</strong></div>
+      </div>
+
+      <form class="admin-card" id="addForm">
+        <h3>➕ 새 유튜버 & 파트너스 링크 추가</h3>
+        <div class="field">
+          <label>카테고리</label>
+          <select id="fCat">
+            <option>테크·가전</option>
+            <option>뷰티·패션</option>
+            <option>살림·주방</option>
+            <option>캠핑·아웃도어</option>
+          </select>
+        </div>
+        <div class="field"><label>유튜버 이름</label><input id="fName" required placeholder="예: 잇섭"></div>
+        <div class="field"><label>한줄 소개</label><input id="fDesc" required placeholder="예: 솔직한 테크 리뷰어"></div>
+        <div class="field"><label>유튜브 채널 URL</label><input id="fYt" required placeholder="https://www.youtube.com/@..."></div>
+        <div class="field"><label>추천 상품명</label><input id="fItem" required placeholder="예: 맥세이프 보조배터리"></div>
+        <div class="field"><label>가격대</label><input id="fPrice" placeholder="예: 49,000원"></div>
+        <div class="field"><label>내 쿠팡 파트너스 단축 URL</label><input id="fCp" required placeholder="https://link.coupang.com/..."></div>
+        <button type="submit" class="save-btn">저장하고 큐레이션에 추가</button>
+      </form>
+    `;
+
+    document.getElementById('addForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      items.unshift({
+        id: 'c_' + Date.now(),
+        name: document.getElementById('fName').value.trim(),
+        avatar: '⭐',
+        cat: document.getElementById('fCat').value,
+        desc: document.getElementById('fDesc').value.trim(),
+        ytUrl: document.getElementById('fYt').value.trim(),
+        itemTitle: document.getElementById('fItem').value.trim(),
+        itemNote: '직접 등록한 크리에이터 추천템',
+        itemPrice: document.getElementById('fPrice').value.trim() || '쿠팡에서 가격 확인',
+        badge: '🔥 NEW 추천',
+        proof: '직접 검증템',
+        cpUrl: document.getElementById('fCp').value.trim()
+      });
+      localStorage.setItem(DATA_KEY, JSON.stringify(items));
+      setMode('browse');
+    });
+  }
+
+  function setMode(next) {
+    mode = next;
+    document.getElementById('tabBrowse').classList.toggle('active', mode === 'browse');
+    document.getElementById('tabAdmin').classList.toggle('active', mode === 'admin');
+    document.getElementById('browseControls').style.display = mode === 'browse' ? 'block' : 'none';
+    if (mode === 'browse') renderBrowse();
+    else renderAdmin();
+  }
+
+  function esc(str) {
+    return String(str || '').replace(/[&<>"']/g, s => ({
+      '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+    }[s]));
+  }
+
+  document.getElementById('catBar').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-cat]');
+    if (!btn) return;
+    activeCat = btn.dataset.cat;
+    renderCats();
+    renderBrowse();
+  });
+
+  document.getElementById('searchInput').addEventListener('input', (e) => {
+    query = e.target.value;
+    renderBrowse();
+  });
+
+  document.getElementById('tabBrowse').addEventListener('click', () => setMode('browse'));
+  document.getElementById('tabAdmin').addEventListener('click', () => setMode('admin'));
+
+  document.getElementById('mainContainer').addEventListener('click', (e) => {
+    const wBtn = e.target.closest('[data-wish]');
+    if (wBtn) {
+      const id = wBtn.dataset.wish;
+      wishes[id] = !wishes[id];
+      localStorage.setItem(WISH_KEY, JSON.stringify(wishes));
+      renderBrowse();
+      return;
+    }
+
+    const a = e.target.closest('[data-track]');
+    if (!a) return;
+    const cat = a.dataset.track;
+    clicks.total += 1;
+    clicks.byCat[cat] = (clicks.byCat[cat] || 0) + 1;
+    localStorage.setItem(CLICK_KEY, JSON.stringify(clicks));
+  });
+
+  renderCats();
+  renderBrowse();
+})();
+</script>
+</body>
+</html>
