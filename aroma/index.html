@@ -1042,8 +1042,8 @@
               <span class="msg">회사명을 입력해 주세요.</span>
             </div>
             <div class="field">
-              <label for="contact">담당자명 · 직함 <span class="req">*</span></label>
-              <input id="contact" name="contact" autocomplete="name" placeholder="예: 김민수 팀장">
+              <label for="contactName">담당자명 · 직함 <span class="req">*</span></label>
+              <input id="contactName" name="contact" autocomplete="name" placeholder="예: 김민수 팀장">
               <span class="msg">담당자명을 입력해 주세요.</span>
             </div>
             <div class="field">
@@ -1407,7 +1407,7 @@
 
   function submitInquiry(e) {
     e.preventDefault();
-    var company = $('company'), contact = $('contact'), phone = $('phone'), email = $('email'), agree = $('agree');
+    var company = $('company'), contact = $('contactName'), phone = $('phone'), email = $('email'), agree = $('agree');
     var errBox = $('formError');
     var bad = [];
 
@@ -1478,7 +1478,7 @@
 
   $('inquiryForm').addEventListener('submit', submitInquiry);
 
-  ['company', 'contact', 'phone', 'email'].forEach(function (id) {
+  ['company', 'contactName', 'phone', 'email'].forEach(function (id) {
     $(id).addEventListener('input', function () { setErr($(id), false); });
   });
 
@@ -1488,7 +1488,7 @@
     f.style.display = '';
     $('receipt').classList.remove('show');
     $('formError').classList.remove('show');
-    ['company', 'contact', 'phone', 'email'].forEach(function (id) { setErr($(id), false); });
+    ['company', 'contactName', 'phone', 'email'].forEach(function (id) { setErr($(id), false); });
     $('company').focus({ preventScroll: true });
   };
 
