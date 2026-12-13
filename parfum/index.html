@@ -164,7 +164,7 @@ h1,h2,h3,h4{margin:0;font-weight:300;letter-spacing:-.035em;line-height:1.18}
 @keyframes slide{to{transform:translateX(-50%)}}
 
 /* ---------- sections ---------- */
-section,#collection,#gifting{scroll-margin-top:calc(var(--nav-h) + 16px)}
+section,#collection,#gifting{scroll-margin-top:var(--nav-h)}
 .sec{padding-block:clamp(72px,9vw,132px)}
 .sec-head{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:end;margin-bottom:clamp(38px,5vw,62px)}
 .sec-head h2{margin-top:20px}
@@ -1024,7 +1024,7 @@ function renderCart(){
         <div class="line-main">
           <div class="line-name"><span class="latin">${p.latin}</span><span class="kr">${p.kr} · 30ml</span></div>
           ${l.gift ? `<p class="line-opt">선물 포장 + 메시지 카드${l.msg ? ' · “' + escapeHtml(l.msg) + '”' : ''}</p>` : ''}
-          <p class="line-price">${money(p.price)}${l.gift ? ' <span style="color:var(--muted);font-size:11px">+ 포장 3,000원</span>' : ''}</p>
+          ${(l.qty > 1 || l.gift) ? `<p class="line-price">${money(p.price)}${l.qty > 1 ? ` × ${l.qty}` : ''}${l.gift ? ' <span style="color:var(--muted);font-size:11px">+ 포장 3,000원</span>' : ''}</p>` : ''}
           <div class="line-tools">
             <div class="qty" role="group" aria-label="수량 조절">
               <button data-qty="-1" data-key="${escapeAttr(l.key)}" aria-label="수량 줄이기">−</button>
