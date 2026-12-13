@@ -11,15 +11,18 @@
 </style>
 </head>
 <body>
-<div class="phone"><iframe id="frame" src="./index.html" title="mobile preview"></iframe></div>
+<div class="phone"><iframe id="frame" title="mobile preview"></iframe></div>
 <script>
   var f = document.getElementById('frame');
+  function go(){
+    if (!location.hash) return;
+    try {
+      var el = f.contentDocument.querySelector(location.hash);
+      if (el) el.scrollIntoView();
+    } catch(e) {}
+  }
+  f.addEventListener('load', function(){ setTimeout(go, 400); setTimeout(go, 1200); });
   f.src = './index.html?v=' + Date.now();
-  f.onload = function(){
-    if (location.hash) {
-      try { var el = f.contentDocument.querySelector(location.hash); if (el) el.scrollIntoView(); } catch(e) {}
-    }
-  };
 </script>
 </body>
 </html>
