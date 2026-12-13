@@ -13,6 +13,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,600;6..96,700&family=Hahmlet:wght@400;600;700&display=swap" rel="stylesheet">
+<meta property="og:image" content="https://kacandraon78-afk.github.io/Kim12/aroma/assets/lab-hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="assets/lab-hero.jpg" fetchpriority="high">
 <style>
   :root {
     --bg: #FBFAF7;
@@ -184,8 +187,10 @@
   .hero {
     position: relative; overflow: hidden;
     background:
-      radial-gradient(900px 520px at 82% -10%, rgba(200,154,93,.22), transparent 62%),
-      radial-gradient(700px 460px at 8% 108%, rgba(58,92,74,.42), transparent 65%),
+      linear-gradient(96deg, #0D1411 0%, rgba(13,20,17,.97) 32%, rgba(13,20,17,.82) 54%, rgba(13,20,17,.58) 76%, rgba(13,20,17,.46) 100%),
+      radial-gradient(900px 520px at 82% -10%, rgba(200,154,93,.16), transparent 62%),
+      radial-gradient(700px 460px at 8% 108%, rgba(58,92,74,.32), transparent 65%),
+      url('assets/lab-hero.jpg') center 56% / cover no-repeat,
       linear-gradient(160deg, #0E1512 0%, #141E18 52%, #101713 100%);
     color: var(--cream);
     padding: 54px 0 44px;
@@ -312,17 +317,36 @@
   .biz-grid { display: grid; gap: 14px; grid-template-columns: 1fr; }
   .biz {
     position: relative; background: var(--surface); border: 1px solid var(--line);
-    border-radius: var(--radius); padding: 24px 22px;
+    border-radius: var(--radius); padding: 24px 22px; overflow: hidden;
     display: flex; flex-direction: column; gap: 14px;
     transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
   }
   .biz:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--line-strong); }
+  .biz-media {
+    position: relative; margin: -24px -22px 2px; aspect-ratio: 16 / 11;
+    overflow: hidden; background: var(--surface-3);
+  }
+  .biz-media img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform .6s cubic-bezier(.2,.8,.2,1);
+  }
+  .biz:hover .biz-media img { transform: scale(1.05); }
+  .biz-media::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(16,23,19,.28) 0%, rgba(16,23,19,0) 42%, rgba(16,23,19,.30) 100%);
+  }
   .biz-ico {
     width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center;
     background: var(--brass-soft); color: var(--brass-deep);
   }
   .biz-ico svg { width: 23px; height: 23px; }
-  .biz-no { position: absolute; top: 20px; right: 22px; font-family: var(--font-latin); font-size: 13px; color: var(--line-strong); letter-spacing: .06em; }
+  .biz-no {
+    position: absolute; z-index: 2; top: 17px; right: 16px;
+    font-family: var(--font-latin); font-size: 11.5px; letter-spacing: .1em;
+    color: #F6F1E6; background: rgba(16,23,19,.42);
+    border: 1px solid rgba(244,241,233,.26); border-radius: 999px; padding: 2px 9px;
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  }
   .biz h3 { font-size: 17px; font-weight: 700; letter-spacing: -.01em; }
   .biz p { font-size: 13px; color: var(--muted); line-height: 1.65; flex: 1; }
   .biz-tags { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -381,6 +405,20 @@
   .note-row .v { font-size: 12px; color: var(--ink-2); }
   .card-meta { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--muted); }
   .card-meta svg { width: 13px; height: 13px; color: var(--brass); flex: none; }
+  .card-media {
+    position: relative; margin: -20px -20px 0; aspect-ratio: 16 / 9;
+    overflow: hidden; background: var(--surface-3);
+  }
+  .card-media img {
+    width: 100%; height: 100%; object-fit: cover;
+    transform: scale(var(--zoom, 1));
+    transition: transform .6s cubic-bezier(.2,.8,.2,1);
+  }
+  .card:hover .card-media img { transform: scale(calc(var(--zoom, 1) * 1.05)); }
+  .card-media::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(16,23,19,.22) 0%, rgba(16,23,19,0) 38%, rgba(16,23,19,.16) 100%);
+  }
   .card-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid var(--line); padding-top: 14px; }
   .moq { font-size: 11.5px; color: var(--muted); line-height: 1.4; }
   .moq b { color: var(--ink); font-weight: 600; font-size: 12.5px; }
@@ -431,6 +469,23 @@
   .doc .nm { flex: 1; color: var(--ink-2); }
   .doc .st { font-size: 11px; color: var(--muted); white-space: nowrap; }
   .doc .st.on { color: var(--ok); font-weight: 600; }
+  .quality-lower { display: grid; gap: 16px; }
+  .quality-visual {
+    position: relative; margin: 0; overflow: hidden;
+    border: 1px solid var(--line); border-radius: var(--radius);
+    background: var(--surface-3); min-height: 240px;
+  }
+  .quality-visual img { width: 100%; height: 100%; object-fit: cover; min-height: 240px; }
+  .quality-visual figcaption {
+    position: absolute; inset: auto 0 0 0; padding: 18px 20px 16px;
+    background: linear-gradient(180deg, rgba(10,16,13,0) 0%, rgba(10,16,13,.72) 55%, rgba(10,16,13,.9) 100%);
+    color: var(--cream);
+  }
+  .quality-visual figcaption span {
+    display: block; font-family: var(--font-mono); font-size: 10px; letter-spacing: .22em;
+    text-transform: uppercase; color: #DDBE8C; margin-bottom: 7px;
+  }
+  .quality-visual figcaption p { font-family: var(--font-display); font-size: 14.5px; line-height: 1.6; color: #F4EFE4; }
 
   /* Contact / Inquiry */
   .contact { background: var(--bg); }
@@ -610,6 +665,14 @@
 
   /* ---------- Responsive ---------- */
   .br-lg { display: none; }
+  @media (max-width: 899px) {
+    .hero {
+      background:
+        linear-gradient(180deg, rgba(11,17,14,.93) 0%, rgba(11,17,14,.84) 46%, rgba(11,17,14,.93) 100%),
+        url('assets/lab-hero.jpg') center 32% / cover no-repeat,
+        linear-gradient(160deg, #0E1512 0%, #101713 100%);
+    }
+  }
   @media (max-width: 639px) {
     .nav { gap: 10px; height: 62px; }
     .brand { min-width: 0; }
@@ -653,6 +716,9 @@
     .step { border-top: 1px solid var(--line-strong); padding: 20px 0 0; }
     .step:first-child { border-top: 1px solid var(--line-strong); }
     .quality-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    .quality-lower { grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: 20px; align-items: stretch; }
+    .quality-visual { min-height: 100%; }
+    .quality-visual img { min-height: 100%; }
     .contact-grid { grid-template-columns: minmax(0, 1.5fr) minmax(280px, .7fr); gap: 24px; }
     .form-card { padding: 30px 30px; }
     .foot-grid { grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 40px; }
@@ -824,6 +890,9 @@
 
       <div class="biz-grid">
         <article class="biz reveal">
+          <div class="biz-media">
+            <img src="assets/div-cosmetic.jpg" alt="스포이드 병과 잘린 무화과, 네롤리 꽃으로 연출한 화장품·바디 향료 스틸" loading="lazy" decoding="async" width="1200" height="800">
+          </div>
           <div class="biz-no">01</div>
           <div class="biz-ico" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v3l3 4v9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-9l3-4V3z"/><path d="M6 13h12"/></svg>
@@ -838,6 +907,9 @@
         </article>
 
         <article class="biz reveal">
+          <div class="biz-media">
+            <img src="assets/div-diffuser.jpg" alt="앰버 리드 디퓨저와 켜진 소이 캔들, 편백 가지로 연출한 디퓨저·캔들 향료 스틸" loading="lazy" decoding="async" width="1200" height="800">
+          </div>
           <div class="biz-no">02</div>
           <div class="biz-ico" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2.4 3.2 4 5.3 4 7.8a4 4 0 1 1-8 0C8 8.3 9.6 6.2 12 3z"/><path d="M8 21h8"/><path d="M12 15v6"/></svg>
@@ -852,6 +924,9 @@
         </article>
 
         <article class="biz reveal">
+          <div class="biz-media">
+            <img src="assets/div-living.jpg" alt="하얀 리넨 수건과 유칼립투스, 레몬으로 연출한 생활·세제 향료 스틸" loading="lazy" decoding="async" width="1200" height="800">
+          </div>
           <div class="biz-no">03</div>
           <div class="biz-ico" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l-1 5H7L6 3z"/><path d="M7 8v10a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V8"/><path d="M10 13h4"/></svg>
@@ -866,6 +941,9 @@
         </article>
 
         <article class="biz reveal">
+          <div class="biz-media">
+            <img src="assets/div-flavor.jpg" alt="마디가스카르 바닌라 빈과 유자·레몬, 유리 추출물 병으로 연출한 식풍·음료 향료 스틸" loading="lazy" decoding="async" width="1200" height="800">
+          </div>
           <div class="biz-no">04</div>
           <div class="biz-ico" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l-1.5 6H9.5L8 3z"/><path d="M9.5 9h5L16 21H8L9.5 9z"/><path d="M9 15h6"/></svg>
@@ -970,7 +1048,16 @@
         </div>
       </div>
 
-      <div class="docs reveal">
+      <div class="quality-lower">
+        <figure class="quality-visual reveal">
+          <img src="assets/lab-quality.jpg" alt="정밀 저울과 시향지(블로터), 금및 향료 바이알이 놓인 품질관리 연구실" loading="lazy" decoding="async" width="1200" height="800">
+          <figcaption>
+            <span>Batch QC · IFRA</span>
+            <p>배치가 바뀌어도 같은 향이 나오도록,<br>저울과 시향지로 확인합니다.</p>
+          </figcaption>
+        </figure>
+
+        <div class="docs reveal">
         <div class="docs-head">
           <h4>품목별 기본 제공 서류</h4>
           <span>요청 시 영업일 1일 이내 발송</span>
@@ -999,6 +1086,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
           <span class="nm">수출용 성분·원산지 서류</span>
           <span class="st">요청 시 제공</span>
+        </div>
         </div>
       </div>
     </div>
@@ -1242,6 +1330,14 @@
   ];
 
   var CATS = ['전체', '화장품·바디', '디퓨저·캔들', '생활·세제', '식품·음료'];
+  var CAT_IMG = {
+    '화장품·바디': { src: 'assets/div-cosmetic.jpg', alt: '스포이드 병과 무화과·네롤리로 연출한 화장품·바디 향료' },
+    '디퓨저·캔들': { src: 'assets/div-diffuser.jpg', alt: '리드 디퓨저와 소이 캔들, 편백 가지로 연출한 디퓨저·캔들 향료' },
+    '생활·세제': { src: 'assets/div-living.jpg', alt: '화이트 린넨과 유칼립투스·시트러스로 연출한 생활·세제 향료' },
+    '식품·음료': { src: 'assets/div-flavor.jpg', alt: '바닌라 빈과 유자, 추출물 병으로 연출한 식풍·음료 향료' }
+  };
+  var CARD_POS = ['50% 50%', '30% 46%', '70% 54%'];
+  var CARD_ZOOM = [1.0, 1.08, 0.96];
   var SKEY = 'aroma:sample:';
   var IKEY = 'aroma:inquiries:v1';
   var activeCat = '전체';
@@ -1272,13 +1368,21 @@
   function renderCatalog() {
     var grid = $('catalogGrid');
     var list = activeCat === '전체' ? ITEMS : ITEMS.filter(function (i) { return i.cat === activeCat; });
-    var html = list.map(function (item) {
+    var html = list.map(function (item, idx) {
       var isAdded = selected.indexOf(item.id) !== -1;
       var badge = item.badge
         ? '<span class="badge' + (item.badge === 'BEST' ? ' brass' : '') + '">' + item.badge + '</span>'
         : '';
+      var im = CAT_IMG[item.cat];
+      var media = im
+        ? '<div class="card-media"><img src="' + im.src + '" alt="' + esc(im.alt) + '"' +
+            ' loading="lazy" decoding="async" width="1200" height="800"' +
+            ' style="object-position:' + CARD_POS[idx % 3] + ';--zoom:' + CARD_ZOOM[idx % 3] + '">' +
+          '</div>'
+        : '';
       return '' +
         '<article class="card' + (isAdded ? ' is-added' : '') + '">' +
+          media +
           badge +
           '<div class="card-top">' +
             '<span class="cat-pill">' + esc(item.cat) + '</span>' +
