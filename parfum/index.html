@@ -461,7 +461,7 @@ section,#collection,#gifting{scroll-margin-top:calc(var(--nav-h) + 16px)}
   .card-hover{display:none}
   .card-actions .btn{height:44px;font-size:12px}
   .story-media img{aspect-ratio:4/5}
-  .gift-in{padding-block:72px}
+  .gift img{object-position:58% 54%}
   .gift::before{background:linear-gradient(180deg,rgba(18,14,10,.55),rgba(18,14,10,.86))}
   .foot-top{grid-template-columns:1fr;gap:32px}
   .foot-brand p{max-width:38ch}
@@ -998,6 +998,8 @@ function persistCart(){
 /* ---------------- cart render ---------------- */
 function renderCart(){
   persistCart();
+  $('#drawerTitle').firstChild.nodeValue = '장바구니 ';
+  $('#drawerCount').textContent = '(' + cartCount() + ')';
   const body = $('#drawerBody');
   const foot = $('#drawerFoot');
 
@@ -1145,6 +1147,8 @@ function submitOrder(e){
   cart = [];
   store.set('verre-cart-v1', cart);
   persistCart();
+  $('#drawerTitle').firstChild.nodeValue = '주문 접수 ';
+  $('#drawerCount').textContent = '';
 
   $('#drawerBody').innerHTML = `
     <div class="done">
