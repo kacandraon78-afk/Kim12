@@ -11,6 +11,10 @@
 </style>
 </head>
 <body>
-<div class="phone"><iframe src="./index.html" title="mobile preview"></iframe></div>
+<div class="phone"><iframe id="frame" src="./index.html" title="mobile preview"></iframe></div>
+<script>
+  var f = document.getElementById('frame');
+  if (location.hash) f.src = './index.html' + location.hash;
+</script>
 </body>
 </html>
