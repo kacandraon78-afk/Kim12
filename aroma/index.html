@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>아틀리에 아로마 · B2B 향료 파트너</title>
+<meta name="description" content="화장품·바디케어, 디퓨저·캔들, 생활·세제, 식품·음료까지. 제형과 원가, 규제 조건에 맞춘 B2B 맞춤 조합향료·기능성 향료를 개발하고 1kg 소량 파일럿부터 양산까지 공급합니다.">
+<meta name="theme-color" content="#101713">
+<meta property="og:type" content="website">
+<meta property="og:title" content="아틀리에 아로마 · B2B 향료 파트너">
+<meta property="og:description" content="브랜드의 향을 설계하는 B2B 향료 파트너. 1:1 맞춤 조향, IFRA·MSDS 서류 지원, 1kg 소량 MOQ, 48시간 샘플 출고.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101713'/%3E%3Cpath d='M32 12c6 8 10 13 10 20a10 10 0 1 1-20 0c0-7 4-12 10-20z' fill='%23C0965A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,600;6..96,700&family=Hahmlet:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FBFAF7;
+    --surface: #FFFFFF;
+    --surface-2: #F3EFE7;
+    --surface-3: #EAE4D8;
+    --ink: #15201B;
+    --ink-2: #3C4943;
+    --muted: #6A756E;
+    --line: #E4DDD1;
+    --line-strong: #D3C9B8;
+    --brass: #A87C43;
+    --brass-deep: #7E5A2B;
+    --brass-soft: rgba(168, 124, 67, 0.10);
+    --ok: #2F6B50;
+    --danger: #B4453B;
+    --dark: #101713;
+    --dark-2: #17201B;
+    --cream: #F4F1E9;
+    --radius: 16px;
+    --shadow: 0 1px 2px rgba(21,32,27,.04), 0 10px 30px -18px rgba(21,32,27,.28);
+    --font-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+    --font-display: 'Hahmlet', 'Nanum Myeongjo', 'Apple SD Gothic Neo', Georgia, serif;
+    --font-latin: 'Bodoni Moda', 'Times New Roman', Georgia, serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0F1411;
+      --surface: #161D18;
+      --surface-2: #1B231E;
+      --surface-3: #222C25;
+      --ink: #F1EEE6;
+      --ink-2: #D3D6CD;
+      --muted: #A0AAA2;
+      --line: #2A342D;
+      --line-strong: #3A463D;
+      --brass: #C89A5D;
+      --brass-deep: #E0B87C;
+      --brass-soft: rgba(200, 154, 93, 0.13);
+      --ok: #5FB98C;
+      --danger: #E5827A;
+      --cream: #131A16;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 30px -18px rgba(0,0,0,.8);
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 78px; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.65;
+    letter-spacing: -0.005em;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  body.lock { overflow: hidden; }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; }
+  img, svg { display: block; max-width: 100%; }
+  ::selection { background: var(--brass); color: #fff; }
+  .wrap { width: 100%; max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+  .latin { font-family: var(--font-latin); }
+  .display { font-family: var(--font-display); }
+  .mono { font-family: var(--font-mono); }
+
+  /* ---------- Header ---------- */
+  header.site {
+    position: sticky; top: 0; z-index: 60;
+    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    -webkit-backdrop-filter: saturate(1.4) blur(14px);
+    backdrop-filter: saturate(1.4) blur(14px);
+    border-bottom: 1px solid transparent;
+    transition: border-color .25s ease, background .25s ease;
+  }
+  header.site.scrolled { border-bottom-color: var(--line); }
+  .nav {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; height: 66px;
+  }
+  .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+  .brand-mark {
+    width: 32px; height: 32px; flex: none; border-radius: 50%;
+    background: radial-gradient(circle at 32% 28%, #C89A5D, #7E5A2B 72%);
+    display: grid; place-items: center;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.18);
+  }
+  .brand-mark svg { width: 16px; height: 16px; }
+  .brand-txt { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
+  .brand-en { font-family: var(--font-latin); font-size: 16px; font-weight: 600; letter-spacing: .13em; white-space: nowrap; }
+  .brand-kr { font-size: 10.5px; letter-spacing: .16em; color: var(--muted); white-space: nowrap; margin-top: 2px; }
+  .nav-links { display: none; align-items: center; gap: 4px; }
+  .nav-links a {
+    position: relative; padding: 9px 12px; border-radius: 8px;
+    font-size: 13.5px; font-weight: 500; color: var(--ink-2);
+    transition: color .18s ease, background .18s ease;
+  }
+  .nav-links a:hover { color: var(--ink); background: var(--surface-2); }
+  .nav-links a.active { color: var(--brass-deep); font-weight: 600; }
+  .nav-links a.active::after {
+    content: ""; position: absolute; left: 12px; right: 12px; bottom: 2px;
+    height: 1.5px; background: var(--brass); border-radius: 2px;
+  }
+  .nav-actions { display: flex; align-items: center; gap: 8px; }
+  .sample-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    border: 1px solid var(--line-strong); background: var(--surface);
+    color: var(--ink-2); border-radius: 999px; padding: 7px 12px;
+    font-size: 12.5px; font-weight: 600; cursor: pointer;
+    transition: border-color .18s ease, color .18s ease;
+  }
+  .sample-pill:hover { border-color: var(--brass); color: var(--brass-deep); }
+  .sample-pill b {
+    display: inline-grid; place-items: center; min-width: 18px; height: 18px;
+    padding: 0 4px; border-radius: 999px; background: var(--brass);
+    color: #fff; font-size: 11px; font-weight: 700;
+  }
+  .sample-pill.empty b { background: var(--muted); opacity: .55; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    border: 1px solid transparent; border-radius: 10px;
+    padding: 12px 20px; font-size: 14px; font-weight: 600;
+    cursor: pointer; transition: transform .18s ease, background .2s ease, border-color .2s ease, color .2s ease, box-shadow .2s ease;
+    white-space: nowrap;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-sm { padding: 8px 14px; font-size: 13px; border-radius: 9px; }
+  .btn-brass { background: linear-gradient(180deg, #B98A4E, #9C7139); color: #fff; box-shadow: 0 6px 16px -10px rgba(126,90,43,.9); }
+  .btn-brass:hover { background: linear-gradient(180deg, #C49457, #A2773D); }
+  .btn-dark { background: var(--ink); color: var(--bg); }
+  .btn-dark:hover { background: var(--ink-2); }
+  .btn-ghost { background: transparent; color: var(--cream); border-color: rgba(244,241,233,.28); }
+  .btn-ghost:hover { border-color: rgba(244,241,233,.6); background: rgba(244,241,233,.06); }
+  .btn-outline { background: var(--surface); border-color: var(--line-strong); color: var(--ink); }
+  .btn-outline:hover { border-color: var(--brass); color: var(--brass-deep); }
+
+  .menu-btn {
+    display: inline-grid; place-items: center; width: 38px; height: 38px;
+    border: 1px solid var(--line-strong); background: var(--surface);
+    border-radius: 10px; cursor: pointer; color: var(--ink);
+  }
+  .menu-btn svg { width: 18px; height: 18px; }
+
+  /* Mobile drawer */
+  .drawer {
+    position: fixed; inset: 66px 0 auto 0; z-index: 55;
+    background: var(--bg); border-bottom: 1px solid var(--line);
+    padding: 8px 20px 22px;
+    transform: translateY(-8px); opacity: 0; pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease;
+  }
+  .drawer.open { opacity: 1; transform: none; pointer-events: auto; }
+  .drawer a {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 4px; border-bottom: 1px solid var(--line);
+    font-size: 15px; font-weight: 600;
+  }
+  .drawer a span { font-family: var(--font-mono); font-size: 11px; color: var(--muted); font-weight: 400; }
+  .drawer .btn { width: 100%; margin-top: 16px; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative; overflow: hidden;
+    background:
+      radial-gradient(900px 520px at 82% -10%, rgba(200,154,93,.22), transparent 62%),
+      radial-gradient(700px 460px at 8% 108%, rgba(58,92,74,.42), transparent 65%),
+      linear-gradient(160deg, #0E1512 0%, #141E18 52%, #101713 100%);
+    color: var(--cream);
+    padding: 54px 0 44px;
+  }
+  .hero::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(200,154,93,.45), transparent);
+  }
+  .hero-grid { position: relative; z-index: 2; display: grid; gap: 38px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 9px;
+    font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
+    color: #D6B183; margin-bottom: 18px;
+  }
+  .eyebrow::before { content: ""; width: 22px; height: 1px; background: #D6B183; opacity: .7; }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(30px, 5.6vw, 52px);
+    line-height: 1.22; font-weight: 600; letter-spacing: -.02em;
+    margin-bottom: 18px; color: #F7F4EC;
+  }
+  .hero h1 em {
+    font-style: normal;
+    background: linear-gradient(180deg, #E7C795, #C79A5C);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero-lead { font-size: clamp(14.5px, 2.4vw, 16.5px); color: rgba(244,241,233,.76); max-width: 560px; margin-bottom: 26px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 38px; }
+  .hero-stats {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 14px;
+    border-top: 1px solid rgba(244,241,233,.16); padding-top: 20px;
+  }
+  .hstat .v {
+    font-family: var(--font-display); font-size: clamp(17px, 2.6vw, 22px);
+    font-weight: 600; color: #F2E6D2; letter-spacing: -.01em; line-height: 1.25;
+  }
+  .hstat .k { font-size: 11.5px; color: rgba(244,241,233,.55); margin-top: 5px; line-height: 1.45; }
+
+  /* Hero signature card */
+  .hero-card {
+    position: relative; align-self: start;
+    background: linear-gradient(165deg, rgba(255,255,255,.07), rgba(255,255,255,.025));
+    border: 1px solid rgba(244,241,233,.14);
+    border-radius: 20px; padding: 22px;
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    box-shadow: 0 30px 60px -40px rgba(0,0,0,.9);
+    overflow: hidden;
+  }
+  .hero-card::before {
+    content: ""; position: absolute; right: -80px; top: -90px; width: 240px; height: 240px;
+    border-radius: 50%; border: 1px solid rgba(200,154,93,.22);
+    box-shadow: 0 0 0 26px rgba(200,154,93,.05), 0 0 0 52px rgba(200,154,93,.03);
+  }
+  .hc-label { font-size: 10px; letter-spacing: .24em; text-transform: uppercase; color: #C9A879; margin-bottom: 14px; }
+  .hc-no { font-family: var(--font-mono); font-size: 11px; color: rgba(244,241,233,.45); letter-spacing: .1em; }
+  .hc-name { font-family: var(--font-latin); font-size: 27px; line-height: 1.15; color: #F7F4EC; margin: 6px 0 2px; }
+  .hc-kr { font-family: var(--font-display); font-size: 13px; color: rgba(244,241,233,.72); margin-bottom: 18px; }
+  .hc-notes { display: grid; gap: 9px; margin-bottom: 18px; }
+  .hc-note { display: grid; grid-template-columns: 46px 1fr; align-items: center; gap: 10px; }
+  .hc-note .t { font-size: 9.5px; letter-spacing: .18em; color: #C9A879; }
+  .hc-note .n { font-size: 12.5px; color: rgba(244,241,233,.82); }
+  .hc-bar { height: 2px; border-radius: 2px; background: rgba(244,241,233,.14); overflow: hidden; }
+  .hc-bar i { display: block; height: 100%; background: linear-gradient(90deg, #C9A879, rgba(201,168,121,.35)); }
+  .hc-foot {
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid rgba(244,241,233,.13); padding-top: 14px;
+    font-size: 11px; color: rgba(244,241,233,.5);
+  }
+  .hc-foot b { color: #E7C795; font-weight: 600; }
+
+  /* ---------- Trust strip ---------- */
+  .strip { border-bottom: 1px solid var(--line); background: var(--surface); }
+  .strip-inner {
+    display: flex; gap: 26px; align-items: center; overflow-x: auto;
+    padding: 14px 20px; scrollbar-width: none; max-width: 1140px; margin: 0 auto;
+  }
+  .strip-inner::-webkit-scrollbar { display: none; }
+  .strip span {
+    font-size: 12px; color: var(--muted); white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 9px; letter-spacing: .02em;
+  }
+  .strip span::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--brass); opacity: .7; }
+  .strip span:first-child::before { display: none; }
+
+  /* ---------- Sections ---------- */
+  section { padding: 62px 0; }
+  .sec-head { margin-bottom: 30px; max-width: 720px; }
+  .sec-eyebrow {
+    display: inline-flex; align-items: center; gap: 9px; margin-bottom: 12px;
+    font-size: 10.5px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--brass);
+  }
+  .sec-eyebrow::before { content: ""; width: 18px; height: 1px; background: var(--brass); opacity: .7; }
+  .sec-title {
+    font-family: var(--font-display);
+    font-size: clamp(23px, 3.6vw, 32px); font-weight: 600; line-height: 1.3;
+    letter-spacing: -.02em; color: var(--ink);
+  }
+  .sec-sub { margin-top: 12px; color: var(--muted); font-size: 14.5px; max-width: 640px; }
+  .divider { height: 1px; background: var(--line); }
+
+  /* About */
+  .about { background: var(--bg); }
+  .about-grid { display: grid; gap: 34px; }
+  .about-copy p { color: var(--ink-2); margin-bottom: 14px; font-size: 14.5px; }
+  .about-copy p strong { color: var(--ink); font-weight: 600; }
+  .about-sign {
+    margin-top: 22px; padding-left: 16px; border-left: 2px solid var(--brass);
+    font-family: var(--font-display); font-size: 15px; color: var(--ink-2); line-height: 1.7;
+  }
+  .facts {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 6px 20px; box-shadow: var(--shadow);
+  }
+  .fact { display: grid; grid-template-columns: 92px 1fr; gap: 14px; padding: 15px 0; border-bottom: 1px solid var(--line); align-items: start; }
+  .fact:last-child { border-bottom: none; }
+  .fact dt { font-size: 11px; letter-spacing: .08em; color: var(--muted); font-weight: 600; padding-top: 2px; }
+  .fact dd { font-size: 13.5px; color: var(--ink-2); }
+  .fact dd b { color: var(--ink); font-weight: 600; }
+
+  /* Business */
+  .business { background: var(--surface-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .biz-grid { display: grid; gap: 14px; grid-template-columns: 1fr; }
+  .biz {
+    position: relative; background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 24px 22px;
+    display: flex; flex-direction: column; gap: 14px;
+    transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+  }
+  .biz:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--line-strong); }
+  .biz-ico {
+    width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center;
+    background: var(--brass-soft); color: var(--brass-deep);
+  }
+  .biz-ico svg { width: 23px; height: 23px; }
+  .biz-no { position: absolute; top: 20px; right: 22px; font-family: var(--font-latin); font-size: 13px; color: var(--line-strong); letter-spacing: .06em; }
+  .biz h3 { font-size: 17px; font-weight: 700; letter-spacing: -.01em; }
+  .biz p { font-size: 13px; color: var(--muted); line-height: 1.65; flex: 1; }
+  .biz-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .biz-tags span {
+    font-size: 11px; color: var(--ink-2); background: var(--surface-2);
+    border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px;
+  }
+  .biz-link {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600;
+    color: var(--brass-deep); background: none; border: none; cursor: pointer; padding: 0; text-align: left;
+  }
+  .biz-link svg { width: 13px; height: 13px; transition: transform .2s ease; }
+  .biz-link:hover svg { transform: translateX(3px); }
+
+  /* Catalog */
+  .catalog-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-bottom: 22px; }
+  .filter-row { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 8px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .filter-row::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: none; border: 1px solid var(--line-strong); background: var(--surface);
+    color: var(--ink-2); border-radius: 999px; padding: 8px 15px;
+    font-size: 13px; font-weight: 500; cursor: pointer; white-space: nowrap;
+    transition: all .18s ease;
+  }
+  .chip:hover { border-color: var(--brass); color: var(--brass-deep); }
+  .chip.active { background: var(--ink); border-color: var(--ink); color: var(--bg); font-weight: 600; }
+  .chip .cnt { font-family: var(--font-mono); font-size: 10.5px; opacity: .6; margin-left: 5px; }
+  .catalog-meta { font-size: 12.5px; color: var(--muted); font-family: var(--font-mono); }
+
+  .grid { display: grid; gap: 14px; grid-template-columns: 1fr; }
+  .card {
+    display: flex; flex-direction: column; gap: 14px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 20px; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    position: relative; overflow: hidden;
+  }
+  .card:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: var(--line-strong); }
+  .card.is-added { border-color: color-mix(in srgb, var(--brass) 55%, var(--line)); }
+  .card.is-added::after {
+    content: ""; position: absolute; inset: 0 auto 0 0; width: 3px;
+    background: linear-gradient(180deg, #C79A5C, rgba(199,154,92,.15));
+  }
+  .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .cat-pill {
+    font-size: 10.5px; font-weight: 600; letter-spacing: .02em;
+    color: var(--brass-deep); background: var(--brass-soft);
+    border-radius: 999px; padding: 4px 10px; white-space: nowrap;
+  }
+  .code { font-family: var(--font-mono); font-size: 10.5px; color: var(--muted); letter-spacing: .04em; }
+  .card-name { font-size: 17.5px; font-weight: 700; letter-spacing: -.015em; line-height: 1.3; }
+  .card-en { font-family: var(--font-latin); font-size: 13px; color: var(--muted); margin-top: 1px; }
+  .notes { display: grid; gap: 6px; background: var(--surface-2); border-radius: 10px; padding: 11px 12px; }
+  .note-row { display: grid; grid-template-columns: 42px 1fr; gap: 8px; align-items: baseline; }
+  .note-row .k { font-size: 9.5px; letter-spacing: .14em; color: var(--brass-deep); font-weight: 600; }
+  .note-row .v { font-size: 12px; color: var(--ink-2); }
+  .card-meta { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--muted); }
+  .card-meta svg { width: 13px; height: 13px; color: var(--brass); flex: none; }
+  .card-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid var(--line); padding-top: 14px; }
+  .moq { font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+  .moq b { color: var(--ink); font-weight: 600; font-size: 12.5px; }
+  .add-btn {
+    flex: none; border: 1px solid var(--brass); background: transparent; color: var(--brass-deep);
+    border-radius: 9px; padding: 8px 13px; font-size: 12px; font-weight: 600; cursor: pointer;
+    transition: all .18s ease;
+  }
+  .add-btn:hover { background: var(--brass-soft); }
+  .add-btn.added { background: var(--ok); border-color: var(--ok); color: #fff; }
+  .badge {
+    position: absolute; top: 0; right: 0;
+    font-size: 9.5px; font-weight: 700; letter-spacing: .12em;
+    padding: 4px 10px 4px 12px; border-bottom-left-radius: 8px;
+    background: var(--ink); color: var(--bg);
+  }
+  .badge.brass { background: var(--brass); color: #fff; }
+
+  /* Process */
+  .process { background: var(--surface-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .steps { display: grid; gap: 0; grid-template-columns: 1fr; }
+  .step { position: relative; padding: 22px 0 22px 0; border-top: 1px solid var(--line-strong); }
+  .step:first-child { border-top: none; }
+  .step-no { font-family: var(--font-latin); font-size: 13px; color: var(--brass); letter-spacing: .1em; margin-bottom: 8px; }
+  .step h4 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+  .step p { font-size: 13px; color: var(--muted); line-height: 1.65; }
+  .step-tag {
+    display: inline-block; margin-top: 10px; font-size: 11px; font-weight: 600;
+    color: var(--brass-deep); background: var(--brass-soft); border-radius: 5px; padding: 3px 8px;
+  }
+
+  /* Quality */
+  .quality-grid { display: grid; gap: 14px; grid-template-columns: 1fr; margin-bottom: 26px; }
+  .qcard { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 22px; }
+  .qcard .qno { font-family: var(--font-latin); font-size: 15px; color: var(--brass); margin-bottom: 10px; letter-spacing: .08em; }
+  .qcard h3 { font-size: 16.5px; font-weight: 700; margin-bottom: 8px; letter-spacing: -.01em; }
+  .qcard p { font-size: 13px; color: var(--muted); line-height: 1.7; }
+  .docs {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .docs-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--line); background: var(--surface-2); }
+  .docs-head h4 { font-size: 13.5px; font-weight: 700; letter-spacing: .01em; }
+  .docs-head span { font-size: 11.5px; color: var(--muted); }
+  .doc { display: flex; align-items: center; gap: 12px; padding: 13px 20px; border-bottom: 1px solid var(--line); font-size: 13px; }
+  .doc:last-child { border-bottom: none; }
+  .doc svg { width: 15px; height: 15px; color: var(--ok); flex: none; }
+  .doc .nm { flex: 1; color: var(--ink-2); }
+  .doc .st { font-size: 11px; color: var(--muted); white-space: nowrap; }
+  .doc .st.on { color: var(--ok); font-weight: 600; }
+
+  /* Contact / Inquiry */
+  .contact { background: var(--bg); }
+  .contact-grid { display: grid; gap: 22px; }
+  .form-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+    padding: 24px 20px; box-shadow: var(--shadow);
+  }
+  .sel-bar {
+    border: 1px dashed color-mix(in srgb, var(--brass) 55%, transparent);
+    background: var(--brass-soft); border-radius: 12px; padding: 13px 14px; margin-bottom: 20px;
+  }
+  .sel-bar .hd { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .sel-bar .hd strong { font-size: 12.5px; font-weight: 700; }
+  .sel-bar .hd span { font-size: 11px; color: var(--muted); }
+  .sel-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .sel-tag {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: var(--surface); border: 1px solid var(--line-strong); border-radius: 999px;
+    padding: 5px 6px 5px 11px; font-size: 11.5px; color: var(--ink-2);
+  }
+  .sel-tag b { font-family: var(--font-mono); font-size: 10px; color: var(--muted); font-weight: 400; }
+  .sel-tag button {
+    width: 18px; height: 18px; display: grid; place-items: center;
+    border: none; border-radius: 50%; background: var(--surface-2); color: var(--muted);
+    font-size: 12px; line-height: 1; cursor: pointer;
+  }
+  .sel-tag button:hover { background: var(--surface-3); color: var(--ink); }
+  .sel-hint { font-size: 11.5px; color: var(--muted); margin-top: 10px; line-height: 1.5; }
+
+  .form-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .field.full { grid-column: 1 / -1; }
+  .field label { font-size: 12px; font-weight: 600; color: var(--ink-2); display: flex; align-items: center; gap: 4px; }
+  .field label .req { color: var(--danger); font-size: 11px; }
+  .field input, .field select, .field textarea {
+    width: 100%; background: var(--bg); color: var(--ink);
+    border: 1px solid var(--line-strong); border-radius: 10px;
+    padding: 11px 13px; font-size: 14px; font-family: inherit; line-height: 1.5;
+    transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+    -webkit-appearance: none; appearance: none;
+  }
+  .field select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236A756E' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 12px center; padding-right: 34px;
+  }
+  .field input::placeholder, .field textarea::placeholder { color: color-mix(in srgb, var(--muted) 70%, transparent); }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    outline: none; border-color: var(--brass);
+    box-shadow: 0 0 0 3px var(--brass-soft); background: var(--surface);
+  }
+  .field textarea { min-height: 96px; resize: vertical; }
+  .field.err input, .field.err select, .field.err textarea { border-color: var(--danger); }
+  .field .msg { display: none; font-size: 11px; color: var(--danger); }
+  .field.err .msg { display: block; }
+  .consent { display: flex; align-items: flex-start; gap: 9px; margin-top: 4px; }
+  .consent input { width: 16px; height: 16px; margin-top: 2px; accent-color: var(--brass); flex: none; }
+  .consent label { font-size: 11.5px; color: var(--muted); line-height: 1.55; font-weight: 400; cursor: pointer; }
+  .consent label b { color: var(--ink-2); font-weight: 600; }
+  .form-error {
+    display: none; background: color-mix(in srgb, var(--danger) 10%, transparent);
+    border: 1px solid color-mix(in srgb, var(--danger) 35%, transparent);
+    color: var(--danger); border-radius: 9px; padding: 10px 12px; font-size: 12px; margin-bottom: 14px;
+  }
+  .form-error.show { display: block; }
+  .submit-row { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
+  .submit-row .btn { width: 100%; }
+  .form-note { font-size: 11px; color: var(--muted); line-height: 1.6; text-align: center; }
+
+  /* Receipt */
+  .receipt { display: none; border: 1px solid color-mix(in srgb, var(--ok) 40%, var(--line)); border-radius: 14px; background: color-mix(in srgb, var(--ok) 6%, var(--surface)); padding: 18px; margin-bottom: 16px; }
+  .receipt.show { display: block; }
+  .rc-top { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .rc-ico { width: 30px; height: 30px; border-radius: 50%; background: var(--ok); display: grid; place-items: center; flex: none; }
+  .rc-ico svg { width: 16px; height: 16px; color: #fff; }
+  .rc-top strong { font-size: 13.5px; }
+  .rc-no { font-family: var(--font-mono); font-size: 12px; color: var(--ok); font-weight: 600; margin-left: auto; }
+  .rc-body { font-size: 12.5px; color: var(--ink-2); line-height: 1.7; }
+  .rc-body b { font-weight: 600; }
+  .rc-actions { margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; }
+
+  /* Aside contact */
+  .contact-aside { display: flex; flex-direction: column; gap: 14px; }
+  .aside-card { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+  .aside-card h3 { font-size: 14.5px; font-weight: 700; margin-bottom: 14px; }
+  .aside-card .steps-mini { display: grid; gap: 13px; }
+  .sm { display: grid; grid-template-columns: 24px 1fr; gap: 10px; }
+  .sm .n {
+    width: 22px; height: 22px; border-radius: 50%;
+    display: grid; place-items: center; background: var(--surface); border: 1px solid var(--line-strong);
+    font-family: var(--font-mono); font-size: 10px; color: var(--brass-deep); font-weight: 600;
+  }
+  .sm .t { font-size: 12.5px; color: var(--ink-2); line-height: 1.55; }
+  .sm .t b { display: block; font-size: 12.5px; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
+  .direct { background: var(--dark); color: var(--cream); border-radius: var(--radius); padding: 22px; }
+  .direct h3 { font-size: 14.5px; font-weight: 700; margin-bottom: 4px; color: #F7F4EC; }
+  .direct p { font-size: 11.5px; color: rgba(244,241,233,.55); margin-bottom: 16px; }
+  .direct a {
+    display: flex; align-items: center; gap: 10px; padding: 12px 0;
+    border-top: 1px solid rgba(244,241,233,.14); font-size: 14px; font-weight: 600; color: #F2E6D2;
+  }
+  .direct a svg { width: 16px; height: 16px; color: #C9A879; flex: none; }
+  .direct a small { display: block; font-size: 10.5px; font-weight: 400; color: rgba(244,241,233,.5); margin-top: 1px; }
+  .direct .hours { margin-top: 4px; font-size: 11px; color: rgba(244,241,233,.5); line-height: 1.7; }
+
+  /* Recent inquiries */
+  .recent { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); display: none; }
+  .recent.show { display: block; }
+  .recent h4 { font-size: 12.5px; font-weight: 700; margin-bottom: 10px; color: var(--ink-2); }
+  .recent-list { display: grid; gap: 8px; }
+  .rq { background: var(--surface-2); border-radius: 10px; padding: 11px 13px; font-size: 12px; }
+  .rq .h { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 3px; }
+  .rq .h b { font-weight: 600; }
+  .rq .h span { font-family: var(--font-mono); font-size: 10px; color: var(--muted); }
+  .rq .b { color: var(--muted); line-height: 1.55; }
+
+  /* Footer */
+  footer.site { background: var(--dark); color: rgba(244,241,233,.62); padding: 46px 0 26px; }
+  .foot-grid { display: grid; gap: 30px; grid-template-columns: 1fr; }
+  .foot-brand .brand-en { color: #F7F4EC; font-size: 17px; }
+  .foot-brand .brand-kr { color: rgba(244,241,233,.45); }
+  .foot-brand p { margin-top: 14px; font-size: 12px; line-height: 1.75; max-width: 320px; color: rgba(244,241,233,.5); }
+  .foot-col h5 { font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: #C9A879; margin-bottom: 12px; font-weight: 600; }
+  .foot-col p, .foot-col a { display: block; font-size: 12.5px; line-height: 1.9; color: rgba(244,241,233,.62); }
+  .foot-col a:hover { color: #F2E6D2; }
+  .foot-col .big { font-size: 16px; font-weight: 600; color: #F2E6D2; font-family: var(--font-display); }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+  .foot-links a { font-size: 12px; }
+  .foot-bottom {
+    margin-top: 34px; padding-top: 18px; border-top: 1px solid rgba(244,241,233,.12);
+    display: flex; flex-direction: column; gap: 8px; font-size: 10.5px; color: rgba(244,241,233,.36);
+    line-height: 1.7;
+  }
+  .foot-bottom .ph { color: rgba(244,241,233,.3); }
+
+  /* Cart bar */
+  .cartbar {
+    position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom));
+    z-index: 70; max-width: 620px; margin: 0 auto;
+    background: var(--dark); color: var(--cream);
+    border: 1px solid rgba(244,241,233,.15);
+    border-radius: 14px; padding: 10px 10px 10px 16px;
+    display: flex; align-items: center; gap: 10px;
+    box-shadow: 0 18px 50px -20px rgba(0,0,0,.65);
+    transform: translateY(130%); opacity: 0; transition: transform .28s cubic-bezier(.2,.8,.2,1), opacity .2s ease;
+  }
+  .cartbar.show { transform: none; opacity: 1; }
+  .cartbar .txt { flex: 1; min-width: 0; font-size: 12.5px; line-height: 1.4; }
+  .cartbar .txt b { display: block; font-size: 13px; color: #F7F4EC; }
+  .cartbar .txt span { color: rgba(244,241,233,.55); font-size: 11px; }
+  .cartbar .btn { flex: none; padding: 10px 14px; font-size: 12.5px; }
+
+  /* Toast */
+  .toast {
+    position: fixed; top: 80px; left: 50%; z-index: 90;
+    transform: translate(-50%, -12px); opacity: 0; pointer-events: none;
+    display: flex; align-items: center; gap: 9px;
+    background: var(--ink); color: var(--bg);
+    border-radius: 999px; padding: 10px 18px 10px 12px;
+    font-size: 12.5px; font-weight: 600;
+    box-shadow: 0 14px 34px -14px rgba(0,0,0,.5);
+    transition: opacity .22s ease, transform .22s ease;
+    max-width: calc(100vw - 32px);
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .toast .ti { width: 20px; height: 20px; border-radius: 50%; background: var(--ok); display: grid; place-items: center; flex: none; }
+  .toast .ti svg { width: 12px; height: 12px; color: #fff; }
+
+  /* Reveal */
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.8,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    * { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (min-width: 640px) {
+    .biz-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .form-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .submit-row { flex-direction: row; align-items: center; justify-content: space-between; }
+    .submit-row .btn { width: auto; }
+    .form-note { text-align: left; }
+  }
+  @media (min-width: 900px) {
+    section { padding: 84px 0; }
+    .hero { padding: 74px 0 62px; }
+    .hero-grid { grid-template-columns: minmax(0, 1.25fr) minmax(300px, .75fr); gap: 56px; align-items: start; }
+    .nav-links { display: flex; }
+    .menu-btn { display: none; }
+    .drawer { display: none; }
+    .about-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 52px; }
+    .biz-grid { grid-template-columns: repeat(4, minmax(0,1fr)); }
+    .grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    .steps { grid-template-columns: repeat(4, minmax(0,1fr)); gap: 22px; }
+    .step { border-top: 1px solid var(--line-strong); padding: 20px 0 0; }
+    .step:first-child { border-top: 1px solid var(--line-strong); }
+    .quality-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    .contact-grid { grid-template-columns: minmax(0, 1.5fr) minmax(280px, .7fr); gap: 24px; }
+    .form-card { padding: 30px 30px; }
+    .foot-grid { grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 40px; }
+    .foot-bottom { flex-direction: row; justify-content: space-between; align-items: flex-end; }
+    .cartbar { left: auto; right: 24px; bottom: 24px; width: 420px; }
+  }
+</style>
+</head>
+<body id="top">
+
+<header class="site" id="siteHeader">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="아틀리에 아로마 홈">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#F7F4EC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2.6 3.4 4.4 5.7 4.4 8.5a4.4 4.4 0 1 1-8.8 0C7.6 8.7 9.4 6.4 12 3z"/><path d="M12 21v-3"/></svg>
+      </span>
+      <span class="brand-txt">
+        <span class="brand-en">ATELIER AROMA</span>
+        <span class="brand-kr">아틀리에 아로마</span>
+      </span>
+    </a>
+
+    <nav class="nav-links" id="navLinks" aria-label="주요 메뉴">
+      <a href="#about">회사소개</a>
+      <a href="#business">사업분야</a>
+      <a href="#catalog">향료 카탈로그</a>
+      <a href="#quality">인증·품질</a>
+      <a href="#contact">견적문의</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="sample-pill empty" id="samplePill" onclick="gotoSection('#contact')" aria-label="선택한 샘플 확인">
+        샘플 <b id="sampleCount">0</b>
+      </button>
+      <button class="btn btn-brass btn-sm nav-cta" onclick="gotoSection('#contact')">견적문의</button>
+      <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="drawer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" id="drawer">
+  <a href="#about">회사소개 <span>01</span></a>
+  <a href="#business">사업분야 <span>02</span></a>
+  <a href="#catalog">향료 카탈로그 <span>03</span></a>
+  <a href="#quality">인증·품질 <span>04</span></a>
+  <a href="#contact">견적문의 <span>05</span></a>
+  <button class="btn btn-brass" onclick="gotoSection('#contact')">샘플 · 견적 문의하기</button>
+</div>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow">B2B Fragrance &amp; Flavor Partner</div>
+        <h1>브랜드의 첫인상을 설계하는 향,<br><em>맞춤 조향</em>에서 양산까지</h1>
+        <p class="hero-lead">
+          화장품·바디케어부터 디퓨저·캔들, 생활·세제, 식품·음료까지.
+          제형과 원가, 규제 조건에 맞춘 조합향료·기능성 향료를 개발하고
+          1kg 소량 파일럿부터 안정적인 양산까지 공급합니다.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-brass" onclick="gotoSection('#contact')">
+            무료 샘플 · 견적 요청
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <button class="btn btn-ghost" onclick="gotoSection('#catalog')">대표 향료 라인업</button>
+        </div>
+        <div class="hero-stats">
+          <div class="hstat"><div class="v">48시간</div><div class="k">샘플 출고 리드타임</div></div>
+          <div class="hstat"><div class="v">IFRA · MSDS</div><div class="k">전 품목 서류 제공</div></div>
+          <div class="hstat"><div class="v">1kg ~</div><div class="k">소량 MOQ 대응</div></div>
+        </div>
+      </div>
+
+      <aside class="hero-card" aria-label="대표 향료 예시">
+        <div class="hc-label">Signature Accord</div>
+        <div class="hc-no">FA-101 / EAU DE PARFUM</div>
+        <div class="hc-name">White Fig<br>&amp; Soft Musk</div>
+        <div class="hc-kr">화이트 피그 &amp; 소프트 머스크</div>
+        <div class="hc-notes">
+          <div class="hc-note"><span class="t">TOP</span><span class="n">그린 피그 · 베르가못</span></div>
+          <div class="hc-bar"><i style="width:78%"></i></div>
+          <div class="hc-note"><span class="t">MID</span><span class="n">화이트 티 · 아이리스</span></div>
+          <div class="hc-bar"><i style="width:56%"></i></div>
+          <div class="hc-note"><span class="t">BASE</span><span class="n">화이트 머스크 · 시더우드</span></div>
+          <div class="hc-bar"><i style="width:92%"></i></div>
+        </div>
+        <div class="hc-foot">
+          <span>추천 제형 · 워터 / 에멀전</span>
+          <span><b>MOQ 1kg</b></span>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- TRUST STRIP -->
+  <div class="strip">
+    <div class="strip-inner" aria-hidden="true">
+      <span>화장품 · 바디케어</span>
+      <span>향수 · 디퓨저</span>
+      <span>캔들 · 룸스프레이</span>
+      <span>세제 · 섬유유연제</span>
+      <span>식품 · 음료</span>
+      <span>OEM / ODM</span>
+      <span>수출 서류 대응</span>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="about-copy reveal">
+          <div class="sec-eyebrow">About Us</div>
+          <h2 class="sec-title">향을 만드는 곳이 아니라,<br>향으로 팔리는 제품을 만드는 파트너</h2>
+          <p style="margin-top:18px">
+            아틀리에 아로마는 브랜드의 컨셉과 타깃 고객, 판매 가격까지 함께 고려해 향을 설계하는
+            <strong>B2B 향료 전문 기업</strong>입니다. 조향실에서 만든 하나의 향이 실제 제품에서
+            변색·분리·이취 없이 안정적으로 발현되도록, 제형과 공정을 함께 검토합니다.
+          </p>
+          <p>
+            대기업 향료사 정품 원료를 기반으로 조합향료와 기능성 향료(탈취·가향·방향)를 공급하며,
+            신제품 테스트를 위한 <strong>1kg 소량 샘플</strong>부터 양산 단위까지 같은 포뮬러로
+            이어지는 공급 체계를 갖추고 있습니다.
+          </p>
+          <p>
+            식품·음료용 향료는 수용성·유용성·분말 등 적용 형태에 맞춰 제안하며,
+            IFRA 준수 성명서와 MSDS, 알레르겐 성분표 등 거래처에 필요한 서류를 납품과 함께 제공합니다.
+          </p>
+          <div class="about-sign">
+            “좋은 향은 취향의 문제지만,<br>팔리는 향은 데이터와 공정의 문제입니다.”
+          </div>
+        </div>
+
+        <dl class="facts reveal">
+          <div class="fact">
+            <dt>주력 사업</dt>
+            <dd><b>맞춤 조합향료</b> · 기능성 향료 · 향료 원료 공급</dd>
+          </div>
+          <div class="fact">
+            <dt>대응 제형</dt>
+            <dd>워터 · 에멀전 · 젤 · 오일 · 알코올 · 파우더 · 계면활성제</dd>
+          </div>
+          <div class="fact">
+            <dt>공급 단위</dt>
+            <dd><b>1kg 파일럿</b> → 5kg · 20kg → 드럼 단위 양산</dd>
+          </div>
+          <div class="fact">
+            <dt>문서 지원</dt>
+            <dd>IFRA 준수 성명서 · MSDS · 알레르겐 성분표 · CoA</dd>
+          </div>
+          <div class="fact">
+            <dt>대응 시장</dt>
+            <dd>국내 브랜드 · 인디 뷰티 · OEM/ODM · 수출 대응</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUSINESS -->
+  <section class="business" id="business">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-eyebrow">Business Areas</div>
+        <h2 class="sec-title">네 가지 분야, 하나의 조향 기준</h2>
+        <p class="sec-sub">같은 향이라도 제품이 바뀌면 필요한 발향력과 안정성이 달라집니다. 분야별 전용 라인업으로 제안합니다.</p>
+      </div>
+
+      <div class="biz-grid">
+        <article class="biz reveal">
+          <div class="biz-no">01</div>
+          <div class="biz-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v3l3 4v9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-9l3-4V3z"/><path d="M6 13h12"/></svg>
+          </div>
+          <h3>화장품 · 바디</h3>
+          <p>스킨케어·클렌저·핸드크림·바디워시처럼 피부에 직접 닿는 제형에 맞춰 자극과 변색을 최소화한 향을 설계합니다.</p>
+          <div class="biz-tags"><span>워터</span><span>에멀전</span><span>저자극</span></div>
+          <button class="biz-link" onclick="filterCatalog('화장품·바디')">
+            해당 향료 보기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </article>
+
+        <article class="biz reveal">
+          <div class="biz-no">02</div>
+          <div class="biz-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2.4 3.2 4 5.3 4 7.8a4 4 0 1 1-8 0C8 8.3 9.6 6.2 12 3z"/><path d="M8 21h8"/><path d="M12 15v6"/></svg>
+          </div>
+          <h3>디퓨저 · 캔들</h3>
+          <p>알코올·오일·왁스 기반 제품에서 발향 지속력과 잔향을 확보하는 고농축 향료. 리드·석고·차량용까지 대응합니다.</p>
+          <div class="biz-tags"><span>알코올</span><span>오일</span><span>왁스</span></div>
+          <button class="biz-link" onclick="filterCatalog('디퓨저·캔들')">
+            해당 향료 보기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </article>
+
+        <article class="biz reveal">
+          <div class="biz-no">03</div>
+          <div class="biz-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l-1 5H7L6 3z"/><path d="M7 8v10a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V8"/><path d="M10 13h4"/></svg>
+          </div>
+          <h3>생활 · 세제</h3>
+          <p>세제·섬유유연제·주방세제의 계면활성제 환경에서도 향이 죽지 않도록 안정화한 기능성 향료를 공급합니다.</p>
+          <div class="biz-tags"><span>계면활성제</span><span>잔향</span><span>탈취</span></div>
+          <button class="biz-link" onclick="filterCatalog('생활·세제')">
+            해당 향료 보기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </article>
+
+        <article class="biz reveal">
+          <div class="biz-no">04</div>
+          <div class="biz-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l-1.5 6H9.5L8 3z"/><path d="M9.5 9h5L16 21H8L9.5 9z"/><path d="M9 15h6"/></svg>
+          </div>
+          <h3>식품 · 음료</h3>
+          <p>음료·베이커리·디저트용 식품향료. 수용성·유용성·분말 형태와 가열 공정 후 향 유지까지 함께 검토합니다.</p>
+          <div class="biz-tags"><span>수용성</span><span>유용성</span><span>분말</span></div>
+          <button class="biz-link" onclick="filterCatalog('식품·음료')">
+            해당 향료 보기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATALOG -->
+  <section class="catalog" id="catalog">
+    <div class="wrap">
+      <div class="catalog-top reveal">
+        <div class="sec-head" style="margin-bottom:0">
+          <div class="sec-eyebrow">Fragrance Library</div>
+          <h2 class="sec-title">대표 향료 카탈로그</h2>
+          <p class="sec-sub">마음에 드는 향료를 담아 한 번에 샘플을 요청하세요. 담은 목록은 견적 문의에 자동으로 연결됩니다.</p>
+        </div>
+        <div class="catalog-meta" id="catalogMeta">10 ITEMS</div>
+      </div>
+
+      <div class="filter-row" id="filterRow" role="tablist" aria-label="향료 카테고리">
+        <button class="chip active" data-cat="전체" role="tab" aria-selected="true">전체 <span class="cnt" id="cntAll">10</span></button>
+        <button class="chip" data-cat="화장품·바디" role="tab" aria-selected="false">화장품·바디 <span class="cnt">3</span></button>
+        <button class="chip" data-cat="디퓨저·캔들" role="tab" aria-selected="false">디퓨저·캔들 <span class="cnt">3</span></button>
+        <button class="chip" data-cat="생활·세제" role="tab" aria-selected="false">생활·세제 <span class="cnt">2</span></button>
+        <button class="chip" data-cat="식품·음료" role="tab" aria-selected="false">식품·음료 <span class="cnt">2</span></button>
+      </div>
+
+      <div class="grid" id="catalogGrid"></div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="process">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-eyebrow">How We Work</div>
+        <h2 class="sec-title">상담에서 양산까지, 네 단계</h2>
+        <p class="sec-sub">첫 상담부터 샘플, 본 발주까지 담당자가 한 사람으로 이어집니다.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <div class="step-no">STEP 01</div>
+          <h4>상담 · 기획</h4>
+          <p>제품 유형, 제형, 판매 가격, 타깃 고객과 원하는 향의 이미지를 확인합니다.</p>
+          <span class="step-tag">1일 이내 회신</span>
+        </div>
+        <div class="step reveal">
+          <div class="step-no">STEP 02</div>
+          <h4>조향 · 제안</h4>
+          <p>요청 컨셉에 맞춰 2~3가지 방향의 향을 설계하고 샘플을 제안합니다.</p>
+          <span class="step-tag">방향 2~3종 제안</span>
+        </div>
+        <div class="step reveal">
+          <div class="step-no">STEP 03</div>
+          <h4>샘플 · 검증</h4>
+          <p>실제 제형에 적용해 변색·분리·발향을 확인하고 최종 포뮬러를 확정합니다.</p>
+          <span class="step-tag">48시간 출고</span>
+        </div>
+        <div class="step reveal">
+          <div class="step-no">STEP 04</div>
+          <h4>양산 · 공급</h4>
+          <p>확정 포뮬러 그대로 1kg부터 드럼 단위까지, 납기 일정에 맞춰 공급합니다.</p>
+          <span class="step-tag">동일 포뮬러 보장</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUALITY -->
+  <section class="quality" id="quality">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-eyebrow">Quality &amp; Compliance</div>
+        <h2 class="sec-title">향보다 먼저 확인되는 것, 서류와 안정성</h2>
+        <p class="sec-sub">수입·판매·수출 단계에서 요구되는 향료 관련 서류를 품목별로 준비해 드립니다.</p>
+      </div>
+
+      <div class="quality-grid">
+        <div class="qcard reveal">
+          <div class="qno">01</div>
+          <h3>1:1 맞춤 조향</h3>
+          <p>브랜드 컨셉과 원가 조건을 함께 반영해 전용 향을 설계합니다. 동일 향의 재현성과 배치 간 편차 관리까지 책임집니다.</p>
+        </div>
+        <div class="qcard reveal">
+          <div class="qno">02</div>
+          <h3>규제 서류 지원</h3>
+          <p>IFRA 준수 성명서, MSDS, 알레르겐 성분표, CoA를 기본 제공합니다. 수출용 서류와 식품 관련 서류도 요청 시 대응합니다.</p>
+        </div>
+        <div class="qcard reveal">
+          <div class="qno">03</div>
+          <h3>소량 파일럿 ~ 양산</h3>
+          <p>1kg 소량 테스트부터 시작해 양산까지 같은 포뮬러로 공급합니다. 초도 물량 부담 없이 시장 반응을 먼저 확인하세요.</p>
+        </div>
+      </div>
+
+      <div class="docs reveal">
+        <div class="docs-head">
+          <h4>품목별 기본 제공 서류</h4>
+          <span>요청 시 영업일 1일 이내 발송</span>
+        </div>
+        <div class="doc">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          <span class="nm">IFRA 준수 성명서 (제51차 기준)</span>
+          <span class="st on">기본 제공</span>
+        </div>
+        <div class="doc">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          <span class="nm">MSDS (물질안전보건자료)</span>
+          <span class="st on">기본 제공</span>
+        </div>
+        <div class="doc">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          <span class="nm">알레르겐 성분표 (EU 26종 기준)</span>
+          <span class="st on">기본 제공</span>
+        </div>
+        <div class="doc">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          <span class="nm">CoA (품질 분석 성적서)</span>
+          <span class="st on">배치별 제공</span>
+        </div>
+        <div class="doc">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          <span class="nm">수출용 성분·원산지 서류</span>
+          <span class="st">요청 시 제공</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-eyebrow">Sample &amp; Quotation</div>
+        <h2 class="sec-title">샘플 · B2B 견적 문의</h2>
+        <p class="sec-sub">아래 내용을 남겨 주시면 담당자가 확인 후 영업일 기준 24시간 내 회신드립니다.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="form-card reveal">
+          <div class="receipt" id="receipt">
+            <div class="rc-top">
+              <div class="rc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+              <strong>문의가 접수되었습니다</strong>
+              <span class="rc-no" id="rcNo">AA-000000-000</span>
+            </div>
+            <div class="rc-body" id="rcBody"></div>
+            <div class="rc-actions">
+              <button class="btn btn-outline btn-sm" onclick="resetForm()">추가 문의 작성</button>
+              <button class="btn btn-outline btn-sm" onclick="gotoSection('#catalog')">카탈로그로 돌아가기</button>
+            </div>
+          </div>
+
+          <div class="sel-bar">
+            <div class="hd">
+              <strong>선택한 샘플 향료 <span id="selCount">0</span>종</strong>
+              <span>카탈로그 연동</span>
+            </div>
+            <div class="sel-tags" id="selTags"></div>
+            <div class="sel-hint" id="selHint">카탈로그에서 ‘+ 샘플 담기’를 눌러 주세요. 선택하지 않으면 일반 상담으로 접수됩니다.</div>
+          </div>
+
+          <div class="form-error" id="formError" role="status" aria-live="polite"></div>
+
+          <form id="inquiryForm" class="form-grid" novalidate>
+            <div class="field">
+              <label for="company">회사명 / 브랜드명 <span class="req">*</span></label>
+              <input id="company" name="company" autocomplete="organization" placeholder="예: (주)코스메틱랩">
+              <span class="msg">회사명을 입력해 주세요.</span>
+            </div>
+            <div class="field">
+              <label for="contact">담당자명 · 직함 <span class="req">*</span></label>
+              <input id="contact" name="contact" autocomplete="name" placeholder="예: 김민수 팀장">
+              <span class="msg">담당자명을 입력해 주세요.</span>
+            </div>
+            <div class="field">
+              <label for="phone">연락처 <span class="req">*</span></label>
+              <input id="phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="예: 010-1234-5678">
+              <span class="msg">연락처를 입력해 주세요.</span>
+            </div>
+            <div class="field">
+              <label for="email">이메일</label>
+              <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="예: sales@company.co.kr">
+              <span class="msg">이메일 형식을 확인해 주세요.</span>
+            </div>
+            <div class="field">
+              <label for="appType">적용 제품군</label>
+              <select id="appType" name="appType">
+                <option value="화장품·스킨케어·바디">화장품 · 스킨케어 · 바디</option>
+                <option value="향수·디퓨저·캔들">향수 · 디퓨저 · 캔들</option>
+                <option value="세제·섬유유연제·생활용품">세제 · 섬유유연제 · 생활용품</option>
+                <option value="식품·음료·베이커리">식품 · 음료 · 베이커리</option>
+                <option value="기타 맞춤 조향">기타 맞춤 조향</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="volume">예상 발주량</label>
+              <select id="volume" name="volume">
+                <option value="샘플만 희망">샘플만 먼저 희망</option>
+                <option value="1kg ~ 5kg">1kg ~ 5kg</option>
+                <option value="5kg ~ 20kg">5kg ~ 20kg</option>
+                <option value="20kg 이상">20kg 이상</option>
+                <option value="미정 (상담 후 결정)">미정 (상담 후 결정)</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="memo">요청 사항</label>
+              <textarea id="memo" name="memo" placeholder="예: 바디워시용 우디 머스크 계열 5kg 견적과 테스트 샘플 3종을 요청드립니다. 변색 이슈가 있어 안정성 검토도 함께 부탁드립니다."></textarea>
+            </div>
+
+            <div class="field full">
+              <div class="consent">
+                <input type="checkbox" id="agree" name="agree">
+                <label for="agree"><b>개인정보 수집 및 이용에 동의합니다. (필수)</b><br>문의 응대를 위해 회사명·담당자명·연락처를 수집하며, 접수일로부터 1년간 보관 후 파기합니다.</label>
+              </div>
+            </div>
+
+            <div class="full submit-row">
+              <button type="submit" class="btn btn-brass" id="submitBtn">
+                샘플 · 견적 요청 보내기
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
+              <span class="form-note">* 필수 항목을 모두 입력해 주세요.</span>
+            </div>
+          </form>
+
+          <div class="recent" id="recent">
+            <h4>최근 접수 내역</h4>
+            <div class="recent-list" id="recentList"></div>
+          </div>
+        </div>
+
+        <aside class="contact-aside">
+          <div class="aside-card reveal">
+            <h3>이렇게 진행됩니다</h3>
+            <div class="steps-mini">
+              <div class="sm"><div class="n">1</div><div class="t"><b>문의 접수</b>영업일 기준 24시간 내 담당자 회신</div></div>
+              <div class="sm"><div class="n">2</div><div class="t"><b>샘플 제안</b>제형·원가 조건에 맞춘 2~3종 제안</div></div>
+              <div class="sm"><div class="n">3</div><div class="t"><b>테스트 · 확정</b>실제 제품 적용 후 최종 포뮬러 확정</div></div>
+              <div class="sm"><div class="n">4</div><div class="t"><b>양산 공급</b>1kg ~ 드럼 단위, 납기 일정 협의</div></div>
+            </div>
+          </div>
+
+          <div class="direct reveal">
+            <h3>직통 문의</h3>
+            <p>샘플 수량·납기 등 급한 건은 전화가 빠릅니다.</p>
+            <a href="tel:02-1234-5678">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+              <span>02-1234-5678<small>평일 09:00 ~ 18:00</small></span>
+            </a>
+            <a href="mailto:sales@atelieraroma.co.kr">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+              <span>sales@atelieraroma.co.kr<small>샘플 · 견적 · 서류 요청</small></span>
+            </a>
+            <div class="hours">점심시간 12:00 ~ 13:00 · 주말·공휴일 휴무</div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#F7F4EC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2.6 3.4 4.4 5.7 4.4 8.5a4.4 4.4 0 1 1-8.8 0C7.6 8.7 9.4 6.4 12 3z"/><path d="M12 21v-3"/></svg>
+          </span>
+          <span class="brand-txt">
+            <span class="brand-en">ATELIER AROMA</span>
+            <span class="brand-kr">아틀리에 아로마</span>
+          </span>
+        </div>
+        <p>브랜드의 향을 설계하고 안정적으로 공급하는 B2B 향료 파트너.<br>맞춤 조합향료 · 기능성 향료 · 식품향료.</p>
+      </div>
+
+      <div class="foot-col">
+        <h5>Contact</h5>
+        <a href="tel:02-1234-5678" class="big">02-1234-5678</a>
+        <a href="mailto:sales@atelieraroma.co.kr">sales@atelieraroma.co.kr</a>
+        <p>서울특별시 성동구 성수이로 00 (예시)</p>
+      </div>
+
+      <div class="foot-col">
+        <h5>Business Hours</h5>
+        <p>평일 09:00 ~ 18:00</p>
+        <p>점심 12:00 ~ 13:00</p>
+        <p>토·일·공휴일 휴무</p>
+        <p style="margin-top:6px; color:rgba(244,241,233,.42)">샘플 출고 마감 15:00</p>
+      </div>
+
+      <div class="foot-col">
+        <h5>Menu</h5>
+        <div class="foot-links">
+          <a href="#about">회사소개</a>
+          <a href="#business">사업분야</a>
+          <a href="#catalog">향료 카탈로그</a>
+          <a href="#quality">인증·품질</a>
+          <a href="#contact">견적문의</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <div>
+        © 2026 ATELIER AROMA · 아틀리에 아로마. All rights reserved.<br>
+        <span class="ph">※ 표시된 전화번호·이메일·주소는 예시 정보이며 실제 회사 정보로 교체할 수 있습니다.</span>
+      </div>
+      <div class="ph">사업자등록번호 · 통신판매업 신고번호 기재 영역</div>
+    </div>
+  </div>
+</footer>
+
+<div class="cartbar" id="cartbar" aria-live="polite">
+  <div class="txt">
+    <b id="cartbarTitle">샘플 0종 선택</b>
+    <span id="cartbarSub">선택한 향료로 견적을 요청하세요</span>
+  </div>
+  <button class="btn btn-brass btn-sm" onclick="gotoSection('#contact')">견적 요청</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+  <span id="toastText">문의가 접수되었습니다</span>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------------- Data ---------------- */
+  var ITEMS = [
+    { id:'FA-101', cat:'화장품·바디', name:'화이트 피그 & 소프트 머스크', en:'White Fig & Soft Musk',
+      top:'그린 피그 · 베르가못', mid:'화이트 티 · 아이리스', base:'화이트 머스크 · 시더우드',
+      form:'워터 · 에멀전', moq:'1kg', note:'바디워시 · 핸드크림', badge:'BEST' },
+    { id:'FA-108', cat:'화장품·바디', name:'유자 & 네롤리', en:'Jeju Yuja & Neroli',
+      top:'유자 · 만다린', mid:'네롤리 · 오렌지 블라썸', base:'앰버 · 쁘띠그레인',
+      form:'워터 · 젤', moq:'1kg', note:'클렌저 · 토너' },
+    { id:'FA-112', cat:'화장품·바디', name:'코튼 파우더 & 아이리스', en:'Cotton Powder & Iris',
+      top:'알데하이드 · 린넨', mid:'아이리스 · 뮤게', base:'파우더리 머스크 · 샌달우드',
+      form:'에멀전 · 파우더', moq:'1kg', note:'파우더 · 크림', badge:'NEW' },
+    { id:'FA-204', cat:'디퓨저·캔들', name:'히노끼 포레스트', en:'Hinoki & Damp Moss',
+      top:'유칼립투스 · 사이프러스', mid:'편백(히노끼) · 파인 니들', base:'오크모스 · 베티버',
+      form:'알코올 · 오일', moq:'5kg', note:'디퓨저 · 룸스프레이', badge:'BEST' },
+    { id:'FA-209', cat:'디퓨저·캔들', name:'벨벳 체리 & 앰버', en:'Velvet Cherry & Amber',
+      top:'다크 체리 · 블랙커런트', mid:'다마스크 로즈 · 자두', base:'웜 앰버 · 파출리',
+      form:'오일 · 왁스', moq:'5kg', note:'소이캔들 · 차량용' },
+    { id:'FA-215', cat:'디퓨저·캔들', name:'블랙 티 & 베티버', en:'Black Tea & Vetiver',
+      top:'베르가못 · 핑크 페퍼', mid:'블랙 티 · 스모크', base:'베티버 · 캐시미어 우드',
+      form:'알코올 · 디퓨저 베이스', moq:'5kg', note:'리드디퓨저 · 석고' },
+    { id:'FA-302', cat:'생활·세제', name:'코튼 브리즈', en:'Clean Linen Breeze',
+      top:'알데하이드 · 레몬 제스트', mid:'코튼 플라워 · 뮤게', base:'파우더리 머스크 · 샌달우드',
+      form:'계면활성제', moq:'10kg', note:'섬유유연제 · 세제', badge:'BEST' },
+    { id:'FA-308', cat:'생활·세제', name:'레몬 베르가못 & 소다', en:'Lemon Bergamot & Soda',
+      top:'레몬 · 라임', mid:'베르가못 · 민트', base:'클린 머스크 · 화이트 우드',
+      form:'계면활성제 · 수용성', moq:'10kg', note:'주방세제 · 클리너' },
+    { id:'FA-405', cat:'식품·음료', name:'로스티드 바닐라 빈', en:'Madagascar Vanilla',
+      top:'크리미 밀크', mid:'바닐라 빈 · 카라멜', base:'스위트 톤카',
+      form:'수용성 · 유용성', moq:'1kg', note:'음료 · 베이커리' },
+    { id:'FA-412', cat:'식품·음료', name:'유자 허니 티', en:'Yuja Honey Tea',
+      top:'유자 · 레몬', mid:'아카시아 허니 · 캐모마일', base:'화이트 티',
+      form:'수용성 · 분말', moq:'1kg', note:'티 · 디저트', badge:'NEW' }
+  ];
+
+  var CATS = ['전체', '화장품·바디', '디퓨저·캔들', '생활·세제', '식품·음료'];
+  var SKEY = 'aroma:sample:';
+  var IKEY = 'aroma:inquiries:v1';
+  var activeCat = '전체';
+  var selected = [];
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c];
+    });
+  }
+
+  /* ---------------- Selection persistence ---------------- */
+  try {
+    ITEMS.forEach(function (it) {
+      try { if (localStorage.getItem(SKEY + it.id) === '1') selected.push(it.id); } catch (e) {}
+    });
+  } catch (e) {}
+
+  function saveSample(id, on) {
+    try {
+      if (on) localStorage.setItem(SKEY + id, '1');
+      else localStorage.removeItem(SKEY + id);
+    } catch (e) {}
+  }
+
+  /* ---------------- Catalog ---------------- */
+  function renderCatalog() {
+    var grid = $('catalogGrid');
+    var list = activeCat === '전체' ? ITEMS : ITEMS.filter(function (i) { return i.cat === activeCat; });
+    var html = list.map(function (item) {
+      var isAdded = selected.indexOf(item.id) !== -1;
+      var badge = item.badge
+        ? '<span class="badge' + (item.badge === 'BEST' ? ' brass' : '') + '">' + item.badge + '</span>'
+        : '';
+      return '' +
+        '<article class="card' + (isAdded ? ' is-added' : '') + '">' +
+          badge +
+          '<div class="card-top">' +
+            '<span class="cat-pill">' + esc(item.cat) + '</span>' +
+            '<span class="code">' + item.id + '</span>' +
+          '</div>' +
+          '<div>' +
+            '<h3 class="card-name">' + esc(item.name) + '</h3>' +
+            '<div class="card-en">' + esc(item.en) + '</div>' +
+          '</div>' +
+          '<div class="notes">' +
+            '<div class="note-row"><span class="k">TOP</span><span class="v">' + esc(item.top) + '</span></div>' +
+            '<div class="note-row"><span class="k">MID</span><span class="v">' + esc(item.mid) + '</span></div>' +
+            '<div class="note-row"><span class="k">BASE</span><span class="v">' + esc(item.base) + '</span></div>' +
+          '</div>' +
+          '<div class="card-meta">' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v3l3 4v9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-9l3-4V3z"/></svg>' +
+            '<span>추천 제형 · ' + esc(item.form) + ' / ' + esc(item.note) + '</span>' +
+          '</div>' +
+          '<div class="card-foot">' +
+            '<span class="moq">MOQ <b>' + esc(item.moq) + '</b></span>' +
+            '<button type="button" class="add-btn' + (isAdded ? ' added' : '') + '" data-id="' + item.id + '" aria-pressed="' + isAdded + '">' +
+              (isAdded ? '담김 ✓' : '+ 샘플 담기') +
+            '</button>' +
+          '</div>' +
+        '</article>';
+    }).join('');
+    grid.innerHTML = html;
+    $('catalogMeta').textContent = list.length + ' ITEMS';
+    var all = ITEMS.length;
+    $('cntAll').textContent = all;
+  }
+
+  function renderSelected() {
+    var n = selected.length;
+    $('sampleCount').textContent = n;
+    $('selCount').textContent = n;
+    $('samplePill').classList.toggle('empty', n === 0);
+
+    var tags = $('selTags');
+    var hint = $('selHint');
+    if (n === 0) {
+      tags.innerHTML = '';
+      hint.style.display = 'block';
+      hint.textContent = '카탈로그에서 ‘+ 샘플 담기’를 눌러 주세요. 선택하지 않으면 일반 상담으로 접수됩니다.';
+      $('cartbar').classList.remove('show');
+    } else {
+      hint.style.display = 'none';
+      tags.innerHTML = selected.map(function (id) {
+        var it = ITEMS.filter(function (x) { return x.id === id; })[0];
+        return '<span class="sel-tag">' + esc(it ? it.name : id) + ' <b>' + id + '</b>' +
+          '<button type="button" data-remove="' + id + '" aria-label="' + esc(it ? it.name : id) + ' 삭제">×</button></span>';
+      }).join('');
+      $('cartbar').classList.add('show');
+      $('cartbarTitle').textContent = '샘플 ' + n + '종 선택';
+      $('cartbarSub').textContent = '선택한 향료로 견적을 요청하세요';
+    }
+  }
+
+  function toggleSelect(id) {
+    var i = selected.indexOf(id);
+    if (i === -1) { selected.push(id); saveSample(id, true); }
+    else { selected.splice(i, 1); saveSample(id, false); }
+    renderCatalog();
+    renderSelected();
+  }
+
+  $('catalogGrid').addEventListener('click', function (e) {
+    var btn = e.target.closest('.add-btn');
+    if (btn) { toggleSelect(btn.getAttribute('data-id')); }
+  });
+
+  $('selTags').addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-remove]');
+    if (btn) { toggleSelect(btn.getAttribute('data-remove')); }
+  });
+
+  $('filterRow').addEventListener('click', function (e) {
+    var chip = e.target.closest('.chip');
+    if (!chip) return;
+    document.querySelectorAll('#filterRow .chip').forEach(function (c) {
+      c.classList.remove('active');
+      c.setAttribute('aria-selected', 'false');
+    });
+    chip.classList.add('active');
+    chip.setAttribute('aria-selected', 'true');
+    activeCat = chip.getAttribute('data-cat');
+    renderCatalog();
+  });
+
+  /* ---------------- Inquiry ---------------- */
+  function loadInquiries() {
+    try {
+      var v = JSON.parse(localStorage.getItem(IKEY) || '[]');
+      return Array.isArray(v) ? v : [];
+    } catch (e) { return []; }
+  }
+  function saveInquiries(list) {
+    try { localStorage.setItem(IKEY, JSON.stringify(list.slice(0, 8))); } catch (e) {}
+  }
+
+  function renderRecent() {
+    var list = loadInquiries();
+    var wrap = $('recent');
+    var box = $('recentList');
+    if (!list.length) { wrap.classList.remove('show'); return; }
+    wrap.classList.add('show');
+    box.innerHTML = list.slice(0, 4).map(function (q) {
+      var samples = q.samples && q.samples.length ? ' · 샘플 ' + q.samples.length + '종' : '';
+      return '<div class="rq">' +
+        '<div class="h"><b>' + esc(q.company) + ' · ' + esc(q.contact) + '</b><span>' + esc(q.no) + '</span></div>' +
+        '<div class="b">' + esc(q.appType) + samples + ' · ' + esc(q.time) + '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  function setErr(field, on) {
+    var box = field.closest('.field');
+    if (box) box.classList.toggle('err', !!on);
+  }
+
+  function showToast(msg) {
+    $('toastText').textContent = msg;
+    var t = $('toast');
+    t.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(function () { t.classList.remove('show'); }, 2600);
+  }
+
+  function pad(n) { return String(n).padStart(2, '0'); }
+
+  function submitInquiry(e) {
+    e.preventDefault();
+    var company = $('company'), contact = $('contact'), phone = $('phone'), email = $('email'), agree = $('agree');
+    var errBox = $('formError');
+    var bad = [];
+
+    setErr(company, false); setErr(contact, false); setErr(phone, false); setErr(email, false);
+    if (!company.value.trim()) { setErr(company, true); bad.push('회사명'); }
+    if (!contact.value.trim()) { setErr(contact, true); bad.push('담당자명'); }
+    if (!phone.value.trim()) { setErr(phone, true); bad.push('연락처'); }
+    if (email.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) { setErr(email, true); bad.push('이메일 형식'); }
+
+    if (bad.length) {
+      errBox.textContent = bad.join(', ') + '을(를) 확인해 주세요.';
+      errBox.classList.add('show');
+      errBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    if (!agree.checked) {
+      errBox.textContent = '개인정보 수집 및 이용에 동의해 주세요.';
+      errBox.classList.add('show');
+      return;
+    }
+    errBox.classList.remove('show');
+
+    var list = loadInquiries();
+    var now = new Date();
+    var d = '' + now.getFullYear().toString().slice(2) + pad(now.getMonth() + 1) + pad(now.getDate());
+    var seq = pad(list.length + 1) + String(Math.floor(Math.random() * 9) + 1);
+    var no = 'AA-' + d + '-' + seq;
+
+    var entry = {
+      no: no,
+      company: company.value.trim(),
+      contact: contact.value.trim(),
+      phone: phone.value.trim(),
+      email: email.value.trim(),
+      appType: $('appType').value,
+      volume: $('volume').value,
+      memo: $('memo').value.trim(),
+      samples: selected.map(function (id) {
+        var it = ITEMS.filter(function (x) { return x.id === id; })[0];
+        return it ? it.name + '(' + id + ')' : id;
+      }),
+      time: pad(now.getMonth() + 1) + '/' + pad(now.getDate()) + ' ' + pad(now.getHours()) + ':' + pad(now.getMinutes())
+    };
+
+    list.unshift(entry);
+    saveInquiries(list);
+
+    $('rcNo').textContent = no;
+    var sampleLine = entry.samples.length
+      ? '<b>샘플 ' + entry.samples.length + '종</b> · ' + esc(entry.samples.join(', '))
+      : '<b>일반 상담</b> (샘플 미선택)';
+    $('rcBody').innerHTML =
+      '<b>' + esc(entry.company) + '</b> · ' + esc(entry.contact) + ' 담당자<br>' +
+      esc(entry.appType) + ' / ' + esc(entry.volume) + '<br>' +
+      sampleLine +
+      '<br><span style="color:var(--muted)">담당자가 확인 후 영업일 기준 24시간 내 회신드립니다.</span>';
+
+    $('receipt').classList.add('show');
+    $('inquiryForm').style.display = 'none';
+    selected = [];
+    ITEMS.forEach(function (it) { saveSample(it.id, false); });
+    renderCatalog();
+    renderSelected();
+    renderRecent();
+    $('receipt').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    showToast('문의가 접수되었습니다 · ' + no);
+  }
+
+  $('inquiryForm').addEventListener('submit', submitInquiry);
+
+  ['company', 'contact', 'phone', 'email'].forEach(function (id) {
+    $(id).addEventListener('input', function () { setErr($(id), false); });
+  });
+
+  window.resetForm = function () {
+    var f = $('inquiryForm');
+    f.reset();
+    f.style.display = '';
+    $('receipt').classList.remove('show');
+    $('formError').classList.remove('show');
+    ['company', 'contact', 'phone', 'email'].forEach(function (id) { setErr($(id), false); });
+    $('company').focus({ preventScroll: true });
+  };
+
+  window.gotoSection = function (sel) {
+    var el = document.querySelector(sel);
+    if (!el) return;
+    closeDrawer();
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  window.filterCatalog = function (cat) {
+    activeCat = cat;
+    document.querySelectorAll('#filterRow .chip').forEach(function (c) {
+      var on = c.getAttribute('data-cat') === cat;
+      c.classList.toggle('active', on);
+      c.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    renderCatalog();
+    gotoSection('#catalog');
+  };
+
+  /* ---------------- Header / drawer / scrollspy ---------------- */
+  var header = $('siteHeader');
+  var menuBtn = $('menuBtn');
+  var drawer = $('drawer');
+
+  function closeDrawer() {
+    drawer.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('lock');
+  }
+  menuBtn.addEventListener('click', function () {
+    var open = !drawer.classList.contains('open');
+    drawer.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+    document.body.classList.toggle('lock', open);
+  });
+  drawer.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () { closeDrawer(); });
+  });
+  window.addEventListener('scroll', function () {
+    header.classList.toggle('scrolled', window.scrollY > 8);
+  }, { passive: true });
+
+  var sections = ['about', 'business', 'catalog', 'quality', 'contact'];
+  var navA = {};
+  sections.forEach(function (id) {
+    var a = document.querySelector('#navLinks a[href="#' + id + '"]');
+    if (a) navA[id] = a;
+  });
+  if ('IntersectionObserver' in window) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        var a = navA[en.target.id];
+        if (!a) return;
+        if (en.isIntersecting) {
+          Object.keys(navA).forEach(function (k) { navA[k].classList.remove('active'); });
+          a.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+    sections.forEach(function (id) { var el = $(id); if (el) spy.observe(el); });
+
+    var rev = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); rev.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(function (el) { rev.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* ---------------- Init ---------------- */
+  renderCatalog();
+  renderSelected();
+  renderRecent();
+})();
+</script>
+</body>
+</html>
