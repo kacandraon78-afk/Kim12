@@ -21,7 +21,15 @@
       if (el) el.scrollIntoView();
     } catch(e) {}
   }
-  f.addEventListener('load', function(){ setTimeout(go, 400); setTimeout(go, 1200); });
+  f.addEventListener('load', function(){
+    try {
+      var d = f.contentDocument;
+      var st = d.createElement('style');
+      st.textContent = '::-webkit-scrollbar{display:none} html{scrollbar-width:none}';
+      d.head.appendChild(st);
+    } catch(e) {}
+    setTimeout(go, 400); setTimeout(go, 1200);
+  });
   f.src = './index.html?v=' + Date.now();
 </script>
 </body>
