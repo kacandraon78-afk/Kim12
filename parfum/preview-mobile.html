@@ -19,6 +19,8 @@
     try {
       var el = f.contentDocument.querySelector(location.hash);
       if (el) el.scrollIntoView();
+      var off = new URLSearchParams(location.search).get('off');
+      if (off) f.contentWindow.scrollBy(0, parseInt(off, 10));
     } catch(e) {}
   }
   f.addEventListener('load', function(){
