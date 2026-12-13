@@ -14,7 +14,12 @@
 <div class="phone"><iframe id="frame" src="./index.html" title="mobile preview"></iframe></div>
 <script>
   var f = document.getElementById('frame');
-  f.src = './index.html?v=' + Date.now() + location.hash;
+  f.src = './index.html?v=' + Date.now();
+  f.onload = function(){
+    if (location.hash) {
+      try { var el = f.contentDocument.querySelector(location.hash); if (el) el.scrollIntoView(); } catch(e) {}
+    }
+  };
 </script>
 </body>
 </html>
