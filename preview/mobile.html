@@ -5,7 +5,7 @@
 <script>
   var to = new URLSearchParams(location.search).get('to') || '';
   var frame = document.createElement('iframe');
-  frame.src = 'https://kacandraon78-afk.github.io/Kim12/aroma/' + (to ? '#' + to : '');
+  frame.src = 'https://kacandraon78-afk.github.io/Kim12/aroma/?v=' + Date.now() + (to ? '#' + to : '');
   frame.width = 390; frame.height = 860;
   frame.style.cssText = 'border:0;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.22)';
   document.body.appendChild(frame);
