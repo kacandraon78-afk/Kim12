@@ -550,7 +550,9 @@
 
   .pv-guide{font-size:11.5px; line-height:1.6; color:rgba(250,247,242,.55); margin:12px 0 0; padding:0 2px}
   .export-row{display:grid; gap:8px; margin-top:16px}
-  .export-row .btn{padding:13px 14px; font-size:11.5px; letter-spacing:.1em; width:100%}
+  .export-row .btn{padding:13px 14px; font-size:11.5px; letter-spacing:.1em; width:100%; margin:0}
+  .export-row .btn.seal{background:var(--seal); border-color:var(--seal); color:#fff}
+  .export-row .btn.seal:hover{background:var(--seal-dark); border-color:var(--seal-dark); color:#fff}
   .btn.on-dark{background:transparent; color:var(--paper); border-color:rgba(250,247,242,.32)}
   .btn.on-dark:hover{background:rgba(250,247,242,.1); border-color:rgba(250,247,242,.62); color:var(--paper)}
   .export-note{font-size:10.5px; line-height:1.55; letter-spacing:.01em; color:rgba(250,247,242,.4); margin:8px 0 0; text-align:center}
@@ -884,15 +886,15 @@
             <div class="tool-row">
               <span class="tool-label">서체 · Script</span>
               <div class="seg" role="group" aria-label="서체 / Script">
-                <button type="button" class="seg-btn" data-script="brush" aria-pressed="true">붓글씨<em>Brush</em></button>
-                <button type="button" class="seg-btn" data-script="serif" aria-pressed="false">단정한 명조<em>Serif</em></button>
+                <button type="button" class="seg-btn" data-script="brush" aria-pressed="true" aria-label="붓글씨 (Brush)">붓글씨<em>Brush</em></button>
+                <button type="button" class="seg-btn" data-script="serif" aria-pressed="false" aria-label="단정한 명조 (Serif)">단정한 명조<em>Serif</em></button>
               </div>
             </div>
             <div class="tool-row">
               <span class="tool-label">방향 · Direction</span>
               <div class="seg" role="group" aria-label="방향 / Direction">
-                <button type="button" class="seg-btn" data-dir="vertical" aria-pressed="true">세로쓰기<em>Vertical</em></button>
-                <button type="button" class="seg-btn" data-dir="horizontal" aria-pressed="false">가로쓰기<em>Horizontal</em></button>
+                <button type="button" class="seg-btn" data-dir="vertical" aria-pressed="true" aria-label="세로쓰기 (Vertical)">세로쓰기<em>Vertical</em></button>
+                <button type="button" class="seg-btn" data-dir="horizontal" aria-pressed="false" aria-label="가로쓰기 (Horizontal)">가로쓰기<em>Horizontal</em></button>
               </div>
             </div>
           </div>
