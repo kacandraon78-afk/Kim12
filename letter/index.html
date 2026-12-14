@@ -6,6 +6,9 @@
 <title>HANJI POST · Seoul — Handwritten Korean Letters</title>
 <meta name="description" content="A real Korean handwritten letter: brush calligraphy on mulberry-paper hanji, a red nakgwan seal, Korean postage and airmail from Seoul. Translation card included.">
 <meta name="theme-color" content="#FAF7F2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Brush+Script&family=Nanum+Pen+Script&family=Gowun+Batang:wght@400;700&family=Hahmlet:wght@300;400;600&family=Nanum+Myeongjo:wght@400;700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23B63A2B'/%3E%3Crect x='4' y='4' width='24' height='24' fill='none' stroke='%23FAF7F2' stroke-width='1.4'/%3E%3Cpath d='M10 12h12M10 16h12M10 20h7' stroke='%23FAF7F2' stroke-width='1.4'/%3E%3C/svg%3E">
 <style>
   :root{
@@ -24,7 +27,8 @@
     --serif:"Bodoni Moda", Didot, "Times New Roman", serif;
     --serif-kr:Hahmlet, "Nanum Myeongjo", serif;
     --sans:Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    --brush:"Nanum Brush Script", "Nanum Pen", Gaegu, cursive;
+    --brush:"Nanum Brush Script", "Nanum Pen Script", Gaegu, cursive;
+    --letter-serif:"Gowun Batang", Hahmlet, "Nanum Myeongjo", serif;
     --pad:clamp(20px, 5vw, 64px);
     --maxw:1240px;
   }
@@ -501,6 +505,71 @@
     .hero-figure figcaption{display:grid; gap:3px; font-size:10px; letter-spacing:.1em}
     .hero .eyebrow .kr{display:block; margin:7px 0 0}
   }
+  /* ── letter preview: live brush calligraphy ───── */
+  .preview-tools{display:grid; gap:9px; margin-bottom:14px}
+  .tool-row{display:flex; align-items:center; gap:10px; min-width:0}
+  .tool-label{flex:none; width:78px; font-size:9.5px; letter-spacing:.13em; text-transform:uppercase; color:rgba(250,247,242,.5); line-height:1.35}
+  .seg{display:flex; gap:6px; flex:1 1 auto; min-width:0}
+  .seg-btn{
+    flex:1 1 0; min-width:0; border:1px solid rgba(250,247,242,.22); background:transparent;
+    color:var(--paper); padding:8px 6px 7px; border-radius:2px; cursor:pointer;
+    font-family:var(--sans); font-size:11.5px; line-height:1.2; letter-spacing:.01em;
+    transition:background .16s ease, border-color .16s ease, color .16s ease;
+  }
+  .seg-btn em{display:block; font-style:normal; font-size:8.5px; letter-spacing:.11em; text-transform:uppercase; opacity:.55; margin-top:3px}
+  .seg-btn:hover{border-color:rgba(250,247,242,.5)}
+  .seg-btn[aria-pressed="true"]{background:#F0D9B8; border-color:#F0D9B8; color:#2A2118; font-weight:600}
+  .seg-btn[aria-pressed="true"] em{opacity:.65}
+
+  .summary .letter{
+    aspect-ratio:1 / 1.12; padding:28px 24px 26px;
+    background:radial-gradient(120% 92% at 18% 0%, #FFFDF7 0%, #F8F1E4 52%, #EFE3CF 100%);
+    --letter-font:var(--brush);
+  }
+  .summary .letter[data-script="serif"]{--letter-font:var(--letter-serif)}
+  .summary .letter::before{inset:9px}
+  .summary .letter .inner{position:relative; z-index:1; height:100%; display:flex; flex-direction:column; min-height:0}
+  .summary .letter .to{
+    font-family:var(--letter-font); font-size:clamp(1rem,1.4vw,1.24rem); line-height:1.34;
+    margin:0 0 12px; color:var(--ink-soft);
+  }
+  .summary .letter .body{
+    font-family:var(--letter-font); font-size:clamp(1rem,1.42vw,1.24rem); line-height:1.64;
+    margin:0; max-height:none; white-space:pre-line; word-break:keep-all; overflow-wrap:anywhere;
+    color:#241f19; flex:0 1 auto; min-height:0; overflow:hidden;
+  }
+  .summary .letter .sign{
+    font-family:var(--letter-font); font-size:clamp(.92rem,1.2vw,1.06rem); line-height:1.4;
+    margin:14px 0 0; padding-right:54px; text-align:right; color:var(--ink-soft); flex:none;
+  }
+  .summary .letter[data-dir="vertical"] .inner{display:block; width:100%; height:100%; writing-mode:vertical-rl; text-orientation:mixed}
+  .summary .letter[data-dir="vertical"] .to{margin:0; margin-block-end:14px}
+  .summary .letter[data-dir="vertical"] .body{flex:none; overflow:visible; line-height:1.92}
+  .summary .letter[data-dir="vertical"] .sign{margin:0; margin-block-start:14px; padding:0; text-align:start}
+  .summary .letter[data-dir="vertical"] .seal{right:auto; left:18px; bottom:15px; transform:rotate(4deg)}
+
+  .pv-guide{font-size:11.5px; line-height:1.6; color:rgba(250,247,242,.55); margin:12px 0 0; padding:0 2px}
+  .export-row{display:grid; gap:8px; margin-top:16px}
+  .export-row .btn{padding:13px 14px; font-size:11.5px; letter-spacing:.1em; width:100%}
+  .btn.on-dark{background:transparent; color:var(--paper); border-color:rgba(250,247,242,.32)}
+  .btn.on-dark:hover{background:rgba(250,247,242,.1); border-color:rgba(250,247,242,.62); color:var(--paper)}
+  .export-note{font-size:10.5px; line-height:1.55; letter-spacing:.01em; color:rgba(250,247,242,.4); margin:8px 0 0; text-align:center}
+  @media (max-width:560px){
+    .tool-row{display:block}
+    .tool-label{display:block; width:auto; margin-bottom:6px}
+  }
+
+  /* ── print: one A4 sheet, letter + seal only ──── */
+  #printSheet{display:none}
+  @media print{
+    @page{size:A4 portrait; margin:0}
+    html,body{background:#fff !important; padding:0 !important; margin:0 !important}
+    body::after{display:none !important}
+    body > *{display:none !important}
+    #printSheet{display:block !important; width:210mm; height:297mm; margin:0; padding:0; overflow:hidden}
+    #printSheet img{display:block; width:210mm; height:297mm}
+  }
+
   .visually-hidden{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
   :focus-visible{outline:2px solid var(--seal); outline-offset:3px}
   @media (prefers-reduced-motion:reduce){*{animation:none !important; transition:none !important; scroll-behavior:auto !important}}
@@ -811,19 +880,41 @@
 
         <!-- summary -->
         <aside class="summary" aria-label="Order summary">
-          <div class="letter" id="letterPreview">
-            <div class="lp-label"><span>Letter preview</span><span>한지 · 붓글씨</span></div>
-            <p class="to" id="pvTo">To. my dear</p>
-            <p class="body" id="pvBody">사랑하는 그대에게,
+          <div class="preview-tools">
+            <div class="tool-row">
+              <span class="tool-label">서체 · Script</span>
+              <div class="seg" role="group" aria-label="서체 / Script">
+                <button type="button" class="seg-btn" data-script="brush" aria-pressed="true">붓글씨<em>Brush</em></button>
+                <button type="button" class="seg-btn" data-script="serif" aria-pressed="false">단정한 명조<em>Serif</em></button>
+              </div>
+            </div>
+            <div class="tool-row">
+              <span class="tool-label">방향 · Direction</span>
+              <div class="seg" role="group" aria-label="방향 / Direction">
+                <button type="button" class="seg-btn" data-dir="vertical" aria-pressed="true">세로쓰기<em>Vertical</em></button>
+                <button type="button" class="seg-btn" data-dir="horizontal" aria-pressed="false">가로쓰기<em>Horizontal</em></button>
+              </div>
+            </div>
+          </div>
 
-아침마다 네가 있어 다행이라고 생각해.
+          <div class="letter" id="letterPreview" data-script="brush" data-dir="vertical">
+            <div class="inner">
+              <p class="to" id="pvTo">To. my dear</p>
+              <p class="body" id="pvBody">아침마다 네가 있어 다행이라고 생각해.
 이 편지는 바다를 건너는 내 마음의 작은 조각이야.
 
 오늘도, 내일도 너를 사랑해.</p>
-            <p class="sign" id="pvSign">서울에서,</p>
-            <span class="seal" aria-hidden="true"><span>한지</span></span>
-            <p class="guide" id="pvGuide">Sample letter. Your own words replace this once you write them.</p>
+              <p class="sign" id="pvSign">서울에서,</p>
+            </div>
+            <span class="seal" aria-hidden="true"><span id="sealChars">한지</span></span>
           </div>
+          <p class="pv-guide" id="pvGuide">A sample letter. Add a name and your words — they appear on the paper as you type.</p>
+
+          <div class="export-row">
+            <button class="btn seal" type="button" id="pngBtn">Download Print-Ready PNG</button>
+            <button class="btn on-dark" type="button" id="printBtn">Print A4 Letter</button>
+          </div>
+          <p class="export-note" id="exportNote">A4 portrait · 1240 × 1754 px · the print file is 300 dpi and ink-only, so hanji goes straight into the printer.</p>
 
           <div class="totals">
             <div class="t-row"><span id="sumTier">Seoul Signature</span><span class="v" id="sumTierPrice">$39</span></div>
@@ -943,6 +1034,8 @@
   </div>
 </div>
 
+<div id="printSheet" aria-hidden="true"><img id="printImg" alt=""></div>
+
 <div class="mbar" id="mbar">
   <div class="m-info">Your letter<span class="m-total" id="mTotal">$39</span></div>
   <a class="btn seal" href="#order">Continue</a>
@@ -961,19 +1054,19 @@
   var SAMPLES = {
     love: {
       en: "Every morning I wake up grateful that it is you. This letter is a small piece of my heart, sent across the ocean. Today and tomorrow, I love you.",
-      kr: "사랑하는 그대에게,\n\n아침마다 네가 있어 다행이라고 생각해.\n이 편지는 바다를 건너는 내 마음의 작은 조각이야.\n\n오늘도, 내일도 너를 사랑해.\n\n서울에서,"
+      kr: "아침마다 네가 있어 다행이라고 생각해.\n이 편지는 바다를 건너는 내 마음의 작은 조각이야.\n\n오늘도, 내일도 너를 사랑해."
     },
     comfort: {
       en: "You do not have to be strong every day. I am here, quietly, until the light comes back. You are already doing better than you think.",
-      kr: "그대에게,\n\n매일 강하지 않아도 괜찮아.\n빛이 돌아올 때까지 나는 조용히 네 곁에 있을게.\n\n너는 생각보다 훨씬 잘하고 있어.\n\n서울에서, 마음을 담아"
+      kr: "매일 강하지 않아도 괜찮아.\n빛이 돌아올 때까지 나는 조용히 네 곁에 있을게.\n\n너는 생각보다 훨씬 잘하고 있어."
     },
     culture: {
       en: "A small piece of Seoul for you: rain on a hanok roof, a warm cup of tea, and a letter someone sat down to write by hand.",
-      kr: "그대에게,\n\n한옥 처마에 내리는 비 소리와\n따뜻한 차 한 잔, 그리고 손으로 쓴 편지.\n\n서울의 작은 조각을 보냅니다.\n\n서울에서"
+      kr: "한옥 처마에 내리는 비 소리와\n따뜻한 차 한 잔, 그리고 손으로 쓴 편지.\n\n서울의 작은 조각을 보냅니다."
     },
     learning: {
       en: "Today's line is 마음을 담아 — “with all my heart.” Read it slowly, out loud. The moment you say it, it travels.",
-      kr: "그대에게,\n\n오늘 배울 한 줄: 마음을 담아.\n\n천천히, 소리 내어 읽어 봐.\n읽는 순간, 마음이 전해질 거야.\n\n서울에서"
+      kr: "오늘 배울 한 줄: 마음을 담아.\n\n천천히, 소리 내어 읽어 봐.\n읽는 순간, 마음이 전해질 거야."
     }
   };
 
@@ -1043,20 +1136,20 @@
     $("shipNote").textContent = "Arrives in " + TIERS[state.tier].delivery + " · postage included";
 
     // letter preview
-    var name = recipient.value.trim();
-    $("pvTo").textContent = "To. " + (name || "my dear");
-    if (state.usedAI){
-      $("pvBody").textContent = SAMPLES[state.occasion].kr;
-      $("pvGuide").textContent = state.occasion === "learning"
-        ? "Sample in Korean. Your English text is printed on the translation card."
-        : "Sample letter written by our studio. Edit it, or write your own.";
-    } else if (message.value.trim()){
-      $("pvBody").textContent = message.value.trim();
-      $("pvGuide").textContent = "Your words — our calligrapher writes them in Korean; your English travels on the translation card.";
-    } else {
-      $("pvBody").textContent = SAMPLES[state.occasion].kr;
-      $("pvGuide").textContent = "Sample letter. Your own words replace this once you write them.";
-    }
+    var L = letterContent();
+    $("pvTo").textContent = L.to;
+    $("pvBody").textContent = L.body;
+    $("pvSign").textContent = L.sign;
+    $("pvGuide").textContent = L.guide;
+    letterEl.setAttribute("data-script", prefs.script);
+    letterEl.setAttribute("data-dir", prefs.dir);
+    scriptButtons.forEach(function(b){
+      b.setAttribute("aria-pressed", b.dataset.script === prefs.script ? "true" : "false");
+    });
+    dirButtons.forEach(function(b){
+      b.setAttribute("aria-pressed", b.dataset.dir === prefs.dir ? "true" : "false");
+    });
+    schedulePng();
   }
 
   function selectTier(t){
@@ -1191,6 +1284,402 @@
       footVisible = entries[0].isIntersecting; onScroll();
     }, {threshold:0.08});
     iof.observe(document.querySelector("footer.site"));
+  }
+
+  // ── live brush calligraphy: script · direction · export ──
+  var HANGUL = /[\uAC00-\uD7A3\u1100-\u11FF\u3131-\u318E]/;
+  var FONTS = {
+    brush: {css:'"Nanum Brush Script","Nanum Pen Script",Gaegu,cursive', primary:'"Nanum Brush Script"'},
+    serif: {css:'"Gowun Batang","Nanum Myeongjo",Hahmlet,serif', primary:'"Gowun Batang"'}
+  };
+  var SEAL_TEXT = "한지";
+  var INK = "rgba(33,29,24,.95)";
+
+  var prefs = {script:"brush", dir:"vertical"};
+  try{
+    var pScript = localStorage.getItem("hanji.script");
+    var pDir = localStorage.getItem("hanji.dir");
+    if (pScript === "brush" || pScript === "serif") prefs.script = pScript;
+    if (pDir === "vertical" || pDir === "horizontal") prefs.dir = pDir;
+  }catch(e){}
+
+  var letterEl = $("letterPreview");
+  var scriptButtons = Array.prototype.slice.call(document.querySelectorAll("button[data-script]"));
+  var dirButtons = Array.prototype.slice.call(document.querySelectorAll("button[data-dir]"));
+  var pngUrl = null, pngTimer = null, pngSeq = 0;
+
+  function letterContent(){
+    var name = recipient.value.trim();
+    var raw = message.value.trim();
+    var to = name ? (HANGUL.test(name) ? name + "에게" : "To. " + name) : "To. my dear";
+    var body, guide;
+    if (raw && HANGUL.test(raw)){
+      body = raw;
+      guide = "Korean exactly as you wrote it, in brush ink. An English translation card travels with it.";
+    } else if (state.usedAI){
+      body = SAMPLES[state.occasion].kr;
+      guide = "A studio sample in Korean brush. Change any line you like — the paper follows as you type.";
+    } else if (raw){
+      body = SAMPLES[state.occasion].kr;
+      guide = "You wrote in English — our studio composes the Korean. The paper shows a Korean sample you can edit (한국어로 고쳐 쓰셔도 됩니다).";
+    } else {
+      body = SAMPLES[state.occasion].kr;
+      guide = "A sample letter. Add a name and your words — they appear on the paper as you type.";
+    }
+    return {to:to, body:body, sign:"서울에서,", guide:guide};
+  }
+
+  /* ── canvas engine ── */
+  function mulberry32(a){
+    return function(){
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      var t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+
+  function roundRect(ctx,x,y,w,h,r){
+    r = Math.min(r, w/2, h/2);
+    ctx.beginPath();
+    ctx.moveTo(x+r,y);
+    ctx.lineTo(x+w-r,y); ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+    ctx.lineTo(x+w,y+h-r); ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+    ctx.lineTo(x+r,y+h); ctx.quadraticCurveTo(x,y+h,x,y+h-r);
+    ctx.lineTo(x,y+r); ctx.quadraticCurveTo(x,y,x+r,y);
+    ctx.closePath();
+  }
+
+  function paintPaper(ctx,W,H,kind){
+    if (kind === "clean"){
+      var cg = ctx.createRadialGradient(W*0.32,H*0.12,0,W*0.5,H*0.6,Math.max(W,H)*0.95);
+      cg.addColorStop(0,"#FFFEFA"); cg.addColorStop(1,"#FBF5E8");
+      ctx.fillStyle = cg; ctx.fillRect(0,0,W,H);
+      return;
+    }
+    var g = ctx.createRadialGradient(W*0.22,H*0.08,0,W*0.5,H*0.58,Math.max(W,H));
+    g.addColorStop(0,"#FFFCF3"); g.addColorStop(.52,"#F7EFDF"); g.addColorStop(1,"#EBDFC9");
+    ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+
+    var rnd = mulberry32(20261224);
+    ctx.save();
+    for (var i=0;i<Math.round(W*H/1500);i++){
+      var x=rnd()*W, y=rnd()*H, len=(5+rnd()*W*0.04), ang=rnd()*Math.PI*2;
+      ctx.strokeStyle = rnd()<0.55 ? "rgba(150,124,84,.085)" : "rgba(255,255,255,.5)";
+      ctx.lineWidth = .6 + rnd()*1.1;
+      ctx.beginPath(); ctx.moveTo(x,y);
+      ctx.quadraticCurveTo(
+        x+Math.cos(ang)*len*0.5+(rnd()-.5)*9,
+        y+Math.sin(ang)*len*0.5+(rnd()-.5)*9,
+        x+Math.cos(ang)*len, y+Math.sin(ang)*len);
+      ctx.stroke();
+    }
+    for (var j=0;j<Math.round(W*H/11000);j++){
+      ctx.fillStyle = "rgba(118,96,64,"+(0.025+rnd()*0.05).toFixed(3)+")";
+      var s = .6+rnd()*1.7;
+      ctx.fillRect(rnd()*W, rnd()*H, s, s);
+    }
+    ctx.restore();
+
+    var vg = ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*0.40,W/2,H/2,Math.max(W,H)*0.80);
+    vg.addColorStop(0,"rgba(120,95,60,0)"); vg.addColorStop(1,"rgba(120,95,60,.11)");
+    ctx.fillStyle = vg; ctx.fillRect(0,0,W,H);
+  }
+
+  function drawFrame(ctx,W,H,k,kind){
+    ctx.save();
+    ctx.strokeStyle = kind === "clean" ? "rgba(30,29,26,.20)" : "rgba(30,29,26,.30)";
+    ctx.lineWidth = Math.max(1, 1.8*k);
+    ctx.strokeRect(30*k, 30*k, W-60*k, H-60*k);
+    ctx.strokeStyle = "rgba(30,29,26,.11)";
+    ctx.lineWidth = Math.max(.7, .9*k);
+    ctx.strokeRect(44*k, 44*k, W-88*k, H-88*k);
+    ctx.restore();
+  }
+
+  function drawSeal(ctx,x,y,s,text){
+    ctx.save();
+    ctx.translate(x+s/2, y+s/2);
+    ctx.rotate(-4*Math.PI/180);
+    ctx.fillStyle = "rgba(182,58,43,.94)";
+    roundRect(ctx, -s/2, -s/2, s, s, s*0.05);
+    ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,.38)";
+    ctx.lineWidth = Math.max(1, s*0.022);
+    roundRect(ctx, -s/2+s*0.09, -s/2+s*0.09, s*0.82, s*0.82, s*0.02);
+    ctx.stroke();
+    var chars = Array.from(String(text)).slice(0,2);
+    ctx.fillStyle = "rgba(255,249,243,.95)";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.font = Math.round(s*0.40) + 'px "Gowun Batang","Nanum Myeongjo",serif';
+    chars.forEach(function(ch, i){
+      ctx.fillText(ch, 0, -s*0.5 + s*((i+1)/(chars.length+1)) + s*0.02);
+    });
+    ctx.restore();
+  }
+
+  function wrapText(ctx, text, maxW){
+    var out = [];
+    String(text).split("\n").forEach(function(par){
+      if (!par.length){ out.push(""); return; }
+      var line = "";
+      par.split(" ").forEach(function(word){
+        var cand = line ? line + " " + word : word;
+        if (ctx.measureText(cand).width <= maxW){ line = cand; return; }
+        if (line){ out.push(line); line = ""; }
+        if (ctx.measureText(word).width <= maxW){ line = word; return; }
+        var buf = "";
+        Array.from(word).forEach(function(ch){
+          if (ctx.measureText(buf+ch).width <= maxW){ buf += ch; }
+          else { if (buf) out.push(buf); buf = ch; }
+        });
+        line = buf;
+      });
+      out.push(line);
+    });
+    return out;
+  }
+
+  function layoutVertical(text, perCol){
+    var cols = [], cur = [];
+    Array.from(String(text)).forEach(function(ch){
+      if (ch === "\n"){ if (cur.length){ cols.push(cur); cur = []; } return; }
+      if (cur.length >= perCol){
+        var sp = -1;
+        for (var i = cur.length-1; i >= Math.floor(perCol*0.5); i--){ if (cur[i] === " "){ sp = i; break; } }
+        if (sp > 0){ cols.push(cur.slice(0,sp)); cur = cur.slice(sp+1); }
+        else { cols.push(cur); cur = []; }
+      }
+      if (ch === " " && cur.length === 0) return;
+      cur.push(ch);
+    });
+    if (cur.length) cols.push(cur);
+    return cols;
+  }
+
+  function drawVertical(ctx, o, M){
+    var k = M.k, fam = M.fam, availH = M.bottom-M.top, availW = M.right-M.left;
+    var size, colW, step, perCol, maxCols, segs;
+    for (size = 84*k; ; size -= 2*k){
+      colW = size*1.42; step = size*1.1;
+      perCol = Math.max(4, Math.floor(availH/step));
+      maxCols = Math.max(3, Math.floor((availW - M.sealSize*0.7)/colW));
+      segs = [layoutVertical(o.to, perCol), layoutVertical(o.body, perCol), layoutVertical(o.sign, perCol)];
+      var total = segs[0].length + 0.6 + segs[1].length + 0.6 + segs[2].length;
+      if (total <= maxCols || size <= 20*k) break;
+    }
+
+    ctx.font = Math.round(size) + "px " + fam;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = INK;
+
+    var cursor = 0;
+    function block(cols){
+      cols.forEach(function(col, ci){
+        var x = M.right - colW/2 - (cursor + ci)*colW;
+        col.forEach(function(ch, ri){
+          if (ch === " ") return;
+          var y = M.top + step*(ri + 0.56);
+          if (",.!?:;".indexOf(ch) >= 0){
+            ctx.save();
+            ctx.font = Math.round(size*0.82) + "px " + fam;
+            ctx.fillText(ch, x + size*0.40, y - size*0.40);
+            ctx.restore();
+          } else if (/[A-Za-z0-9]/.test(ch)){
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate(Math.PI/2);
+            ctx.fillText(ch, 0, 0);
+            ctx.restore();
+          } else {
+            ctx.fillText(ch, x, y);
+          }
+        });
+      });
+      cursor += cols.length + 0.6;
+    }
+    block(segs[0]); block(segs[1]);
+    var signStart = cursor;
+    block(segs[2]);
+
+    var signLen = segs[2].length ? segs[2][segs[2].length-1].length : 0;
+    var ss = Math.min(M.sealSize, colW*0.94);
+    var cx = M.right - colW/2 - signStart*colW;
+    var sx = Math.max(M.left, cx - ss/2);
+    var sy = M.top + step*(signLen + 0.16) + 6*k;
+    if (sy + ss > M.bottom) sy = M.bottom - ss;
+    drawSeal(ctx, sx, sy, ss, o.seal);
+  }
+
+  function drawHorizontal(ctx, o, M){
+    var k = M.k, fam = M.fam;
+    var maxW = M.right - M.left;
+    var maxH = (M.bottom - M.sealSize*0.82) - M.top;
+    var size = 84*k, toLines, lines, lh, need;
+    for (;;){
+      ctx.font = Math.round(size) + "px " + fam;
+      toLines = wrapText(ctx, o.to, maxW);
+      lines = wrapText(ctx, o.body, maxW);
+      lh = size*1.62;
+      need = toLines.length*size*1.35 + size*1.8 + lines.length*lh + size*1.9;
+      if (need <= maxH || size <= 18*k) break;
+      size -= 2*k;
+    }
+    ctx.font = Math.round(size) + "px " + fam;
+    toLines = wrapText(ctx, o.to, maxW);
+    lines = wrapText(ctx, o.body, maxW);
+    lh = size*1.62;
+
+    ctx.textAlign = "left"; ctx.textBaseline = "alphabetic"; ctx.fillStyle = INK;
+    var y = M.top + size*1.02;
+    toLines.forEach(function(t,i){ ctx.fillText(t, M.left, y + i*size*1.35); });
+    y += (toLines.length-1)*size*1.35 + size*1.8;
+    lines.forEach(function(t,i){ ctx.fillText(t, M.left, y + i*lh); });
+    var lastBase = y + (lines.length-1)*lh;
+    var signBase = lastBase + size*1.55;
+    var sealY = signBase - M.sealSize*0.72;
+    if (sealY + M.sealSize > M.bottom + size*0.4) sealY = M.bottom + size*0.4 - M.sealSize;
+    if (sealY < M.top) sealY = M.top;
+
+    ctx.textAlign = "right";
+    ctx.fillText(o.sign, M.right - M.sealSize - 26*k, signBase);
+    drawSeal(ctx, M.right - M.sealSize, sealY, M.sealSize, o.seal);
+    ctx.textAlign = "left";
+  }
+
+  function renderToCanvas(cv, o){
+    var W = o.w, H = o.h, k = W/1240;
+    cv.width = W; cv.height = H;
+    var ctx = cv.getContext("2d");
+    try{ ctx.setTransform(1,0,0,1,0,0); }catch(e){}
+    paintPaper(ctx, W, H, o.paper);
+    drawFrame(ctx, W, H, k, o.paper);
+    var M = {
+      k: k,
+      fam: (FONTS[o.script] || FONTS.brush).css,
+      left: 106*k, right: W-106*k, top: 142*k, bottom: H-124*k,
+      sealSize: 112*k
+    };
+    if (o.dir === "vertical") drawVertical(ctx, o, M);
+    else drawHorizontal(ctx, o, M);
+    return cv;
+  }
+
+  /* ── fonts · png · print ── */
+  function ensureFont(key, text){
+    if (!document.fonts || !document.fonts.load) return Promise.resolve();
+    var probe = "64px " + FONTS[key].primary;
+    var chars = Array.from(new Set(Array.from(String(text || ""))));
+    function missing(){
+      return chars.filter(function(ch){ return !document.fonts.check(probe, ch); });
+    }
+    function pass(){
+      var m = missing();
+      if (!m.length) return Promise.resolve();
+      return document.fonts.load(probe, m.join("")).catch(function(){});
+    }
+    return document.fonts.load(probe, String(text || "가")).catch(function(){})
+      .then(pass).then(pass)
+      .then(function(){ return document.fonts.ready; })
+      .catch(function(){});
+  }
+
+  function letterOptsFor(w, h, paper){
+    var L = letterContent();
+    return {w:w, h:h, paper:paper, script:prefs.script, dir:prefs.dir,
+      to:L.to, body:L.body, sign:L.sign, seal:SEAL_TEXT};
+  }
+
+  function buildPng(){
+    var L = letterContent();
+    return ensureFont(prefs.script, [L.to, L.body, L.sign, SEAL_TEXT].join("")).then(function(){
+      var cv = document.createElement("canvas");
+      renderToCanvas(cv, letterOptsFor(1240, 1754, "hanji"));
+      return new Promise(function(res){
+        cv.toBlob(function(blob){
+          if (!blob){ res(null); return; }
+          res(URL.createObjectURL(blob));
+        }, "image/png");
+      });
+    });
+  }
+
+  function schedulePng(){
+    if (pngTimer) clearTimeout(pngTimer);
+    pngTimer = setTimeout(function(){
+      pngTimer = null;
+      var seq = ++pngSeq;
+      buildPng().then(function(url){
+        if (!url || seq !== pngSeq){ if (url){ try{ URL.revokeObjectURL(url); }catch(e){} } return; }
+        if (pngUrl){ try{ URL.revokeObjectURL(pngUrl); }catch(e){} }
+        pngUrl = url;
+      }).catch(function(){});
+    }, 400);
+  }
+
+  function triggerDownload(url){
+    var d = new Date();
+    var pad = function(n){ return (n < 10 ? "0" : "") + n; };
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "hanji-letter-" + d.getFullYear() + pad(d.getMonth()+1) + pad(d.getDate()) + ".png";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ if (a.parentNode) a.parentNode.removeChild(a); }, 1500);
+  }
+
+  $("pngBtn").addEventListener("click", function(){
+    var btn = this;
+    if (pngUrl){ triggerDownload(pngUrl); return; }
+    btn.disabled = true;
+    buildPng().then(function(url){
+      btn.disabled = false;
+      if (!url){ $("exportNote").textContent = "The image could not be made on this device — please try again in a moment."; return; }
+      if (pngUrl){ try{ URL.revokeObjectURL(pngUrl); }catch(e){} }
+      pngUrl = url;
+      triggerDownload(url);
+    }).catch(function(){ btn.disabled = false; });
+  });
+
+  $("printBtn").addEventListener("click", function(){
+    var btn = this;
+    if (typeof window.print !== "function"){
+      $("exportNote").textContent = "This screen cannot open a print dialog — download the PNG and print that (same file, 300 dpi).";
+      return;
+    }
+    btn.disabled = true;
+    var L = letterContent();
+    ensureFont(prefs.script, [L.to, L.body, L.sign, SEAL_TEXT].join("")).then(function(){
+      var cv = document.createElement("canvas");
+      renderToCanvas(cv, letterOptsFor(2480, 3508, "clean"));
+      var img = $("printImg");
+      img.onload = function(){ setTimeout(function(){ btn.disabled = false; try{ window.print(); }catch(e){} }, 40); };
+      img.onerror = function(){ btn.disabled = false; };
+      img.src = cv.toDataURL("image/png");
+      setTimeout(function(){ btn.disabled = false; }, 4000);
+    }).catch(function(){ btn.disabled = false; });
+  });
+
+  scriptButtons.forEach(function(b){
+    b.addEventListener("click", function(){
+      prefs.script = b.dataset.script;
+      try{ localStorage.setItem("hanji.script", prefs.script); }catch(e){}
+      render();
+    });
+  });
+  dirButtons.forEach(function(b){
+    b.addEventListener("click", function(){
+      prefs.dir = b.dataset.dir;
+      try{ localStorage.setItem("hanji.dir", prefs.dir); }catch(e){}
+      render();
+    });
+  });
+
+  if (document.fonts){
+    ensureFont("brush", SAMPLES.love.kr + "서울에서," + SEAL_TEXT);
+    ensureFont("serif", SAMPLES.love.kr + "서울에서," + SEAL_TEXT);
+    if (document.fonts.ready) document.fonts.ready.then(function(){ schedulePng(); });
   }
 
   render();
