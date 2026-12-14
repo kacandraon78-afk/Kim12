@@ -48,6 +48,7 @@ body{
   margin:0;font-family:var(--font);color:var(--ink);background:var(--white);
   line-height:1.62;font-size:16px;letter-spacing:-.01em;
   -webkit-font-smoothing:antialiased;
+  word-break:keep-all;overflow-wrap:break-word;
 }
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
@@ -130,14 +131,14 @@ ul,ol{margin:0;padding:0;list-style:none}
 }
 .eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--mint-200);display:block}
 .hero h1{
-  margin:20px 0 0;font-size:clamp(28px,5.4vw,52px);font-weight:800;letter-spacing:-.045em;line-height:1.24;
+  margin:20px 0 0;font-size:clamp(27px,4.4vw,44px);font-weight:800;letter-spacing:-.045em;line-height:1.3;
 }
 .hero h1 .hl{color:var(--mint-200);position:relative;white-space:nowrap}
 .hero h1 .hl::after{
   content:"";position:absolute;left:2%;right:2%;bottom:-2px;height:8px;border-radius:99px;
   background:linear-gradient(90deg,rgba(13,148,136,.75),rgba(13,148,136,.05));z-index:-1;
 }
-.lede{margin-top:18px;font-size:clamp(15px,2.1vw,17px);color:#C6D4E6;max-width:33em}
+.lede{margin-top:18px;font-size:clamp(15px,2.1vw,16.5px);color:#C6D4E6;max-width:33em;line-height:1.72}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .hero-cta .btn{padding:16px 28px;font-size:16.5px}
 .hero-facts{display:flex;flex-wrap:wrap;gap:10px 0;margin-top:34px;border-top:1px solid rgba(255,255,255,.14);padding-top:22px}
@@ -260,7 +261,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 }
 .tab:hover{border-color:var(--mint-200);background:var(--mint-50)}
 .tab .tnum{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;background:#EEF2F8;color:var(--muted);font-size:12px;font-weight:800;transition:all .16s}
-.tab .tt{font-size:14px;font-weight:750;letter-spacing:-.02em;line-height:1.35}
+.tab .tt{display:block;font-size:14px;font-weight:750;letter-spacing:-.02em;line-height:1.4}
 .tab .ts{display:block;font-size:11.5px;font-weight:600;color:var(--muted-2);margin-top:2px}
 .tab[aria-selected="true"]{border-color:var(--mint);background:var(--mint-50);box-shadow:inset 0 0 0 1px var(--mint)}
 .tab[aria-selected="true"] .tnum{background:var(--mint);color:#fff}
@@ -744,11 +745,11 @@ ul,ol{margin:0;padding:0;list-style:none}
         </button>
         <button class="tab" role="tab" id="tab-claim" aria-selected="false" aria-controls="panel-claim" data-type="claim" type="button">
           <span class="tnum">2</span>
-          <span><span class="tt">사고 보상·<br>손사 연결</span><span class="ts">보험금 점검</span></span>
+          <span><span class="tt">사고 보상<br>손사 연결</span><span class="ts">보험금 점검</span></span>
         </button>
         <button class="tab" role="tab" id="tab-leak" aria-selected="false" aria-controls="panel-leak" data-type="leak" type="button">
           <span class="tnum">3</span>
-          <span><span class="tt">누수 피해·<br>업체 연결</span><span class="ts">집 긴급 상황</span></span>
+          <span><span class="tt">누수 피해<br>업체 연결</span><span class="ts">집 긴급 상황</span></span>
         </button>
       </div>
 
