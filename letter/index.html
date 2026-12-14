@@ -522,7 +522,7 @@
   .seg-btn[aria-pressed="true"] em{opacity:.65}
 
   .summary .letter{
-    aspect-ratio:1 / 1.12; padding:28px 24px 26px;
+    aspect-ratio:1 / 1.414; padding:30px 26px 26px;
     background:radial-gradient(120% 92% at 18% 0%, #FFFDF7 0%, #F8F1E4 52%, #EFE3CF 100%);
     --letter-font:var(--brush);
   }
@@ -1151,7 +1151,23 @@
     dirButtons.forEach(function(b){
       b.setAttribute("aria-pressed", b.dataset.dir === prefs.dir ? "true" : "false");
     });
+    placeSeal();
     schedulePng();
+  }
+
+  function placeSeal(){
+    var seal = letterEl.querySelector(".seal");
+    seal.style.top = "";
+    seal.style.bottom = "";
+    if (prefs.dir !== "horizontal") return;
+    var lr = letterEl.getBoundingClientRect();
+    var sr = $("pvSign").getBoundingClientRect();
+    if (!sr.height || !lr.height) return;
+    var h = seal.offsetHeight || 38;
+    var top = sr.bottom - lr.top - h + 6;
+    var maxTop = lr.height - h - 14;
+    seal.style.top = Math.max(14, Math.min(top, maxTop)) + "px";
+    seal.style.bottom = "auto";
   }
 
   function selectTier(t){
@@ -1320,7 +1336,7 @@
       guide = "Korean exactly as you wrote it, in brush ink. An English translation card travels with it.";
     } else if (state.usedAI){
       body = SAMPLES[state.occasion].kr;
-      guide = "A studio sample in Korean brush. Change any line you like — the paper follows as you type.";
+      guide = "A studio sample in Korean. Change any line you like — the paper follows as you type.";
     } else if (raw){
       body = SAMPLES[state.occasion].kr;
       guide = "You wrote in English — our studio composes the Korean. The paper shows a Korean sample you can edit (한국어로 고쳐 쓰셔도 됩니다).";
