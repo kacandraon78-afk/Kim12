@@ -434,6 +434,12 @@ ul,ol{margin:0;padding:0;list-style:none}
 .modal .help{margin-top:14px;font-size:12.5px;color:var(--muted);line-height:1.6}
 .modal .acts{display:flex;gap:9px;margin-top:18px}
 .modal .acts .btn{flex:1;padding:13px 16px;font-size:14.5px}
+.modal .plain{
+  margin-top:14px;text-align:left;white-space:pre-wrap;word-break:break-word;
+  font-family:inherit;font-size:12.5px;line-height:1.66;color:var(--ink-soft);
+  background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;
+  -webkit-user-select:text;user-select:text;
+}
 .modal-x{
   position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;border:0;background:#F1F5FA;
   color:var(--muted);cursor:pointer;display:grid;place-items:center;font-size:18px;line-height:1;
@@ -1106,6 +1112,7 @@ ul,ol{margin:0;padding:0;list-style:none}
         <button class="btn btn-line" id="mCopy" type="button">접수 내용 복사</button>
         <a class="btn btn-primary" href="tel:0200000000">전화 상담</a>
       </div>
+      <pre class="plain" id="mPlain" hidden></pre>
       <div id="mPrompt" style="margin-top:12px"></div>
     </div>
   </div>
@@ -1271,6 +1278,17 @@ ul,ol{margin:0;padding:0;list-style:none}
 
   /* ---------- modal ---------- */
   var modal = $("#modalWrap"), lastFocus = null;
+  function receiptText(rec){
+    return "[케어브릿지 접수] " + (rec.no || "") + "\n유형: " + (TYPE_LABEL[rec.type] || "") +
+      "\n" + (rec.questions || []).map(function(q){ return q.label + ": " + (q.value || "미선택"); }).join("\n") +
+      "\n성함: " + (rec.name || "") + "\n연락처: " + (rec.phone || "") + (rec.memo ? "\n메모: " + rec.memo : "");
+  }
+  function showPlain(rec){
+    var pre = $("#mPlain");
+    pre.textContent = receiptText(rec);
+    pre.hidden = false;
+    $("#mCopy").style.display = "none";
+  }
   function openModal(rec){
     lastFocus = document.activeElement;
     $("#mReceipt").textContent = rec.no;
@@ -1287,6 +1305,12 @@ ul,ol{margin:0;padding:0;list-style:none}
     modal.classList.add("open");
     modal.setAttribute("aria-hidden","false");
     document.body.style.overflow = "hidden";
+    $("#mPlain").hidden = true;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      $("#mCopy").style.display = "";
+    }else{
+      showPlain(rec);
+    }
     $("#modalClose").focus();
   }
   function closeModal(){
@@ -1304,13 +1328,12 @@ ul,ol{margin:0;padding:0;list-style:none}
   $("#mCopy").addEventListener("click", function(){
     var rec = {};
     try{ rec = JSON.parse(modal.dataset.rec || "{}"); }catch(e){}
-    var text = "[케어브릿지 접수] " + (rec.no || "") + "\n유형: " + (TYPE_LABEL[rec.type] || "") +
-      "\n" + (rec.questions || []).map(function(q){ return q.label + ": " + (q.value || "미선택"); }).join("\n") +
-      "\n성함: " + (rec.name || "") + "\n연락처: " + (rec.phone || "") + (rec.memo ? "\n메모: " + rec.memo : "");
+    var text = receiptText(rec);
     var btn = this;
     function done(ok){
       btn.textContent = ok ? "복사되었습니다" : "복사할 수 없습니다";
-      setTimeout(function(){ btn.textContent = "접수 내용 복사"; }, 1800);
+      if(!ok) showPlain(rec);
+      setTimeout(function(){ if(btn.style.display !== "none") btn.textContent = "접수 내용 복사"; }, 1800);
     }
     if(navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(false); });
