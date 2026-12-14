@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="en" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HANJI POST · Seoul — Handwritten Korean Letters</title>
+<meta name="description" content="A real Korean handwritten letter: brush calligraphy on mulberry-paper hanji, a red nakgwan seal, Korean postage and airmail from Seoul. Translation card included.">
+<meta name="theme-color" content="#FAF7F2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23B63A2B'/%3E%3Crect x='4' y='4' width='24' height='24' fill='none' stroke='%23FAF7F2' stroke-width='1.4'/%3E%3Cpath d='M10 12h12M10 16h12M10 20h7' stroke='%23FAF7F2' stroke-width='1.4'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --paper:#FAF7F2;
+    --paper-2:#F3EDE3;
+    --paper-3:#EDE4D6;
+    --ink:#1E1D1A;
+    --ink-soft:#3A3833;
+    --muted:#6F6A62;
+    --line:rgba(30,29,26,.14);
+    --line-strong:rgba(30,29,26,.28);
+    --seal:#B63A2B;
+    --seal-dark:#8E2A1F;
+    --kraft:#C6AF92;
+    --jade:#5F7360;
+    --serif:"Bodoni Moda", Didot, "Times New Roman", serif;
+    --serif-kr:Hahmlet, "Nanum Myeongjo", serif;
+    --sans:Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --brush:"Nanum Brush Script", "Nanum Pen", Gaegu, cursive;
+    --pad:clamp(20px, 5vw, 64px);
+    --maxw:1240px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%; scroll-behavior:smooth; color-scheme:light}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:var(--sans); font-size:16px; line-height:1.68;
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+  body::after{
+    content:""; position:fixed; inset:0; z-index:1; pointer-events:none; opacity:.5;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
+    mix-blend-mode:multiply;
+  }
+  img{max-width:100%; display:block; height:auto}
+  a{color:inherit}
+  button{font:inherit; color:inherit}
+  ::selection{background:rgba(182,58,43,.18)}
+  .wrap{width:100%; max-width:var(--maxw); margin:0 auto; padding-inline:var(--pad)}
+  .eyebrow{
+    font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted);
+    font-weight:600; margin:0 0 18px;
+  }
+  .eyebrow .kr{font-family:var(--serif-kr); letter-spacing:.06em; text-transform:none; font-weight:400; margin-left:10px; color:var(--kraft)}
+  h1,h2,h3{margin:0; font-weight:400}
+  h1{font-family:var(--serif); font-size:clamp(2.5rem,5.6vw,4.5rem); line-height:1.02; letter-spacing:-.02em}
+  h2{font-family:var(--serif); font-size:clamp(1.9rem,3.4vw,3rem); line-height:1.08; letter-spacing:-.015em}
+  h3{font-family:var(--serif); font-size:clamp(1.3rem,2vw,1.7rem); line-height:1.2; letter-spacing:-.01em}
+  p{margin:0 0 1em}
+  .lede{font-size:clamp(1rem,1.3vw,1.12rem); color:var(--ink-soft); max-width:34em}
+  .muted{color:var(--muted)}
+  .rule{height:1px; background:var(--line); border:0; margin:0}
+
+  /* ── airmail edge ─────────────────────────────── */
+  .airmail{
+    height:7px; width:100%;
+    background:repeating-linear-gradient(115deg,
+      var(--seal) 0 14px, transparent 14px 26px,
+      #2C4A6B 26px 40px, transparent 40px 52px);
+    opacity:.85;
+  }
+
+  /* ── top strip ────────────────────────────────── */
+  .demo-strip{
+    background:var(--ink); color:var(--paper);
+    font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+    text-align:center; padding:8px 16px; font-weight:500;
+  }
+  .demo-strip b{color:#F0D9B8; font-weight:600}
+
+  /* ── header ───────────────────────────────────── */
+  header.site{
+    position:sticky; top:0; z-index:30;
+    background:rgba(250,247,242,.92); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex; align-items:center; gap:28px;
+    min-height:66px;
+  }
+  .brand{display:flex; align-items:baseline; gap:9px; text-decoration:none; margin-right:auto}
+  .brand .mark{
+    font-family:var(--serif); font-size:1.32rem; letter-spacing:.06em; line-height:1;
+  }
+  .brand .city{
+    font-size:10px; letter-spacing:.22em; text-transform:uppercase; color:var(--muted);
+    border-left:1px solid var(--line-strong); padding-left:9px;
+  }
+  .nav-links{display:flex; gap:26px; list-style:none; margin:0; padding:0}
+  .nav-links a{
+    font-size:12px; letter-spacing:.1em; text-transform:uppercase; text-decoration:none;
+    color:var(--ink-soft); padding-block:4px; border-bottom:1px solid transparent;
+  }
+  .nav-links a:hover{border-bottom-color:var(--seal); color:var(--seal)}
+  .nav-cta{
+    text-decoration:none; font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+    background:var(--ink); color:var(--paper); padding:11px 18px; border-radius:2px;
+    white-space:nowrap; transition:background .18s ease;
+  }
+  .nav-cta:hover{background:var(--seal)}
+  @media (max-width:820px){
+    .nav-links{display:none}
+    .brand .city{display:none}
+    .nav-cta{padding:9px 13px; font-size:11px}
+  }
+
+  /* ── hero ─────────────────────────────────────── */
+  .hero{position:relative; padding:clamp(36px,7vw,84px) 0 clamp(40px,6vw,72px)}
+  .hero-grid{
+    display:grid; grid-template-columns:1.02fr .98fr;
+    gap:clamp(28px,5vw,72px); align-items:center;
+  }
+  .hero-copy{position:relative; z-index:2}
+  .hero h1{margin-bottom:24px}
+  .hero h1 em{font-style:normal; color:var(--seal)}
+  .hero .lede{margin-bottom:30px}
+  .cta-row{display:flex; flex-wrap:wrap; gap:14px; align-items:center; margin-bottom:32px}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:10px;
+    border:1px solid var(--ink); background:var(--ink); color:var(--paper);
+    padding:15px 26px; border-radius:2px; cursor:pointer; text-decoration:none;
+    font-size:12.5px; letter-spacing:.13em; text-transform:uppercase; font-weight:600;
+    transition:background .18s ease, color .18s ease, border-color .18s ease, transform .18s ease;
+  }
+  .btn:hover{background:var(--seal); border-color:var(--seal)}
+  .btn:active{transform:translateY(1px)}
+  .btn.ghost{background:transparent; color:var(--ink); border-color:var(--line-strong)}
+  .btn.ghost:hover{background:transparent; border-color:var(--ink); color:var(--ink)}
+  .btn.seal{background:var(--seal); border-color:var(--seal)}
+  .btn.seal:hover{background:var(--seal-dark); border-color:var(--seal-dark)}
+  .btn[disabled]{opacity:.45; cursor:not-allowed}
+  .btn.wide{width:100%}
+  .trust{
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 22px;
+    list-style:none; margin:0; padding:16px 0 0;
+    border-top:1px solid var(--line); font-size:12px; color:var(--muted); letter-spacing:.04em;
+  }
+  .trust li{display:flex; align-items:center; gap:8px}
+  .trust li::before{content:""; width:4px; height:4px; border-radius:50%; background:var(--seal); flex:none}
+
+  .hero-figure{position:relative}
+  .hero-figure .frame{
+    position:relative; border:1px solid var(--line); padding:10px; background:#fff;
+    box-shadow:0 24px 60px -34px rgba(30,29,26,.5);
+  }
+  .hero-figure img{width:100%; aspect-ratio:4/5; object-fit:cover}
+  .hero-figure figcaption{
+    margin-top:12px; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted);
+    display:flex; justify-content:space-between; gap:12px;
+  }
+  .postmark{
+    position:absolute; right:-16px; top:-30px; width:118px; height:118px; z-index:3;
+    transform:rotate(9deg); opacity:.9; pointer-events:none;
+  }
+  .vert-kr{
+    position:absolute; left:-46px; top:8px; writing-mode:vertical-rl;
+    font-family:var(--serif-kr); font-size:15px; letter-spacing:.42em; color:var(--kraft);
+    display:none;
+  }
+  @media (min-width:1180px){ .vert-kr{display:block} }
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr; gap:32px}
+    .hero-figure{order:-1}
+    .hero-figure img{aspect-ratio:4/3}
+    .postmark{width:92px; height:92px; right:-6px; top:-24px}
+  }
+
+  /* ── section shell ────────────────────────────── */
+  section{padding:clamp(48px,7vw,96px) 0; scroll-margin-top:76px}
+  .sec-head{max-width:660px; margin-bottom:clamp(30px,4vw,52px)}
+  .sec-head h2 + p{margin-top:16px}
+  .sec-head .eyebrow{margin-bottom:14px}
+
+  /* ── why ──────────────────────────────────────── */
+  .why{background:linear-gradient(180deg, var(--paper) 0%, var(--paper-2) 100%); border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+  .why-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:0; border-top:1px solid var(--line)}
+  .why-item{
+    padding:28px 30px 30px 0; border-bottom:1px solid var(--line);
+    display:grid; grid-template-columns:44px 1fr; gap:18px; align-items:start;
+  }
+  .why-item:nth-child(odd){border-right:1px solid var(--line); padding-right:34px}
+  .why-item:nth-child(even){padding-left:34px}
+  .why-icon{width:34px; height:34px; color:var(--seal); margin-top:2px}
+  .why-item h3{font-size:1.16rem; margin-bottom:6px}
+  .why-item p{font-size:14.5px; color:var(--ink-soft); margin:0; line-height:1.62}
+  .why-item .kr{font-family:var(--serif-kr); color:var(--muted); font-size:12px; letter-spacing:.14em; display:block; margin-bottom:8px}
+  @media (max-width:760px){
+    .why-grid{grid-template-columns:1fr}
+    .why-item:nth-child(odd){border-right:0; padding-right:0}
+    .why-item:nth-child(even){padding-left:0}
+  }
+
+  .studio{
+    display:grid; grid-template-columns:.92fr 1.08fr; gap:clamp(24px,4vw,56px);
+    align-items:center; margin-top:clamp(36px,5vw,64px);
+  }
+  .studio img{aspect-ratio:4/5; object-fit:cover; border:1px solid var(--line)}
+  .studio blockquote{
+    margin:0 0 18px; font-family:var(--serif); font-size:clamp(1.25rem,2.1vw,1.7rem);
+    line-height:1.38; letter-spacing:-.005em;
+  }
+  .studio .sig{font-family:var(--brush); font-size:1.6rem; color:var(--seal); line-height:1.2}
+  .studio .sig small{display:block; font-family:var(--sans); font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin-top:8px}
+  .process{list-style:none; margin:22px 0 0; padding:18px 0 0; display:grid; grid-template-columns:repeat(3,1fr); gap:14px; border-top:1px solid var(--line)}
+  .process li{font-size:12px; color:var(--muted); line-height:1.5}
+  .process li b{display:block; font-family:var(--serif); font-size:11px; letter-spacing:.12em; color:var(--seal); margin-bottom:5px; font-weight:400}
+  .process li span{display:block; font-size:13px; color:var(--ink); font-weight:600; margin-bottom:2px}
+  @media (max-width:760px){ .studio{grid-template-columns:1fr} .studio img{aspect-ratio:5/4} }
+
+  /* ── editions ─────────────────────────────────── */
+  .tiers{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; align-items:stretch}
+  .tier{
+    position:relative; display:flex; flex-direction:column;
+    background:#fff; border:1px solid var(--line); padding:28px 26px 26px;
+    transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  }
+  .tier:hover{transform:translateY(-3px); box-shadow:0 22px 44px -32px rgba(30,29,26,.55); border-color:var(--line-strong)}
+  .tier.featured{border-color:var(--seal); background:#FFFCF7}
+  .tier .no{font-size:11px; letter-spacing:.2em; color:var(--muted); margin-bottom:16px}
+  .tier .badge{
+    position:absolute; top:-11px; left:26px; background:var(--seal); color:#fff;
+    font-size:10px; letter-spacing:.16em; text-transform:uppercase; font-weight:600;
+    padding:5px 10px 4px; border-radius:1px;
+  }
+  .tier h3{margin-bottom:6px}
+  .tier .kr-name{font-family:var(--serif-kr); font-size:12px; letter-spacing:.16em; color:var(--kraft); margin-bottom:18px}
+  .tier .price{font-family:var(--serif); font-size:2.5rem; line-height:1; letter-spacing:-.02em; margin-bottom:4px}
+  .tier .price span{font-family:var(--sans); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-left:8px}
+  .tier .for{font-size:13.5px; color:var(--muted); min-height:2.6em; margin-bottom:20px}
+  .tier ul{list-style:none; margin:0 0 26px; padding:18px 0 0; border-top:1px solid var(--line); font-size:14px; flex:1}
+  .tier li{display:grid; grid-template-columns:16px 1fr; gap:10px; padding:5px 0; line-height:1.5}
+  .tier li svg{width:13px; height:13px; margin-top:4px; color:var(--jade); flex:none}
+  .tier .btn{width:100%}
+  .tier-note{margin-top:16px; font-size:12px; color:var(--muted); text-align:center}
+  @media (max-width:900px){
+    .tiers{grid-template-columns:1fr; gap:22px}
+    .tier .for{min-height:0}
+  }
+
+  /* ── what arrives ─────────────────────────────── */
+  .arrives{background:var(--paper-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+  .arrives-grid{display:grid; grid-template-columns:.85fr .85fr 1.1fr; gap:clamp(16px,2.4vw,34px); align-items:end}
+  .arrives figure{margin:0}
+  .arrives img{aspect-ratio:4/5; object-fit:cover; border:1px solid var(--line)}
+  .arrives figcaption{font-size:10.5px; letter-spacing:.13em; text-transform:uppercase; color:var(--muted); margin-top:10px; word-break:keep-all}
+  .arrives-copy h2{margin-bottom:18px}
+  .inside{list-style:none; margin:22px 0 0; padding:0}
+  .inside li{display:grid; grid-template-columns:26px 1fr; gap:12px; padding:13px 0; border-top:1px solid var(--line); font-size:14px; line-height:1.55}
+  .inside li b{font-family:var(--serif); font-weight:400; font-size:12px; color:var(--seal); letter-spacing:.06em}
+  .inside li strong{font-weight:600; font-size:13.5px; display:block; margin-bottom:2px}
+  .inside li span{color:var(--ink-soft)}
+  @media (max-width:900px){
+    .arrives-grid{grid-template-columns:1fr 1fr}
+    .arrives-copy{grid-column:1 / -1; order:-1}
+    .arrives img{aspect-ratio:1/1}
+  }
+
+  /* ── order builder ────────────────────────────── */
+  .order{background:var(--ink); color:var(--paper); position:relative}
+  .order .eyebrow{color:rgba(250,247,242,.55)}
+  .order .eyebrow .kr{color:rgba(240,217,184,.6)}
+  .order h2{color:var(--paper)}
+  .order .sec-head p{color:rgba(250,247,242,.72)}
+  .order-grid{display:grid; grid-template-columns:1.15fr .85fr; gap:clamp(28px,4vw,56px); align-items:start}
+  .form-card{border:1px solid rgba(250,247,242,.18); padding:clamp(20px,3vw,34px); background:rgba(250,247,242,.03)}
+  .step{border:0; margin:0 0 26px; padding:0}
+  .step:last-of-type{margin-bottom:20px}
+  .step-label{
+    display:flex; align-items:baseline; gap:10px; margin-bottom:12px;
+    font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:rgba(250,247,242,.62); font-weight:600;
+  }
+  .step-label .num{
+    font-family:var(--serif); font-size:12px; letter-spacing:.06em; color:#F0D9B8;
+    border:1px solid rgba(240,217,184,.4); border-radius:50%; width:21px; height:21px;
+    display:grid; place-items:center; line-height:1; flex:none;
+  }
+  .choice-row{display:grid; grid-template-columns:repeat(3,1fr); gap:8px}
+  .choice{
+    text-align:left; border:1px solid rgba(250,247,242,.22); background:transparent; color:var(--paper);
+    padding:12px 12px 11px; border-radius:2px; cursor:pointer; transition:all .16s ease;
+  }
+  .choice .c-name{display:block; font-size:12px; letter-spacing:.02em; line-height:1.35; margin-bottom:4px}
+  .choice .c-price{display:block; font-family:var(--serif); font-size:16px; color:#F0D9B8}
+  .choice:hover{border-color:rgba(250,247,242,.5)}
+  .choice[aria-pressed="true"]{background:var(--paper); color:var(--ink); border-color:var(--paper)}
+  .choice[aria-pressed="true"] .c-price{color:var(--seal)}
+  .chips{display:flex; flex-wrap:wrap; gap:8px}
+  .chip{
+    border:1px solid rgba(250,247,242,.22); background:transparent; color:var(--paper);
+    padding:9px 14px; border-radius:999px; cursor:pointer; font-size:12.5px; letter-spacing:.03em;
+    transition:all .16s ease;
+  }
+  .chip:hover{border-color:rgba(250,247,242,.5)}
+  .chip[aria-pressed="true"]{background:#F0D9B8; border-color:#F0D9B8; color:#2A2118; font-weight:600}
+  .field{width:100%; background:rgba(250,247,242,.06); border:1px solid rgba(250,247,242,.24);
+    color:var(--paper); padding:12px 14px; border-radius:2px; font:inherit; font-size:15px;
+    transition:border-color .16s ease, background .16s ease;}
+  .field::placeholder{color:rgba(250,247,242,.38)}
+  .field:focus{outline:none; border-color:#F0D9B8; background:rgba(250,247,242,.1)}
+  textarea.field{min-height:112px; resize:vertical; line-height:1.6}
+  .field-label{display:block; font-size:12px; color:rgba(250,247,242,.55); margin-bottom:8px; letter-spacing:.04em}
+  .ai-row{display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:10px}
+  .ai-btn{
+    display:inline-flex; align-items:center; gap:8px; background:transparent;
+    border:1px dashed rgba(240,217,184,.55); color:#F0D9B8; padding:9px 14px; border-radius:2px;
+    font-size:12px; letter-spacing:.06em; cursor:pointer; transition:all .16s ease;
+  }
+  .ai-btn:hover{background:rgba(240,217,184,.1); border-style:solid}
+  .ai-hint{font-size:11.5px; color:rgba(250,247,242,.45)}
+  .extras{display:grid; gap:2px}
+  .extra{
+    display:flex; align-items:center; gap:12px; padding:11px 2px;
+    border-bottom:1px solid rgba(250,247,242,.1); cursor:pointer; font-size:14px;
+  }
+  .extra:last-child{border-bottom:0}
+  .extra input{appearance:none; -webkit-appearance:none; width:17px; height:17px; flex:none;
+    border:1px solid rgba(250,247,242,.45); border-radius:2px; margin:0; cursor:pointer; position:relative;
+    background:transparent;}
+  .extra input:checked{background:#F0D9B8; border-color:#F0D9B8}
+  .extra input:checked::after{
+    content:""; position:absolute; left:5px; top:1px; width:5px; height:10px;
+    border:solid #2A2118; border-width:0 2px 2px 0; transform:rotate(42deg);
+  }
+  .extra input:disabled{opacity:.45; cursor:not-allowed}
+  .extra .e-price{margin-left:auto; font-family:var(--serif); font-size:15px; color:#F0D9B8; white-space:nowrap}
+  .extra .e-price.free{font-family:var(--sans); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:rgba(250,247,242,.45)}
+  .extra .e-name small{display:block; font-size:11.5px; color:rgba(250,247,242,.45); line-height:1.4}
+  .err{color:#F2A79C; font-size:12.5px; margin:10px 0 0; display:none}
+  .err.on{display:block}
+  .form-foot{display:flex; flex-direction:column; gap:10px; margin-top:8px}
+  .form-foot .fineprint{font-size:11.5px; color:rgba(250,247,242,.45); line-height:1.55; text-align:center; margin:0}
+
+  /* summary */
+  .summary{position:sticky; top:88px}
+  .letter{
+    position:relative; background:
+      radial-gradient(120% 90% at 20% 0%, #FFFDF7 0%, #F7F0E3 55%, #EFE4D2 100%);
+    color:var(--ink); padding:26px 24px 24px; border:1px solid rgba(30,29,26,.16);
+    box-shadow:0 18px 40px -26px rgba(0,0,0,.6); overflow:hidden;
+  }
+  .letter::before{
+    content:""; position:absolute; inset:10px; border:1px solid rgba(30,29,26,.14); pointer-events:none;
+  }
+  .letter .lp-label{
+    font-size:9.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--muted);
+    margin-bottom:16px; display:flex; justify-content:space-between;
+  }
+  .letter .to{font-family:var(--brush); font-size:1.35rem; margin:0 0 10px; color:var(--ink)}
+  .letter .body{
+    font-family:var(--brush); font-size:1.32rem; line-height:1.62; margin:0 0 14px;
+    white-space:pre-line; word-break:keep-all; overflow-wrap:anywhere;
+    max-height:9.6em; overflow:hidden; color:#241f19;
+  }
+  .letter .sign{font-family:var(--brush); font-size:1.2rem; margin:0; text-align:right; color:var(--ink-soft)}
+  .letter .seal{
+    position:absolute; right:20px; bottom:16px; width:38px; height:38px; background:var(--seal);
+    color:#fff; font-family:var(--serif-kr); font-size:13px; line-height:1.05;
+    display:grid; place-items:center; transform:rotate(-5deg); border-radius:2px;
+    letter-spacing:0; text-align:center; opacity:.92; box-shadow:inset 0 0 0 2px rgba(255,255,255,.25);
+  }
+  .letter .seal span{writing-mode:vertical-rl}
+  .letter .guide{font-size:11px; color:var(--muted); margin:14px 0 0; padding-right:54px; font-family:var(--sans); line-height:1.5}
+
+  .totals{margin-top:18px; border-top:1px solid rgba(250,247,242,.18); padding-top:16px}
+  .t-row{display:flex; justify-content:space-between; gap:14px; font-size:13.5px; color:rgba(250,247,242,.78); padding:5px 0}
+  .t-row .v{white-space:nowrap}
+  .t-row.ship .v{color:rgba(250,247,242,.5); font-size:12px; letter-spacing:.04em}
+  .t-row.total{
+    border-top:1px solid rgba(250,247,242,.18); margin-top:12px; padding-top:14px;
+    align-items:baseline; color:var(--paper);
+  }
+  .t-row.total .k{font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:rgba(250,247,242,.6)}
+  .t-row.total .v{font-family:var(--serif); font-size:2rem; line-height:1; letter-spacing:-.01em}
+  .t-row.total .v small{font-family:var(--sans); font-size:10.5px; letter-spacing:.1em; color:rgba(250,247,242,.45); margin-left:6px}
+  .summary .btn{margin-top:18px; background:var(--paper); color:var(--ink); border-color:var(--paper)}
+  .summary .btn:hover{background:var(--seal); border-color:var(--seal); color:#fff}
+  .summary .ship-note{font-size:11.5px; color:rgba(250,247,242,.5); text-align:center; margin:10px 0 0; letter-spacing:.02em}
+  @media (max-width:960px){
+    .order-grid{grid-template-columns:1fr}
+    .summary{position:static}
+    .choice-row{grid-template-columns:1fr}
+    .choice{display:flex; align-items:center; justify-content:space-between; gap:10px}
+    .choice .c-name{margin:0}
+  }
+
+  /* ── FAQ / shipping ───────────────────────────── */
+  .faq-grid{display:grid; grid-template-columns:1.15fr .85fr; gap:clamp(30px,5vw,72px); align-items:start}
+  details{border-bottom:1px solid var(--line); padding:16px 0}
+  details summary{
+    cursor:pointer; list-style:none; display:flex; align-items:flex-start; gap:14px;
+    font-size:15.5px; font-weight:500; letter-spacing:-.005em;
+  }
+  details summary::-webkit-details-marker{display:none}
+  details summary::before{
+    content:"+"; font-family:var(--serif); font-size:19px; line-height:1.1; color:var(--seal);
+    width:16px; flex:none; transition:transform .2s ease;
+  }
+  details[open] summary::before{content:"–"}
+  details .a{padding:10px 0 4px 30px; font-size:14.5px; color:var(--ink-soft); line-height:1.65}
+  details .a p:last-child{margin-bottom:0}
+
+  .ship-card{border:1px solid var(--line); background:#fff; padding:26px 24px}
+  .ship-card h3{font-size:1.15rem; margin-bottom:4px}
+  .ship-card .sub{font-size:12px; color:var(--muted); letter-spacing:.04em; margin-bottom:18px}
+  table.ship{width:100%; border-collapse:collapse; font-size:13.5px}
+  table.ship th{
+    text-align:left; font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted);
+    font-weight:600; padding:0 0 8px; border-bottom:1px solid var(--line);
+  }
+  table.ship td{padding:10px 0; border-bottom:1px solid var(--line); vertical-align:top}
+  table.ship tr:last-child td{border-bottom:0}
+  table.ship td.days{font-family:var(--serif); font-size:15px; white-space:nowrap}
+  .ship-foot{font-size:12px; color:var(--muted); margin:16px 0 0; line-height:1.55}
+  @media (max-width:860px){ .faq-grid{grid-template-columns:1fr} }
+
+  /* ── footer ───────────────────────────────────── */
+  footer.site{background:var(--ink); color:rgba(250,247,242,.72); padding:clamp(36px,5vw,60px) 0 30px}
+  .foot-top{display:grid; grid-template-columns:1.2fr 1fr 1fr; gap:32px; padding-bottom:34px; border-bottom:1px solid rgba(250,247,242,.14)}
+  .foot-brand{font-family:var(--serif); font-size:1.5rem; letter-spacing:.06em; color:var(--paper); margin-bottom:10px}
+  .foot-brand-city{font-size:10px; letter-spacing:.22em; text-transform:uppercase; color:rgba(250,247,242,.45); margin-bottom:14px}
+  .foot-top p{font-size:13px; line-height:1.65; margin:0 0 8px}
+  .foot-h{font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:rgba(250,247,242,.45); margin:0 0 12px; font-weight:600}
+  .foot-top a{text-decoration:none; border-bottom:1px solid rgba(250,247,242,.2)}
+  .foot-top a:hover{color:var(--paper); border-bottom-color:var(--seal)}
+  .biz{font-size:11.5px; line-height:1.8; color:rgba(250,247,242,.5)}
+  .biz b{font-weight:500; color:rgba(250,247,242,.68)}
+  .foot-bottom{
+    display:flex; flex-wrap:wrap; gap:10px 24px; justify-content:space-between;
+    padding-top:20px; font-size:11px; letter-spacing:.04em; color:rgba(250,247,242,.4);
+  }
+  @media (max-width:820px){ .foot-top{grid-template-columns:1fr; gap:26px} }
+
+  /* ── modal ────────────────────────────────────── */
+  .modal-wrap{
+    position:fixed; inset:0; z-index:80; display:none; align-items:center; justify-content:center;
+    padding:20px; background:rgba(20,19,17,.62); backdrop-filter:blur(4px);
+  }
+  .modal-wrap.open{display:flex}
+  .modal{
+    width:100%; max-width:470px; max-height:88vh; overflow:auto; background:var(--paper);
+    color:var(--ink); border-top:7px solid var(--seal); padding:30px 28px 26px; position:relative;
+    box-shadow:0 30px 80px -30px rgba(0,0,0,.7); animation:pop .22s ease-out;
+  }
+  @keyframes pop{from{opacity:0; transform:translateY(10px) scale(.99)} to{opacity:1; transform:none}}
+  .modal .stamp-ok{
+    width:54px; height:54px; border-radius:50%; border:1.5px solid var(--seal); color:var(--seal);
+    display:grid; place-items:center; margin-bottom:18px; font-family:var(--serif-kr); font-size:15px;
+    transform:rotate(-6deg);
+  }
+  .modal h3{font-size:1.6rem; margin-bottom:8px}
+  .modal .sub{font-size:13.5px; color:var(--muted); margin-bottom:20px}
+  .modal .recap{border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:6px 0; margin-bottom:18px}
+  .modal .recap .r{display:flex; justify-content:space-between; gap:16px; padding:7px 0; font-size:13.5px}
+  .modal .recap .r .k{color:var(--muted)}
+  .modal .recap .r.total{font-size:15px; align-items:baseline; border-top:1px solid var(--line); margin-top:6px; padding-top:12px}
+  .modal .recap .r.total .v{font-family:var(--serif); font-size:1.4rem}
+  .modal .recap .r{text-align:right}
+  .modal .recap .r .k{text-align:left}
+  .modal .recap .r.quoted{display:block; text-align:left; padding:10px 0 4px}
+  .modal .recap .r.quoted .k{display:block; margin-bottom:4px}
+  .modal .recap .r.quoted span:last-child{display:block; font-family:var(--brush); font-size:1.15rem; line-height:1.45; color:var(--ink-soft)}
+  .modal .no-order{
+    font-family:var(--serif); font-size:13px; letter-spacing:.08em; color:var(--ink-soft);
+    background:var(--paper-2); border:1px dashed var(--line-strong); padding:10px 12px; margin-bottom:16px;
+    display:flex; justify-content:space-between; gap:12px;
+  }
+  .modal .demo-note{
+    font-size:12px; line-height:1.6; color:var(--seal-dark); background:rgba(182,58,43,.07);
+    border-left:2px solid var(--seal); padding:10px 12px; margin-bottom:20px;
+  }
+  .modal .close{
+    position:absolute; right:14px; top:12px; border:0; background:transparent; cursor:pointer;
+    font-size:22px; line-height:1; color:var(--muted); padding:6px 8px;
+  }
+  .modal .close:hover{color:var(--ink)}
+
+  /* ── mobile order bar ─────────────────────────── */
+  .mbar{
+    position:fixed; left:0; right:0; bottom:0; z-index:40; display:none;
+    background:var(--ink); color:var(--paper); border-top:1px solid rgba(250,247,242,.16);
+    padding:12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+    align-items:center; gap:14px; transform:translateY(105%); transition:transform .25s ease;
+  }
+  .mbar.show{transform:none}
+  .mbar .m-info{line-height:1.25; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:rgba(250,247,242,.55)}
+  .mbar .m-total{display:block; font-family:var(--serif); font-size:19px; letter-spacing:0; text-transform:none; color:var(--paper); margin-top:2px}
+  .mbar .btn{margin-left:auto; padding:12px 18px; font-size:11px}
+  @media (max-width:900px){
+    .mbar{display:flex}
+    body{padding-bottom:calc(84px + env(safe-area-inset-bottom, 0px))}
+    .eyebrow{font-size:10px; letter-spacing:.16em}
+    .hero-figure img{aspect-ratio:auto}
+    .hero-figure figcaption{display:grid; gap:3px; font-size:10px; letter-spacing:.1em}
+    .hero .eyebrow .kr{display:block; margin:7px 0 0}
+  }
+  .visually-hidden{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+  :focus-visible{outline:2px solid var(--seal); outline-offset:3px}
+  @media (prefers-reduced-motion:reduce){*{animation:none !important; transition:none !important; scroll-behavior:auto !important}}
+</style>
+</head>
+<body>
+<div class="airmail" aria-hidden="true"></div>
+<div class="demo-strip">Design prototype · <b>no payment is taken and no letter is mailed</b> · prices in USD</div>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <span class="mark">HANJI POST</span>
+      <span class="city">Seoul</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#why">Why hanji</a></li>
+      <li><a href="#editions">Editions</a></li>
+      <li><a href="#order">Compose</a></li>
+      <li><a href="#faq">Shipping &amp; FAQ</a></li>
+    </ul>
+    <a class="nav-cta" href="#order">Order a letter</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ── HERO ─────────────────────────────────── -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Handwritten in Seoul · Airmail worldwide <span class="kr">한지 편지</span></p>
+        <h1>A real Korean handwritten letter, <em>stamped &amp; mailed</em> from Seoul.</h1>
+        <p class="lede">Your words, written in brush ink on mulberry-paper <em style="font-style:normal;color:var(--ink)">hanji</em>, sealed in red ink with a traditional <em style="font-style:normal;color:var(--ink)">nakgwan</em> stamp, and sent by airmail from a small studio in Seoul. An English translation card travels with it.</p>
+        <div class="cta-row">
+          <a class="btn" href="#order">Start your letter — from $24</a>
+          <a class="btn ghost" href="#editions">See the three editions</a>
+        </div>
+        <ul class="trust">
+          <li>Written by hand in Korea</li>
+          <li>Ships to 40+ countries</li>
+          <li>Translation card included</li>
+          <li>Tracking available</li>
+        </ul>
+      </div>
+
+      <figure class="hero-figure">
+        <svg class="postmark" viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="56" fill="none" stroke="#B63A2B" stroke-width="1.1" opacity=".8"/>
+          <circle cx="60" cy="60" r="44" fill="none" stroke="#B63A2B" stroke-width=".7" opacity=".55"/>
+          <defs><path id="pmA" d="M60,60 m-50,0 a50,50 0 1,1 100,0 a50,50 0 1,1 -100,0"/></defs>
+          <text font-family="Pretendard, Arial, sans-serif" font-size="7.6" letter-spacing="1.4" fill="#B63A2B" opacity=".85">
+            <textPath href="#pmA" startOffset="0">HANJI POST · SEOUL · KOREA ·</textPath>
+          </text>
+          <text x="60" y="57" text-anchor="middle" font-family="Hahmlet, serif" font-size="15" fill="#B63A2B" opacity=".9">한지</text>
+          <text x="60" y="72" text-anchor="middle" font-family="Pretendard, Arial, sans-serif" font-size="6.4" letter-spacing="1.5" fill="#B63A2B" opacity=".7">14 · 12 · 2026</text>
+        </svg>
+        <div class="frame">
+          <img src="images/hero-hanji.jpg" alt="A sheet of textured ivory hanji paper with black Korean brush calligraphy, a red seal, and a silk norigae tassel in warm window light" width="1122" height="1402">
+        </div>
+        <figcaption><span>Studio No. 1 · Jongno, Seoul</span><span>Hanji · brush ink · nakgwan</span></figcaption>
+        <span class="vert-kr" aria-hidden="true">마음을 접어 보내다</span>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ── WHY ──────────────────────────────────── -->
+  <section class="why" id="why">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Why Hanji Post</p>
+        <h2>An object that arrives<br>in a mailbox, not an inbox.</h2>
+        <p class="lede">Anyone can send a message in two seconds. This is the opposite: paper you can hold, ink that pressed into it, and a postmark dated the day it left Seoul.</p>
+      </div>
+
+      <div class="why-grid">
+        <div class="why-item">
+          <svg class="why-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true">
+            <rect x="6" y="4" width="20" height="24" rx="1"/><path d="M10 9h12M10 13h12M10 17h9M10 21h7"/>
+          </svg>
+          <div>
+            <span class="kr">한지</span>
+            <h3>Hanji, not paper</h3>
+            <p>Mulberry-fibre Korean paper, made the old way — soft, slightly uneven, and made to be kept. Every sheet is cut and pressed by hand.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <svg class="why-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true">
+            <path d="M6 25c2-9 7-17 14-20-1 9-6 17-14 20z"/><path d="M6 25l5-5"/>
+          </svg>
+          <div>
+            <span class="kr">붓글씨</span>
+            <h3>Real brush calligraphy</h3>
+            <p>Written by a Korean calligrapher with a brush pen, stroke by stroke. Not a font, not a printout — no two letters are ever the same.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <svg class="why-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true">
+            <rect x="8" y="6" width="16" height="20" rx="1"/><path d="M12 6V4h8v2"/><circle cx="16" cy="16" r="4"/><path d="M12 22h8"/>
+          </svg>
+          <div>
+            <span class="kr">낙관</span>
+            <h3>A stamp and a seal</h3>
+            <p>Korean postage, an airmail postmark, and your letter closed with a red-ink <em style="font-style:normal">nakgwan</em> seal — the mark a Korean letter has carried for centuries.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <svg class="why-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true">
+            <path d="M4 8h9l4 4h11v14H4z"/><path d="M10 18h12M10 22h8"/>
+          </svg>
+          <div>
+            <span class="kr">번역</span>
+            <h3>Nothing lost in translation</h3>
+            <p>Write in English — or ask our letter studio to draft it for you. We compose the Korean, then send your English alongside it on a printed card.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="studio">
+        <img src="images/writing-scene.jpg" alt="A hand writing Korean calligraphy with a brush pen on hanji paper beside a ceramic ink stone" width="1122" height="1402" loading="lazy">
+        <div>
+          <blockquote>“People think a letter is slow. It isn’t — it is the only message that waits for you to be home.”</blockquote>
+          <p class="muted" style="font-size:14.5px">Each order is written at a single desk in Jongno, one letter at a time, usually within three days. The ink is ground by hand, the seal is pressed while the wax is still warm, and the envelope is walked to the post office on the corner.</p>
+          <p class="sig">한지 우체국 드림<small>Hanji Post Studio · Seoul</small></p>
+          <ol class="process">
+            <li><b>01</b><span>Written by hand</span>on hanji, at one desk</li>
+            <li><b>02</b><span>Sealed in red</span>nakgwan stamp &amp; wax</li>
+            <li><b>03</b><span>Mailed from Seoul</span>airmail, 3 days later</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── EDITIONS ─────────────────────────────── -->
+  <section id="editions">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">The editions</p>
+        <h2>Three ways to send<br>a piece of Seoul.</h2>
+        <p class="lede">All editions include airmail postage, a red-ink seal, and a photo of your finished letter taken before it is sealed.</p>
+      </div>
+
+      <div class="tiers">
+        <!-- Classic -->
+        <article class="tier">
+          <p class="no">No. 01</p>
+          <h3>Classic Hanji Letter</h3>
+          <p class="kr-name">한지 편지</p>
+          <p class="price">$24 <span>USD</span></p>
+          <p class="for">The letter itself. One page, one feeling, sent by airmail.</p>
+          <ul>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8.5l4 4L14 3.5"/></svg><span>One sheet of handmade hanji</span></li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8.5l4 4L14 3.5"/></svg><span>Korean brush calligraphy, written by hand</span></li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8.5l4 4L14 3.5"/></svg><span>Korean postage · standard airmail</span></li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8.5l4 4L14 3.5"/></svg><span>Red nakgwan seal · kraft envelope</span></li>
+          </ul>
+          <button class="btn ghost" type="button" data-choose="classic">Choose Classic</button>
+        </article>
+
+        <!-- Signature -->
+        <article class="tier featured">
+          <span class="badge">Best seller</span>
+          <p class="no">No. 02</p>
+          <h3>Seoul Signature</h3>
+          <p class="kr-name">서울 시그니처</p>
+          <p class="price">$39 <span>USD</span></p>
+          <p class="for">The one most people send. The letter, the translation, the finishing.</p>
+          <ul>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8.5l4 4L14 3.5"/></svg><span>Everything in Classic</span></li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8.5l4 4L14 3.5"/></svg><span>English translation card, printed with your letter</span></li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8.5l4 4L14 3.5"/></svg><span>Red seal &amp; wax sealing on the envelope</span></li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8.5l4 4L14 3.5"/></svg><span>Two Korean stickers (random design)</span></li>
+          </ul>
+          <button class="btn seal" type="button" data-choose="signature">Choose Signature</button>
+        </article>
+
+        <!-- Royal -->
+        <article class="tier">
+          <p class="no">No. 03</p>
+          <h3>Royal Gift Edition</h3>
+          <p class="kr-name">로열 기프트</p>
+          <p class="price">$59 <span>USD</span></p>
+          <p class="for">A longer letter, opened like a gift. Tracked all the way.</p>
+          <ul>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8.5l4 4L14 3.5"/></svg><span>Two-page letter — room for a longer story</span></li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8.5l4 4L14 3.5"/></svg><span>English translation card</span></li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8.5l4 4L14 3.5"/></svg><span>Traditional bookmark or mini norigae ornament</span></li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8.5l4 4L14 3.5"/></svg><span>Registered airmail with tracking</span></li>
+          </ul>
+          <button class="btn ghost" type="button" data-choose="royal">Choose Royal</button>
+        </article>
+      </div>
+      <p class="tier-note">Prices in USD · postage included · 7–14 days to the US and Europe</p>
+    </div>
+  </section>
+
+  <!-- ── WHAT ARRIVES ─────────────────────────── -->
+  <section class="arrives">
+    <div class="wrap arrives-grid">
+      <figure>
+        <img src="images/gift-set.jpg" alt="An open gift box holding a hanji letter with a red seal, a printed card, a red silk norigae knot and a mother-of-pearl bookmark" width="1200" height="1200" loading="lazy">
+        <figcaption>Royal Gift Edition · 책갈피 · 노리개</figcaption>
+      </figure>
+      <figure>
+        <img src="images/stamp-envelope.jpg" alt="Close-up of a hanji envelope with a Korean postage stamp, a PAR AVION airmail mark and a deep red wax seal" width="1122" height="1402" loading="lazy">
+        <figcaption>Korean postage · airmail · wax seal</figcaption>
+      </figure>
+      <div class="arrives-copy">
+        <p class="eyebrow">Inside the envelope</p>
+        <h2>What actually<br>arrives.</h2>
+        <p class="lede" style="font-size:15px">No app, no notification. A thick envelope with your name on it, and inside:</p>
+        <ul class="inside">
+          <li><b>01</b><div><strong>The letter, in brush ink</strong><span>One or two sheets of hanji, written by hand and folded the traditional way.</span></div></li>
+          <li><b>02</b><div><strong>An English translation card</strong><span>Your original words, printed on cream card, so both of you can read it.</span></div></li>
+          <li><b>03</b><div><strong>Seoul on the outside</strong><span>Korean postage, an airmail postmark dated the day it leaves, and a red seal.</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ORDER BUILDER ────────────────────────── -->
+  <section class="order" id="order">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Order builder · demo <span class="kr">주문 만들기</span></p>
+        <h2>Compose your letter.</h2>
+        <p class="lede">Choose an edition, tell us who it is for and what you want to say. The letter on the right updates as you write.</p>
+      </div>
+
+      <div class="order-grid">
+        <form class="form-card" id="orderForm" novalidate>
+          <!-- step 1 -->
+          <fieldset class="step">
+            <legend class="step-label"><span class="num">1</span> Edition</legend>
+            <div class="choice-row" role="group" aria-label="Choose an edition">
+              <button type="button" class="choice" data-tier="classic" aria-pressed="false">
+                <span class="c-name">Classic</span><span class="c-price">$24</span>
+              </button>
+              <button type="button" class="choice" data-tier="signature" aria-pressed="true">
+                <span class="c-name">Signature</span><span class="c-price">$39</span>
+              </button>
+              <button type="button" class="choice" data-tier="royal" aria-pressed="false">
+                <span class="c-name">Royal</span><span class="c-price">$59</span>
+              </button>
+            </div>
+          </fieldset>
+
+          <!-- step 2 -->
+          <fieldset class="step">
+            <legend class="step-label"><span class="num">2</span> What is it for?</legend>
+            <div class="chips" role="group" aria-label="Occasion">
+              <button type="button" class="chip" data-occasion="love" aria-pressed="true">Love</button>
+              <button type="button" class="chip" data-occasion="comfort" aria-pressed="false">Comfort</button>
+              <button type="button" class="chip" data-occasion="culture" aria-pressed="false">K-culture gift</button>
+              <button type="button" class="chip" data-occasion="learning" aria-pressed="false">Learning Korean</button>
+            </div>
+          </fieldset>
+
+          <!-- step 3 -->
+          <div class="step">
+            <label class="step-label" for="recipient"><span class="num">3</span> Who is it for?</label>
+            <input class="field" id="recipient" name="recipient" type="text" placeholder="First name — e.g. Sophie" autocomplete="off" maxlength="40">
+          </div>
+
+          <!-- step 4 -->
+          <div class="step">
+            <label class="step-label" for="message"><span class="num">4</span> What do you want to say?</label>
+            <textarea class="field" id="message" name="message" placeholder="Write a few lines in English. We will compose the Korean version for you." maxlength="600"></textarea>
+            <div class="ai-row">
+              <button class="ai-btn" type="button" id="aiBtn">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M8 1l1.6 4.4L14 7l-4.4 1.6L8 13 6.4 8.6 2 7l4.4-1.6z"/></svg>
+                Write it for me (AI sample)
+              </button>
+              <span class="ai-hint">Fills in a sample you can edit.</span>
+            </div>
+          </div>
+
+          <!-- step 5 -->
+          <fieldset class="step">
+            <legend class="step-label"><span class="num">5</span> Add to your letter</legend>
+            <div class="extras">
+              <label class="extra">
+                <input type="checkbox" id="exTrack">
+                <span class="e-name">Registered airmail<small>Tracked door to door · included in Royal</small></span>
+                <span class="e-price" id="exTrackPrice">+$8</span>
+              </label>
+              <label class="extra">
+                <input type="checkbox" id="exSheet">
+                <span class="e-name">Extra hanji sheet<small>One more page of hand-cut paper</small></span>
+                <span class="e-price">+$7</span>
+              </label>
+              <label class="extra">
+                <input type="checkbox" id="exWrap">
+                <span class="e-name">Norigae gift wrap<small>Silk knot and tissue, tied by hand</small></span>
+                <span class="e-price">+$9</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <p class="err" id="errBox" role="alert"></p>
+
+          <div class="form-foot">
+            <button class="btn seal wide" type="submit">Seal &amp; send · <span id="submitTotal">$39</span></button>
+            <p class="fineprint">Demo only — no payment is taken, no card is asked for, and no letter is mailed.</p>
+          </div>
+        </form>
+
+        <!-- summary -->
+        <aside class="summary" aria-label="Order summary">
+          <div class="letter" id="letterPreview">
+            <div class="lp-label"><span>Letter preview</span><span>한지 · 붓글씨</span></div>
+            <p class="to" id="pvTo">To. my dear</p>
+            <p class="body" id="pvBody">사랑하는 그대에게,
+
+아침마다 네가 있어 다행이라고 생각해.
+이 편지는 바다를 건너는 내 마음의 작은 조각이야.
+
+오늘도, 내일도 너를 사랑해.</p>
+            <p class="sign" id="pvSign">서울에서,</p>
+            <span class="seal" aria-hidden="true"><span>한지</span></span>
+            <p class="guide" id="pvGuide">Sample letter. Your own words replace this once you write them.</p>
+          </div>
+
+          <div class="totals">
+            <div class="t-row"><span id="sumTier">Seoul Signature</span><span class="v" id="sumTierPrice">$39</span></div>
+            <div id="extraRows"></div>
+            <div class="t-row ship"><span>Shipping · airmail</span><span class="v">Included</span></div>
+            <div class="t-row total"><span class="k">Total</span><span class="v" id="sumTotal">$39 <small>USD</small></span></div>
+          </div>
+          <p class="ship-note" id="shipNote">Arrives in 7–14 days · US &amp; Europe</p>
+          <button class="btn wide" type="button" id="summaryBtn">Seal &amp; send (demo)</button>
+          <p class="ship-note">A photo of your letter is taken before sealing.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FAQ / SHIPPING ───────────────────────── -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Questions &amp; delivery <span class="kr">배송 안내</span></p>
+        <h2>Before you send.</h2>
+      </div>
+      <div class="faq-grid">
+        <div class="faq-list">
+          <details open>
+            <summary>Is the letter really handwritten?</summary>
+            <div class="a"><p>Yes. Every letter is written by a Korean calligrapher with a brush pen on hanji paper. We never print a letter: what arrives is ink on paper, with the pressure and slight unevenness that only a hand makes.</p></div>
+          </details>
+          <details>
+            <summary>I don’t speak Korean. Can I still order?</summary>
+            <div class="a"><p>That is who this is for. You write your message in English (or ask our letter studio to draft it), and we compose the Korean letter for you. Your original English goes on a printed translation card, so the person receiving it can read both.</p></div>
+          </details>
+          <details>
+            <summary>Do you write it, or do I?</summary>
+            <div class="a"><p>Either. Send us your words and we translate them into a natural Korean letter; or press “Write it for me” for a sample to start from and edit it as much as you like. You can also ask us to write the envelope by hand — that is an option in the letter builder.</p></div>
+          </details>
+          <details>
+            <summary>How long does it take to arrive?</summary>
+            <div class="a"><p>Letters are written within 3 business days. Airmail then takes 7–14 days to the US, Canada and Europe, 5–9 days across Asia, and 8–20 days elsewhere. Registered airmail adds tracking and a signature on delivery.</p></div>
+          </details>
+          <details>
+            <summary>What if it is late or lost?</summary>
+            <div class="a"><p>Write to us and we will remake and resend the letter free of charge within 35 days of shipping. With the tracked option you can follow it, and in the rare case it is lost in the post we refund the postage.</p></div>
+          </details>
+          <details>
+            <summary>Is this a real shop today?</summary>
+            <div class="a"><p>Not yet — this page is a working design prototype. Everything here is interactive, but nothing is charged and no letter is mailed. When the shop opens, ordering will work the same way.</p></div>
+          </details>
+        </div>
+
+        <div class="ship-card">
+          <h3>Shipping times</h3>
+          <p class="sub">Airmail from Seoul · after 3 days of writing</p>
+          <table class="ship">
+            <thead><tr><th scope="col">Destination</th><th scope="col">Airmail</th></tr></thead>
+            <tbody>
+              <tr><td>United States · Canada</td><td class="days">7–14 days</td></tr>
+              <tr><td>Europe · United Kingdom</td><td class="days">7–14 days</td></tr>
+              <tr><td>Asia · Japan · Taiwan</td><td class="days">5–9 days</td></tr>
+              <tr><td>Australia · New Zealand</td><td class="days">8–14 days</td></tr>
+              <tr><td>Middle East · South America</td><td class="days">10–20 days</td></tr>
+            </tbody>
+          </table>
+          <p class="ship-foot">All prices include postage. Registered airmail (+$8) adds tracking and a signature; it is included in the Royal Gift Edition.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="airmail" aria-hidden="true"></div>
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <p class="foot-brand">HANJI POST</p>
+        <p class="foot-brand-city">Handwritten Korean letters · Seoul</p>
+        <p>A letter written by hand, sealed in red, and mailed from a small studio in Jongno — for the people who are far away and the words that deserve paper.</p>
+      </div>
+      <div>
+        <p class="foot-h">Letters</p>
+        <p><a href="#editions">Classic Hanji Letter · $24</a></p>
+        <p><a href="#editions">Seoul Signature · $39</a></p>
+        <p><a href="#editions">Royal Gift Edition · $59</a></p>
+        <p><a href="#order">Compose your letter</a></p>
+      </div>
+      <div>
+        <p class="foot-h">Studio</p>
+        <p><a href="#faq">Shipping &amp; delivery</a></p>
+        <p><a href="#faq">Questions</a></p>
+        <p>hello@hanjipost.example</p>
+        <p>Mon–Fri · 10:00–18:00 KST</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p class="biz" style="margin:0">
+        <b>HANJI POST</b> (sample) · Representative: Kim Taehun (sample) · Business no. 000-00-00000 (sample)<br>
+        Mail-order business no. 2026-Seoul-Jongno-0000 (sample) · 21 Bukchon-ro, Jongno-gu, Seoul, Republic of Korea<br>
+        This page is a design prototype. No real orders, payments or mailings take place.
+      </p>
+      <p style="margin:0">© 2026 Hanji Post · Seoul</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ── modal ─────────────────────────────────── -->
+<div class="modal-wrap" id="modalWrap" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+  <div class="modal" role="document">
+    <button class="close" id="modalClose" type="button" aria-label="Close">×</button>
+    <div class="stamp-ok" aria-hidden="true">접수</div>
+    <h3 id="modalTitle">Your letter is ready to seal.</h3>
+    <p class="sub">Here is what your order would look like. This is a demonstration — nothing has been charged or mailed.</p>
+    <div class="no-order"><span>Demo order no.</span><span id="orderNo">HP-000000</span></div>
+    <div class="recap" id="recap"></div>
+    <p class="demo-note">Demo only: no payment method was requested and no money was taken. Nothing will be written or posted.</p>
+    <button class="btn wide" type="button" id="modalDone">Back to the letter</button>
+  </div>
+</div>
+
+<div class="mbar" id="mbar">
+  <div class="m-info">Your letter<span class="m-total" id="mTotal">$39</span></div>
+  <a class="btn seal" href="#order">Continue</a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var TIERS = {
+    classic:   {name:"Classic Hanji Letter", price:24, delivery:"7–14 days · US & Europe"},
+    signature: {name:"Seoul Signature",      price:39, delivery:"7–14 days · US & Europe"},
+    royal:     {name:"Royal Gift Edition",   price:59, delivery:"7–14 days · tracked"}
+  };
+
+  var SAMPLES = {
+    love: {
+      en: "Every morning I wake up grateful that it is you. This letter is a small piece of my heart, sent across the ocean. Today and tomorrow, I love you.",
+      kr: "사랑하는 그대에게,\n\n아침마다 네가 있어 다행이라고 생각해.\n이 편지는 바다를 건너는 내 마음의 작은 조각이야.\n\n오늘도, 내일도 너를 사랑해.\n\n서울에서,"
+    },
+    comfort: {
+      en: "You do not have to be strong every day. I am here, quietly, until the light comes back. You are already doing better than you think.",
+      kr: "그대에게,\n\n매일 강하지 않아도 괜찮아.\n빛이 돌아올 때까지 나는 조용히 네 곁에 있을게.\n\n너는 생각보다 훨씬 잘하고 있어.\n\n서울에서, 마음을 담아"
+    },
+    culture: {
+      en: "A small piece of Seoul for you: rain on a hanok roof, a warm cup of tea, and a letter someone sat down to write by hand.",
+      kr: "그대에게,\n\n한옥 처마에 내리는 비 소리와\n따뜻한 차 한 잔, 그리고 손으로 쓴 편지.\n\n서울의 작은 조각을 보냅니다.\n\n서울에서"
+    },
+    learning: {
+      en: "Today's line is 마음을 담아 — “with all my heart.” Read it slowly, out loud. The moment you say it, it travels.",
+      kr: "그대에게,\n\n오늘 배울 한 줄: 마음을 담아.\n\n천천히, 소리 내어 읽어 봐.\n읽는 순간, 마음이 전해질 거야.\n\n서울에서"
+    }
+  };
+
+  var state = {
+    tier: "signature",
+    occasion: "love",
+    usedAI: false,
+    track: false,
+    sheet: false,
+    wrap: false
+  };
+
+  var $ = function(id){ return document.getElementById(id); };
+  var money = function(n){ return "$" + n; };
+
+  var tierButtons = Array.prototype.slice.call(document.querySelectorAll("[data-tier]"));
+  var occasionButtons = Array.prototype.slice.call(document.querySelectorAll("[data-occasion]"));
+  var recipient = $("recipient");
+  var message = $("message");
+  var exTrack = $("exTrack"), exSheet = $("exSheet"), exWrap = $("exWrap");
+  var errBox = $("errBox");
+
+  function extras(){
+    var list = [];
+    if (state.tier === "royal"){
+      list.push({key:"track", label:"Registered airmail · tracking", price:0, note:"included"});
+    } else if (state.track){
+      list.push({key:"track", label:"Registered airmail · tracking", price:8});
+    }
+    if (state.sheet) list.push({key:"sheet", label:"Extra hanji sheet", price:7});
+    if (state.wrap)  list.push({key:"wrap",  label:"Norigae gift wrap", price:9});
+    return list;
+  }
+
+  function total(){
+    return TIERS[state.tier].price + extras().reduce(function(s,x){ return s + x.price; }, 0);
+  }
+
+  function render(){
+    tierButtons.forEach(function(b){
+      b.setAttribute("aria-pressed", b.dataset.tier === state.tier ? "true" : "false");
+    });
+    occasionButtons.forEach(function(b){
+      b.setAttribute("aria-pressed", b.dataset.occasion === state.occasion ? "true" : "false");
+    });
+
+    // tracking is included with Royal
+    var royal = state.tier === "royal";
+    exTrack.disabled = royal;
+    if (royal) exTrack.checked = false;
+    $("exTrackPrice").textContent = royal ? "Included" : "+$8";
+    $("exTrackPrice").className = "e-price" + (royal ? " free" : "");
+
+    // summary rows
+    $("sumTier").textContent = TIERS[state.tier].name;
+    $("sumTierPrice").textContent = money(TIERS[state.tier].price);
+    var rows = extras().map(function(x){
+      var v = x.price === 0 ? '<span style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.55">Included</span>' : money(x.price);
+      return '<div class="t-row"><span>' + x.label + '</span><span class="v">' + v + '</span></div>';
+    }).join("");
+    $("extraRows").innerHTML = rows;
+
+    var t = total();
+    $("sumTotal").innerHTML = money(t) + ' <small>USD</small>';
+    $("submitTotal").textContent = money(t);
+    $("mTotal").textContent = money(t);
+    $("shipNote").textContent = "Arrives in " + TIERS[state.tier].delivery + " · postage included";
+
+    // letter preview
+    var name = recipient.value.trim();
+    $("pvTo").textContent = "To. " + (name || "my dear");
+    if (state.usedAI){
+      $("pvBody").textContent = SAMPLES[state.occasion].kr;
+      $("pvGuide").textContent = state.occasion === "learning"
+        ? "Sample in Korean. Your English text is printed on the translation card."
+        : "Sample letter written by our studio. Edit it, or write your own.";
+    } else if (message.value.trim()){
+      $("pvBody").textContent = message.value.trim();
+      $("pvGuide").textContent = "Your words — our calligrapher writes them in Korean; your English travels on the translation card.";
+    } else {
+      $("pvBody").textContent = SAMPLES[state.occasion].kr;
+      $("pvGuide").textContent = "Sample letter. Your own words replace this once you write them.";
+    }
+  }
+
+  function selectTier(t){
+    state.tier = t;
+    errBox.classList.remove("on");
+    render();
+  }
+
+  tierButtons.forEach(function(b){
+    b.addEventListener("click", function(){ selectTier(b.dataset.tier); });
+  });
+  document.querySelectorAll("[data-choose]").forEach(function(b){
+    b.addEventListener("click", function(){
+      selectTier(b.dataset.choose);
+      document.getElementById("order").scrollIntoView({behavior:"smooth", block:"start"});
+    });
+  });
+
+  occasionButtons.forEach(function(b){
+    b.addEventListener("click", function(){
+      state.occasion = b.dataset.occasion;
+      if (state.usedAI) message.value = SAMPLES[state.occasion].en;
+      render();
+    });
+  });
+
+  recipient.addEventListener("input", render);
+  message.addEventListener("input", function(){
+    // the moment they type their own words, the preview follows them
+    if (state.usedAI && message.value !== SAMPLES[state.occasion].en) state.usedAI = false;
+    render();
+  });
+
+  exTrack.addEventListener("change", function(){ state.track = exTrack.checked; render(); });
+  exSheet.addEventListener("change", function(){ state.sheet = exSheet.checked; render(); });
+  exWrap.addEventListener("change", function(){ state.wrap = exWrap.checked; render(); });
+
+  $("aiBtn").addEventListener("click", function(){
+    var s = SAMPLES[state.occasion];
+    state.usedAI = true;
+    message.value = s.en;
+    if (!recipient.value.trim()) recipient.placeholder = "First name — e.g. Sophie";
+    render();
+    message.focus();
+  });
+
+  // ── modal ──────────────────────────────────
+  var modalWrap = $("modalWrap");
+  var lastFocus = null;
+
+  function orderNumber(){
+    var d = new Date();
+    var p = function(n){ return (n < 10 ? "0" : "") + n; };
+    var rand = Math.floor(1000 + Math.random() * 9000);
+    return "HP-" + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + "-" + rand;
+  }
+
+  function openModal(){
+    var name = recipient.value.trim();
+    var msg = message.value.trim();
+
+    if (!name){
+      errBox.textContent = "Please add the name of the person this letter is for.";
+      errBox.classList.add("on");
+      recipient.focus();
+      return;
+    }
+    if (msg.length < 4){
+      errBox.textContent = "Write a few words for the letter — or press “Write it for me” for a sample.";
+      errBox.classList.add("on");
+      message.focus();
+      return;
+    }
+    errBox.classList.remove("on");
+
+    var t = total();
+    var lines = [
+      ["Edition", TIERS[state.tier].name],
+      ["For", name],
+      ["Occasion", ({love:"Love", comfort:"Comfort", culture:"K-culture gift", learning:"Learning Korean"})[state.occasion]]
+    ];
+    var ex = extras();
+    if (ex.length) lines.push(["Extras", ex.map(function(x){ return x.label; }).join(" · ")]);
+    var card = message.value.trim().length > 120 ? message.value.trim().slice(0,120) + "…" : message.value.trim();
+    lines.push(["Message", card, true]);
+
+    $("recap").innerHTML = lines.map(function(l){
+      var v = l[1].replace(/[<>&]/g, function(c){return {"<":"&lt;",">":"&gt;","&":"&amp;"}[c];});
+      return '<div class="r' + (l[2] ? ' quoted' : '') + '"><span class="k">' + l[0] + '</span><span>' + v + '</span></div>';
+    }).join("") +
+      '<div class="r"><span class="k">Shipping</span><span>Airmail · included</span></div>' +
+      '<div class="r total"><span class="k">Total</span><span class="v">' + money(t) + '</span></div>';
+
+    $("orderNo").textContent = orderNumber();
+    lastFocus = document.activeElement;
+    modalWrap.hidden = false;
+    modalWrap.classList.add("open");
+    document.body.style.overflow = "hidden";
+    $("modalDone").focus();
+  }
+
+  function closeModal(){
+    modalWrap.classList.remove("open");
+    modalWrap.hidden = true;
+    document.body.style.overflow = "";
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  $("orderForm").addEventListener("submit", function(e){ e.preventDefault(); openModal(); });
+  $("summaryBtn").addEventListener("click", openModal);
+  $("modalClose").addEventListener("click", closeModal);
+  $("modalDone").addEventListener("click", closeModal);
+  modalWrap.addEventListener("click", function(e){ if (e.target === modalWrap) closeModal(); });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && modalWrap.classList.contains("open")) closeModal();
+  });
+
+  // ── mobile bar ─────────────────────────────
+  var mbar = $("mbar");
+  var orderVisible = false, footVisible = false;
+  var onScroll = function(){
+    var show = window.scrollY > 620 && !orderVisible && !footVisible && !modalWrap.classList.contains("open");
+    mbar.classList.toggle("show", show);
+  };
+  window.addEventListener("scroll", onScroll, {passive:true});
+  if ("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      orderVisible = entries[0].isIntersecting; onScroll();
+    }, {rootMargin:"-15% 0px -10% 0px"});
+    io.observe(document.getElementById("order"));
+    var iof = new IntersectionObserver(function(entries){
+      footVisible = entries[0].isIntersecting; onScroll();
+    }, {threshold:0.08});
+    iof.observe(document.querySelector("footer.site"));
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
