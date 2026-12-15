@@ -377,6 +377,38 @@ ul,ol{margin:0;padding:0;list-style:none}
 .case .dl dd.was{color:#A6483F}
 .case .dl dd.now{color:var(--mint-800);font-weight:700}
 
+/* ---------- cases 50 (대표 상담·해결 사례 50선) ---------- */
+.c50-tabs{display:flex;gap:8px;margin-top:26px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:2px 2px 6px;scrollbar-width:none}
+.c50-tabs::-webkit-scrollbar{display:none}
+.c50-tab{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;padding:10px 15px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink-soft);font-size:13.6px;font-weight:700;letter-spacing:-.02em;cursor:pointer;transition:all .15s ease;white-space:nowrap}
+.c50-tab:hover{border-color:var(--mint-200);background:var(--mint-50)}
+.c50-tab .n{font-size:11.5px;font-weight:800;color:var(--muted-2);background:var(--bg);border-radius:999px;padding:1px 7px;font-variant-numeric:tabular-nums;transition:all .15s ease}
+.c50-tab[aria-pressed="true"]{border-color:var(--mint);background:var(--mint);color:#fff;box-shadow:0 6px 14px -8px rgba(13,148,136,.8)}
+.c50-tab[aria-pressed="true"] .n{background:rgba(255,255,255,.22);color:#fff}
+.c50-grid{display:grid;gap:14px;margin-top:20px}
+@media(min-width:640px){.c50-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.c50-grid{grid-template-columns:repeat(3,1fr)}}
+.c50{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:20px 20px 18px;box-shadow:var(--sh-1);display:flex;flex-direction:column;gap:10px;min-width:0}
+.c50[hidden]{display:none}
+.c50-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.c50-badge{font-size:11px;font-weight:800;letter-spacing:.01em;border-radius:6px;padding:4px 8px;white-space:nowrap}
+.c50-badge.is-driver{color:#1E3A63;background:#E9EFF8}
+.c50-badge.is-accident{color:#8A6431;background:#FBF1E3}
+.c50-badge.is-leak{color:var(--mint-800);background:var(--mint-50);border:1px solid var(--mint-100)}
+.c50-where{font-size:12px;font-weight:650;color:var(--muted-2);letter-spacing:-.01em}
+.c50-story{margin:0;font-size:13.6px;line-height:1.68;color:var(--ink-soft);letter-spacing:-.01em}
+.c50-tag{align-self:flex-start;margin-top:auto;font-size:11.5px;font-weight:800;color:var(--mint-800);background:var(--mint-50);border:1px solid var(--mint-100);border-radius:999px;padding:5px 10px;letter-spacing:-.01em}
+.c50-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px}
+.c50-actions .btn[hidden]{display:none}
+.c50-actions #c50More{min-width:150px}
+.c50-note{margin-top:20px;padding-top:16px;border-top:1px dashed var(--line);font-size:12.2px;line-height:1.72;color:var(--muted-2)}
+.c50-note b{color:var(--muted);font-weight:700}
+@media(max-width:639px){
+  .c50{padding:18px 17px 16px}
+  .c50-story{font-size:13.4px}
+  .c50-actions .btn{flex:1 1 140px}
+}
+
 /* ---------- faq ---------- */
 .faq{margin-top:34px;display:grid;gap:10px;max-width:900px}
 .faq-item{background:#fff;border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}
@@ -1063,6 +1095,284 @@ ul,ol{margin:0;padding:0;list-style:none}
   </div>
 </section>
 
+<!-- ============ CASES 50 ============ -->
+<section class="sec" id="cases50">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Cases · 50</p>
+      <h2>대표 상담·해결 사례 50선</h2>
+      <p>운전자·일배책 20건, 사고·손해사정 15건, 누수 해결 15건. 자주 접수되는 상황을 유형별로 정리해 두었으니, 비슷한 상황이 있다면 카테고리를 골라 확인해 보세요.</p>
+    </div>
+
+    <div class="c50-tabs" role="group" aria-label="사례 카테고리 필터">
+      <button class="c50-tab" type="button" data-filter="all" aria-pressed="true" aria-controls="c50Grid">전체 <span class="n">50</span></button>
+      <button class="c50-tab" type="button" data-filter="driver" aria-pressed="false" aria-controls="c50Grid">운전자·일배책 <span class="n">20</span></button>
+      <button class="c50-tab" type="button" data-filter="accident" aria-pressed="false" aria-controls="c50Grid">사고·손해사정 <span class="n">15</span></button>
+      <button class="c50-tab" type="button" data-filter="leak" aria-pressed="false" aria-controls="c50Grid">누수 해결 <span class="n">15</span></button>
+    </div>
+
+    <div class="c50-grid" id="c50Grid">
+      <article class="c50" data-cat="driver">
+        <div class="c50-top"><span class="c50-badge is-driver">운전자·일배책</span><span class="c50-where">경기 화성 · 30대 직장인</span></div>
+        <p class="c50-story">야간 접촉사고 뒤 상대방이 형사합의금 500만 원을 요구한 상황. 자동차보험만 있던 분이라 형사합의금·벌금 담보가 비어 있었고, 조건 비교로 월 5,400원 구간을 확인했습니다.</p>
+        <span class="c50-tag">월 5,400원 세팅</span>
+      </article>
+      <article class="c50" data-cat="driver">
+        <div class="c50-top"><span class="c50-badge is-driver">운전자·일배책</span><span class="c50-where">서울 강서 · 40대 자영업자</span></div>
+        <p class="c50-story">신호 위반 접촉사고로 벌금 200만 원이 나온 뒤에야 운전자보험을 찾은 사례. 벌금 담보 2,000만 원 상품과 500만 원 상품을 나란히 놓고 한도를 비교했습니다.</p>
+        <span class="c50-tag">벌금 담보 한도 비교</span>
+      </article>
+      <article class="c50" data-cat="driver">
+        <div class="c50-top"><span class="c50-badge is-driver">운전자·일배책</span><span class="c50-where">인천 부평 · 20대 대학생</span></div>
+        <p class="c50-story">부모 명의 차량을 주말에만 운전하는 20대. 가족운전자 한정 특약이 없으면 사고 보상이 막히는 구조라, 특약 추가 비용과 별도 가입을 함께 계산했습니다.</p>
+        <span class="c50-tag">가족운전자 특약 점검</span>
+      </article>
+      <article class="c50" data-cat="driver">
+        <div class="c50-top"><span class="c50-badge is-driver">운전자·일배책</span><span class="c50-where">부산 해운대 · 50대 주부</span></div>
+        <p class="c50-story">장보고 오는 길의 저속 접촉사고였는데 상대방 진단 주수가 8주로 늘어난 경우. 형사합의 단계까지 간 상황에서 변호사선임비 담보 유무가 갈림길이었습니다.</p>
+        <span class="c50-tag">형사합의·변호사비 담보</span>
+      </article>
+      <article class="c50" data-cat="driver">
+        <div class="c50-top"><span class="c50-badge is-driver">운전자·일배책</span><span class="c50-where">대구 수성 · 30대 워킹맘</span></div>
+        <p class="c50-story">마트에서 아이가 진열대 향수를 떨어뜨려 배상 요구를 받은 상황. 주택화재보험에 일배책 특약이 붙어 있는지 약관으로 먼저 확인한 케이스입니다.</p>
+        <span class="c50-tag">보유 증권 일배책 확인</span>
+      </article>
+      <article class="c50" data-cat="driver">
+        <div class="c50-top"><span class="c50-badge is-driver">운전자·일배책</span><span class="c50-where">경기 성남 · 40대 아파트 세대주</span></div>
+        <p class="c50-story">산책 중 반려견이 이웃을 넘어뜨려 치료비와 위자료를 청구받은 사례. 일배책의 가족·동물 배상 조항 포함 여부에 따라 보상 범위가 크게 달라졌습니다.</p>
+        <span class="c50-tag">동물 배상 조항 확인</span>
+      </article>
+      <article class="c50" data-cat="driver" hidden>
+        <div class="c50-top"><span class="c50-badge is-driver">운전자·일배책</span><span class="c50-where">서울 마포 · 20대 1인가구</span></div>
+        <p class="c50-story">자전거로 보행자를 접촉해 전치 2주 진단이 나온 경우. 자동차보험이 없는 분이라 일배책의 자전거 사고 배상 담보로 처리할 수 있는지부터 확인했습니다.</p>
+        <span class="c50-tag">자전거 사고 배상 담보</span>
+      </article>
+      <article class="c50" data-cat="driver" hidden>
+        <div class="c50-top"><span class="c50-badge is-driver">운전자·일배책</span><span class="c50-where">광주 광산 · 60대 은퇴자</span></div>
+        <p class="c50-story">주말 골프 라운딩 중 공이 옆 차량 유리에 맞아 수리비 90만 원이 나온 상황. 여가활동 배상 특약이 있는 상품과 없는 상품을 구분해 안내했습니다.</p>
+        <span class="c50-tag">여가활동 배상 특약</span>
+      </article>
+      <article class="c50" data-cat="driver" hidden>
+        <div class="c50-top"><span class="c50-badge is-driver">운전자·일배책</span><span class="c50-where">경기 용인 · 30대 배달 종사자</span></div>
+        <p class="c50-story">이륜차 사고로 형사합의와 휴업 손해가 동시에 걸린 사례. 일반 운전자보험에서는 이륜차가 빠지는 경우가 많아 이륜차 전용 특약을 따로 확인했습니다.</p>
+        <span class="c50-tag">이륜차 전용 특약</span>
+      </article>
+      <article class="c50" data-cat="driver" hidden>
+        <div class="c50-top"><span class="c50-badge is-driver">운전자·일배책</span><span class="c50-where">서울 노원 · 40대 교사</span></div>
+        <p class="c50-story">고속도로에서 타이어가 파열돼 견인과 렌터카를 써야 했던 경우. 긴급견인·렌터카 담보가 있는 보험과 없는 보험의 실제 차액을 비교해 보여 드렸습니다.</p>
+        <span class="c50-tag">긴급견인·렌터카 담보</span>
+      </article>
+      <article class="c50" data-cat="driver" hidden>
+        <div class="c50-top"><span class="c50-badge is-driver">운전자·일배책</span><span class="c50-where">울산 남구 · 50대 회사원</span></div>
+        <p class="c50-story">중학생 자녀가 주차된 옆 차를 긁어 수리비 180만 원이 청구된 상황. 자녀의 배상 책임까지 담보되는 일배책인지 확인이 먼저였습니다.</p>
+        <span class="c50-tag">자녀 배상책임 포함</span>
+      </article>
+      <article class="c50" data-cat="driver" hidden>
+        <div class="c50-top"><span class="c50-badge is-driver">운전자·일배책</span><span class="c50-where">제주 제주시 · 30대 신혼부부</span></div>
+        <p class="c50-story">제주 여행 중 렌터카로 접촉사고를 낸 신혼부부. 렌터카 운전자 특약과 자차 면책 조건을 함께 확인해 여행 일정 중 추가 비용을 정리했습니다.</p>
+        <span class="c50-tag">렌터카 특약·면책 조건</span>
+      </article>
+      <article class="c50" data-cat="driver" hidden>
+        <div class="c50-top"><span class="c50-badge is-driver">운전자·일배책</span><span class="c50-where">경기 고양 · 40대 프리랜서</span></div>
+        <p class="c50-story">무보험 차량에 받힌 피해자인데 자동차상해 담보가 없어 치료비를 먼저 물어야 했던 사례. 본인 보험에서 자부상으로 처리할 수 있는 범위를 찾아냈습니다.</p>
+        <span class="c50-tag">자동차상해(자부상) 점검</span>
+      </article>
+      <article class="c50" data-cat="driver" hidden>
+        <div class="c50-top"><span class="c50-badge is-driver">운전자·일배책</span><span class="c50-where">충북 청주 · 30대 공무원</span></div>
+        <p class="c50-story">이사 중 엘리베이터 문과 공용부 벽을 손상해 관리사무소에서 수리비를 요구한 경우. 일배책이 공용부 손해까지 보상하는지 약관 조항으로 확인했습니다.</p>
+        <span class="c50-tag">공용부 손해 배상 범위</span>
+      </article>
+      <article class="c50" data-cat="driver" hidden>
+        <div class="c50-top"><span class="c50-badge is-driver">운전자·일배책</span><span class="c50-where">경남 창원 · 30대 자영업자</span></div>
+        <p class="c50-story">가게에서 손님이 미끄러져 다쳐 치료비를 청구한 상황. 사업장 배상은 일배책과 별개라 시설배상보험을 따로 살펴야 한다는 점을 안내했습니다.</p>
+        <span class="c50-tag">사업장 배상 별도 확인</span>
+      </article>
+      <article class="c50" data-cat="driver" hidden>
+        <div class="c50-top"><span class="c50-badge is-driver">운전자·일배책</span><span class="c50-where">대전 유성 · 20대 대학원생</span></div>
+        <p class="c50-story">원룸에서 음식 조리 중 화재가 나 옆방 벽지까지 탄 사례. 세입자도 가입할 수 있는 일배책과 화재 배상 범위를 함께 정리했습니다.</p>
+        <span class="c50-tag">세입자 일배책</span>
+      </article>
+      <article class="c50" data-cat="driver" hidden>
+        <div class="c50-top"><span class="c50-badge is-driver">운전자·일배책</span><span class="c50-where">경기 부천 · 30대 직장인</span></div>
+        <p class="c50-story">부부가 한 차를 번갈아 운전하는데 운전자 범위가 &#x27;본인 한정&#x27;으로 돼 있던 경우. 부부 한정 특약으로 바꿀 때 보험료가 얼마나 오르는지 계산해 드렸습니다.</p>
+        <span class="c50-tag">부부 한정 특약 전환</span>
+      </article>
+      <article class="c50" data-cat="driver" hidden>
+        <div class="c50-top"><span class="c50-badge is-driver">운전자·일배책</span><span class="c50-where">서울 영등포 · 50대 영업직</span></div>
+        <p class="c50-story">영업으로 장거리 운전이 잦은데 운전자보험이 3건 겹쳐 있던 사례. 중복 담보를 정리해 월 보험료는 줄이고 한도는 유지하는 방향을 잡았습니다.</p>
+        <span class="c50-tag">중복 보험료 정리</span>
+      </article>
+      <article class="c50" data-cat="driver" hidden>
+        <div class="c50-top"><span class="c50-badge is-driver">운전자·일배책</span><span class="c50-where">인천 연수 · 40대 주부</span></div>
+        <p class="c50-story">아파트 입주 때 든 주택화재보험에 일배책이 붙어 있는지 몰랐던 분. 증권을 확인해 보니 1억 원 한도 특약이 이미 있어 추가 가입 없이 정리됐습니다.</p>
+        <span class="c50-tag">숨은 특약 찾기</span>
+      </article>
+      <article class="c50" data-cat="driver" hidden>
+        <div class="c50-top"><span class="c50-badge is-driver">운전자·일배책</span><span class="c50-where">강원 원주 · 60대 농업인</span></div>
+        <p class="c50-story">경운기로 이동 중 옆 밭 비닐하우스를 손상시킨 사례. 농기계 사고는 자동차보험 적용이 애매해 배상 담보를 따로 확인해야 했습니다.</p>
+        <span class="c50-tag">농기계 배상 담보</span>
+      </article>
+      <article class="c50" data-cat="accident" hidden>
+        <div class="c50-top"><span class="c50-badge is-accident">사고·손해사정</span><span class="c50-where">서울 종로 · 50대 직장인</span></div>
+        <p class="c50-story">교통사고 뒤 허리 통증이 남아 후유장해 진단을 받았지만 보험사가 합의를 서두른 경우. 합의 전에 손해사정 검토를 넣어 장해등급과 일실수입을 먼저 계산했습니다.</p>
+        <span class="c50-tag">손사 매칭(합의 전 검토)</span>
+      </article>
+      <article class="c50" data-cat="accident" hidden>
+        <div class="c50-top"><span class="c50-badge is-accident">사고·손해사정</span><span class="c50-where">경기 안양 · 40대 주부</span></div>
+        <p class="c50-story">추돌사고로 12주 진단이 나왔는데 보험사 제시액이 치료비 수준이었던 사례. 휴업 손해와 향후 치료비를 항목별로 다시 산정했습니다.</p>
+        <span class="c50-tag">일실수입·휴업손해 산정</span>
+      </article>
+      <article class="c50" data-cat="accident" hidden>
+        <div class="c50-top"><span class="c50-badge is-accident">사고·손해사정</span><span class="c50-where">부산 동래 · 30대 직장인</span></div>
+        <p class="c50-story">뺑소니를 당해 상대 차량을 찾지 못한 피해자. 대인·대물 처리 절차와 정부 보장사업 신청 요건을 함께 확인해 청구 경로를 정리했습니다.</p>
+        <span class="c50-tag">뺑소니 보장사업 안내</span>
+      </article>
+      <article class="c50" data-cat="accident" hidden>
+        <div class="c50-top"><span class="c50-badge is-accident">사고·손해사정</span><span class="c50-where">인천 계양 · 60대 은퇴자</span></div>
+        <p class="c50-story">횡단보도 보행자 사고에서 과실 40%가 잡힌 경우. 블랙박스 영상과 신호 주기 자료를 모아 과실비율 이의신청을 준비했습니다.</p>
+        <span class="c50-tag">과실비율 이의신청</span>
+      </article>
+      <article class="c50" data-cat="accident" hidden>
+        <div class="c50-top"><span class="c50-badge is-accident">사고·손해사정</span><span class="c50-where">경기 수원 · 40대 자영업자</span></div>
+        <p class="c50-story">공장 배선 문제로 화재가 나 설비와 재고가 탄 사례. 화재보험 손해사정에서 재고 평가 기준과 감가상각 적용이 쟁점이었습니다.</p>
+        <span class="c50-tag">화재 손해사정</span>
+      </article>
+      <article class="c50" data-cat="accident" hidden>
+        <div class="c50-top"><span class="c50-badge is-accident">사고·손해사정</span><span class="c50-where">대구 달서 · 30대 워킹맘</span></div>
+        <p class="c50-story">수술비를 실손으로만 청구하고 지나간 경우. 가입한 보험을 다시 확인하니 진단비·수술비·입원일당이 따로 붙어 있어 추가 청구가 가능했습니다.</p>
+        <span class="c50-tag">중복·누락 담보 점검</span>
+      </article>
+      <article class="c50" data-cat="accident" hidden>
+        <div class="c50-top"><span class="c50-badge is-accident">사고·손해사정</span><span class="c50-where">서울 강남 · 50대 회사원</span></div>
+        <p class="c50-story">암 진단비 청구가 &#x27;약관상 정의 미충족&#x27;으로 거절된 사례. 진단서와 병리 결과지를 약관 문구와 하나씩 맞춰 청구 근거를 다시 정리했습니다.</p>
+        <span class="c50-tag">약관 근거 재정리</span>
+      </article>
+      <article class="c50" data-cat="accident" hidden>
+        <div class="c50-top"><span class="c50-badge is-accident">사고·손해사정</span><span class="c50-where">경기 파주 · 20대 학생</span></div>
+        <p class="c50-story">오토바이 사고로 후유장해 2급 판정을 받았는데 보험사 평가가 달랐던 경우. 감정 결과와 장해 지급률 산정 방식을 놓고 재검토를 진행했습니다.</p>
+        <span class="c50-tag">후유장해 감정</span>
+      </article>
+      <article class="c50" data-cat="accident" hidden>
+        <div class="c50-top"><span class="c50-badge is-accident">사고·손해사정</span><span class="c50-where">광주 북구 · 40대 교사</span></div>
+        <p class="c50-story">집중호우로 차량이 침수돼 전손 처리를 해야 했던 사례. 침수 차량의 시세 반영 방식과 자기부담금을 함께 확인해 협의했습니다.</p>
+        <span class="c50-tag">침수 전손 협의</span>
+      </article>
+      <article class="c50" data-cat="accident" hidden>
+        <div class="c50-top"><span class="c50-badge is-accident">사고·손해사정</span><span class="c50-where">충남 천안 · 50대 직장인</span></div>
+        <p class="c50-story">업무 중 다친 상해로 산재와 개인보험이 겹친 경우. 산재 처리와 상해보험 청구를 함께 진행할 때 순서와 중복 조정을 정리했습니다.</p>
+        <span class="c50-tag">산재·보험 동시 검토</span>
+      </article>
+      <article class="c50" data-cat="accident" hidden>
+        <div class="c50-top"><span class="c50-badge is-accident">사고·손해사정</span><span class="c50-where">서울 은평 · 30대 신혼</span></div>
+        <p class="c50-story">배우자의 갑작스러운 사고로 재해사망 담보를 청구해야 했던 사례. 재해 인정 요건과 필요 서류를 미리 안내해 청구 기간을 줄였습니다.</p>
+        <span class="c50-tag">재해사망 청구 절차</span>
+      </article>
+      <article class="c50" data-cat="accident" hidden>
+        <div class="c50-top"><span class="c50-badge is-accident">사고·손해사정</span><span class="c50-where">경기 이천 · 60대 부부</span></div>
+        <p class="c50-story">뇌졸중 후유증으로 장해등급이 낮게 나온 경우. 진단 시점과 후유증 고정 시점을 다시 확인해 등급 재검토를 요청했습니다.</p>
+        <span class="c50-tag">장해등급 재검토</span>
+      </article>
+      <article class="c50" data-cat="accident" hidden>
+        <div class="c50-top"><span class="c50-badge is-accident">사고·손해사정</span><span class="c50-where">부산 사하 · 40대 자영업자</span></div>
+        <p class="c50-story">가게 계단에서 넘어져 상해보험을 청구한 사례. 사고 경위 확인서와 진료 기록을 갖춰 청구가 반려되지 않도록 서류를 정리했습니다.</p>
+        <span class="c50-tag">상해보험 서류 정리</span>
+      </article>
+      <article class="c50" data-cat="accident" hidden>
+        <div class="c50-top"><span class="c50-badge is-accident">사고·손해사정</span><span class="c50-where">울산 동구 · 30대 회사원</span></div>
+        <p class="c50-story">자전거 출퇴근 중 사고로 자동차보험과 개인보험 중 어디로 청구할지 헷갈렸던 경우. 두 경로의 보상 항목을 비교해 유리한 쪽을 골랐습니다.</p>
+        <span class="c50-tag">보상 경로 비교</span>
+      </article>
+      <article class="c50" data-cat="accident" hidden>
+        <div class="c50-top"><span class="c50-badge is-accident">사고·손해사정</span><span class="c50-where">서울 서초 · 50대 프리랜서</span></div>
+        <p class="c50-story">병원비 400만 원이 나왔는데 실손보험이 3개 겹쳐 있던 사례. 중복 가입을 정리하고 실제 청구 가능한 보험을 골라 안내했습니다.</p>
+        <span class="c50-tag">중복 실손 정리</span>
+      </article>
+      <article class="c50" data-cat="leak" hidden>
+        <div class="c50-top"><span class="c50-badge is-leak">누수 해결</span><span class="c50-where">서울 송파 · 아파트 아랫집 누수</span></div>
+        <p class="c50-story">욕실 방수층이 상해 아래집 천장과 벽지가 젖은 상황. 탐지 장비로 누수 지점을 먼저 찾고, 일배책 배상 협의까지 함께 진행했습니다.</p>
+        <span class="c50-tag">탐지 후 배상 협의</span>
+      </article>
+      <article class="c50" data-cat="leak" hidden>
+        <div class="c50-top"><span class="c50-badge is-leak">누수 해결</span><span class="c50-where">경기 부천 · 빌라 윗집 누수</span></div>
+        <p class="c50-story">윗집 누수를 3개월 방치해 곰팡이까지 번진 사례. 원인 확인서를 먼저 받아 두고 윗집·보험사와 배상 범위를 정리했습니다.</p>
+        <span class="c50-tag">원인 확인서 + 일배책</span>
+      </article>
+      <article class="c50" data-cat="leak" hidden>
+        <div class="c50-top"><span class="c50-badge is-leak">누수 해결</span><span class="c50-where">인천 남동 · 상가 천장 물방울</span></div>
+        <p class="c50-story">1층 상가 천장에서 물이 떨어져 영업이 어려웠던 경우. 급수 배관 파열을 찾아 응급 차단하고, 영업 손실 자료까지 함께 챙겼습니다.</p>
+        <span class="c50-tag">긴급 차단 + 손실 자료</span>
+      </article>
+      <article class="c50" data-cat="leak" hidden>
+        <div class="c50-top"><span class="c50-badge is-leak">누수 해결</span><span class="c50-where">서울 관악 · 원룸 곰팡이·결로</span></div>
+        <p class="c50-story">벽 곰팡이가 누수인지 결로인지 다투던 사례. 습도 측정과 배관 압력 검사로 원인을 나눠 임대인과 책임 범위를 정리했습니다.</p>
+        <span class="c50-tag">원인 감정(누수/결로)</span>
+      </article>
+      <article class="c50" data-cat="leak" hidden>
+        <div class="c50-top"><span class="c50-badge is-leak">누수 해결</span><span class="c50-where">경기 성남 · 오피스텔 베란다 누수</span></div>
+        <p class="c50-story">외벽 균열로 비가 새 베란다와 아래 세대가 젖은 경우. 관리사무소와 시공사 하자 담당을 연결해 보수 일정을 잡았습니다.</p>
+        <span class="c50-tag">관리사무소·시공사 연결</span>
+      </article>
+      <article class="c50" data-cat="leak" hidden>
+        <div class="c50-top"><span class="c50-badge is-leak">누수 해결</span><span class="c50-where">대전 서구 · 아파트 지하주차장</span></div>
+        <p class="c50-story">급수관 파열로 지하주차장에 물이 차 오른 긴급 상황. 야간에도 출동 가능한 업체로 연결해 차단과 배수부터 처리했습니다.</p>
+        <span class="c50-tag">야간 긴급 출동</span>
+      </article>
+      <article class="c50" data-cat="leak" hidden>
+        <div class="c50-top"><span class="c50-badge is-leak">누수 해결</span><span class="c50-where">부산 남구 · 주택 보일러 배관 누수</span></div>
+        <p class="c50-story">바닥 난방 배관이 새 온수가 계속 빠지던 집. 바닥을 모두 뜯지 않고 배관 위치를 찾는 탐지 방식으로 보수 범위를 줄였습니다.</p>
+        <span class="c50-tag">최소 철거 배관 탐지</span>
+      </article>
+      <article class="c50" data-cat="leak" hidden>
+        <div class="c50-top"><span class="c50-badge is-leak">누수 해결</span><span class="c50-where">서울 강동 · 신축 아파트 하자 누수</span></div>
+        <p class="c50-story">입주 1년 차인데 화장실에서 물이 새는 신축 세대. 시공사 하자보수 접수와 손해 배상 청구를 나눠 진행했습니다.</p>
+        <span class="c50-tag">하자보수 접수</span>
+      </article>
+      <article class="c50" data-cat="leak" hidden>
+        <div class="c50-top"><span class="c50-badge is-leak">누수 해결</span><span class="c50-where">경기 화성 · 단독주택 지하실 습기</span></div>
+        <p class="c50-story">지하실 벽이 계속 젖어 곰팡이가 생긴 단독주택. 지하 방수 상태와 배수로를 점검해 방수 공사 견적을 두 곳에서 비교했습니다.</p>
+        <span class="c50-tag">지하 방수 견적 비교</span>
+      </article>
+      <article class="c50" data-cat="leak" hidden>
+        <div class="c50-top"><span class="c50-badge is-leak">누수 해결</span><span class="c50-where">광주 서구 · 아파트 엘리베이터 앞</span></div>
+        <p class="c50-story">엘리베이터 앞 복도가 매일 젖어 미끄럼 사고가 걱정이던 세대. 세대 급수 호스 연결부 누수를 찾아 바로 교체했습니다.</p>
+        <span class="c50-tag">호스 연결부 누수 교체</span>
+      </article>
+      <article class="c50" data-cat="leak" hidden>
+        <div class="c50-top"><span class="c50-badge is-leak">누수 해결</span><span class="c50-where">울산 중구 · 사무실 벽면 젖음</span></div>
+        <p class="c50-story">사무실 벽 하단이 젖어 옆 사무실 누수를 의심한 경우. 벽체 내부 배관을 탐지해 누수 지점과 배상 주체를 확인했습니다.</p>
+        <span class="c50-tag">이웃 상가 배상 협의</span>
+      </article>
+      <article class="c50" data-cat="leak" hidden>
+        <div class="c50-top"><span class="c50-badge is-leak">누수 해결</span><span class="c50-where">서울 마포 · 오래된 상가 화장실</span></div>
+        <p class="c50-story">30년 된 상가 화장실 배관이 부식돼 아래층 상가까지 피해가 간 사례. 노후 배관 교체 견적과 보험 처리 가능 여부를 함께 봤습니다.</p>
+        <span class="c50-tag">노후 배관 교체 견적</span>
+      </article>
+      <article class="c50" data-cat="leak" hidden>
+        <div class="c50-top"><span class="c50-badge is-leak">누수 해결</span><span class="c50-where">경기 김포 · 아파트 세탁실 배수 역류</span></div>
+        <p class="c50-story">세탁기 배수구가 역류해 거실까지 물이 번진 경우. 배수 역류 원인을 확인하고 복구 업체와 보험 접수를 연결했습니다.</p>
+        <span class="c50-tag">배수 역류 점검</span>
+      </article>
+      <article class="c50" data-cat="leak" hidden>
+        <div class="c50-top"><span class="c50-badge is-leak">누수 해결</span><span class="c50-where">제주 서귀포 · 아파트 외벽 빗물</span></div>
+        <p class="c50-story">태풍 뒤 외벽으로 빗물이 스며들어 안방 벽지가 젖은 세대. 외벽 방수 시공 범위와 관리단 책임을 확인해 일정을 정리했습니다.</p>
+        <span class="c50-tag">외벽 방수 시공</span>
+      </article>
+      <article class="c50" data-cat="leak" hidden>
+        <div class="c50-top"><span class="c50-badge is-leak">누수 해결</span><span class="c50-where">강원 춘천 · 아파트 윗집 누수 배상</span></div>
+        <p class="c50-story">윗집 누수로 천장이 얼룩졌는데 배상을 거부한 경우. 피해 사진과 원인 확인서를 갖춰 관리사무소 중재로 협의를 열었습니다.</p>
+        <span class="c50-tag">증빙 정리 + 중재 협의</span>
+      </article>
+    </div>
+
+    <div class="c50-actions">
+      <button class="btn btn-line btn-sm" type="button" id="c50More">더보기 (+6건)</button>
+      <button class="btn btn-navy btn-sm" type="button" id="c50All">전체 50건 보기</button>
+    </div>
+
+    <p class="c50-note">※ 아래 50건의 사례는 자주 접수되는 상황을 바탕으로 정리한 대표 상담 예시입니다. 실제 고객 후기가 등록되면 순차 반영됩니다.<br><b>금액과 처리 결과는 사안·약관·업체 조건에 따라 달라지며, 보상이나 해결을 보장하지 않습니다.</b></p>
+  </div>
+</section>
+
 <!-- ============ FAQ ============ -->
 <section class="sec sec-alt" id="faq">
   <div class="wrap">
@@ -1708,6 +2018,50 @@ ul,ol{margin:0;padding:0;list-style:none}
   });
 
   updateProgress();
+})();
+</script>
+<script>
+/* 대표 상담·해결 사례 50선: 카테고리 필터 + 6건씩 더보기 */
+(function(){
+  var grid = document.getElementById("c50Grid");
+  if(!grid) return;
+  var cards = Array.prototype.slice.call(grid.querySelectorAll(".c50"));
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".c50-tab"));
+  var moreBtn = document.getElementById("c50More");
+  var allBtn = document.getElementById("c50All");
+  var STEP = 6, filter = "all", shown = STEP;
+
+  function pool(){
+    return cards.filter(function(c){ return filter === "all" || c.getAttribute("data-cat") === filter; });
+  }
+  function render(){
+    var list = pool();
+    var limit = Math.min(shown, list.length);
+    for(var i = 0; i < cards.length; i++) cards[i].hidden = true;
+    for(var j = 0; j < limit; j++) list[j].hidden = false;
+    var remain = list.length - limit;
+    if(moreBtn){
+      moreBtn.hidden = remain <= 0;
+      moreBtn.textContent = "더보기 (+" + Math.min(STEP, remain) + "건)";
+    }
+    if(allBtn){
+      allBtn.hidden = remain <= 0;
+      allBtn.textContent = "전체 " + list.length + "건 보기";
+    }
+  }
+  tabs.forEach(function(t){
+    t.addEventListener("click", function(){
+      var next = t.getAttribute("data-filter");
+      if(next === filter) return;
+      filter = next;
+      shown = STEP;
+      tabs.forEach(function(x){ x.setAttribute("aria-pressed", x === t ? "true" : "false"); });
+      render();
+    });
+  });
+  if(moreBtn) moreBtn.addEventListener("click", function(){ shown += STEP; render(); });
+  if(allBtn) allBtn.addEventListener("click", function(){ shown = cards.length; render(); });
+  render();
 })();
 </script>
 </body>
