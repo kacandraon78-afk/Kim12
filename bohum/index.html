@@ -378,8 +378,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .case .dl dd.now{color:var(--mint-800);font-weight:700}
 
 /* ---------- cases 50 (대표 상담·해결 사례 50선) ---------- */
-.c50-tabs{display:flex;gap:8px;margin-top:26px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:2px 2px 6px;scrollbar-width:none}
-.c50-tabs::-webkit-scrollbar{display:none}
+.c50-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;padding:2px}
 .c50-tab{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;padding:10px 15px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink-soft);font-size:13.6px;font-weight:700;letter-spacing:-.02em;cursor:pointer;transition:all .15s ease;white-space:nowrap}
 .c50-tab:hover{border-color:var(--mint-200);background:var(--mint-50)}
 .c50-tab .n{font-size:11.5px;font-weight:800;color:var(--muted-2);background:var(--bg);border-radius:999px;padding:1px 7px;font-variant-numeric:tabular-nums;transition:all .15s ease}
@@ -406,6 +405,8 @@ ul,ol{margin:0;padding:0;list-style:none}
 @media(max-width:639px){
   .c50{padding:18px 17px 16px}
   .c50-story{font-size:13.4px}
+  .c50-tab{padding:9px 13px;font-size:13px}
+  .c50-tab .n{font-size:11px;padding:1px 6px}
   .c50-actions .btn{flex:1 1 140px}
 }
 
