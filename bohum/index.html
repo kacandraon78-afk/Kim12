@@ -1383,6 +1383,9 @@ ul,ol{margin:0;padding:0;list-style:none}
   }
   function renderSendNote(rec, live){
     var st = live || rec.sent;
+    var help = $(".help", modal);
+    // 전달이 확인되면 같은 내용을 두 번 보여 주지 않는다 (안내 문단 숫기)
+    if(help) help.style.display = (st === "ok") ? "none" : "";
     if(st === "sending"){
       setSendNote("wait", "●", ["접수 내용을 담당자에게 보내는 중입니다…"]);
     }else if(st === "ok"){
