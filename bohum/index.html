@@ -777,6 +777,138 @@ html.has-rv .rv.in{opacity:1;translate:0 0}
 }
 .mail-copy:hover{color:#fff;border-bottom-color:#fff}
 /* DD-TREND:END */
+
+/* ===============================================================
+   DD-BENCH — 2026-12 벤치마킹 업그레이드
+   ① 10초 비교(자동차보험 vs 운전자보험) ② 무료선임 3영업일 자가진단
+   ③ 누수 응급조치·증상 체크리스트·원칙 ④ 폼 보조 문구
+   팔레트는 기존 값(--navy / --mint)만 사용합니다.
+================================================================*/
+/* ---------- ① 10초 비교 ---------- */
+.cmp10{margin-top:32px;background:#fff;border:1px solid var(--line);border-radius:var(--r-xl);box-shadow:var(--sh-1);overflow:hidden}
+.cmp10-top{padding:24px 22px 20px;border-bottom:1px solid var(--line);display:grid;gap:9px;justify-items:start}
+.cmp10-k{font-size:11px;font-weight:800;letter-spacing:.1em;color:#fff;background:var(--navy);padding:5px 10px;border-radius:6px}
+.cmp10-top h3{font-size:19.5px;color:var(--navy);letter-spacing:-.04em}
+.cmp10-top p{font-size:13.6px;color:var(--muted);max-width:46em}
+.cmp10-top p b{color:var(--ink-soft);font-weight:750}
+.cmp10-cols{display:grid}
+.cmp10-col{padding:20px 22px 22px;display:grid;gap:12px;align-content:start;border-top:1px solid var(--line);min-width:0}
+@media(min-width:760px){
+  .cmp10-cols{grid-template-columns:1fr 1fr}
+  .cmp10-col{border-top:0}
+  .cmp10-col+.cmp10-col{border-left:1px solid var(--line)}
+}
+.cmp10-h{display:grid;gap:8px;justify-items:start}
+.cmp10-badge{font-size:11px;font-weight:800;letter-spacing:.06em;color:#fff;background:var(--navy);padding:5px 9px;border-radius:6px}
+.cmp10-badge.mint{background:var(--mint)}
+.cmp10-h b{font-size:16px;color:var(--navy);letter-spacing:-.03em;line-height:1.4}
+.cmp10-list{display:grid;gap:8px;min-width:0}
+.cmp10-list li{position:relative;padding-left:15px;font-size:13.4px;line-height:1.55;color:var(--ink-soft)}
+.cmp10-list li::before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--line-strong)}
+.cmp10-col.is-driver .cmp10-list li::before{background:var(--mint)}
+.cmp10-list b{color:var(--ink);font-weight:750}
+.cmp10-list .s{color:var(--muted-2);font-size:12px}
+.cmp10-note{font-size:12px;font-weight:700;color:#8A5A18;background:#FFF8ED;border:1px solid #F5DDBB;border-radius:8px;padding:8px 11px;line-height:1.5}
+.cmp10-note.is-mint{color:var(--mint-800);background:var(--mint-50);border-color:var(--mint-100)}
+.cmp10-foot{padding:18px 22px 22px;border-top:1px solid var(--line);background:var(--bg);display:grid;gap:12px;justify-items:start}
+.cmp10-foot p{font-size:12.8px;color:var(--muted);line-height:1.65}
+.cmp10-foot p b{color:var(--ink-soft);font-weight:750}
+.cmp10-cta{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:800;color:var(--mint-800);padding:11px 17px;border:1.5px solid var(--mint-200);background:#fff;border-radius:999px;transition:all .15s ease;letter-spacing:-.02em}
+.cmp10-cta:hover{border-color:var(--mint);background:var(--mint-50);transform:translateY(-1px)}
+
+/* ---------- ② 무료선임 자가진단 (3영업일 골든타임) ---------- */
+.golden{background:linear-gradient(140deg,var(--navy-950) 0%,var(--navy) 48%,#0A3B3F 100%);color:#fff;padding:54px 0;position:relative;overflow:hidden;scroll-margin-top:70px}
+.golden::before{content:"";position:absolute;right:-140px;top:-160px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(13,148,136,.45),transparent 68%);pointer-events:none}
+.golden::after{content:"";position:absolute;left:-120px;bottom:-180px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(169,229,220,.16),transparent 70%);pointer-events:none}
+.golden-in{position:relative;z-index:2;display:grid;gap:26px;min-width:0}
+@media(min-width:900px){.golden-in{grid-template-columns:1fr 1.02fr;gap:36px;align-items:start}}
+.golden .kicker{color:var(--mint-200)}
+.golden .kicker::before{background:var(--mint-200)}
+.golden h2{margin-top:14px;font-size:clamp(22px,3.4vw,30px);line-height:1.3;letter-spacing:-.04em}
+.golden-copy>p{margin-top:12px;color:#BECDE0;font-size:14px;line-height:1.7}
+.golden-copy>p b{color:#fff}
+.golden-facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.golden-facts li{flex:1 1 110px;min-width:0;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px 14px}
+.golden-facts b{display:block;font-size:18px;font-weight:800;color:#fff;letter-spacing:-.02em}
+.golden-facts span{display:block;font-size:11.5px;color:#9DB4CC;margin-top:2px}
+.golden-fine{margin-top:16px;font-size:11.5px;color:#8FA9C2;line-height:1.66}
+.golden-fine b{color:#C9D7E6}
+.golden-card{background:#fff;color:var(--ink);border-radius:var(--r-xl);padding:22px;box-shadow:var(--sh-3);min-width:0}
+.golden-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.golden-badge{font-size:11px;font-weight:800;letter-spacing:.04em;color:#fff;background:var(--mint);border-radius:6px;padding:5px 9px}
+.golden-step{margin-left:auto;font-size:12px;font-weight:800;color:var(--mint-800);background:var(--mint-50);border:1px solid var(--mint-100);border-radius:999px;padding:4px 10px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.gq{padding:16px 0;border-bottom:1px dashed var(--line)}
+.gq:last-of-type{border-bottom:0;padding-bottom:6px}
+.gq-q{display:flex;gap:9px;font-size:14px;font-weight:700;color:var(--navy);line-height:1.5;letter-spacing:-.02em}
+.gq-q i{flex:0 0 auto;font-style:normal;font-size:11px;font-weight:800;color:var(--mint-800);background:var(--mint-50);border:1px solid var(--mint-100);border-radius:6px;padding:2px 6px;margin-top:2px}
+.gq-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.gbtn{flex:1 1 132px;min-width:0;border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:11px 12px;font-family:inherit;font-size:13.2px;font-weight:700;color:var(--ink-soft);cursor:pointer;transition:all .14s ease;letter-spacing:-.02em;text-align:center;line-height:1.4}
+.gbtn:hover{border-color:var(--mint-200);background:var(--mint-50)}
+.gbtn[aria-pressed="true"]{border-color:var(--mint);background:var(--mint);color:#fff;box-shadow:0 6px 14px -8px rgba(13,148,136,.8)}
+.golden-result{margin-top:16px;border-radius:16px;padding:16px;display:grid;gap:10px;animation:fade .22s ease}
+.golden-result[hidden]{display:none}
+.golden-result.is-high{background:var(--mint-50);border:1.5px solid var(--mint-200)}
+.golden-result.is-normal{background:var(--bg);border:1.5px solid var(--line-strong)}
+.gr-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.gr-tag{font-size:11px;font-weight:800;letter-spacing:.04em;border-radius:6px;padding:4px 8px;color:#fff}
+.is-high .gr-tag{background:var(--mint)}
+.is-normal .gr-tag{background:var(--navy)}
+.gr-title{font-size:15.5px;font-weight:800;color:var(--navy);letter-spacing:-.03em}
+.gr-body{font-size:13px;color:var(--ink-soft);line-height:1.66}
+.gr-reasons{display:flex;flex-wrap:wrap;gap:6px}
+.gr-reasons[hidden]{display:none}
+.gr-reasons span{font-size:11.5px;font-weight:700;color:#8A5A18;background:#FFF8ED;border:1px solid #F5DDBB;border-radius:999px;padding:3px 9px}
+.gr-fine{font-size:11px;color:var(--muted-2);line-height:1.62;border-top:1px dashed var(--line-strong);padding-top:9px}
+.golden-card .btn-block{width:100%}
+
+/* ---------- ③ 누수 응급조치·체크리스트·원칙 ---------- */
+.leak-grid{display:grid;gap:18px;margin-top:34px;min-width:0}
+@media(min-width:900px){.leak-grid{grid-template-columns:1.02fr 1fr;gap:20px;align-items:start}}
+.leak-box{background:#fff;border:1px solid var(--line);border-radius:var(--r-xl);box-shadow:var(--sh-1);padding:22px;min-width:0}
+.leak-box h3{font-size:17px;color:var(--navy);letter-spacing:-.04em;display:flex;align-items:center;gap:9px}
+.leak-box h3 .em{font-size:16px;line-height:1}
+.leak-steps{display:grid;gap:10px;margin-top:16px}
+.leak-steps li{display:flex;gap:12px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);min-width:0}
+.leak-steps li.is-key{background:#FFF8ED;border-color:#F5DDBB}
+.leak-steps .ln{width:26px;height:26px;flex:0 0 auto;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:12.5px;font-weight:800}
+.leak-steps li.is-key .ln{background:#B8873A}
+.leak-steps b{display:block;font-size:13.8px;color:var(--navy);letter-spacing:-.02em;line-height:1.45}
+.leak-steps p{margin-top:5px;font-size:12.6px;color:var(--muted);line-height:1.6}
+.leak-steps p .hl{color:#8A5A18;font-weight:750}
+.lc-sub{font-size:12.5px;color:var(--muted-2);margin-top:8px;line-height:1.55}
+.lc-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.lc{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:10px 14px;font-family:inherit;font-size:13.2px;font-weight:650;color:var(--ink-soft);cursor:pointer;transition:all .14s ease;text-align:left;letter-spacing:-.02em;line-height:1.35}
+.lc:hover{border-color:var(--mint-200);background:var(--mint-50)}
+.lc[aria-pressed="true"]{border-color:var(--mint);background:var(--mint-50);color:var(--mint-800)}
+.lc-box{width:17px;height:17px;flex:0 0 auto;border-radius:5px;border:1.5px solid var(--line-strong);background:#fff;display:grid;place-items:center;font-size:11px;font-weight:800;color:transparent}
+.lc[aria-pressed="true"] .lc-box{background:var(--mint);border-color:var(--mint);color:#fff}
+.leak-box .btn-block{margin-top:16px}
+.lc-note{margin-top:9px;font-size:11.5px;color:var(--muted-2);line-height:1.55}
+.leak-rule{margin-top:18px;background:var(--navy);color:#DCE6F3;border-radius:var(--r-lg);padding:20px 22px}
+.leak-rule h3{color:#fff;font-size:15px;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.leak-rule ul{display:grid;gap:10px;margin-top:12px}
+@media(min-width:760px){.leak-rule ul{grid-template-columns:repeat(3,1fr);gap:14px}}
+.leak-rule li{border-left:2px solid var(--mint);padding-left:12px;min-width:0}
+.leak-rule li b{display:block;color:#fff;font-size:13px;line-height:1.5;letter-spacing:-.02em}
+.leak-rule li span{display:block;margin-top:4px;font-size:12px;color:#A9BCD2;line-height:1.55}
+
+/* ---------- ④ 폼 보조 ---------- */
+.qtip{margin-top:10px;font-size:12.6px;font-weight:650;color:var(--mint-800);background:var(--mint-50);border:1px solid var(--mint-100);border-radius:10px;padding:9px 12px;line-height:1.55}
+.qtip[hidden]{display:none}
+.assure{display:flex;align-items:center;gap:8px;margin-top:16px;font-size:12.8px;font-weight:700;color:var(--mint-800);background:var(--mint-50);border:1px solid var(--mint-100);border-radius:11px;padding:10px 13px;line-height:1.5}
+.assure .ic{flex:0 0 auto;font-size:13px;line-height:1}
+
+@media(max-width:560px){
+  .cmp10-top{padding:20px 17px 16px}
+  .cmp10-col{padding:18px 17px}
+  .cmp10-foot{padding:16px 17px 18px}
+  .golden{padding:44px 0}
+  .golden-card{padding:18px 16px}
+  .gbtn{font-size:12.8px;padding:10px 8px}
+  .leak-box{padding:18px 16px}
+  .leak-rule{padding:18px 16px}
+}
+/* DD-BENCH:END */
 </style>
 </head>
 <body>
@@ -983,6 +1115,45 @@ html.has-rv .rv.in{opacity:1;translate:0 0}
       <p>보험료만 낮추면 정작 필요한 순간에 받을 수 있는 금액이 줄어듭니다. 비교할 때 실제로 봐야 하는 항목을 정리했습니다.</p>
     </div>
 
+    <!-- ① 자동차보험 vs 운전자보험 10초 비교 -->
+    <div class="cmp10">
+      <div class="cmp10-top">
+        <span class="cmp10-k">10초 비교</span>
+        <h3>자동차보험과 운전자보험,<br>무엇이 다른가요?</h3>
+        <p>두 보험은 서로 대체가 아니라 <b>역할이 다릅니다.</b> 같은 사고라도 돈이 나가는 곳이 다릅니다.</p>
+      </div>
+      <div class="cmp10-cols">
+        <div class="cmp10-col is-car">
+          <div class="cmp10-h">
+            <span class="cmp10-badge">자동차보험</span>
+            <b>상대방 피해 · 내 차 수리 중심</b>
+          </div>
+          <ul class="cmp10-list">
+            <li>내가 낸 사고로 <b>다른 사람</b>이 다치거나 차가 망가진 손해 (대인·대물)</li>
+            <li><b>내 차</b>의 수리비 (자기차량손해 담보)</li>
+            <li>긴급출동·견인 같은 차량 지원</li>
+          </ul>
+          <p class="cmp10-note">내 벌금·형사합의금은 여기서 나오지 않습니다</p>
+        </div>
+        <div class="cmp10-col is-driver">
+          <div class="cmp10-h">
+            <span class="cmp10-badge mint">운전자보험</span>
+            <b>내 벌금 · 형사합의금 · 변호사 선임비 중심</b>
+          </div>
+          <ul class="cmp10-list">
+            <li>교통사고처리지원금 <span class="s">(형사합의금)</span></li>
+            <li><b>벌금</b> — 벌금형이 확정된 경우</li>
+            <li>변호사 선임비용 · 사고 처리 비용</li>
+          </ul>
+          <p class="cmp10-note is-mint">자동차보험으로 처리되지 않는 ‘형사’ 영역</p>
+        </div>
+      </div>
+      <div class="cmp10-foot">
+        <p>자동차보험은 <b>상대방·차량 손해</b>를, 운전자보험은 <b>내 형사 비용</b>을 덮습니다. 담보 한도와 자기부담금은 상품마다 다르니 비교 견적에서 함께 확인하세요.</p>
+        <a class="cmp10-cta" href="#consult">내 운전 목적 넣고 비교하기 <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+
     <div class="compare-grid">
       <div class="panel">
         <div class="panel-head">
@@ -1067,6 +1238,112 @@ html.has-rv .rv.in{opacity:1;translate:0 0}
   </div>
 </section>
 
+<!-- ============ 무료선임 자가진단 (3영업일 골든타임) ============ -->
+<section class="golden" id="golden" aria-labelledby="goldenTitle">
+  <div class="wrap">
+    <div class="golden-in">
+      <div class="golden-copy">
+        <p class="kicker">Free Appointment · 30초</p>
+        <h2 id="goldenTitle">보험사에서 ‘현장심사’ 안내를 받으셨나요?</h2>
+        <p>사고 접수 뒤 보험사가 현장조사·심사를 예고하면 <b>평일 기준 3영업일</b> 안에 손해사정사를 선임할 수 있는 경우가 많습니다. 세 가지만 확인하면 지금 움직여야 하는 상황인지 바로 알 수 있습니다.</p>
+        <ul class="golden-facts">
+          <li><b>3영업일</b><span>선임 골든타임</span></li>
+          <li><b>0원</b><span>초기 확인 비용</span></li>
+          <li><b>1:1</b><span>등록 손해사정사 연결</span></li>
+        </ul>
+        <p class="golden-fine">※ 여기서 말하는 ‘무료선임’은 <b>보험사가 선임하고 비용을 부담하는 손해사정</b>을 뜻합니다. 대상 여부는 보험사 동의와 약관에 따라 달라지며, 본 페이지는 상담 연결만 합니다.</p>
+      </div>
+      <div class="golden-card" id="goldenCard">
+        <div class="golden-head">
+          <span class="golden-badge">무료선임 30초 확인</span>
+          <span class="golden-step" id="goldenStep">0 / 3</span>
+        </div>
+        <div class="gq" data-gq="q1">
+          <p class="gq-q"><i>Q1</i><span>보험사로부터 현장심사·현장조사 안내 문자나 전화를 받으셨나요?</span></p>
+          <div class="gq-btns">
+            <button class="gbtn" type="button" data-v="yes" aria-pressed="false">예, 받았어요</button>
+            <button class="gbtn" type="button" data-v="no" aria-pressed="false">아직 청구 전·단순 문의</button>
+          </div>
+        </div>
+        <div class="gq" data-gq="q2">
+          <p class="gq-q"><i>Q2</i><span>안내를 받은 날부터 평일 기준 3영업일이 지나지 않았나요?</span></p>
+          <div class="gq-btns">
+            <button class="gbtn" type="button" data-v="yes" aria-pressed="false">예, 3영업일 이내</button>
+            <button class="gbtn" type="button" data-v="no" aria-pressed="false">3영업일 지남</button>
+          </div>
+        </div>
+        <div class="gq" data-gq="q3">
+          <p class="gq-q"><i>Q3</i><span>실손·배상책임(누수 등)·재물 손해 건인가요?</span></p>
+          <div class="gq-btns">
+            <button class="gbtn" type="button" data-v="yes" aria-pressed="false">예, 해당돼요</button>
+            <button class="gbtn" type="button" data-v="no" aria-pressed="false">정액 진단금·수술비</button>
+          </div>
+        </div>
+        <div class="golden-result" id="goldenResult" hidden>
+          <div class="gr-top"><span class="gr-tag" id="grTag"></span><span class="gr-title" id="grTitle"></span></div>
+          <p class="gr-body" id="grBody"></p>
+          <div class="gr-reasons" id="grReasons" hidden></div>
+          <button class="btn btn-primary btn-block" type="button" id="grCta">이 결과로 무료 상담 접수하기</button>
+          <p class="gr-fine">참고용 자가진단이며 실제 선임 가능 여부는 보험사 동의 및 약관에 따라 달라집니다. 정액 진단금·수술비처럼 보험사가 사실 확인 없이 지급하는 담보는 선임 대상이 아닌 경우가 많습니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 누수 응급조치 · 증상 체크리스트 ============ -->
+<section class="sec sec-alt" id="leakhelp">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Leak Emergency</p>
+      <h2>지금 물이 샌다면,<br>뜯기 전에 이 세 가지부터</h2>
+      <p>응급조치는 지금 바로, 원인 찾기는 그다음입니다. 특히 <b>피해 사진</b>은 물이 마르고 수리하면 다시 만들 수 없는 자료입니다.</p>
+    </div>
+
+    <div class="leak-grid">
+      <div class="leak-box">
+        <h3><span class="em" aria-hidden="true">🚨</span>지금 물이 샌다면 응급조치 3단계</h3>
+        <ol class="leak-steps">
+          <li>
+            <span class="ln">1</span>
+            <div><b>메인 수도 밸브 잠그기</b><p>욕실·주방 아래 또는 현관 신발장 안의 메인 밸브를 잠급니다. 계량기 옆 밸브를 잠그면 물이 더 번지는 것을 막을 수 있습니다.</p></div>
+          </li>
+          <li>
+            <span class="ln">2</span>
+            <div><b>누전·전기 차단기 내리기</b><p>새는 물이 콘센트 가까이에 있다면 해당 구역 차단기를 내리고, 젖은 바닥의 전기 코드는 만지지 않습니다.</p></div>
+          </li>
+          <li class="is-key">
+            <span class="ln">3</span>
+            <div><b>천장·벽지 피해 사진·영상 먼저 찍기</b><p><span class="hl">일상생활배상책임보험 청구의 핵심 증거입니다.</span> 물자국이 퍼지는 모습과 계량기 숫자를 시간이 보이게 촬영해 두세요.</p></div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="leak-box">
+        <h3><span class="em" aria-hidden="true">✅</span>내 증상 체크리스트</h3>
+        <p class="lc-sub">해당하는 증상을 눌러 보세요. 여러 개 선택할 수 있고, 고른 증상은 그대로 상담 접수에 정리됩니다.</p>
+        <div class="lc-chips" id="leakChips">
+          <button class="lc" type="button" data-v="계량기 별표 회전" aria-pressed="false"><span class="lc-box" aria-hidden="true">✓</span>수도 잠갔는데 계량기 별표 회전</button>
+          <button class="lc" type="button" data-v="아랫집 천장 물자국·곰팡이" aria-pressed="false"><span class="lc-box" aria-hidden="true">✓</span>아랫집 천장 물자국·곰팡이</button>
+          <button class="lc" type="button" data-v="보일러 물 보충 경고 반복" aria-pressed="false"><span class="lc-box" aria-hidden="true">✓</span>보일러 물 보충 경고 반복</button>
+          <button class="lc" type="button" data-v="욕실·배수구 주변 습기" aria-pressed="false"><span class="lc-box" aria-hidden="true">✓</span>욕실·배수구 주변 습기</button>
+        </div>
+        <button class="btn btn-primary btn-block" type="button" id="leakGo">이 증상으로 바로 상담하기</button>
+        <p class="lc-note">증상을 고르면 상담 접수 유형이 ‘누수 피해’로 바뀌고, 확인할 항목이 미리 채워집니다.</p>
+      </div>
+    </div>
+
+    <div class="leak-rule">
+      <h3><span aria-hidden="true">🤝</span>더블더블 누수 원칙 3줄</h3>
+      <ul>
+        <li><b>바닥부터 무작정 뜯지 않습니다</b><span>탐지 장비로 원인 지점을 먼저 좁힌 뒤 필요한 부분만 엽니다.</span></li>
+        <li><b>탐지비와 수리비를 분리해 사전 안내합니다</b><span>두 비용을 나눠 견적을 드리고, 수리 여부는 견적을 보고 정하시면 됩니다.</span></li>
+        <li><b>일배책 보험 처리 가능 여부까지 함께 확인합니다</b><span>아랫집 배상으로 번진 경우 보험 적용 가능성과 필요 서류를 같이 봅니다.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <!-- ============ BUILDER ============ -->
 <section class="sec" id="diagnose">
   <div class="wrap">
@@ -1106,8 +1383,17 @@ html.has-rv .rv.in{opacity:1;translate:0 0}
       <form class="form-body" id="reqForm" novalidate>
         <!-- 유형 1 -->
         <div class="panel-step active" id="panel-compare" role="tabpanel" aria-labelledby="tab-compare" data-panel="compare">
+          <div class="q" data-group="purpose" data-q="주 운전 목적" data-required="1">
+            <div class="q-head"><span class="qi">Q1</span><h4>주로 어떤 목적으로 운전하시나요?</h4></div>
+            <div class="chips">
+              <button type="button" class="chip" data-value="출퇴근·일상">출퇴근·일상</button>
+              <button type="button" class="chip" data-value="영업·자영업">영업·자영업</button>
+              <button type="button" class="chip" data-value="배달·화물">배달·화물</button>
+            </div>
+            <p class="qtip" id="purposeTip" hidden></p>
+          </div>
           <div class="q" data-group="drive" data-q="운전 빈도" data-required="1">
-            <div class="q-head"><span class="qi">Q1</span><h4>운전은 얼마나 자주 하시나요?</h4></div>
+            <div class="q-head"><span class="qi">Q2</span><h4>운전은 얼마나 자주 하시나요?</h4></div>
             <div class="chips">
               <button type="button" class="chip" data-value="매일">매일</button>
               <button type="button" class="chip" data-value="주 3~4회">주 3~4회</button>
@@ -1116,7 +1402,7 @@ html.has-rv .rv.in{opacity:1;translate:0 0}
             </div>
           </div>
           <div class="q" data-group="existing" data-q="현재 운전자보험" data-required="1">
-            <div class="q-head"><span class="qi">Q2</span><h4>운전자보험에 지금 가입되어 있나요?</h4></div>
+            <div class="q-head"><span class="qi">Q3</span><h4>운전자보험에 지금 가입되어 있나요?</h4></div>
             <div class="chips">
               <button type="button" class="chip" data-value="있음">있음</button>
               <button type="button" class="chip" data-value="없음">없음</button>
@@ -1124,7 +1410,7 @@ html.has-rv .rv.in{opacity:1;translate:0 0}
             </div>
           </div>
           <div class="q" data-group="addons" data-q="함께 챙길 배상" data-multi="1">
-            <div class="q-head"><span class="qi">Q3</span><h4>함께 챙길 배상이 있나요?</h4><span class="hint">여러 개 선택</span></div>
+            <div class="q-head"><span class="qi">Q4</span><h4>함께 챙길 배상이 있나요?</h4><span class="hint">여러 개 선택</span></div>
             <div class="chips">
               <button type="button" class="chip" data-value="아랫집 누수">아랫집 누수</button>
               <button type="button" class="chip" data-value="반려동물">반려동물</button>
@@ -1134,7 +1420,7 @@ html.has-rv .rv.in{opacity:1;translate:0 0}
             </div>
           </div>
           <div class="q" data-group="housing" data-q="주거 형태" data-required="1">
-            <div class="q-head"><span class="qi">Q4</span><h4>현재 주거 형태는 어떻게 되나요?</h4></div>
+            <div class="q-head"><span class="qi">Q5</span><h4>현재 주거 형태는 어떻게 되나요?</h4></div>
             <div class="chips">
               <button type="button" class="chip" data-value="자가">자가</button>
               <button type="button" class="chip" data-value="전세">전세</button>
@@ -1211,8 +1497,17 @@ html.has-rv .rv.in{opacity:1;translate:0 0}
               <button type="button" class="chip" data-value="잘 모름">잘 모름</button>
             </div>
           </div>
+          <div class="q" data-group="symptom" data-q="확인된 증상" data-multi="1">
+            <div class="q-head"><span class="qi">Q4</span><h4>집에서 확인된 증상이 있나요?</h4><span class="hint">여러 개 선택</span></div>
+            <div class="chips">
+              <button type="button" class="chip" data-value="계량기 별표 회전">계량기 별표 회전</button>
+              <button type="button" class="chip" data-value="아랫집 천장 물자국·곰팡이">아랫집 천장 물자국·곰팡이</button>
+              <button type="button" class="chip" data-value="보일러 물 보충 경고 반복">보일러 물 보충 경고 반복</button>
+              <button type="button" class="chip" data-value="욕실·배수구 주변 습기">욕실·배수구 주변 습기</button>
+            </div>
+          </div>
           <div class="q" data-group="urgent" data-q="긴급도" data-required="1">
-            <div class="q-head"><span class="qi">Q4</span><h4>얼마나 급한 상황인가요?</h4></div>
+            <div class="q-head"><span class="qi">Q5</span><h4>얼마나 급한 상황인가요?</h4></div>
             <div class="chips">
               <button type="button" class="chip" data-value="오늘 바로">오늘 바로</button>
               <button type="button" class="chip" data-value="이번 주 안">이번 주 안</button>
@@ -1243,8 +1538,10 @@ html.has-rv .rv.in{opacity:1;translate:0 0}
           <span><b>개인정보 수집·이용에 동의합니다.</b> 상담 연결을 위해 성함·연락처를 수집하며, 상담 목적에 한해 제휴 상담사에게 전달될 수 있습니다. 목적 달성 후 파기하며, 동의는 언제든 철회할 수 있습니다.</span>
         </label>
 
+        <p class="assure"><span class="ic" aria-hidden="true">🔒</span>전화 영업 없이 카톡/이메일로만 비교 견적표를 보내드립니다.</p>
+
         <div class="submit-row">
-          <p class="note">접수는 무료이며, 상담 과정에서 가입이나 시공을 강요하지 않습니다.</p>
+          <p class="note">접수·비교 상담은 무료이며, 상담 과정에서 가입이나 시공을 강요하지 않습니다.</p>
           <button class="btn btn-primary" type="submit">
             진단 내용 접수하기
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -1619,32 +1916,28 @@ html.has-rv .rv.in{opacity:1;translate:0 0}
     </div>
     <div class="faq" id="faqList">
       <div class="faq-item">
-        <button class="faq-q" type="button" aria-expanded="false"><span class="qn">Q</span>월 5천원대 운전자보험이 정말 있나요?<span class="pm"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
-        <div class="faq-a"><p>있습니다. 다만 <b>보장 한도를 최소로 설계하고, 연령·운전 경력 조건이 맞을 때</b> 나오는 구간입니다. 같은 상품이라도 보장 한도와 납입 기간에 따라 보험료가 크게 달라지므로, 5천원대라는 숫자만 보고 고르기보다 <b>형사합의금·변호사선임비·벌금 한도를 함께</b> 확인하는 것이 좋습니다. 실제 보험료는 인수 심사 결과에 따라 달라집니다.</p></div>
+        <button class="faq-q" type="button" aria-expanded="false"><span class="qn">Q</span>운전자보험 5천원대 플랜과 자동차보험은 무엇이 다른가요?<span class="pm"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+        <div class="faq-a"><p>자동차보험은 <b>상대방 피해와 내 차 수리</b>를 덮고, 운전자보험은 그때 나오지 않는 <b>내 벌금·형사합의금(교통사고처리지원금)·변호사 선임비</b>를 덮습니다. 5천원대는 보장 한도를 최소로 설계하고 연령·운전 경력 조건이 맞을 때 나오는 구간이며, 같은 상품이라도 한도와 납입 기간에 따라 보험료가 크게 달라집니다. 실제 보험료는 인수 심사 결과에 따릅니다.</p></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" type="button" aria-expanded="false"><span class="qn">Q</span>일상생활배상책임보험은 따로 들어야 하나요?<span class="pm"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
-        <div class="faq-a"><p>이미 가입한 <b>주택화재보험 · 주택종합보험 · 전세자금 관련 보장</b>에 특약으로 붙어 있는 경우가 많습니다. 먼저 내 보험에 이 담보가 있는지 확인하는 것이 순서이고, 없다면 특약 추가나 별도 가입으로 채울 수 있습니다. 세입자도 가입할 수 있습니다.</p></div>
+        <button class="faq-q" type="button" aria-expanded="false"><span class="qn">Q</span>일상생활배상책임(일배책)으로 아랫집 누수 피해도 처리되나요?<span class="pm"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+        <div class="faq-a"><p><b>급배수시설 누출 특약</b>이 있는 상품이면 검토할 수 있습니다. 다만 보장 한도·자기부담금·면책 사유에 따라 달라지고, 노후 배관의 자연 마모만으로 생긴 손해나 고의로 손상시킨 경우는 보상되지 않을 수 있습니다. 이미 가입한 주택화재보험·전세 관련 보장에 특약으로 붙어 있는 경우가 많으니, 접수하시면 약관상 적용 가능 여부를 먼저 확인해 드립니다.</p></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" type="button" aria-expanded="false"><span class="qn">Q</span>이미 보험이 있는데 비교 상담이 필요한가요?<span class="pm"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
-        <div class="faq-a"><p>필요합니다. 비교의 목적은 새로 가입하는 것만이 아니라 <b>지금 보장에서 빠진 항목과 중복으로 내고 있는 보험료를 찾는 것</b>입니다. 해지나 갱신은 불이익이 생길 수 있어 상담에서 함께 확인합니다.</p></div>
+        <button class="faq-q" type="button" aria-expanded="false"><span class="qn">Q</span>손해사정사 무료선임 3영업일 기준이 뭔가요?<span class="pm"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+        <div class="faq-a"><p>보험사가 현장조사·심사를 예고한 뒤 <b>평일 기준으로 세는 선임 가능 기간</b>입니다. 주말·공휴일은 빠지고, 접수 시점과 안내 방식에 따라 계산이 달라질 수 있습니다. 안내를 받은 날짜와 내용을 그대로 알려주시면 남은 기간과 준비할 서류를 함께 확인합니다. 대상 여부는 보험사 동의와 약관에 따릅니다.</p></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" type="button" aria-expanded="false"><span class="qn">Q</span>손해사정사 연결은 무료인가요?<span class="pm"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
-        <div class="faq-a"><p>연결과 <b>초기 검토는 무료</b>입니다. 실제 사정을 진행할 경우 손해사정 수수료가 발생하며, 이는 보통 받은 보험금의 일정 비율로 정해집니다. 수수료율과 지급 방식은 <b>진행 전 계약서로 사전 고지</b>되며, 검토 결과 진행이 어렵다고 판단되면 진행하지 않으셔도 됩니다.</p></div>
+        <button class="faq-q" type="button" aria-expanded="false"><span class="qn">Q</span>누수 탐지비와 수리비는 왜 따로 안내하나요?<span class="pm"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+        <div class="faq-a"><p>탐지는 원인 지점을 찾는 작업, 수리는 찾은 지점을 고치는 작업으로 <b>장비·인력·작업 범위가 다릅니다.</b> 바닥부터 무작정 뜯는 견적과 비교하실 수 있도록 두 비용을 나눠 먼저 안내드리고, 수리 여부는 견적을 확인한 뒤 정하시면 됩니다.</p></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" type="button" aria-expanded="false"><span class="qn">Q</span>누수는 일상생활배상책임으로 다 보상되나요?<span class="pm"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
-        <div class="faq-a"><p>아닙니다. <b>보장 한도, 자기부담금, 면책 사유</b>에 따라 달라집니다. 고의로 손상시킨 경우, 오래된 노후 배관의 자연 마모만으로 생긴 손해 등은 보상되지 않을 수 있고, 급배수시설 누출 특약이 있어야 담보되는 상품도 있습니다. 접수하시면 약관상 적용 가능 여부를 먼저 확인해 드립니다.</p></div>
+        <button class="faq-q" type="button" aria-expanded="false"><span class="qn">Q</span>접수하면 전화가 계속 오나요?<span class="pm"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+        <div class="faq-a"><p>아닙니다. 접수 건은 담당 한 곳으로 배정되어 <b>1:1로 연락</b>드리고, 비교 견적표는 카톡이나 이메일로 보내드립니다. 여러 업체에 동시에 넘겨 전화가 몰리는 방식이나 전화 영업은 하지 않습니다. 희망 연락 방법(전화·문자·카카오톡)도 접수할 때 고르실 수 있습니다.</p></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" type="button" aria-expanded="false"><span class="qn">Q</span>접수하면 여러 업체에서 전화가 오나요?<span class="pm"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
-        <div class="faq-a"><p>아닙니다. 접수 건은 담당이 한 곳으로 배정되어 <b>1:1로 연락</b>드립니다. 여러 업체에 동시에 넘겨 전화가 몰리는 방식은 운영하지 않습니다. 희망 연락 방법(전화·문자·카카오톡)도 접수 시 고르실 수 있습니다.</p></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" type="button" aria-expanded="false"><span class="qn">Q</span>상담 가능 시간과 개인정보는 어떻게 되나요?<span class="pm"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
-        <div class="faq-a"><p>상담은 <b>평일 09:00 ~ 18:00</b>이며, 접수 후 영업일 기준 24시간 안에 연락드리는 것을 기준으로 합니다. 성함·연락처는 상담 연결 목적에만 사용하고, 제휴 상담사 전달에 동의하신 경우에만 전달합니다.</p></div>
+        <button class="faq-q" type="button" aria-expanded="false"><span class="qn">Q</span>상담 신청만 해도 비용이 드나요?<span class="pm"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+        <div class="faq-a"><p>접수와 초기 상담은 <b>무료</b>입니다. 실제 손해사정을 진행하실 때만 수수료가 발생하며(보통 받은 보험금의 일정 비율), 수수료율과 지급 방식은 진행 전 계약서로 미리 안내합니다. 누수 수리나 보험 가입도 견적·조건을 확인한 뒤 정하시면 됩니다. 상담은 평일 09:00 ~ 18:00이며, 접수 후 영업일 기준 24시간 안에 연락드리는 것을 기준으로 합니다.</p></div>
       </div>
     </div>
   </div>
@@ -1684,6 +1977,8 @@ html.has-rv .rv.in{opacity:1;translate:0 0}
         <h5>서비스</h5>
         <ul>
           <li><a href="#compare">운전자 · 일배책 비교</a></li>
+          <li><a href="#golden">손해사정사 무료선임 자가진단</a></li>
+          <li><a href="#leakhelp">누수 응급조치 · 증상 체크</a></li>
           <li><a href="#diagnose">사고 보상 · 손사 연결</a></li>
           <li><a href="#diagnose">누수 피해 · 업체 연결</a></li>
           <li><a href="#faq">자주 묻는 질문</a></li>
@@ -2499,5 +2794,171 @@ html.has-rv .rv.in{opacity:1;translate:0 0}
 })();
 </script>
 <!-- DD-TREND-JS:END -->
+<!-- DD-BENCH-JS:START -->
+<script>
+/* 벤치마킹 업그레이드: ① 무료선임 자가진단 → 접수 연결 ② 누수 증상 → 접수 연결 ③ 운전 목적 분기 안내 */
+(function(){
+  "use strict";
+  var $ = function(s, r){ return (r||document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+  var reduce = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)").matches : false;
+
+  function flashBuilder(){
+    var b = $("#builder");
+    if(!b || reduce) return;
+    b.classList.remove("is-flash");
+    void b.offsetWidth;
+    b.classList.add("is-flash");
+    setTimeout(function(){ b.classList.remove("is-flash"); }, 1600);
+  }
+
+  function goConsult(){
+    var anchor = $("#consult");
+    if(!anchor) return;
+    var top = anchor.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - 74;
+    if(top < 0) top = 0;
+    if(reduce){ window.scrollTo(0, top); }
+    else { try{ window.scrollTo({ top: top, behavior: "smooth" }); }catch(e){ window.scrollTo(0, top); } }
+    setTimeout(flashBuilder, reduce ? 0 : 420);
+  }
+
+  function pickTab(type){
+    var tab = $('.tab[data-type="' + type + '"]');
+    if(tab){ tab.click(); }
+    return tab;
+  }
+
+  /* ---------- ① 무료선임 자가진단 (3문항) ---------- */
+  var gcard = $("#goldenCard");
+  if(gcard){
+    var gqs = $$(".gq", gcard);
+    var gres = $("#goldenResult");
+    var gstep = $("#goldenStep");
+    var gans = {};
+    var lastHigh = false;
+
+    function paintResult(high, missed){
+      gres.hidden = false;
+      gres.className = "golden-result " + (high ? "is-high" : "is-normal");
+      $("#grTag").textContent = high ? "가능성 높음" : "일반 상담 권장";
+      $("#grTitle").textContent = high
+        ? "무료선임 대상 가능성 높음"
+        : "일반·유료 손사 상담 또는 청구 전 사전 점검 권장";
+      $("#grBody").textContent = high
+        ? "보험사가 비용을 부담하는 손해사정사를 선임할 수 있는 조건에 해당할 가능성이 높습니다. 안내를 받은 날로부터 평일 3영업일이 지나기 전에 접수하시는 것이 좋습니다."
+        : "지금은 무료선임 대상으로 보기 어렵습니다. 다만 안내 내용과 사고 유형에 따라 달라질 수 있으니, 청구 전이라면 지금 보장과 준비 서류를 먼저 점검해 두세요.";
+      var box = $("#grReasons");
+      box.innerHTML = "";
+      if(missed && missed.length){
+        missed.forEach(function(t){
+          var sp = document.createElement("span");
+          sp.textContent = t;
+          box.appendChild(sp);
+        });
+        box.hidden = false;
+      } else {
+        box.hidden = true;
+      }
+    }
+
+    function refreshGolden(){
+      var n = Object.keys(gans).length;
+      if(gstep) gstep.textContent = n + " / " + gqs.length;
+      if(n < gqs.length){
+        gres.hidden = true;
+        gres.className = "golden-result";
+        return;
+      }
+      var high = gans.q1 === "yes" && gans.q2 === "yes" && gans.q3 === "yes";
+      var missed = [];
+      if(gans.q1 !== "yes") missed.push("현장심사 안내 전");
+      if(gans.q2 !== "yes") missed.push("3영업일 지남");
+      if(gans.q3 !== "yes") missed.push("정액 담보(진단금·수술비)");
+      lastHigh = high;
+      paintResult(high, missed);
+    }
+
+    gqs.forEach(function(q){
+      var key = q.getAttribute("data-gq");
+      $$(".gbtn", q).forEach(function(btn){
+        btn.addEventListener("click", function(){
+          var on = btn.getAttribute("aria-pressed") === "true";
+          $$(".gbtn", q).forEach(function(x){ x.setAttribute("aria-pressed", "false"); });
+          if(on){ delete gans[key]; }
+          else { btn.setAttribute("aria-pressed", "true"); gans[key] = btn.getAttribute("data-v"); }
+          refreshGolden();
+        });
+      });
+    });
+
+    var grCta = $("#grCta");
+    if(grCta){
+      grCta.addEventListener("click", function(){
+        pickTab("claim");
+        var memo = $("#fMemo");
+        if(memo && !memo.value.trim()){
+          memo.value = lastHigh
+            ? "무료선임 자가진단: 현장심사 안내 받음 · 3영업일 이내 · 실손/배상책임 건 → 무료선임 가능성 높음으로 확인됨. 선임 가능 여부 상담 희망."
+            : "무료선임 자가진단: 무료선임 조건 일부 미해당 → 일반 상담·청구 전 사전 점검 희망.";
+        }
+        goConsult();
+      });
+    }
+
+    refreshGolden();
+  }
+
+  /* ---------- ② 누수 증상 체크리스트 → 접수 연결 ---------- */
+  var lchips = $$("#leakChips .lc");
+  lchips.forEach(function(c){
+    c.setAttribute("aria-pressed", "false");
+    c.addEventListener("click", function(){
+      c.setAttribute("aria-pressed", c.getAttribute("aria-pressed") === "true" ? "false" : "true");
+    });
+  });
+
+  var leakGo = $("#leakGo");
+  if(leakGo){
+    leakGo.addEventListener("click", function(){
+      var picked = lchips.filter(function(c){ return c.getAttribute("aria-pressed") === "true"; })
+                         .map(function(c){ return c.getAttribute("data-v"); });
+      pickTab("leak");
+      var q = $('#panel-leak .q[data-group="symptom"]');
+      if(q && picked.length){
+        $$(".chip", q).forEach(function(ch){
+          var want = picked.indexOf(ch.getAttribute("data-value")) >= 0;
+          var on = ch.getAttribute("aria-pressed") === "true";
+          if(want !== on) ch.click();
+        });
+      }
+      goConsult();
+    });
+  }
+
+  /* ---------- ③ 주 운전 목적에 따른 안내 문구 ---------- */
+  var purposeQ = $('#panel-compare .q[data-group="purpose"]');
+  var purposeTip = $("#purposeTip");
+  if(purposeQ && purposeTip){
+    var TIPS = {
+      "출퇴근·일상": "출퇴근·일상 운전은 형사합의금과 변호사 선임비 한도를 먼저 확인합니다.",
+      "영업·자영업": "영업·자영업은 운전 시간이 길어 벌금·형사합의금 한도를 넉넉히 잡는 편이 좋습니다.",
+      "배달·화물": "배달·화물은 운전자보험 외에 이륜차·사업자 배상 담보를 함께 봐야 합니다."
+    };
+    $$(".chip", purposeQ).forEach(function(ch){
+      ch.addEventListener("click", function(){
+        var v = ch.getAttribute("aria-pressed") === "true" ? ch.getAttribute("data-value") : "";
+        if(v && TIPS[v]){
+          purposeTip.textContent = TIPS[v];
+          purposeTip.hidden = false;
+        } else {
+          purposeTip.hidden = true;
+          purposeTip.textContent = "";
+        }
+      });
+    });
+  }
+})();
+</script>
+<!-- DD-BENCH-JS:END -->
 </body>
 </html>
