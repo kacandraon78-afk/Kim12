@@ -1146,7 +1146,7 @@ ul,ol{margin:0;padding:0;list-style:none}
         <h5>상담 문의</h5>
         <ul>
           <li><b>대표번호</b> <a href="tel:01079296848">010-7929-6848</a></li>
-          <li><b>카카오톡</b> <a href="tel:01079296848">010-7929-6848</a> <span style="color:#8FA6C0">(카카오톡 '더블더블' 검색 또는 번호 저장)</span></li>
+          <li><b>카카오톡</b> <a href="https://open.kakao.com/o/sc7sVw1i" target="_blank" rel="noopener">더블더블 1:1 오픈채팅 바로가기</a></li>
           <li><b>이메일</b> <a href="mailto:t1111117@naver.com">t1111117@naver.com</a></li>
           <li><b>상담시간</b> 평일 09:00 – 18:00</li>
         </ul>
@@ -1194,7 +1194,7 @@ ul,ol{margin:0;padding:0;list-style:none}
         <button class="btn btn-line" id="mCopy" type="button">접수 내용 복사</button>
         <a class="btn btn-primary" href="tel:01079296848">전화 상담</a>
       </div>
-      <button class="btn btn-kakao" id="mKakao" type="button">💬 카카오톡으로 바로 보내기</button>
+      <a class="btn btn-kakao" id="mKakao" href="https://open.kakao.com/o/sc7sVw1i" target="_blank" rel="noopener noreferrer">💬 카카오톡으로 바로 보내기</a>
       <div class="kakao-box" id="mKakaoBox" hidden>
         <p class="kg" id="mKakaoGuide"></p>
         <pre class="plain" id="mKakaoText"></pre>
@@ -1224,8 +1224,8 @@ ul,ol{margin:0;padding:0;list-style:none}
   var REPORT_EMAIL = "t1111117@naver.com";
   /* FormSubmit AJAX 엔드포인트 (최초 1회만 인증 메일 확인이 필요합니다) */
   var FORMSUBMIT_URL = "https://formsubmit.co/ajax/" + REPORT_EMAIL;
-  /* 카카오톡 오픈채팅 주소. https://open.kakao.com/o/... 를 넣으면 버튼이 바로 채팅방을 엽니다. */
-  var KAKAO_OPENCHAT_URL = "";
+  /* 카카오톡 오픈채팅 주소. 바꿀 때는 이 줄만 새 주소로 교체하면 됩니다. */
+  var KAKAO_OPENCHAT_URL = "https://open.kakao.com/o/sc7sVw1i";
   /* 카카오톡에서 검색할 상담 창구 */
   var KAKAO_CONTACT_PHONE = "010-7929-6848";
   var KAKAO_CONTACT_NAME = "더블더블";
@@ -1390,10 +1390,11 @@ ul,ol{margin:0;padding:0;list-style:none}
   }
 
   /* ---------- 전송 상태 배지 ---------- */
-  function setSendNote(kind, icon, parts){
+  function setSendNote(kind, icon, parts, reason){
     var el = $("#mSendNote"), tx = $("#mSendText"), ic = $(".ic", el);
-    if(!parts){ el.hidden = true; tx.textContent = ""; return; }
+    if(!parts){ el.hidden = true; tx.textContent = ""; el.removeAttribute("data-reason"); return; }
     el.className = "send-note is-" + kind;
+    if(reason) el.setAttribute("data-reason", reason); else el.removeAttribute("data-reason");
     if(ic) ic.textContent = icon;
     tx.textContent = "";
     parts.forEach(function(p){
@@ -1402,7 +1403,7 @@ ul,ol{margin:0;padding:0;list-style:none}
     });
     el.hidden = false;
   }
-  function renderSendNote(rec, live){
+  function renderSendNote(rec, live, reason){
     var st = live || rec.sent;
     var help = $(".help", modal);
     // 전달이 확인되면 같은 내용을 두 번 보여 주지 않는다 (안내 문단 숫기)
@@ -1419,7 +1420,7 @@ ul,ol{margin:0;padding:0;list-style:none}
         "메일 자동 전송이 지금은 되지 않았습니다. 접수 내용은 ",
         { b: "이 기기에 저장" },
         "되어 있으니 아래 전화 상담이나 카카오톡으로 함께 보내주세요."
-      ]);
+      ], reason);
     }else{
       setSendNote(null);
     }
@@ -1501,39 +1502,44 @@ ul,ol{margin:0;padding:0;list-style:none}
   });
 
   /* ---------- 카카오톡 바로 보내기 ---------- */
-  (function(){
-    var g = $("#mKakaoGuide");
-    function b(t){ var e = document.createElement("b"); e.textContent = t; return e; }
-    g.appendChild(document.createTextNode("아직 오픈채팅 링크가 연결되지 않았습니다. 카카오톡에서 "));
-    g.appendChild(b(KAKAO_CONTACT_PHONE));
-    g.appendChild(document.createTextNode(" 또는 "));
-    g.appendChild(b(KAKAO_CONTACT_NAME));
-    g.appendChild(document.createTextNode("을 검색해 아래 접수 내용을 보내주세요!"));
-  })();
-
   var kakaoEl = $("#mKakao");
-  if(KAKAO_OPENCHAT_URL){
-    // 오픈채팅 주소가 들어오면 버튼을 진짜 링크(<a>)로 바꿉니다. 미니앱 화면에서도 열립니다.
-    var ka = document.createElement("a");
-    ka.id = "mKakao";
-    ka.className = "btn btn-kakao";
-    ka.href = KAKAO_OPENCHAT_URL;
-    ka.target = "_blank";
-    ka.rel = "noopener noreferrer";
-    ka.textContent = "💬 카카오톡으로 바로 보내기";
-    kakaoEl.parentNode.replaceChild(ka, kakaoEl);
-  }else{
-    kakaoEl.addEventListener("click", function(){
-      var rec = currentRec();
-      var box = $("#mKakaoBox"), pre = $("#mKakaoText");
-      pre.textContent = receiptText(rec);
-      box.hidden = false;
-      if(!selectContents(pre)){
-        // 선택이 막힌 환경에서는 바로 복사로 대신한다.
-        copyText(pre.textContent, $("#mKakaoCopy"), "접수 내용 복사");
-      }
-      try{ pre.scrollIntoView({ block: "nearest", behavior: "smooth" }); }catch(e){}
-    });
+  function kakaoGuide(){
+    var g = $("#mKakaoGuide");
+    g.textContent = "";
+    function b(t){ var e = document.createElement("b"); e.textContent = t; return e; }
+    if(KAKAO_OPENCHAT_URL){
+      g.appendChild(document.createTextNode("오픈채팅이 새 창으로 열립니다. 아래 접수 내용을 붙여 넣어 보내주세요. 붙여넣기가 안 되면 내용을 길게 눌러 복사하면 됩니다."));
+    }else{
+      g.appendChild(document.createTextNode("아직 오픈채팅 링크가 연결되지 않았습니다. 카카오톡에서 "));
+      g.appendChild(b(KAKAO_CONTACT_PHONE));
+      g.appendChild(document.createTextNode(" 또는 "));
+      g.appendChild(b(KAKAO_CONTACT_NAME));
+      g.appendChild(document.createTextNode("을 검색해 아래 접수 내용을 보내주세요!"));
+    }
+  }
+
+  function onKakao(){
+    var rec = currentRec();
+    var box = $("#mKakaoBox"), pre = $("#mKakaoText"), copyBtn = $("#mKakaoCopy");
+    kakaoGuide();
+    pre.textContent = receiptText(rec);
+    box.hidden = false;
+    selectContents(pre);
+    // 채팅방으로 넘어가기 전에 접수 요약을 미리 복사해 둔다
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      copyText(pre.textContent, copyBtn, "접수 내용 복사");
+    }
+    try{ pre.scrollIntoView({ block: "nearest", behavior: "smooth" }); }catch(e){}
+  }
+
+  if(kakaoEl){
+    if(KAKAO_OPENCHAT_URL){
+      kakaoEl.setAttribute("href", KAKAO_OPENCHAT_URL);
+    }else{
+      kakaoEl.removeAttribute("href");
+      kakaoEl.removeAttribute("target");
+    }
+    kakaoEl.addEventListener("click", onKakao);
   }
 
   $("#mKakaoCopy").addEventListener("click", function(){
@@ -1597,8 +1603,14 @@ ul,ol{margin:0;padding:0;list-style:none}
     if(ctrl) opts.signal = ctrl.signal;
     return fetch(FORMSUBMIT_URL, opts).then(function(res){
       clearTimeout(timer);
-      if(!res.ok) throw new Error("HTTP " + res.status);
-      return res.json().catch(function(){ return {}; });
+      return res.json().catch(function(){ return {}; }).then(function(data){
+        // FormSubmit은 거절해도 HTTP 200을 주고 본문 success를 "false"로 준다.
+        if(!res.ok || String(data && data.success) !== "true"){
+          var msg = (data && data.message) ? String(data.message) : ("HTTP " + res.status);
+          throw new Error(msg);
+        }
+        return data;
+      });
     }, function(err){
       clearTimeout(timer);
       throw err;
@@ -1612,10 +1624,10 @@ ul,ol{margin:0;padding:0;list-style:none}
     if(hit) saveReceipts(l);
   }
   /* 화면에 지금 뜬 접수가 이 건일 때만 배지를 바꿔, 다른 접수를 보는 중에 덮어쓰지 않는다 */
-  function applySend(no, status){
+  function applySend(no, status, reason){
     markSent(no, status);
     var cur = currentRec();
-    if(cur && cur.no === no){ cur.sent = status; renderSendNote(cur, status); }
+    if(cur && cur.no === no){ cur.sent = status; renderSendNote(cur, status, reason); }
   }
 
   reqForm.addEventListener("submit", function(e){
@@ -1673,8 +1685,8 @@ ul,ol{margin:0;padding:0;list-style:none}
 
     sendReceipt(rec).then(function(){
       applySend(no, "ok");
-    }, function(){
-      applySend(no, "fail");
+    }, function(err){
+      applySend(no, "fail", err && err.message);
     }).then(function(){
       submitBtn.disabled = false;
       submitBtn.innerHTML = submitBtnHTML;
