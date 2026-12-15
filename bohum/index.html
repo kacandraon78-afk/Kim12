@@ -1980,8 +1980,9 @@ html.has-rv .rv.in{opacity:1;translate:0 0}
   }
 
   /* ---------- 복사 / 선택 ---------- */
-  /* clipboard API가 막힌 화면(미니앱·일부 안드로이드 브라우저)에서도 복사되도록
-     예전 execCommand 경로를 먼저 시도하고, 그것도 안 되면 선택 가능한 텍스트로 넘긴다. */
+  /* 미니앱·일부 안드로이드 브라우저에는 clipboard API가 없고, 아이폰은 호출을 막는다.
+     어느 화면에서나 동작하는 execCommand 경로를 먼저 쓰고, 그것도 막히면
+     선택 가능한 텍스트(길게 눌러 복사)로 넘긴다. */
   function legacyCopy(text){
     try{
       var ta = document.createElement("textarea");
@@ -2001,14 +2002,7 @@ html.has-rv .rv.in{opacity:1;translate:0 0}
       if(!ok && onFail) onFail();
       setTimeout(function(){ if(btn.style.display !== "none") btn.textContent = idleLabel; }, 1900);
     }
-    function fallback(){
-      if(legacyCopy(text)) done(true); else done(false);
-    }
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(function(){ done(true); }, fallback);
-    }else{
-      fallback();
-    }
+    done(legacyCopy(text));
   }
   function selectContents(el){
     try{
@@ -2124,7 +2118,7 @@ html.has-rv .rv.in{opacity:1;translate:0 0}
     });
   });
 
-  /* ---------- 푸터 이메일: mailto 대신 평문 + 복사 ---------- */
+  /* ---------- 푸터 이메일: 링크 대신 평문 + 복사 ---------- */
   (function(){
     var mail = $("#mailCopy");
     if(!mail) return;
