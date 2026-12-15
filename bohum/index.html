@@ -1486,21 +1486,30 @@ ul,ol{margin:0;padding:0;list-style:none}
     g.appendChild(document.createTextNode("을 검색해 아래 접수 내용을 보내주세요!"));
   })();
 
-  $("#mKakao").addEventListener("click", function(){
-    var rec = currentRec();
-    if(KAKAO_OPENCHAT_URL){
-      try{ window.open(KAKAO_OPENCHAT_URL, "_blank", "noopener"); }catch(e){}
-      return;
-    }
-    var box = $("#mKakaoBox"), pre = $("#mKakaoText");
-    pre.textContent = receiptText(rec);
-    box.hidden = false;
-    if(!selectContents(pre)){
-      // 선택이 막힌 환경에서는 바로 복사로 대신한다.
-      copyText(pre.textContent, $("#mKakaoCopy"), "접수 내용 복사");
-    }
-    try{ pre.scrollIntoView({ block: "nearest", behavior: "smooth" }); }catch(e){}
-  });
+  var kakaoEl = $("#mKakao");
+  if(KAKAO_OPENCHAT_URL){
+    // 오픈채팅 주소가 들어오면 버튼을 진짜 링크(<a>)로 바꿉니다. 미니앱 화면에서도 열립니다.
+    var ka = document.createElement("a");
+    ka.id = "mKakao";
+    ka.className = "btn btn-kakao";
+    ka.href = KAKAO_OPENCHAT_URL;
+    ka.target = "_blank";
+    ka.rel = "noopener noreferrer";
+    ka.textContent = "💬 카카오톡으로 바로 보내기";
+    kakaoEl.parentNode.replaceChild(ka, kakaoEl);
+  }else{
+    kakaoEl.addEventListener("click", function(){
+      var rec = currentRec();
+      var box = $("#mKakaoBox"), pre = $("#mKakaoText");
+      pre.textContent = receiptText(rec);
+      box.hidden = false;
+      if(!selectContents(pre)){
+        // 선택이 막힌 환경에서는 바로 복사로 대신한다.
+        copyText(pre.textContent, $("#mKakaoCopy"), "접수 내용 복사");
+      }
+      try{ pre.scrollIntoView({ block: "nearest", behavior: "smooth" }); }catch(e){}
+    });
+  }
 
   $("#mKakaoCopy").addEventListener("click", function(){
     copyText($("#mKakaoText").textContent, this, "접수 내용 복사");
