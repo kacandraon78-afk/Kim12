@@ -1537,7 +1537,15 @@ ul,ol{margin:0;padding:0;list-style:none}
   }
 
   $("#mKakaoCopy").addEventListener("click", function(){
-    copyText($("#mKakaoText").textContent, this, "접수 내용 복사");
+    var btn = this, pre = $("#mKakaoText");
+    // 복사 기능이 없는 화면(미니앱)·안드로이드 브라우저)에서는 긴 눌러 복사할 수 있게 선택해 준다
+    if(!(navigator.clipboard && navigator.clipboard.writeText)){
+      selectContents(pre);
+      btn.textContent = "길게 눌러 복사하세요";
+      setTimeout(function(){ btn.textContent = "접수 내용 복사"; }, 2200);
+      return;
+    }
+    copyText(pre.textContent, btn, "접수 내용 복사");
   });
 
   /* mini-app only: a prompt link so the request reaches the assistant */
