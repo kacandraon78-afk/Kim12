@@ -564,6 +564,76 @@ ul,ol{margin:0;padding:0;list-style:none}
 
 /* bottom safe area for app screen */
 .foot{padding-bottom:calc(34px + env(safe-area-inset-bottom))}
+/* DD-TICKER:START */
+/* ---------- 최상단 전광판 마키: 대표 상담·해결 사례 50선 ---------- */
+.dd-ticker{
+  position:relative;z-index:55;display:flex;align-items:stretch;
+  background:linear-gradient(180deg,#071427 0%,#081A31 58%,#0A1E38 100%);
+  border-bottom:1px solid rgba(13,148,136,.45);
+  box-shadow:inset 0 1px 0 rgba(169,229,220,.1),0 10px 24px -20px rgba(7,20,39,.9);
+  overflow:hidden;
+}
+.dd-ticker::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:repeating-linear-gradient(90deg,rgba(169,229,220,.05) 0 1px,transparent 1px 46px);
+}
+.dd-tick-badge{
+  position:relative;z-index:2;flex:0 0 auto;display:flex;align-items:center;gap:7px;
+  padding:0 15px 0 20px;
+  background:linear-gradient(100deg,#12A99B 0%,#0D9488 55%,#0A857C 100%);
+  color:#022320;font-weight:800;font-size:11.5px;letter-spacing:-.01em;
+  box-shadow:8px 0 18px -8px rgba(2,12,26,.9);
+}
+.dd-tick-badge .live{display:inline-flex;align-items:center;gap:5px;font-size:9.5px;font-weight:800;letter-spacing:.16em;color:#063A34}
+.dd-tick-badge .live i{width:6px;height:6px;border-radius:50%;background:#053B35;box-shadow:0 0 0 0 rgba(5,59,53,.55);animation:ddTickBlink 1.9s ease-in-out infinite}
+@keyframes ddTickBlink{0%,100%{opacity:1}50%{opacity:.22}}
+.dd-tick-badge .lbl{white-space:nowrap}
+.dd-tick-badge .lbl.short{display:none}
+.dd-tick-view{
+  position:relative;z-index:1;flex:1 1 auto;min-width:0;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24px,#000 calc(100% - 56px),transparent 100%);
+          mask-image:linear-gradient(90deg,transparent 0,#000 24px,#000 calc(100% - 56px),transparent 100%);
+}
+.dd-tick-track{display:flex;align-items:stretch;width:max-content;animation:ddTickScroll 180s linear infinite;will-change:transform}
+@keyframes ddTickScroll{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+.dd-tick-group{display:flex;align-items:stretch;flex:0 0 auto}
+.dd-ticker.is-paused .dd-tick-track,
+.dd-ticker:focus-within .dd-tick-track{animation-play-state:paused}
+@media(hover:hover){.dd-ticker:hover .dd-tick-track{animation-play-state:paused}}
+.dd-tick{
+  position:relative;display:inline-flex;align-items:center;gap:7px;height:42px;padding:0 18px;
+  font-size:12.6px;font-weight:600;letter-spacing:-.015em;white-space:nowrap;color:#C7E4DF;
+}
+.dd-tick::before{content:"";position:absolute;left:0;top:50%;width:1px;height:12px;margin-top:-6px;background:rgba(169,229,220,.2)}
+.dd-tick:hover{background:rgba(13,148,136,.18);color:#fff}
+.dd-tick .cat{font-weight:800;font-size:11.4px;letter-spacing:-.01em}
+.dd-tick.is-driver .cat{color:#9DC3F1}
+.dd-tick.is-accident .cat{color:#EFC692}
+.dd-tick.is-leak .cat{color:#6FE3D2}
+.dd-tick .where{color:#A7BDCB;font-weight:600}
+.dd-tick .sep{color:#3C6B7C;font-weight:800}
+.dd-tick .tag{color:#F0FAF8;font-weight:750}
+@media(max-width:820px){
+  .dd-tick{height:38px;padding:0 14px;gap:6px;font-size:11.8px}
+  .dd-tick .cat{font-size:10.8px}
+  .dd-tick-badge{padding:0 11px 0 16px;gap:6px;font-size:10.8px}
+  .dd-tick-badge .live{font-size:9px;letter-spacing:.12em}
+  .dd-tick-view{
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 40px),transparent 100%);
+            mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 40px),transparent 100%);
+  }
+}
+@media(max-width:480px){
+  .dd-tick-badge{padding:0 9px 0 13px}
+  .dd-tick-badge .lbl.full{display:none}
+  .dd-tick-badge .lbl.short{display:inline}
+}
+@media(prefers-reduced-motion:reduce){
+  .dd-tick-track{animation:none!important}
+  .dd-tick-badge .live i{animation:none}
+  .dd-tick-view{overflow-x:auto;-webkit-mask-image:none;mask-image:none}
+}
+/* DD-TICKER:END */
 </style>
 </head>
 <body>
@@ -599,6 +669,19 @@ ul,ol{margin:0;padding:0;list-style:none}
   </div>
 </header>
 
+<!-- DD-TICKER-HTML:START -->
+<!-- ============ 상단 전광판 마키: 대표 상담·해결 사례 50선 ============ -->
+<div class="dd-ticker" id="ddTicker" role="region" aria-label="대표 상담·해결 사례 50선 전광판">
+  <div class="dd-tick-badge"><span class="live"><i></i>LIVE</span><span class="lbl full">사례 50선</span><span class="lbl short">50선</span></div>
+  <div class="dd-tick-view">
+    <div class="dd-tick-track" id="ddTickTrack">
+      <div class="dd-tick-group"><a class="dd-tick is-driver" href="#cases50"><span class="cat">[운전자·일배책]</span><span class="where">경기 화성 30대 직장인</span><span class="sep" aria-hidden="true">·</span><span class="tag">월 5,400원 세팅</span></a><a class="dd-tick is-driver" href="#cases50"><span class="cat">[운전자·일배책]</span><span class="where">서울 강서 40대 자영업자</span><span class="sep" aria-hidden="true">·</span><span class="tag">벌금 담보 한도 비교</span></a><a class="dd-tick is-driver" href="#cases50"><span class="cat">[운전자·일배책]</span><span class="where">인천 부평 20대 대학생</span><span class="sep" aria-hidden="true">·</span><span class="tag">가족운전자 특약 점검</span></a><a class="dd-tick is-driver" href="#cases50"><span class="cat">[운전자·일배책]</span><span class="where">부산 해운대 50대 주부</span><span class="sep" aria-hidden="true">·</span><span class="tag">형사합의·변호사비 담보</span></a><a class="dd-tick is-driver" href="#cases50"><span class="cat">[운전자·일배책]</span><span class="where">대구 수성 30대 워킹맘</span><span class="sep" aria-hidden="true">·</span><span class="tag">보유 증권 일배책 확인</span></a><a class="dd-tick is-driver" href="#cases50"><span class="cat">[운전자·일배책]</span><span class="where">경기 성남 40대 아파트 세대주</span><span class="sep" aria-hidden="true">·</span><span class="tag">동물 배상 조항 확인</span></a><a class="dd-tick is-driver" href="#cases50"><span class="cat">[운전자·일배책]</span><span class="where">서울 마포 20대 1인가구</span><span class="sep" aria-hidden="true">·</span><span class="tag">자전거 사고 배상 담보</span></a><a class="dd-tick is-driver" href="#cases50"><span class="cat">[운전자·일배책]</span><span class="where">광주 광산 60대 은퇴자</span><span class="sep" aria-hidden="true">·</span><span class="tag">여가활동 배상 특약</span></a><a class="dd-tick is-driver" href="#cases50"><span class="cat">[운전자·일배책]</span><span class="where">경기 용인 30대 배달 종사자</span><span class="sep" aria-hidden="true">·</span><span class="tag">이륜차 전용 특약</span></a><a class="dd-tick is-driver" href="#cases50"><span class="cat">[운전자·일배책]</span><span class="where">서울 노원 40대 교사</span><span class="sep" aria-hidden="true">·</span><span class="tag">긴급견인·렌터카 담보</span></a><a class="dd-tick is-driver" href="#cases50"><span class="cat">[운전자·일배책]</span><span class="where">울산 남구 50대 회사원</span><span class="sep" aria-hidden="true">·</span><span class="tag">자녀 배상책임 포함</span></a><a class="dd-tick is-driver" href="#cases50"><span class="cat">[운전자·일배책]</span><span class="where">제주 제주시 30대 신혼부부</span><span class="sep" aria-hidden="true">·</span><span class="tag">렌터카 특약·면책 조건</span></a><a class="dd-tick is-driver" href="#cases50"><span class="cat">[운전자·일배책]</span><span class="where">경기 고양 40대 프리랜서</span><span class="sep" aria-hidden="true">·</span><span class="tag">자동차상해(자부상) 점검</span></a><a class="dd-tick is-driver" href="#cases50"><span class="cat">[운전자·일배책]</span><span class="where">충북 청주 30대 공무원</span><span class="sep" aria-hidden="true">·</span><span class="tag">공용부 손해 배상 범위</span></a><a class="dd-tick is-driver" href="#cases50"><span class="cat">[운전자·일배책]</span><span class="where">경남 창원 30대 자영업자</span><span class="sep" aria-hidden="true">·</span><span class="tag">사업장 배상 별도 확인</span></a><a class="dd-tick is-driver" href="#cases50"><span class="cat">[운전자·일배책]</span><span class="where">대전 유성 20대 대학원생</span><span class="sep" aria-hidden="true">·</span><span class="tag">세입자 일배책</span></a><a class="dd-tick is-driver" href="#cases50"><span class="cat">[운전자·일배책]</span><span class="where">경기 부천 30대 직장인</span><span class="sep" aria-hidden="true">·</span><span class="tag">부부 한정 특약 전환</span></a><a class="dd-tick is-driver" href="#cases50"><span class="cat">[운전자·일배책]</span><span class="where">서울 영등포 50대 영업직</span><span class="sep" aria-hidden="true">·</span><span class="tag">중복 보험료 정리</span></a><a class="dd-tick is-driver" href="#cases50"><span class="cat">[운전자·일배책]</span><span class="where">인천 연수 40대 주부</span><span class="sep" aria-hidden="true">·</span><span class="tag">숨은 특약 찾기</span></a><a class="dd-tick is-driver" href="#cases50"><span class="cat">[운전자·일배책]</span><span class="where">강원 원주 60대 농업인</span><span class="sep" aria-hidden="true">·</span><span class="tag">농기계 배상 담보</span></a><a class="dd-tick is-accident" href="#cases50"><span class="cat">[사고·손해사정]</span><span class="where">서울 종로 50대 직장인</span><span class="sep" aria-hidden="true">·</span><span class="tag">손사 매칭(합의 전 검토)</span></a><a class="dd-tick is-accident" href="#cases50"><span class="cat">[사고·손해사정]</span><span class="where">경기 안양 40대 주부</span><span class="sep" aria-hidden="true">·</span><span class="tag">일실수입·휴업손해 산정</span></a><a class="dd-tick is-accident" href="#cases50"><span class="cat">[사고·손해사정]</span><span class="where">부산 동래 30대 직장인</span><span class="sep" aria-hidden="true">·</span><span class="tag">뺑소니 보장사업 안내</span></a><a class="dd-tick is-accident" href="#cases50"><span class="cat">[사고·손해사정]</span><span class="where">인천 계양 60대 은퇴자</span><span class="sep" aria-hidden="true">·</span><span class="tag">과실비율 이의신청</span></a><a class="dd-tick is-accident" href="#cases50"><span class="cat">[사고·손해사정]</span><span class="where">경기 수원 40대 자영업자</span><span class="sep" aria-hidden="true">·</span><span class="tag">화재 손해사정</span></a><a class="dd-tick is-accident" href="#cases50"><span class="cat">[사고·손해사정]</span><span class="where">대구 달서 30대 워킹맘</span><span class="sep" aria-hidden="true">·</span><span class="tag">중복·누락 담보 점검</span></a><a class="dd-tick is-accident" href="#cases50"><span class="cat">[사고·손해사정]</span><span class="where">서울 강남 50대 회사원</span><span class="sep" aria-hidden="true">·</span><span class="tag">약관 근거 재정리</span></a><a class="dd-tick is-accident" href="#cases50"><span class="cat">[사고·손해사정]</span><span class="where">경기 파주 20대 학생</span><span class="sep" aria-hidden="true">·</span><span class="tag">후유장해 감정</span></a><a class="dd-tick is-accident" href="#cases50"><span class="cat">[사고·손해사정]</span><span class="where">광주 북구 40대 교사</span><span class="sep" aria-hidden="true">·</span><span class="tag">침수 전손 협의</span></a><a class="dd-tick is-accident" href="#cases50"><span class="cat">[사고·손해사정]</span><span class="where">충남 천안 50대 직장인</span><span class="sep" aria-hidden="true">·</span><span class="tag">산재·보험 동시 검토</span></a><a class="dd-tick is-accident" href="#cases50"><span class="cat">[사고·손해사정]</span><span class="where">서울 은평 30대 신혼</span><span class="sep" aria-hidden="true">·</span><span class="tag">재해사망 청구 절차</span></a><a class="dd-tick is-accident" href="#cases50"><span class="cat">[사고·손해사정]</span><span class="where">경기 이천 60대 부부</span><span class="sep" aria-hidden="true">·</span><span class="tag">장해등급 재검토</span></a><a class="dd-tick is-accident" href="#cases50"><span class="cat">[사고·손해사정]</span><span class="where">부산 사하 40대 자영업자</span><span class="sep" aria-hidden="true">·</span><span class="tag">상해보험 서류 정리</span></a><a class="dd-tick is-accident" href="#cases50"><span class="cat">[사고·손해사정]</span><span class="where">울산 동구 30대 회사원</span><span class="sep" aria-hidden="true">·</span><span class="tag">보상 경로 비교</span></a><a class="dd-tick is-accident" href="#cases50"><span class="cat">[사고·손해사정]</span><span class="where">서울 서초 50대 프리랜서</span><span class="sep" aria-hidden="true">·</span><span class="tag">중복 실손 정리</span></a><a class="dd-tick is-leak" href="#cases50"><span class="cat">[누수 해결]</span><span class="where">서울 송파 아파트 아랫집 누수</span><span class="sep" aria-hidden="true">·</span><span class="tag">탐지 후 배상 협의</span></a><a class="dd-tick is-leak" href="#cases50"><span class="cat">[누수 해결]</span><span class="where">경기 부천 빌라 윗집 누수</span><span class="sep" aria-hidden="true">·</span><span class="tag">원인 확인서 + 일배책</span></a><a class="dd-tick is-leak" href="#cases50"><span class="cat">[누수 해결]</span><span class="where">인천 남동 상가 천장 물방울</span><span class="sep" aria-hidden="true">·</span><span class="tag">긴급 차단 + 손실 자료</span></a><a class="dd-tick is-leak" href="#cases50"><span class="cat">[누수 해결]</span><span class="where">서울 관악 원룸 곰팡이·결로</span><span class="sep" aria-hidden="true">·</span><span class="tag">원인 감정(누수/결로)</span></a><a class="dd-tick is-leak" href="#cases50"><span class="cat">[누수 해결]</span><span class="where">경기 성남 오피스텔 베란다 누수</span><span class="sep" aria-hidden="true">·</span><span class="tag">관리사무소·시공사 연결</span></a><a class="dd-tick is-leak" href="#cases50"><span class="cat">[누수 해결]</span><span class="where">대전 서구 아파트 지하주차장</span><span class="sep" aria-hidden="true">·</span><span class="tag">야간 긴급 출동</span></a><a class="dd-tick is-leak" href="#cases50"><span class="cat">[누수 해결]</span><span class="where">부산 남구 주택 보일러 배관 누수</span><span class="sep" aria-hidden="true">·</span><span class="tag">최소 철거 배관 탐지</span></a><a class="dd-tick is-leak" href="#cases50"><span class="cat">[누수 해결]</span><span class="where">서울 강동 신축 아파트 하자 누수</span><span class="sep" aria-hidden="true">·</span><span class="tag">하자보수 접수</span></a><a class="dd-tick is-leak" href="#cases50"><span class="cat">[누수 해결]</span><span class="where">경기 화성 단독주택 지하실 습기</span><span class="sep" aria-hidden="true">·</span><span class="tag">지하 방수 견적 비교</span></a><a class="dd-tick is-leak" href="#cases50"><span class="cat">[누수 해결]</span><span class="where">광주 서구 아파트 엘리베이터 앞</span><span class="sep" aria-hidden="true">·</span><span class="tag">호스 연결부 누수 교체</span></a><a class="dd-tick is-leak" href="#cases50"><span class="cat">[누수 해결]</span><span class="where">울산 중구 사무실 벽면 젖음</span><span class="sep" aria-hidden="true">·</span><span class="tag">이웃 상가 배상 협의</span></a><a class="dd-tick is-leak" href="#cases50"><span class="cat">[누수 해결]</span><span class="where">서울 마포 오래된 상가 화장실</span><span class="sep" aria-hidden="true">·</span><span class="tag">노후 배관 교체 견적</span></a><a class="dd-tick is-leak" href="#cases50"><span class="cat">[누수 해결]</span><span class="where">경기 김포 아파트 세탁실 배수 역류</span><span class="sep" aria-hidden="true">·</span><span class="tag">배수 역류 점검</span></a><a class="dd-tick is-leak" href="#cases50"><span class="cat">[누수 해결]</span><span class="where">제주 서귀포 아파트 외벽 빗물</span><span class="sep" aria-hidden="true">·</span><span class="tag">외벽 방수 시공</span></a><a class="dd-tick is-leak" href="#cases50"><span class="cat">[누수 해결]</span><span class="where">강원 춘천 아파트 윗집 누수 배상</span><span class="sep" aria-hidden="true">·</span><span class="tag">증빙 정리 + 중재 협의</span></a></div>
+      <div class="dd-tick-group" aria-hidden="true"><a class="dd-tick is-driver" href="#cases50" tabindex="-1"><span class="cat">[운전자·일배책]</span><span class="where">경기 화성 30대 직장인</span><span class="sep" aria-hidden="true">·</span><span class="tag">월 5,400원 세팅</span></a><a class="dd-tick is-driver" href="#cases50" tabindex="-1"><span class="cat">[운전자·일배책]</span><span class="where">서울 강서 40대 자영업자</span><span class="sep" aria-hidden="true">·</span><span class="tag">벌금 담보 한도 비교</span></a><a class="dd-tick is-driver" href="#cases50" tabindex="-1"><span class="cat">[운전자·일배책]</span><span class="where">인천 부평 20대 대학생</span><span class="sep" aria-hidden="true">·</span><span class="tag">가족운전자 특약 점검</span></a><a class="dd-tick is-driver" href="#cases50" tabindex="-1"><span class="cat">[운전자·일배책]</span><span class="where">부산 해운대 50대 주부</span><span class="sep" aria-hidden="true">·</span><span class="tag">형사합의·변호사비 담보</span></a><a class="dd-tick is-driver" href="#cases50" tabindex="-1"><span class="cat">[운전자·일배책]</span><span class="where">대구 수성 30대 워킹맘</span><span class="sep" aria-hidden="true">·</span><span class="tag">보유 증권 일배책 확인</span></a><a class="dd-tick is-driver" href="#cases50" tabindex="-1"><span class="cat">[운전자·일배책]</span><span class="where">경기 성남 40대 아파트 세대주</span><span class="sep" aria-hidden="true">·</span><span class="tag">동물 배상 조항 확인</span></a><a class="dd-tick is-driver" href="#cases50" tabindex="-1"><span class="cat">[운전자·일배책]</span><span class="where">서울 마포 20대 1인가구</span><span class="sep" aria-hidden="true">·</span><span class="tag">자전거 사고 배상 담보</span></a><a class="dd-tick is-driver" href="#cases50" tabindex="-1"><span class="cat">[운전자·일배책]</span><span class="where">광주 광산 60대 은퇴자</span><span class="sep" aria-hidden="true">·</span><span class="tag">여가활동 배상 특약</span></a><a class="dd-tick is-driver" href="#cases50" tabindex="-1"><span class="cat">[운전자·일배책]</span><span class="where">경기 용인 30대 배달 종사자</span><span class="sep" aria-hidden="true">·</span><span class="tag">이륜차 전용 특약</span></a><a class="dd-tick is-driver" href="#cases50" tabindex="-1"><span class="cat">[운전자·일배책]</span><span class="where">서울 노원 40대 교사</span><span class="sep" aria-hidden="true">·</span><span class="tag">긴급견인·렌터카 담보</span></a><a class="dd-tick is-driver" href="#cases50" tabindex="-1"><span class="cat">[운전자·일배책]</span><span class="where">울산 남구 50대 회사원</span><span class="sep" aria-hidden="true">·</span><span class="tag">자녀 배상책임 포함</span></a><a class="dd-tick is-driver" href="#cases50" tabindex="-1"><span class="cat">[운전자·일배책]</span><span class="where">제주 제주시 30대 신혼부부</span><span class="sep" aria-hidden="true">·</span><span class="tag">렌터카 특약·면책 조건</span></a><a class="dd-tick is-driver" href="#cases50" tabindex="-1"><span class="cat">[운전자·일배책]</span><span class="where">경기 고양 40대 프리랜서</span><span class="sep" aria-hidden="true">·</span><span class="tag">자동차상해(자부상) 점검</span></a><a class="dd-tick is-driver" href="#cases50" tabindex="-1"><span class="cat">[운전자·일배책]</span><span class="where">충북 청주 30대 공무원</span><span class="sep" aria-hidden="true">·</span><span class="tag">공용부 손해 배상 범위</span></a><a class="dd-tick is-driver" href="#cases50" tabindex="-1"><span class="cat">[운전자·일배책]</span><span class="where">경남 창원 30대 자영업자</span><span class="sep" aria-hidden="true">·</span><span class="tag">사업장 배상 별도 확인</span></a><a class="dd-tick is-driver" href="#cases50" tabindex="-1"><span class="cat">[운전자·일배책]</span><span class="where">대전 유성 20대 대학원생</span><span class="sep" aria-hidden="true">·</span><span class="tag">세입자 일배책</span></a><a class="dd-tick is-driver" href="#cases50" tabindex="-1"><span class="cat">[운전자·일배책]</span><span class="where">경기 부천 30대 직장인</span><span class="sep" aria-hidden="true">·</span><span class="tag">부부 한정 특약 전환</span></a><a class="dd-tick is-driver" href="#cases50" tabindex="-1"><span class="cat">[운전자·일배책]</span><span class="where">서울 영등포 50대 영업직</span><span class="sep" aria-hidden="true">·</span><span class="tag">중복 보험료 정리</span></a><a class="dd-tick is-driver" href="#cases50" tabindex="-1"><span class="cat">[운전자·일배책]</span><span class="where">인천 연수 40대 주부</span><span class="sep" aria-hidden="true">·</span><span class="tag">숨은 특약 찾기</span></a><a class="dd-tick is-driver" href="#cases50" tabindex="-1"><span class="cat">[운전자·일배책]</span><span class="where">강원 원주 60대 농업인</span><span class="sep" aria-hidden="true">·</span><span class="tag">농기계 배상 담보</span></a><a class="dd-tick is-accident" href="#cases50" tabindex="-1"><span class="cat">[사고·손해사정]</span><span class="where">서울 종로 50대 직장인</span><span class="sep" aria-hidden="true">·</span><span class="tag">손사 매칭(합의 전 검토)</span></a><a class="dd-tick is-accident" href="#cases50" tabindex="-1"><span class="cat">[사고·손해사정]</span><span class="where">경기 안양 40대 주부</span><span class="sep" aria-hidden="true">·</span><span class="tag">일실수입·휴업손해 산정</span></a><a class="dd-tick is-accident" href="#cases50" tabindex="-1"><span class="cat">[사고·손해사정]</span><span class="where">부산 동래 30대 직장인</span><span class="sep" aria-hidden="true">·</span><span class="tag">뺑소니 보장사업 안내</span></a><a class="dd-tick is-accident" href="#cases50" tabindex="-1"><span class="cat">[사고·손해사정]</span><span class="where">인천 계양 60대 은퇴자</span><span class="sep" aria-hidden="true">·</span><span class="tag">과실비율 이의신청</span></a><a class="dd-tick is-accident" href="#cases50" tabindex="-1"><span class="cat">[사고·손해사정]</span><span class="where">경기 수원 40대 자영업자</span><span class="sep" aria-hidden="true">·</span><span class="tag">화재 손해사정</span></a><a class="dd-tick is-accident" href="#cases50" tabindex="-1"><span class="cat">[사고·손해사정]</span><span class="where">대구 달서 30대 워킹맘</span><span class="sep" aria-hidden="true">·</span><span class="tag">중복·누락 담보 점검</span></a><a class="dd-tick is-accident" href="#cases50" tabindex="-1"><span class="cat">[사고·손해사정]</span><span class="where">서울 강남 50대 회사원</span><span class="sep" aria-hidden="true">·</span><span class="tag">약관 근거 재정리</span></a><a class="dd-tick is-accident" href="#cases50" tabindex="-1"><span class="cat">[사고·손해사정]</span><span class="where">경기 파주 20대 학생</span><span class="sep" aria-hidden="true">·</span><span class="tag">후유장해 감정</span></a><a class="dd-tick is-accident" href="#cases50" tabindex="-1"><span class="cat">[사고·손해사정]</span><span class="where">광주 북구 40대 교사</span><span class="sep" aria-hidden="true">·</span><span class="tag">침수 전손 협의</span></a><a class="dd-tick is-accident" href="#cases50" tabindex="-1"><span class="cat">[사고·손해사정]</span><span class="where">충남 천안 50대 직장인</span><span class="sep" aria-hidden="true">·</span><span class="tag">산재·보험 동시 검토</span></a><a class="dd-tick is-accident" href="#cases50" tabindex="-1"><span class="cat">[사고·손해사정]</span><span class="where">서울 은평 30대 신혼</span><span class="sep" aria-hidden="true">·</span><span class="tag">재해사망 청구 절차</span></a><a class="dd-tick is-accident" href="#cases50" tabindex="-1"><span class="cat">[사고·손해사정]</span><span class="where">경기 이천 60대 부부</span><span class="sep" aria-hidden="true">·</span><span class="tag">장해등급 재검토</span></a><a class="dd-tick is-accident" href="#cases50" tabindex="-1"><span class="cat">[사고·손해사정]</span><span class="where">부산 사하 40대 자영업자</span><span class="sep" aria-hidden="true">·</span><span class="tag">상해보험 서류 정리</span></a><a class="dd-tick is-accident" href="#cases50" tabindex="-1"><span class="cat">[사고·손해사정]</span><span class="where">울산 동구 30대 회사원</span><span class="sep" aria-hidden="true">·</span><span class="tag">보상 경로 비교</span></a><a class="dd-tick is-accident" href="#cases50" tabindex="-1"><span class="cat">[사고·손해사정]</span><span class="where">서울 서초 50대 프리랜서</span><span class="sep" aria-hidden="true">·</span><span class="tag">중복 실손 정리</span></a><a class="dd-tick is-leak" href="#cases50" tabindex="-1"><span class="cat">[누수 해결]</span><span class="where">서울 송파 아파트 아랫집 누수</span><span class="sep" aria-hidden="true">·</span><span class="tag">탐지 후 배상 협의</span></a><a class="dd-tick is-leak" href="#cases50" tabindex="-1"><span class="cat">[누수 해결]</span><span class="where">경기 부천 빌라 윗집 누수</span><span class="sep" aria-hidden="true">·</span><span class="tag">원인 확인서 + 일배책</span></a><a class="dd-tick is-leak" href="#cases50" tabindex="-1"><span class="cat">[누수 해결]</span><span class="where">인천 남동 상가 천장 물방울</span><span class="sep" aria-hidden="true">·</span><span class="tag">긴급 차단 + 손실 자료</span></a><a class="dd-tick is-leak" href="#cases50" tabindex="-1"><span class="cat">[누수 해결]</span><span class="where">서울 관악 원룸 곰팡이·결로</span><span class="sep" aria-hidden="true">·</span><span class="tag">원인 감정(누수/결로)</span></a><a class="dd-tick is-leak" href="#cases50" tabindex="-1"><span class="cat">[누수 해결]</span><span class="where">경기 성남 오피스텔 베란다 누수</span><span class="sep" aria-hidden="true">·</span><span class="tag">관리사무소·시공사 연결</span></a><a class="dd-tick is-leak" href="#cases50" tabindex="-1"><span class="cat">[누수 해결]</span><span class="where">대전 서구 아파트 지하주차장</span><span class="sep" aria-hidden="true">·</span><span class="tag">야간 긴급 출동</span></a><a class="dd-tick is-leak" href="#cases50" tabindex="-1"><span class="cat">[누수 해결]</span><span class="where">부산 남구 주택 보일러 배관 누수</span><span class="sep" aria-hidden="true">·</span><span class="tag">최소 철거 배관 탐지</span></a><a class="dd-tick is-leak" href="#cases50" tabindex="-1"><span class="cat">[누수 해결]</span><span class="where">서울 강동 신축 아파트 하자 누수</span><span class="sep" aria-hidden="true">·</span><span class="tag">하자보수 접수</span></a><a class="dd-tick is-leak" href="#cases50" tabindex="-1"><span class="cat">[누수 해결]</span><span class="where">경기 화성 단독주택 지하실 습기</span><span class="sep" aria-hidden="true">·</span><span class="tag">지하 방수 견적 비교</span></a><a class="dd-tick is-leak" href="#cases50" tabindex="-1"><span class="cat">[누수 해결]</span><span class="where">광주 서구 아파트 엘리베이터 앞</span><span class="sep" aria-hidden="true">·</span><span class="tag">호스 연결부 누수 교체</span></a><a class="dd-tick is-leak" href="#cases50" tabindex="-1"><span class="cat">[누수 해결]</span><span class="where">울산 중구 사무실 벽면 젖음</span><span class="sep" aria-hidden="true">·</span><span class="tag">이웃 상가 배상 협의</span></a><a class="dd-tick is-leak" href="#cases50" tabindex="-1"><span class="cat">[누수 해결]</span><span class="where">서울 마포 오래된 상가 화장실</span><span class="sep" aria-hidden="true">·</span><span class="tag">노후 배관 교체 견적</span></a><a class="dd-tick is-leak" href="#cases50" tabindex="-1"><span class="cat">[누수 해결]</span><span class="where">경기 김포 아파트 세탁실 배수 역류</span><span class="sep" aria-hidden="true">·</span><span class="tag">배수 역류 점검</span></a><a class="dd-tick is-leak" href="#cases50" tabindex="-1"><span class="cat">[누수 해결]</span><span class="where">제주 서귀포 아파트 외벽 빗물</span><span class="sep" aria-hidden="true">·</span><span class="tag">외벽 방수 시공</span></a><a class="dd-tick is-leak" href="#cases50" tabindex="-1"><span class="cat">[누수 해결]</span><span class="where">강원 춘천 아파트 윗집 누수 배상</span><span class="sep" aria-hidden="true">·</span><span class="tag">증빙 정리 + 중재 협의</span></a></div>
+    </div>
+  </div>
+</div>
+
+<!-- DD-TICKER-HTML:END -->
 <!-- ============ HERO ============ -->
 <section class="hero" id="top">
   <svg class="hero-deco" viewBox="0 0 1440 600" preserveAspectRatio="none" aria-hidden="true">
@@ -2065,5 +2148,43 @@ ul,ol{margin:0;padding:0;list-style:none}
   render();
 })();
 </script>
+<!-- DD-TICKER-JS:START -->
+<script>
+(function(){
+  var bar = document.getElementById("ddTicker");
+  if(!bar) return;
+  var track = document.getElementById("ddTickTrack");
+  var group = track ? track.querySelector(".dd-tick-group") : null;
+
+  /* 항목 폭이 길어도 읽을 수 있는 속도(초당 78px)로 맞춘다 */
+  function fit(){
+    if(!track || !group) return;
+    var w = group.getBoundingClientRect().width;
+    if(w > 0) track.style.animationDuration = Math.max(60, Math.round(w / 78)) + "s";
+  }
+  fit();
+  window.addEventListener("resize", fit, {passive:true});
+  window.addEventListener("load", fit, {passive:true});
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(fit).catch(function(){});
+
+  /* 마우스 오버·포커스는 CSS가 멈추고, 모바일 터치는 만진 동안 + 손 뗀 뒤 2.4초 멈춘다 */
+  var timer = null;
+  function pause(){ bar.classList.add("is-paused"); if(timer){ clearTimeout(timer); timer = null; } }
+  function resume(ms){ if(timer) clearTimeout(timer); timer = setTimeout(function(){ bar.classList.remove("is-paused"); }, ms); }
+  bar.addEventListener("pointerdown", pause, {passive:true});
+  bar.addEventListener("pointerup", function(){ resume(2400); }, {passive:true});
+  bar.addEventListener("pointercancel", function(){ resume(600); }, {passive:true});
+  bar.addEventListener("pointerleave", function(e){
+    if(e.pointerType && e.pointerType !== "mouse") return;
+    if(timer){ clearTimeout(timer); timer = null; }
+    bar.classList.remove("is-paused");
+  }, {passive:true});
+  bar.addEventListener("focusin", pause);
+  bar.addEventListener("focusout", function(e){
+    if(!bar.contains(e.relatedTarget)) resume(1200);
+  });
+})();
+</script>
+<!-- DD-TICKER-JS:END -->
 </body>
 </html>
