@@ -1621,7 +1621,7 @@ ul,ol{margin:0;padding:0;list-style:none}
     for(var i = 0; i < l.length; i++){
       if(l[i].no === no){ l[i].sent = status; hit = true; break; }
     }
-    if(hit) saveReceipts(l);
+    if(hit){ saveReceipts(l); renderRecent(); }
   }
   /* 화면에 지금 뜬 접수가 이 건일 때만 배지를 바꿔, 다른 접수를 보는 중에 덮어쓰지 않는다 */
   function applySend(no, status, reason){
