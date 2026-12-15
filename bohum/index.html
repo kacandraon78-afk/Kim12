@@ -1458,7 +1458,7 @@ ul,ol{margin:0;padding:0;list-style:none}
     summaryRows(rec).forEach(function(r){
       var d = document.createElement("div");
       d.className = "srow";
-      if(!r[1]) d.className += " is-empty";
+      if(!r[1] || r[1] === "미선택") d.className += " is-empty";
       var k = document.createElement("div"); k.className = "sk"; k.textContent = r[0];
       var v = document.createElement("div"); v.className = "sv"; v.textContent = r[1] || "미선택";
       d.appendChild(k); d.appendChild(v); box.appendChild(d);
