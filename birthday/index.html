@@ -2530,7 +2530,7 @@ var BPQR = (function () {
         '<div id="bubbleWrap"></div></div>' +
       '<div class="d-sec">' +
         '<div class="d-sec-h"><h4>생일 QR 쿠폰 링크</h4><span>자동 생성</span></div>' +
-        '<div class="link-copy"><input id="gfLink" type="text" readonly value="' + esc(giftLink(s.sid)) + '" aria-label="생일 QR 쿠폰 링크"><button type="button" class="btn-mini" id="gfCopy">복사</button></div>' +
+        '<div class="link-copy"><input id="gfLink" type="text" readonly value="' + esc(giftLink(s.sid)) + '" aria-label="생일 QR 쿠폰 링크"><button type="button" class="btn-mini" id="gfCopy">링크 선택</button></div>' +
         '<div class="qr-mini" id="gfQr"></div>' +
         '<p class="d-foot">매장 카운터에 이 QR을 붙여두면, 생일 손님이 바로 생일 쿠폰을 받아갈 수 있어요.</p></div>' +
       '<div class="d-actions">' +
@@ -2561,13 +2561,8 @@ var BPQR = (function () {
 
   function copyLink() {
     var inp = $('gfLink'); if (!inp) return;
-    var v = inp.value;
-    function fallback() { try { inp.focus(); inp.select(); } catch (e) {} toast('링크를 길게 눌러 복사해 주세요'); }
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(v).then(function () { toast('생일 쿠폰 링크를 복사했어요'); }, fallback);
-      } else fallback();
-    } catch (e) { fallback(); }
+    try { inp.focus(); inp.select(); inp.setSelectionRange(0, inp.value.length); } catch (e) {}
+    toast('링크가 선택됐어요. 길게 눌러 복사해 주세요');
   }
 
   function flashStore(sid) {
