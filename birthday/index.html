@@ -5,7 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>생일픽 — 생일 쿠폰 · 동네 QR</title>
 <meta name="description" content="생일과 동네만 넣으면 생일 전후 3일 동안 쓸 수 있는 동네 매장 생일 쿠폰을 QR로 발급하고, 사장님은 수수료 정산까지 시뮬레이션해 보는 생일픽 프로토타입.">
-<meta name="theme-color" content="#FFFBF7">
+<meta name="theme-color" content="#E11D48">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="생일픽">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <meta property="og:title" content="생일픽 — 생일 쿠폰 · 동네 QR 정산">
@@ -566,6 +573,35 @@ h1,h2,h3,p{margin:0}
 @media (prefers-color-scheme: dark){ .bubble .b-ad{color:#FDBA74} }
 .ad-note{margin-top:8px; padding:8px 11px; border-radius:11px; background:var(--amber-soft); color:var(--amber-deep); font-size:11px; font-weight:700; line-height:1.55; display:flex; gap:6px; align-items:flex-start}
 .ad-note .a-ico{flex:none}
+
+/* ---------- PWA install pill + guide ---------- */
+.pwa-pill{display:inline-flex; align-items:center; gap:5px; flex:none; min-height:38px; padding:0 12px; border-radius:999px; border:1px solid color-mix(in srgb, var(--coral) 42%, var(--line-strong)); background:var(--surface); color:var(--ink); font-size:12.5px; font-weight:800; letter-spacing:-.02em; white-space:nowrap; cursor:pointer; box-shadow:var(--shadow-sm); transition:transform .14s ease, background .2s, border-color .2s}
+.pwa-pill:hover{background:var(--coral-soft); border-color:var(--coral)}
+.pwa-pill:active{transform:scale(.96)}
+.pwa-pill-ico{font-size:14px; line-height:1}
+.pwa-pill-free{color:var(--coral-deep); font-weight:800}
+.pwa-pill.is-ready{border-color:var(--coral); background:var(--coral-soft)}
+@media (max-width:380px){ .pwa-pill{padding:0 10px; font-size:11.5px; min-height:36px} }
+.pwa-modal-card{width:min(440px, 100%)}
+.pwa-desktop-note{margin-top:10px; padding:10px 12px; border-radius:14px; background:var(--amber-soft); color:var(--amber-deep); font-size:12px; font-weight:700; line-height:1.55}
+.pwa-desktop-note code{display:block; margin-top:4px; font-family:var(--mono); font-size:11px; font-weight:700; word-break:break-all}
+.pwa-copy{margin-top:8px; min-height:34px; padding:0 12px; border-radius:10px; border:1px solid var(--line-strong); background:var(--surface); color:var(--ink); font-size:12px; font-weight:800; cursor:pointer}
+.pwa-copy.is-done{border-color:var(--green); color:var(--green-deep)}
+.pwa-os{display:flex; gap:4px; margin-top:14px; padding:4px; border-radius:999px; background:var(--surface-2); border:1px solid var(--line)}
+.pwa-os-btn{flex:1; min-height:38px; padding:0 8px; border:0; border-radius:999px; background:transparent; color:var(--ink-2); font-size:12.5px; font-weight:800; letter-spacing:-.02em; cursor:pointer; white-space:nowrap; transition:background .2s, color .2s}
+.pwa-os-btn[aria-selected="true"]{background:var(--surface); color:var(--ink); box-shadow:var(--shadow-sm)}
+.pwa-steps{list-style:none; margin:14px 0 0; padding:0; display:flex; flex-direction:column; gap:10px}
+.pwa-step{display:flex; align-items:center; gap:12px; padding:12px 14px; border-radius:18px; border:1px solid var(--line); background:var(--surface); box-shadow:var(--shadow-sm)}
+.pwa-step-no{flex:none; width:28px; height:28px; border-radius:50%; background:var(--coral-soft); color:var(--coral-deep); display:grid; place-items:center; font-size:13px; font-weight:800}
+.pwa-step-txt{flex:1; min-width:0; font-size:13.5px; line-height:1.55; color:var(--ink-2); font-weight:600}
+.pwa-step-txt b{color:var(--ink); font-weight:800}
+.pwa-step-ico{flex:none; width:46px; height:46px; border-radius:13px; background:var(--surface-2); border:1px solid var(--line); display:grid; place-items:center; color:var(--coral-deep)}
+.pwa-step-ico svg{display:block; width:26px; height:26px}
+.pwa-guide-foot{margin-top:14px; display:flex; flex-direction:column; gap:8px}
+.pwa-guide-foot .btn-primary{width:100%; min-height:50px; font-size:15px}
+.pwa-guide-tip{font-size:11.5px; line-height:1.55; color:var(--ink-3); font-weight:600; text-align:center}
+.pwa-guide-tip b{color:var(--ink-2)}
+
 </style>
 </head>
 <body>
@@ -582,6 +618,7 @@ h1,h2,h3,p{margin:0}
       <button class="tab" id="tabCustomer" role="tab" aria-selected="true" aria-controls="viewCustomer" type="button"><span class="t-ico" aria-hidden="true">🎂</span>생일 혜택</button>
       <button class="tab" id="tabMerchant" role="tab" aria-selected="false" aria-controls="viewMerchant" type="button"><span class="t-ico" aria-hidden="true">🏪</span>사장님 정산·입점</button>
     </div>
+    <button type="button" class="pwa-pill" id="pwaInstallBtn" hidden aria-haspopup="dialog" aria-controls="pwaGuideModal" aria-label="폰에 생일픽 앱으로 설치하기 (0원)"><span class="pwa-pill-ico" aria-hidden="true">📲</span><span class="pwa-pill-txt">폰에 앱으로 설치</span> <span class="pwa-pill-free">(0원)</span></button>
   </div>
 </header>
 
@@ -1259,6 +1296,55 @@ h1,h2,h3,p{margin:0}
         </ul>
       </section>
       <p class="pp-foot">이 방침은 더블더블이 운영하는 생일픽(BirthdayPick)에 적용돼요. 내용이 바뀌면 이 화면에 시행일과 함께 공지해요.</p>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="pwaGuideModal" role="dialog" aria-modal="true" aria-labelledby="pwaGuideTitle" aria-describedby="pwaGuideDesc" hidden>
+  <div class="modal-backdrop" data-pwa-close></div>
+  <div class="modal-card pwa-modal-card">
+    <button type="button" class="modal-x" data-pwa-close aria-label="닫기" data-autofocus>✕</button>
+    <div class="modal-head">
+      <span class="modal-eyebrow">INSTALL · 0원 홈 화면 앱</span>
+      <h2 id="pwaGuideTitle">폰 홈 화면에 생일픽 설치</h2>
+      <p class="modal-hint" id="pwaGuideDesc">앱스토어 결제 없이 <b>0원</b>. 홈 화면 아이콘으로 열면 주소창 없이 앱처럼 바로 켜져요.</p>
+    </div>
+    <div class="pwa-desktop-note" id="pwaDesktopNote" hidden>
+      지금은 컴퓨터 화면이에요. 휴대폰 브라우저에서 아래 주소를 열고 같은 방법으로 설치하세요.
+      <code>kacandraon78-afk.github.io/Kim12/birthday/</code>
+      <button type="button" class="pwa-copy" id="pwaCopyUrl">주소 복사</button>
+    </div>
+    <div class="pwa-os" role="tablist" aria-label="휴대폰 종류">
+      <button type="button" class="pwa-os-btn" role="tab" data-pwa-os="android" aria-selected="true" aria-controls="pwaStepsAndroid">🤖 안드로이드 Chrome</button>
+      <button type="button" class="pwa-os-btn" role="tab" data-pwa-os="ios" aria-selected="false" aria-controls="pwaStepsIos">🍎 아이폰 Safari</button>
+    </div>
+    <ol class="pwa-steps" id="pwaStepsAndroid">
+      <li class="pwa-step">
+        <span class="pwa-step-no">1</span>
+        <span class="pwa-step-txt">크롬에서 생일픽을 연 상태에서 <b>오른쪽 위 ⋮</b> 버튼을 누르세요.</span>
+        <span class="pwa-step-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.9" fill="currentColor"/><circle cx="12" cy="12" r="1.9" fill="currentColor"/><circle cx="12" cy="19" r="1.9" fill="currentColor"/></svg></span>
+      </li>
+      <li class="pwa-step">
+        <span class="pwa-step-no">2</span>
+        <span class="pwa-step-txt"><b>앱 설치</b>(또는 <b>홈 화면에 추가</b>)를 누르고 <b>설치</b>를 확인하면 끝. 홈 화면에 생일픽 아이콘이 생겨요.</span>
+        <span class="pwa-step-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M12 8.5v6M9 11.5h6"/></svg></span>
+      </li>
+    </ol>
+    <ol class="pwa-steps" id="pwaStepsIos" hidden>
+      <li class="pwa-step">
+        <span class="pwa-step-no">1</span>
+        <span class="pwa-step-txt">사파리 하단 가운데 <b>공유</b> 버튼(□↑)을 누르세요.</span>
+        <span class="pwa-step-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14.5V4M8.6 7.2 12 3.8l3.4 3.4"/><path d="M6 11.5v7A1.8 1.8 0 0 0 7.8 20.3h8.4A1.8 1.8 0 0 0 18 18.5v-7"/></svg></span>
+      </li>
+      <li class="pwa-step">
+        <span class="pwa-step-no">2</span>
+        <span class="pwa-step-txt">아래로 내려 <b>홈 화면에 추가</b>를 누르고, 오른쪽 위 <b>추가</b>를 누르면 끝. 홈 화면에 생일픽 아이콘이 생겨요.</span>
+        <span class="pwa-step-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span>
+      </li>
+    </ol>
+    <div class="pwa-guide-foot">
+      <button type="button" class="btn-primary" data-pwa-close>확인했어요</button>
+      <p class="pwa-guide-tip">앱스토어·플레이스토어 설치 없이 <b>0원</b> · 설치하면 홈 화면의 <b>생일픽</b> 아이콘으로 열 수 있어요.</p>
     </div>
   </div>
 </div>
@@ -3034,6 +3120,169 @@ var BPQR = (function () {
     setTimeout(checkVerify, 120);
     setTimeout(checkGiftLink, 170);
   })();
+})();
+</script>
+<script>
+/* 생일픽 PWA — 서비스 워커 등록 + 홈 화면 설치 안내 (웹 빌드 전용) */
+(function () {
+  'use strict';
+
+  // 1) Service Worker 등록 (https·localhost에서만)
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    });
+  }
+
+  var btn = document.getElementById('pwaInstallBtn');
+  var modal = document.getElementById('pwaGuideModal');
+  if (!btn || !modal) return;
+
+  // 이미 홈 화면 앱(standalone)으로 열고 있으면 설치 버튼을 숨긴다
+  var standalone = false;
+  try {
+    standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+  } catch (e) {}
+  if (standalone) return;
+
+  var ua = navigator.userAgent || '';
+  var mobile = /Android|iPhone|iPad|iPod/i.test(ua) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(ua));
+
+  // 안드로이드 Chrome이 설치 프롬프트(beforeinstallprompt)를 주면 저장해 두었다가 버튼에서 바로 띄운다
+  var deferredPrompt = null;
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferredPrompt = e;
+    btn.classList.add('is-ready');
+  });
+  window.addEventListener('appinstalled', function () {
+    deferredPrompt = null;
+    btn.hidden = true;
+    closeGuide();
+  });
+
+  // 가이드 모달 열기/닫기
+  var lastFocus = null, openTimer = null, closeTimer = null;
+  function openGuide() {
+    if (!modal.hidden) return;
+    lastFocus = document.activeElement;
+    if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
+    modal.hidden = false;
+    document.documentElement.style.overflow = 'hidden';
+    requestAnimationFrame(function () { modal.classList.add('open'); });
+    openTimer = setTimeout(function () {
+      var f = modal.querySelector('[data-autofocus]');
+      if (f) { try { f.focus({ preventScroll: true }); } catch (e) { f.focus(); } }
+    }, 60);
+  }
+  function closeGuide() {
+    if (modal.hidden) return;
+    modal.classList.remove('open');
+    document.documentElement.style.overflow = '';
+    if (openTimer) { clearTimeout(openTimer); openTimer = null; }
+    closeTimer = setTimeout(function () { modal.hidden = true; closeTimer = null; }, 200);
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+  }
+
+  // 휴대폰 종류에 맞는 안내부터 보여주고, 탭으로 바꿔 볼 수 있다
+  function setOS(os) {
+    var tabs = modal.querySelectorAll('[data-pwa-os]');
+    for (var i = 0; i < tabs.length; i++) {
+      var on = tabs[i].getAttribute('data-pwa-os') === os;
+      tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+      tabs[i].tabIndex = on ? 0 : -1;
+    }
+    var ap = document.getElementById('pwaStepsAndroid');
+    var ip = document.getElementById('pwaStepsIos');
+    if (ap) ap.hidden = os !== 'android';
+    if (ip) ip.hidden = os !== 'ios';
+  }
+  function guessOS() {
+    if (/iPhone|iPad|iPod/i.test(ua) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(ua))) return 'ios';
+    return 'android';
+  }
+
+  var desktopNote = document.getElementById('pwaDesktopNote');
+  if (desktopNote) desktopNote.hidden = mobile;
+
+  function copyUrl() {
+    var url = 'https://kacandraon78-afk.github.io/Kim12/birthday/';
+    var b = document.getElementById('pwaCopyUrl');
+    function done() {
+      if (!b) return;
+      if (b._t) clearTimeout(b._t);
+      b.textContent = '복사됨 ✓';
+      b.classList.add('is-done');
+      b._t = setTimeout(function () { b.textContent = '주소 복사'; b.classList.remove('is-done'); }, 1600);
+    }
+    function fallback() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = url; ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        done();
+      } catch (e) {}
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done, fallback);
+    } else fallback();
+  }
+
+  btn.addEventListener('click', function () {
+    if (deferredPrompt) {
+      var p = deferredPrompt;
+      deferredPrompt = null;
+      btn.classList.remove('is-ready');
+      try { p.prompt(); } catch (e) { setOS(guessOS()); openGuide(); return; }
+      if (p.userChoice && p.userChoice.then) {
+        p.userChoice.then(function (choice) {
+          if (choice && choice.outcome === 'accepted') { btn.hidden = true; }
+          else { setOS(guessOS()); openGuide(); }
+        }, function () { setOS(guessOS()); openGuide(); });
+      }
+      return;
+    }
+    setOS(guessOS());
+    openGuide();
+  });
+
+  modal.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest('[data-pwa-close]')) { e.preventDefault(); closeGuide(); return; }
+    var osBtn = t.closest('[data-pwa-os]');
+    if (osBtn) { setOS(osBtn.getAttribute('data-pwa-os')); return; }
+    if (t.closest('#pwaCopyUrl')) { e.preventDefault(); copyUrl(); }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (modal.hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeGuide(); return; }
+    if (e.key === 'Tab') {
+      var f = modal.querySelectorAll('button, a[href], [tabindex]:not([tabindex="-1"])');
+      var vis = [];
+      for (var i = 0; i < f.length; i++) if (f[i].offsetParent !== null) vis.push(f[i]);
+      if (!vis.length) return;
+      var first = vis[0], last = vis[vis.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      return;
+    }
+    var tab = document.activeElement && document.activeElement.getAttribute && document.activeElement.getAttribute('data-pwa-os');
+    if (tab && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+      e.preventDefault();
+      var next = tab === 'android' ? 'ios' : 'android';
+      setOS(next);
+      var nb = modal.querySelector('[data-pwa-os="' + next + '"]');
+      if (nb) nb.focus();
+    }
+  });
+
+  // 버튼 표시 — 설치 프롬프트가 아직 없어도 2단계 안내를 띄울 수 있게 항상 보여 준다
+  btn.hidden = false;
 })();
 </script>
 </body>

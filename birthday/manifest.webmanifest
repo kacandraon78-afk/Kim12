@@ -1,0 +1,19 @@
+{
+  "id": "/Kim12/birthday/",
+  "name": "생일픽 — 내 동네 생일 쿠폰",
+  "short_name": "생일픽",
+  "description": "생일 전후 3일, 동네 매장 생일 쿠폰을 QR로 발급하고 사장님 수수료 정산까지.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/Kim12/birthday/",
+  "scope": "/Kim12/birthday/",
+  "display": "standalone",
+  "background_color": "#FFFBF7",
+  "theme_color": "#E11D48",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
