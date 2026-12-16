@@ -517,6 +517,55 @@ h1,h2,h3,p{margin:0}
 .foot-brand{display:flex; align-items:center; gap:8px; font-weight:800; font-size:15px; letter-spacing:-.02em}
 .foot-brand .logo{width:26px; height:26px}
 .foot p{font-size:12px; line-height:1.65; color:var(--ink-3); font-weight:500}
+.foot-links{display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; font-size:11.5px; font-weight:600; color:var(--ink-3)}
+.foot-link{min-height:34px; padding:0 12px; border-radius:999px; border:1px solid var(--line-strong); background:var(--surface); color:var(--ink); font-size:12px; font-weight:800; cursor:pointer}
+.foot-link:hover{border-color:var(--coral); color:var(--coral-deep)}
+
+/* ---------- consent (PIPA) ---------- */
+.consent{margin-top:14px; padding:12px 14px; border-radius:16px; background:var(--surface-2); border:1px solid var(--line); display:flex; flex-direction:column; gap:7px}
+.consent-row{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.chk{display:flex; align-items:flex-start; gap:9px; flex:1 1 200px; min-width:0; font-size:13px; font-weight:700; line-height:1.5; color:var(--ink); cursor:pointer}
+.chk input[type="checkbox"]{appearance:none; -webkit-appearance:none; width:22px; height:22px; flex:none; margin:1px 0 0; border-radius:7px; border:1.5px solid var(--line-strong); background:var(--surface); display:grid; place-items:center; cursor:pointer; position:relative}
+.chk input[type="checkbox"]::after{content:""; width:11px; height:6px; border:2.5px solid #fff; border-top:0; border-right:0; transform:rotate(-45deg) translate(1px,-1px); opacity:0}
+.chk input[type="checkbox"]:checked{background:var(--cta); border-color:var(--cta)}
+.chk input[type="checkbox"]:checked::after{opacity:1}
+.chk input[type="checkbox"]:focus-visible{outline:3px solid var(--amber); outline-offset:2px}
+.chk input[type="checkbox"].is-bad{border-color:var(--coral); box-shadow:0 0 0 4px var(--coral-soft)}
+.chk small{font-size:11.5px; font-weight:600; color:var(--ink-3)}
+.req-tag,.opt-tag{display:inline-block; flex:none; font-size:10.5px; font-weight:800; padding:1px 6px; border-radius:999px; white-space:nowrap; margin-right:5px; vertical-align:1px}
+.req-tag{background:var(--coral-soft); color:var(--coral-deep)}
+.opt-tag{background:var(--surface); color:var(--ink-2); border:1px solid var(--line-strong)}
+.btn-text{flex:none; min-height:34px; padding:0 11px; border-radius:10px; border:1px solid var(--line-strong); background:var(--surface); color:var(--ink-2); font-size:11.5px; font-weight:800; cursor:pointer; white-space:nowrap; text-decoration:underline; text-underline-offset:2px}
+.btn-text:hover{border-color:var(--coral); color:var(--coral-deep)}
+.consent-sub{font-size:11.5px; line-height:1.55; color:var(--ink-3); font-weight:600}
+.ss-actions{display:flex; flex-wrap:wrap; gap:6px; justify-content:flex-end}
+.btn-quiet{color:var(--ink-2)}
+
+/* ---------- privacy policy modal ---------- */
+.modal-card.modal-wide{width:min(620px, 100%)}
+.pp-effective{font-size:12px; font-weight:700; color:var(--ink-3); margin-top:5px}
+.pp-body{margin-top:14px; display:flex; flex-direction:column; gap:10px}
+.pp-sec{padding:13px 14px; border-radius:16px; background:var(--surface); border:1px solid var(--line)}
+.pp-sec h3{display:flex; align-items:center; gap:6px; font-size:14px; font-weight:800; letter-spacing:-.01em; margin:0 0 6px}
+.pp-sec h3 span{color:var(--coral-deep)}
+.pp-sec ul{margin:0; padding-left:16px; display:flex; flex-direction:column; gap:4px; font-size:12.5px; line-height:1.6; color:var(--ink-2); font-weight:600}
+.pp-sec li::marker{color:var(--coral)}
+.pp-sec li b{color:var(--ink); font-weight:800}
+.pp-kv{display:grid; grid-template-columns:auto 1fr; gap:4px 12px; margin:0; font-size:12.5px; line-height:1.55}
+.pp-kv dt{color:var(--ink-3); font-weight:700}
+.pp-kv dd{margin:0; font-weight:700; color:var(--ink); overflow-wrap:anywhere}
+.pp-kv a{color:var(--coral-deep); font-weight:800; text-decoration:underline}
+.pp-foot{margin-top:4px; font-size:11.5px; color:var(--ink-3); font-weight:600; line-height:1.6}
+
+/* ---------- merchant: aggregate target & compliance ---------- */
+.pii-badge{display:flex; gap:7px; align-items:flex-start; margin:0 0 8px; padding:9px 12px; border-radius:12px; background:var(--green-soft); color:var(--green-deep); font-size:11.5px; font-weight:700; line-height:1.55}
+.pii-badge .p-ico{flex:none}
+.pii-badge b{font-weight:800}
+.rcp-anon .rcp-ava{background:var(--surface); border:1px solid var(--line)}
+.bubble .b-ad{font-weight:800; color:#B42318}
+@media (prefers-color-scheme: dark){ .bubble .b-ad{color:#FDBA74} }
+.ad-note{margin-top:8px; padding:8px 11px; border-radius:11px; background:var(--amber-soft); color:var(--amber-deep); font-size:11px; font-weight:700; line-height:1.55; display:flex; gap:6px; align-items:flex-start}
+.ad-note .a-ico{flex:none}
 </style>
 </head>
 <body>
@@ -596,20 +645,27 @@ h1,h2,h3,p{margin:0}
             <input class="input" id="areaCustom" type="text" maxlength="30" autocomplete="off" placeholder="우리 동네 직접 입력 (예: 부산 수영구 광안동)" aria-label="동네 직접 입력">
           </div>
         </div>
+        <div class="consent">
+          <div class="consent-row">
+            <label class="chk" for="custConsent"><input type="checkbox" id="custConsent"><span><span class="req-tag">[필수]</span>개인정보 수집·이용 동의</span></label>
+            <button type="button" class="btn-text" data-open-privacy aria-label="개인정보 수집·이용 동의 전문 보기">전문 보기</button>
+          </div>
+          <p class="consent-sub">생년월일·동네·(선택) 휴대폰 번호를 생일 쿠폰 발급과 동네·연령대 매칭에 이용해요. 동의하지 않으면 가입할 수 없어요.</p>
+        </div>
         <div class="optin">
-          <label class="switch"><input type="checkbox" id="optIn"><span class="slider" aria-hidden="true"></span><span>생일 3일 전 내 동네 선물 쿠폰 카톡·문자 받기 <em>(선택)</em></span></label>
+          <label class="switch"><input type="checkbox" id="optIn"><span class="slider" aria-hidden="true"></span><span><span class="opt-tag">[선택]</span>생일 쿠폰·광고성 정보(카톡·문자) 수신 동의</span></label>
           <div class="optin-fields" id="optFields" hidden>
             <input class="input" id="optPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="010-0000-0000" aria-label="알림 받을 휴대폰 번호">
             <div class="seg" id="optChannel" role="group" aria-label="알림 받을 채널">
               <button type="button" data-ch="both" class="is-on" aria-pressed="true">카톡 + 문자</button>
               <button type="button" data-ch="sms" aria-pressed="false">문자만</button>
             </div>
-            <p class="optin-note">동네 사장님이 등록한 생일 선물을 생일 3일 전에 보내드려요. 지금은 프로토타입이라 실제 발송은 되지 않아요.</p>
+            <p class="optin-note">동네 사장님이 등록한 생일 선물을 생일 3일 전에 보내드려요. 동의는 선택이라 동의하지 않아도 가입과 앱 내 쿠폰 이용은 그대로 가능해요. 지금은 프로토타입이라 실제 발송은 되지 않아요.</p>
           </div>
         </div>
         <p class="err" id="setupErr" role="alert"></p>
         <div class="setup-actions">
-          <span class="privacy-note">입력한 생년월일·동네는 이 기기에만 저장되고, 동네 쿠폰과 연령대 타겟에만 쓰여요.</span>
+          <span class="privacy-note">입력한 생년월일·동네는 이 기기에 저장되고, 생일 쿠폰 발급과 동네·연령대 집계 매칭에만 쓰여요. 사장님에게는 이름·전화번호가 공개되지 않아요.</span>
           <button class="btn-primary" id="setupBtn" type="button">내 생일 쿠폰 보기 <span aria-hidden="true">→</span></button>
         </div>
       </div>
@@ -622,7 +678,10 @@ h1,h2,h3,p{margin:0}
             <p class="ss-opt" id="ssOpt"></p>
           </div>
         </div>
-        <button class="btn-ghost btn-sm" id="editProfileBtn" type="button">변경</button>
+        <div class="ss-actions">
+          <button class="btn-ghost btn-sm" id="editProfileBtn" type="button">변경</button>
+          <button class="btn-ghost btn-sm btn-quiet" id="deleteProfileBtn" type="button">내 정보 삭제</button>
+        </div>
       </div>
     </section>
 
@@ -915,9 +974,16 @@ h1,h2,h3,p{margin:0}
             <input class="input" id="gfPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="010-0000-0000">
           </div>
 
+          <div class="consent">
+            <div class="consent-row">
+              <label class="chk" for="gfConsent"><input type="checkbox" id="gfConsent"><span><span class="req-tag">[필수]</span>개인정보 수집·이용 동의 <small>(매장명·연락처)</small></span></label>
+              <button type="button" class="btn-text" data-open-privacy aria-label="개인정보 수집·이용 동의 전문 보기">전문 보기</button>
+            </div>
+            <p class="consent-sub">매장명·업종·동네·사장님 연락처를 가맹점 등록과 입점 안내에 이용해요. 손님의 이름·전화번호는 보여드리지 않아요.</p>
+          </div>
           <p class="err" id="gfErr" role="alert"></p>
           <button class="btn-primary gf-submit" id="gfSubmit" type="button">선물 등록하고 자동 발송 예약하기 <span aria-hidden="true">→</span></button>
-          <p class="fine">등록한 매장과 선물은 이 기기에만 저장돼요. 실제 발송은 문자·카톡 발송 서비스 연동 후에 켜져요.</p>
+          <p class="fine">등록한 매장과 선물은 이 기기에만 저장돼요. 실제 발송은 문자·카톡 발송 서비스 연동 후에 켜지고, 발송은 플랫폼이 대신 해요.</p>
         </div>
 
         <div>
@@ -1063,9 +1129,16 @@ h1,h2,h3,p{margin:0}
                 <textarea class="input" id="apPerk" rows="2" maxlength="120" placeholder="예: 생일 오시는 테이블에 디저트 1접시 무료"></textarea>
               </div>
             </div>
+            <div class="consent">
+              <div class="consent-row">
+                <label class="chk" for="apConsent"><input type="checkbox" id="apConsent"><span><span class="req-tag">[필수]</span>개인정보 수집·이용 동의 <small>(매장명·연락처)</small></span></label>
+                <button type="button" class="btn-text" data-open-privacy aria-label="개인정보 수집·이용 동의 전문 보기">전문 보기</button>
+              </div>
+              <p class="consent-sub">매장명·업종·동네·연락처·생일 혜택을 입점 신청 확인과 안내에만 이용해요.</p>
+            </div>
             <p class="err" id="apErr" role="alert"></p>
             <div class="apply-foot">
-              <span class="privacy-note">남겨주신 연락처는 입점 안내에만 사용해요.</span>
+              <span class="privacy-note">남겨주신 연락처는 입점 안내에만 사용하고 제3자에게 제공하지 않아요.</span>
               <button class="btn-primary" id="applySubmit" type="submit">입점 신청 보내기 <span aria-hidden="true">→</span></button>
             </div>
           </form>
@@ -1092,6 +1165,11 @@ h1,h2,h3,p{margin:0}
   <div class="wrap foot-in">
     <div class="foot-brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="13" fill="#F43F5E"/><rect x="9" y="22" width="22" height="9" rx="2.6" fill="#fff"/><rect x="12.5" y="16" width="15" height="7" rx="2.2" fill="#FFE4E9"/><rect x="19" y="9" width="2" height="6" rx="1" fill="#FDE68A"/><circle cx="20" cy="8" r="2" fill="#FDE68A"/></svg></span>생일픽 BirthdayPick</div>
     <p>생일 쿠폰 · 동네 QR 정산 플랫폼 프로토타입이에요. 화면에 나오는 동네 제휴 매장은 예시이며 실제 제휴 계약·결제·정산은 일어나지 않아요. 프랜차이즈 생일 혜택은 공개 정보를 정리한 참고용이에요.</p>
+    <div class="foot-links">
+      <button type="button" class="foot-link" data-open-privacy>개인정보 처리방침</button>
+      <span>상호 더블더블 · 대표 김태훈 · 사업자등록번호 726-46-01230</span>
+    </div>
+    <p>주소 경기도 화성시 동탄대로10길 20, 2501동 1601호 · 문의 010-7929-6848 · t1111117@naver.com</p>
   </div>
 </footer>
 
@@ -1105,6 +1183,84 @@ h1,h2,h3,p{margin:0}
 <div class="modal" id="verifyModal" role="dialog" aria-modal="true" aria-labelledby="verifyModalTitle" hidden>
   <div class="modal-backdrop" data-close></div>
   <div class="modal-card" id="verifyCard"></div>
+</div>
+
+<!-- privacy policy modal -->
+<div class="modal" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle" aria-describedby="privacyModalDesc" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-card modal-wide" id="privacyCard">
+    <button type="button" class="modal-x" data-close aria-label="닫기" data-autofocus>✕</button>
+    <div class="modal-head">
+      <span class="modal-eyebrow">PRIVACY POLICY</span>
+      <h2 id="privacyModalTitle">개인정보 처리방침</h2>
+      <p class="pp-effective" id="privacyModalDesc">더블더블(생일픽) · 시행일 2026년 12월 16일</p>
+    </div>
+    <div class="pp-body">
+      <section class="pp-sec">
+        <h3>사업자 정보</h3>
+        <dl class="pp-kv">
+          <dt>상호</dt><dd>더블더블</dd>
+          <dt>대표</dt><dd>김태훈</dd>
+          <dt>사업자등록번호</dt><dd>726-46-01230</dd>
+          <dt>주소</dt><dd>경기도 화성시 동탄대로10길 20, 2501동 1601호</dd>
+          <dt>문의</dt><dd><a href="tel:01079296848">010-7929-6848</a> · t1111117@naver.com</dd>
+        </dl>
+      </section>
+      <section class="pp-sec">
+        <h3><span>①</span> 수집 항목</h3>
+        <ul>
+          <li><b>손님:</b> [필수] 태어난 연도·월·일, 동네 · [선택] 휴대폰 번호, 알림 받을 채널(카톡·문자)</li>
+          <li><b>사장님(가맹점):</b> [필수] 매장명, 업종, 동네, 생일 혜택, 사장님 연락처</li>
+          <li><b>자동 수집 없음:</b> 쿠키·광고 식별자·위치정보는 수집하지 않아요.</li>
+          <li><b>저장 위치:</b> 지금은 프로토타입이라 입력한 내용이 이용자 기기(브라우저 저장소)에만 저장돼요.</li>
+        </ul>
+      </section>
+      <section class="pp-sec">
+        <h3><span>②</span> 수집·이용 목적</h3>
+        <ul>
+          <li>생일 전후 3일 생일 쿠폰 발급·사용 확인</li>
+          <li>동네·연령대(생년월일 기준) 타겟 매칭과 익명 집계</li>
+          <li>동의한 손님에게 생일 쿠폰·매장 혜택 등 광고성 정보 발송(카톡·문자)</li>
+          <li>가맹점 등록·입점 신청 접수와 안내</li>
+          <li>부정 사용 방지 및 서비스 운영</li>
+        </ul>
+      </section>
+      <section class="pp-sec">
+        <h3><span>③</span> 보유 및 이용 기간</h3>
+        <ul>
+          <li><b>손님 정보:</b> 동의 철회·프로필 삭제 요청 시까지 (지체 없이 파기)</li>
+          <li><b>가맹점 정보:</b> 입점 문의 처리 완료 후 1년 또는 철회 요청 시까지</li>
+          <li>관계 법령에 따라 보존해야 하는 경우(전자상거래법 등)에는 해당 기간 동안 보관 후 파기해요.</li>
+          <li>프로토타입에서는 기기에 저장된 값을 지우면 바로 삭제돼요.</li>
+        </ul>
+      </section>
+      <section class="pp-sec">
+        <h3><span>④</span> 제3자 제공 없음</h3>
+        <ul>
+          <li><b>더블더블은 손님의 개인정보를 가맹점(매장 사장님)에게 제공하지 않아요.</b></li>
+          <li>가맹점 화면에는 손님 이름·전화번호가 보이지 않고, 동네·연령대·생일 시점·수신 동의 인원 등 <b>집계 정보만</b> 표시돼요.</li>
+          <li>생일 쿠폰·광고성 정보는 <b>플랫폼이 대신 발송</b>하며, 매장에는 쿠폰 코드와 사용 여부만 확인돼요.</li>
+        </ul>
+      </section>
+      <section class="pp-sec">
+        <h3><span>⑤</span> 만 14세 미만 가입 제한 (만 16세 이상)</h3>
+        <ul>
+          <li>생일픽은 <b>만 16세 이상</b>만 가입할 수 있어요. 만 14세 미만 아동을 포함해 만 16세 미만의 개인정보는 수집하지 않아요.</li>
+          <li>만 16세 미만으로 확인되면 가입이 거절돼요.</li>
+        </ul>
+      </section>
+      <section class="pp-sec">
+        <h3><span>⑥</span> 동의 철회·삭제 요청 방법</h3>
+        <ul>
+          <li><b>광고성 정보 수신 동의(선택):</b> 손님 탭에서 알림 스위치를 끄고 저장하면 즉시 철회돼요.</li>
+          <li><b>수집·이용 동의 철회 및 삭제:</b> 손님 탭 프로필의 <b>‘내 정보 삭제’</b> 버튼으로 저장된 생년월일·동네·휴대폰 번호를 바로 지울 수 있어요.</li>
+          <li>또는 문의처 010-7929-6848 / t1111117@naver.com으로 요청하면 지체 없이 삭제·파기해요.</li>
+          <li>동의를 거부할 권리가 있으며, 필수 동의를 거부하면 가입·쿠폰 발급이 제한돼요.</li>
+        </ul>
+      </section>
+      <p class="pp-foot">이 방침은 더블더블이 운영하는 생일픽(BirthdayPick)에 적용돼요. 내용이 바뀌면 이 화면에 시행일과 함께 공지해요.</p>
+    </div>
+  </div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1357,6 +1513,7 @@ var BPQR = (function () {
   var K_COUPON = 'bp.coupon.', K_SETTLE = 'bp.settle.', K_APPLY = 'bp.apply.';
   var K_STORE = 'bp.store.', K_GIFT = 'bp.gift.';
   var K_OPTIN = 'bp.profile.optin', K_PHONE = 'bp.profile.phone', K_CH = 'bp.profile.channel';
+  var K_CONSENT = 'bp.profile.consent';
   var WD = ['일', '월', '화', '수', '목', '금', '토'];
   var CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
@@ -1525,6 +1682,7 @@ var BPQR = (function () {
   // ---------- setup form ----------
   var selYear = $('selYear'), selMonth = $('selMonth'), selDay = $('selDay'), areaCustom = $('areaCustom');
   var areaChips = $('areaChips'), ymdNote = $('ymdNote');
+  var custConsent = $('custConsent');
 
   var YEAR_MIN = 1950, YEAR_MAX = 2010;
   function buildYearOptions() {
@@ -1613,11 +1771,13 @@ var BPQR = (function () {
     if (found && profileIsSet()) {
       showSetupForm(false);
       $('afterSetup').hidden = false;
+      custConsent.checked = lsGet(K_CONSENT) === 'on';
       renderSummary();
       renderCustomer();
     } else {
       showSetupForm(true);
       $('afterSetup').hidden = true;
+      custConsent.checked = false;
       if (found && migratedOldBday) {
         ymdNote.hidden = false;
         ymdNote.textContent = '전에 넣은 생일(' + profile.bm + '월 ' + profile.bd + '일)이 저장돼 있어요. 태어난 연도만 더 넣으면 연령대 타겟까지 맞춰져요.';
@@ -1659,8 +1819,13 @@ var BPQR = (function () {
     var presetMatch = presetArea(area);
     if (presetMatch) area = presetMatch.name;
     if (!area) { err.textContent = '동네를 선택하거나 직접 입력해 주세요.'; areaCustom.focus(); return; }
+    var myAgeNow = ageOf(by, bm, bd);
+    if (myAgeNow == null || myAgeNow < 16) { err.textContent = '생일픽은 만 16세 이상만 가입할 수 있어요.'; selYear.focus(); return; }
+    if (!custConsent.checked) { err.textContent = '개인정보 수집·이용에 동의해 주세요. (필수)'; markBad(custConsent, true); custConsent.focus(); return; }
     if (optIn.checked && !phoneOk(optPhone.value.trim())) { err.textContent = '알림을 받으려면 휴대폰 번호를 정확히 넣어 주세요. (예: 010-1234-5678)'; optPhone.focus(); return; }
     err.textContent = '';
+    markBad(custConsent, false);
+    lsSet(K_CONSENT, 'on');
     profile = { by: by, bm: bm, bd: bd, area: area };
     if (optIn.checked) { lsSet(K_OPTIN, 'on'); lsSet(K_PHONE, optPhone.value.trim()); lsSet(K_CH, optCh); }
     else { lsSet(K_OPTIN, 'off'); lsSet(K_PHONE, ''); lsSet(K_CH, optCh); }
@@ -1681,6 +1846,36 @@ var BPQR = (function () {
     }, 60);
   });
   $('editProfileBtn').addEventListener('click', function () { fillFormFromProfile(); showSetupForm(true); selYear.focus(); });
+  custConsent.addEventListener('change', function () { markBad(custConsent, false); $('setupErr').textContent = ''; });
+  // 동의 철회·삭제: 이 기기에 저장된 손님 개인정보와 쿠폰을 지운다 (두 번 눌러 확인)
+  function deleteMyProfile() {
+    [K_YMD, K_BDAY, K_AREA, K_OPTIN, K_PHONE, K_CH, K_CONSENT].forEach(lsDel);
+    lsKeys(K_COUPON).forEach(lsDel);
+    profile = { by: null, bm: null, bd: null, area: '' };
+    sim = false; showOthers = false;
+    optIn.checked = false; optPhone.value = ''; optCh = 'both'; paintOptin();
+    custConsent.checked = false;
+    selYear.value = ''; selMonth.value = ''; buildDayOptions(null); areaCustom.value = ''; syncAreaChips();
+    ymdNote.hidden = true; $('setupErr').textContent = '';
+    $('afterSetup').hidden = true;
+    showSetupForm(true);
+    renderCouponPick();
+    toast('저장된 내 정보를 삭제했어요');
+  }
+  $('deleteProfileBtn').addEventListener('click', function () {
+    var b = this;
+    if (!b.getAttribute('data-arm')) {
+      b.setAttribute('data-arm', '1');
+      b.textContent = '정말 삭제할까요? 한 번 더';
+      setTimeout(function () {
+        if (!b.getAttribute('data-arm')) return;
+        b.removeAttribute('data-arm'); b.textContent = '내 정보 삭제';
+      }, 5000);
+      return;
+    }
+    b.removeAttribute('data-arm'); b.textContent = '내 정보 삭제';
+    deleteMyProfile();
+  });
 
   // ---------- customer rendering ----------
   function renderCustomer() {
@@ -1918,7 +2113,9 @@ var BPQR = (function () {
 
   document.addEventListener('click', function (e) {
     var closer = e.target.closest('[data-close]');
-    if (closer) { var m = closer.closest('.modal'); if (m) closeModal(m); }
+    if (closer) { var m = closer.closest('.modal'); if (m) closeModal(m); return; }
+    var pp = e.target.closest('[data-open-privacy]');
+    if (pp) { e.preventDefault(); openModal($('privacyModal')); return; }
   });
 
   function downloadCoupon(sid) {
@@ -2178,7 +2375,8 @@ var BPQR = (function () {
     if (area.length < 2) { err.textContent = '동네를 입력해 주세요. (예: 화성시 동탄)'; markBad($('apArea'), true); $('apArea').focus(); return; }
     if (!phoneOk(phone)) { err.textContent = '연락처를 정확히 입력해 주세요. (예: 010-1234-5678)'; markBad($('apPhone'), true); $('apPhone').focus(); return; }
     if (perk.length < 4) { err.textContent = '생일 혜택을 한 줄로 적어 주세요. (예: 생일 디저트 1접시 무료)'; markBad($('apPerk'), true); $('apPerk').focus(); return; }
-    err.textContent = '';
+    if (!$('apConsent').checked) { err.textContent = '개인정보 수집·이용에 동의해 주세요. (필수)'; markBad($('apConsent'), true); $('apConsent').focus(); return; }
+    err.textContent = ''; markBad($('apConsent'), false);
 
     var id = 'BP-S-' + (function () {
       var s = ''; for (var i = 0; i < 4; i++) s += CODE_CHARS.charAt(randInt(CODE_CHARS.length)); return s;
@@ -2403,7 +2601,7 @@ var BPQR = (function () {
 
   // ---------- gift form ----------
   var gfName = $('gfName'), gfCat = $('gfCat'), gfArea = $('gfArea');
-  var gfGift = $('gfGift'), gfTerms = $('gfTerms'), gfPhone = $('gfPhone'), gfErr = $('gfErr');
+  var gfGift = $('gfGift'), gfTerms = $('gfTerms'), gfPhone = $('gfPhone'), gfErr = $('gfErr'), gfConsent = $('gfConsent');
 
   function paintGfAreaChips() {
     var btns = $('gfAreaChips').querySelectorAll('.chip');
@@ -2461,6 +2659,7 @@ var BPQR = (function () {
   gfName.addEventListener('input', function () { gfErr.textContent = ''; });
   gfGift.addEventListener('input', function () { gfErr.textContent = ''; });
   gfPhone.addEventListener('input', function () { gfErr.textContent = ''; });
+  gfConsent.addEventListener('change', function () { markBad(gfConsent, false); gfErr.textContent = ''; });
   $('gfGiftChips').addEventListener('click', function (e) {
     var b = e.target.closest('[data-gift]'); if (!b) return;
     gfGift.value = b.getAttribute('data-gift');
@@ -2506,7 +2705,8 @@ var BPQR = (function () {
     if (gift.length < 4) { gfErr.textContent = '생일자에게 줄 선물을 적어 주세요. (예: 수제 케이크 1조각 + 아메리카노 2잔 무료)'; markBad(gfGift, true); gfGift.focus(); return; }
     if (terms.length < 2) { gfErr.textContent = '사용 조건을 적어 주세요. (예: 생일 전후 3일 · 1인 1회)'; markBad(gfTerms, true); gfTerms.focus(); return; }
     if (!phoneOk(phone)) { gfErr.textContent = '사장님 연락처를 정확히 넣어 주세요. (예: 010-1234-5678)'; markBad(gfPhone, true); gfPhone.focus(); return; }
-    gfErr.textContent = '';
+    if (!gfConsent.checked) { gfErr.textContent = '개인정보 수집·이용에 동의해 주세요. (필수)'; markBad(gfConsent, true); gfConsent.focus(); return; }
+    gfErr.textContent = ''; markBad(gfConsent, false);
 
     var preset = presetArea(area); if (preset) area = preset.name;
     var style = CAT_STYLE[cat] || CAT_STYLE['기타'];
@@ -2533,56 +2733,64 @@ var BPQR = (function () {
   function panelOn() { var p = $('dispatchPanel'), e = $('dispatchEmpty'); if (p) p.hidden = false; if (e) e.hidden = true; }
   function panelOff() { var p = $('dispatchPanel'), e = $('dispatchEmpty'); if (p) { p.hidden = true; p.innerHTML = ''; } if (e) e.hidden = false; }
 
-  function buildRecipients(store, g) {
+  // 제3자 제공 없음: 가맹점에는 손님 이름·전화번호를 절대 보여주지 않고,
+  // 동네·연령대·생일 시점·수신 동의 여부만 익명 집계 버킷으로 보여준다.
+  function ddayLabel(bd) {
+    var diff = Math.round((startOfDay(bd) - today) / DAY);
+    if (diff === 0) return 'D-DAY';
+    return diff > 0 ? 'D-' + diff : 'D+' + (-diff);
+  }
+  function buildTargets(store, g) {
     var timing = g.timing === 'dday' ? 'dday' : 'd3';
     var ages = (g.ages && g.ages.length) ? g.ages : ['all'];
-    var rows = [];
+    var buckets = [], byKey = {};
+    function add(areaName, grp, bd, opted, isMe) {
+      var st = dispatchState(bd, timing);
+      var key = areaName + '|' + grp + '|' + ymd(bd) + '|' + (opted ? '1' : '0');
+      var b = byKey[key];
+      if (!b) {
+        b = { area: areaName, group: grp, bd: bd, state: st, opted: opted, count: 0, isMe: false };
+        byKey[key] = b; buckets.push(b);
+      }
+      b.count++;
+      if (isMe) b.isMe = true;
+    }
+    var meIncluded = false;
     if (profileIsSet()) {
       var inArea = profile.area === store.areaName;
-      var opted = lsGet(K_OPTIN) === 'on';
       var myGrp = myAgeGroup();
-      var bd = inArea ? nextBday(profile.bm, profile.bd) : bdayInYear(today.getFullYear(), profile.bm, profile.bd);
-      var state;
-      if (!inArea) state = { cls: 'is-out', label: '이 동네 아님' };
-      else if (!ageMatches(ages, myGrp)) state = { cls: 'is-out', label: '타겟 연령 아님' };
-      else state = dispatchState(bd, timing);
-      rows.push({
-        ava: '🙋',
-        name: '내 프로필 · ' + profile.by + '년생(' + myGrp + ')',
-        tag: '<span class="tag-me">내 프로필</span>',
-        sub: profile.bm + '월 ' + profile.bd + '일 생일 · ' + profile.area + ' · ' + (opted ? '알림 ' + maskPhone(lsGet(K_PHONE)) + ' (' + (lsGet(K_CH) === 'sms' ? '문자만' : '카톡+문자') + ')' : '알림 미신청 · 앱에서 확인'),
-        state: state
-      });
+      var opted = lsGet(K_OPTIN) === 'on';
+      if (inArea && ageMatches(ages, myGrp)) {
+        add(store.areaName, myGrp || '연령 미상', nextBday(profile.bm, profile.bd), opted, true);
+        meIncluded = true;
+      }
     }
+    // 시뮬레이션 손님 3명 — 이름·전화번호 없이 집계에만 반영한다.
     var sims = [
-      { by: 1994, name: '김*은', ava: '👩', phone: '010-****-4821', bd: addDays(today, 3) },
-      { by: 1983, name: '이*호', ava: '👨', phone: '010-****-7390', bd: today },
-      { by: 2001, name: '박*아', ava: '👧', phone: '010-****-6142', bd: addDays(today, 4) }
+      { by: 1994, bd: addDays(today, 3), opted: true },
+      { by: 1983, bd: today, opted: true },
+      { by: 2001, bd: addDays(today, 4), opted: true }
     ];
-    var simRows = [];
     for (var i = 0; i < sims.length; i++) {
       var s = sims[i];
       var grp = ageGroupOf(ageOf(s.by, s.bd.getMonth() + 1, s.bd.getDate()));
       if (!ageMatches(ages, grp)) continue;
-      simRows.push({
-        ava: s.ava,
-        name: s.name + ' · ' + s.by + '년생(' + grp + ')',
-        tag: '<span class="tag-sim">시뮬레이션 수신자</span>',
-        sub: (s.bd.getMonth() + 1) + '월 ' + s.bd.getDate() + '일 생일 · ' + store.areaName + ' · ' + s.phone,
-        state: dispatchState(s.bd, timing),
-        _bd: s.bd
-      });
+      add(store.areaName, grp, s.bd, s.opted, false);
     }
-    simRows.sort(function (a, b) { return a._bd - b._bd; });
-    return rows.concat(simRows);
+    buckets.sort(function (a, b) { return a.bd - b.bd; });
+    var total = 0;
+    for (var j = 0; j < buckets.length; j++) total += buckets[j].count;
+    return { buckets: buckets, total: total, meIncluded: meIncluded };
   }
 
-  function smsText(store, g, who, link) {
-    return '[' + store.name + '] ' + who + '님 생일 축하드려요🎂\n' +
+  function smsText(store, g, link) {
+    return '(광고) [생일픽] ' + store.name + ' 생일 쿠폰\n' +
+      '고객님, 생일 축하드려요🎂\n' +
       g.gift + '\n' +
       store.areaName + ' · ' + g.terms + '\n' +
       '생일 쿠폰: ' + link + '\n' +
-      '수신거부 080-000-0000';
+      '전송자: 더블더블(010-7929-6848)\n' +
+      '무료수신거부 080-0000-0000(예시)';
   }
   function smsBytes(str) {
     var n = 0;
@@ -2600,33 +2808,37 @@ var BPQR = (function () {
     var s = storeBySid[curGiftSid], g = readJSON(K_GIFT + curGiftSid);
     if (!s || !g) { wrap.innerHTML = ''; return; }
     var link = giftLink(s.sid);
-    var who = '김*은';
     var t = TIMINGS[g.timing === 'dday' ? 'dday' : 'd3'];
     var html;
+    var adNote = '<p class="ad-note"><span class="a-ico" aria-hidden="true">ℹ️</span><span>광고성 정보 표기: 본문 앞 (광고) · 전송자: 더블더블(010-7929-6848) · 무료수신거부 080-0000-0000(예시) · <b>야간 21:00~08:00 발송 제한 준수</b> · 수신 동의한 손님에게만 발송</span></p>';
     if (dispatchCh === 'sms') {
-      var txt = smsText(s, g, who, link);
+      var txt = smsText(s, g, link);
       var bytes = smsBytes(txt);
       var lms = bytes > 90;
       html = '<div class="phone">' +
         '<div class="ph-bar ph-sms"><span>문자(SMS) · ' + (lms ? 'LMS 장문' : 'SMS 단문') + '</span><span>' + esc(t.short) + '</span></div>' +
         '<div class="ph-body ph-sms-body">' +
-          '<div class="ph-sender"><b>' + esc(s.name) + '</b></div>' +
+          '<div class="ph-sender"><b>' + esc(s.name) + '</b><span class="bubble-time">전송자: 더블더블</span></div>' +
           '<div class="bubble bubble-sms">' + esc(txt).replace(/\n/g, '<br>') + '</div>' +
           '<p class="sms-byte">약 ' + bytes + '바이트 · ' + (lms ? '90바이트를 넘어 LMS(장문)로 발송돼요' : 'SMS 한 건(90바이트)으로 발송돼요') + '</p>' +
+          adNote +
         '</div></div>';
     } else {
       html = '<div class="phone">' +
-        '<div class="ph-bar ph-kakao"><span>카카오톡 · 알림톡</span><span>' + esc(t.short) + '</span></div>' +
+        '<div class="ph-bar ph-kakao"><span>카카오톡 · 알림톡(광고)</span><span>' + esc(t.short) + '</span></div>' +
         '<div class="ph-body ph-kakao-body">' +
           '<div class="ph-sender"><b>' + esc(s.name) + '</b></div>' +
           '<div class="bubble bubble-kakao">' +
-            '<p>[생일픽] ' + esc(s.name) + '</p>' +
-            '<p>' + esc(who) + '님, 생일 축하드려요 🎂</p>' +
+            '<p class="b-ad">(광고) [생일픽] ' + esc(s.name) + '</p>' +
+            '<p>고객님, 생일 축하드려요 🎂</p>' +
             '<p class="b-gift">🎁 ' + esc(g.gift) + '</p>' +
             '<p class="b-meta">📍 ' + esc(s.areaName) + ' · ' + esc(g.terms) + '</p>' +
+            '<p class="b-meta">수신 동의한 손님에게만 보내는 생일 쿠폰 안내예요.</p>' +
+            '<p class="b-meta">전송자: 더블더블(010-7929-6848) · 무료수신거부 080-0000-0000(예시)</p>' +
+            '<p class="b-meta">야간 21:00~08:00 발송 제한 준수</p>' +
           '</div>' +
           '<div class="bubble-btn">생일 QR 쿠폰 받기</div>' +
-          '<div class="bubble-foot"><span class="bubble-time">' + esc(t.short) + ' · 알림톡</span></div>' +
+          '<div class="bubble-foot"><span class="bubble-time">' + esc(t.short) + ' · 알림톡 · 전송자 더블더블</span></div>' +
         '</div></div>';
     }
     wrap.innerHTML = html;
@@ -2651,15 +2863,17 @@ var BPQR = (function () {
     var timing = g.timing === 'dday' ? 'dday' : 'd3';
     var t = TIMINGS[timing];
     var ages = (g.ages && g.ages.length) ? g.ages : ['all'];
-    var rows = buildRecipients(s, g);
-    var sendCount = 0;
-    var listHtml = rows.map(function (r) {
-      if (r.state.cls !== 'is-out') sendCount++;
-      return '<div class="rcp"><span class="rcp-ava" aria-hidden="true">' + r.ava + '</span>' +
-        '<div class="rcp-main"><p class="rcp-name">' + esc(r.name) + ' ' + r.tag + '</p><p class="rcp-sub">' + esc(r.sub) + '</p></div>' +
-        '<span class="rcp-state ' + r.state.cls + '">' + esc(r.state.label) + '</span></div>';
+    var targets = buildTargets(s, g);
+    var listHtml = targets.buckets.map(function (b) {
+      var title = b.area + ' · ' + b.group + ' · 생일 ' + ddayLabel(b.bd);
+      var sub = (b.opted ? '알림 수신 동의 ' + b.count + '명' : '앱 내 확인 ' + b.count + '명') + ' (개인정보 비공개)';
+      return '<div class="rcp rcp-anon"><span class="rcp-ava" aria-hidden="true">👥</span>' +
+        '<div class="rcp-main"><p class="rcp-name">' + esc(title) + (b.isMe ? ' <span class="tag-me">내 조건 포함</span>' : '') + '</p>' +
+        '<p class="rcp-sub">' + esc(sub) + '</p></div>' +
+        '<span class="rcp-state ' + b.state.cls + '">' + esc(b.state.label) + '</span></div>';
     }).join('');
-    if (!rows.length) listHtml = '<p class="rcp-empty">이 조건(연령대·동네)에 맞는 가입 손님이 아직 없어요. 타겟을 넓히면 대상이 늘어나요.</p>';
+    if (!listHtml) listHtml = '<p class="rcp-empty">이 조건(연령대·동네)에 맞는 가입 손님이 아직 없어요. 타겟을 넓히면 대상이 늘어나요.</p>';
+    var targetScope = '시뮬레이션' + (profileIsSet() ? (targets.meIncluded ? ' · 내 조건 포함' : ' · 내 조건 미포함') : '');
 
     $('dispatchPanel').innerHTML =
       '<div class="d-head"><div><h3>🎁 ' + esc(s.name) + ' · 생일 선물 자동 발송</h3>' +
@@ -2667,11 +2881,12 @@ var BPQR = (function () {
         '<span class="pill-area">📍 ' + esc(s.areaName) + '</span></div>' +
       '<div class="badge-proto"><span class="b-ico" aria-hidden="true">⚠️</span><span><b>프로토타입 시뮬레이션</b> (실제 문자·카톡 발송은 솔라피/알리고 API + 서버 연동 후 활성화)</span></div>' +
       '<div class="d-sec">' +
-        '<div class="d-sec-h"><h4>발송 대상</h4><span>타겟 대상 ' + sendCount + '명 · ' + esc(gfAgeLabel(ages)) + '</span></div>' +
+        '<div class="d-sec-h"><h4>발송 대상</h4><span>타겟 일치: 총 ' + targets.total + '명 (' + targetScope + ')</span></div>' +
+        '<p class="pii-badge" role="note"><span class="p-ico" aria-hidden="true">🔒</span><span><b>손님 이름·전화번호는 사장님께 공개되지 않고 플랫폼이 대신 발송합니다.</b> 동네·연령대·생일 시점·수신 동의 인원 집계만 보여요.</span></p>' +
         '<div class="rcp-list">' + listHtml + '</div></div>' +
       '<div class="d-sec">' +
         '<div class="d-sec-h"><h4>발송 문구 미리보기</h4><span>' + esc(t.label) + '</span></div>' +
-        '<p class="tg-line"><span class="tg-pill">[타겟: ' + esc(gfAgeLabel(ages)) + ' · ' + esc(s.areaName) + ']</span> 이 조건의 손님에게만 발송돼요</p>' +
+        '<p class="tg-line"><span class="tg-pill">[타겟: ' + esc(gfAgeLabel(ages)) + ' · ' + esc(s.areaName) + ']</span> 이 조건의 손님에게만, 플랫폼이 대신 발송해요</p>' +
         '<div class="d-ch" role="group" aria-label="발송 문구 채널">' +
           '<button type="button" aria-pressed="true" data-pch="kakao">카카오 알림톡</button>' +
           '<button type="button" aria-pressed="false" data-pch="sms">문자(SMS)</button></div>' +
@@ -2684,7 +2899,7 @@ var BPQR = (function () {
       '<div class="d-actions">' +
         '<button type="button" class="btn-mini" id="gfToCustomer">손님 탭에서 이 매장 보기 →</button>' +
         '<button type="button" class="btn-mini is-danger" id="gfDelete">이 테스트 매장 삭제</button></div>' +
-      '<p class="d-foot">실제 발송에는 카카오 알림톡 템플릿 검수, 문자 발신번호 사전등록, 광고성 정보 표기와 수신거부 문구가 필요해요. 지금 화면은 발송 흐름을 보여주는 시뮬레이션이에요.</p>';
+      '<p class="d-foot">실제 발송에는 카카오 알림톡 템플릿 검수, 문자 발신번호 사전등록이 필요해요. 광고성 정보에는 본문 앞 (광고) 표기, 전송자 정보, 무료수신거부 안내를 넣고 야간(21:00~08:00)에는 보내지 않아요. 수신 동의한 손님에게만 플랫폼이 대신 발송하며, 지금 화면은 발송 흐름을 보여주는 시뮬레이션이에요.</p>';
 
     var q = $('gfQr');
     if (q) { try { q.innerHTML = BPQR.svg(giftLink(s.sid), { size: 190, label: s.name + ' 생일 QR 쿠폰 링크' }); } catch (e) { q.textContent = 'QR 생성 실패'; } }
