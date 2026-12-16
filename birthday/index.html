@@ -146,6 +146,11 @@ h1,h2,h3,p{margin:0}
 @media (min-width:860px){ .setup-grid{grid-template-columns:280px 1fr; gap:26px; align-items:start} }
 .flabel{display:block; font-size:12.5px; font-weight:800; color:var(--ink-2); margin:0 0 7px; letter-spacing:-.01em}
 .bday{display:flex; align-items:center; gap:8px}
+.bday.bday-ymd{display:grid; grid-template-columns:1.32fr 1fr 1fr; gap:7px}
+.bday.bday-ymd .sel{padding:0 24px 0 11px; font-size:16px; background-position:right 9px center}
+.ymd-note{margin-top:9px; padding:8px 11px; border-radius:11px; background:var(--amber-soft); color:var(--amber-deep); font-size:11.5px; font-weight:700; line-height:1.55}
+.age-badge{flex:none; display:inline-flex; align-items:center; gap:3px; padding:3px 9px; border-radius:999px; background:var(--green-soft); color:var(--green-deep); font-size:11.5px; font-weight:800; letter-spacing:-.01em; white-space:nowrap}
+.ss-line{display:flex; flex-wrap:wrap; align-items:center; gap:6px}
 .sel{appearance:none; -webkit-appearance:none; height:56px; border-radius:16px; border:1.5px solid var(--line-strong); background-color:var(--surface); padding:0 36px 0 16px; font-size:18px; font-weight:800; color:var(--ink); cursor:pointer;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1.5 7 7.5 13 1.5' fill='none' stroke='%238E8894' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 14px center}
 .sel:focus{outline:none; border-color:var(--coral); box-shadow:0 0 0 4px var(--coral-soft)}
@@ -167,14 +172,21 @@ h1,h2,h3,p{margin:0}
 .btn-primary:hover{box-shadow:0 16px 30px -12px rgba(244,63,94,.8)}
 .btn-primary:active{transform:scale(.985)}
 .btn-primary[disabled]{opacity:.6; cursor:progress}
-.btn-ghost{display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:48px; padding:0 16px; border-radius:14px; border:1.5px solid var(--line-strong); background:var(--surface); color:var(--ink); font-size:14.5px; font-weight:700; cursor:pointer}
+.btn-ghost{display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:48px; padding:0 16px; border-radius:14px; border:1.5px solid var(--line-strong); background:var(--surface); color:var(--ink); font-size:14.5px; font-weight:700; cursor:pointer; white-space:nowrap; flex:none}
 .btn-ghost:hover{border-color:var(--coral)}
 .btn-sm{min-height:40px; padding:0 14px; font-size:13.5px; border-radius:12px}
 .privacy-note{font-size:12px; color:var(--ink-3); font-weight:500; text-align:center}
 @media (min-width:720px){ .privacy-note{text-align:left} }
 .err{color:var(--coral-deep); font-size:13px; font-weight:700; margin-top:8px}
 .err:empty{display:none}
-.setup-summary{display:flex; align-items:center; justify-content:space-between; gap:12px}
+.setup-summary{display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:10px 12px}
+@media (max-width:640px){
+  .setup-summary{grid-template-columns:minmax(0,1fr)}
+  .setup-summary .btn-ghost{justify-self:end; min-height:38px; padding:0 14px; font-size:12.5px}
+  .ss-ico{width:40px; height:40px; font-size:19px}
+  .ss-title{font-size:15.5px}
+  .ss-sub{font-size:12px}
+}
 .ss-left{display:flex; align-items:center; gap:12px; min-width:0}
 .ss-ico{width:46px; height:46px; flex:none; border-radius:14px; background:var(--coral-soft); display:grid; place-items:center; font-size:22px}
 .ss-title{font-size:17px; font-weight:800; letter-spacing:-.02em}
@@ -365,6 +377,10 @@ h1,h2,h3,p{margin:0}
 .gift-form h3{font-size:19px; font-weight:800; letter-spacing:-.02em; margin-bottom:2px}
 .gift-form .sub{font-size:13px; color:var(--ink-2); font-weight:600; margin-bottom:14px}
 .gf-field + .gf-field{margin-top:14px}
+.gf-hint{margin-top:7px; font-size:11.5px; font-weight:600; color:var(--ink-3); line-height:1.55}
+.gf-hint b{color:var(--coral-deep)}
+.tg-pill{display:inline-flex; align-items:center; gap:4px; padding:4px 9px; border-radius:999px; background:var(--coral-soft); color:var(--coral-deep); font-size:10.5px; font-weight:800; white-space:nowrap; letter-spacing:-.01em}
+.tg-line{display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:6px 0 2px; font-size:11px; font-weight:700; color:var(--ink-3)}
 .chips.chips-sm{margin-bottom:0; gap:6px}
 .chip.chip-sm{min-height:38px; padding:0 12px; font-size:12.5px; font-weight:700}
 .opt-list{display:flex; flex-direction:column; gap:7px}
@@ -392,6 +408,7 @@ h1,h2,h3,p{margin:0}
 .d-sec-h h4{margin:0; font-size:12.5px; font-weight:800; color:var(--ink-2)}
 .d-sec-h span{font-size:11.5px; font-weight:700; color:var(--ink-3)}
 .rcp-list{display:flex; flex-direction:column; gap:6px}
+.rcp-empty{margin:0; padding:14px; border-radius:13px; border:1.5px dashed var(--line-strong); background:var(--surface-2); font-size:12px; font-weight:600; color:var(--ink-3); line-height:1.55; text-align:center}
 .rcp{display:flex; align-items:center; gap:9px; padding:9px 11px; border-radius:13px; background:var(--surface-2); border:1px solid var(--line); min-width:0}
 .rcp-ava{width:32px; height:32px; flex:none; border-radius:50%; display:grid; place-items:center; font-size:15px; background:var(--coral-soft)}
 .rcp-main{flex:1; min-width:0}
@@ -555,17 +572,18 @@ h1,h2,h3,p{margin:0}
     <!-- setup -->
     <section class="card setup" id="setupCard" aria-labelledby="setupTitle">
       <div id="setupForm">
-        <span class="step-no">STEP 1</span>
-        <h2 id="setupTitle">생일과 동네를 알려주세요</h2>
-        <p class="sub">딱 두 가지만 넣으면 바로 쓸 수 있는 생일 쿠폰을 모아드려요.</p>
+        <span class="step-no">STEP 1 · 간단 가입</span>
+        <h2 id="setupTitle">태어난 연도와 동네만 알려주세요</h2>
+        <p class="sub">몇 년 · 몇 월 · 몇 일 태어났는지랑 동네만 넣으면 가입 끝. 바로 생일 쿠폰을 쓸 수 있어요.</p>
         <div class="setup-grid">
           <div>
-            <label class="flabel" for="selMonth">생일</label>
-            <div class="bday">
-              <select class="sel" id="selMonth" aria-label="생일 월"></select>
-              <span class="tilde" aria-hidden="true">/</span>
-              <select class="sel" id="selDay" aria-label="생일 일"></select>
+            <label class="flabel" for="selYear">생일 (년 · 월 · 일)</label>
+            <div class="bday bday-ymd">
+              <select class="sel" id="selYear" aria-label="태어난 연도"></select>
+              <select class="sel" id="selMonth" aria-label="태어난 월"></select>
+              <select class="sel" id="selDay" aria-label="태어난 일"></select>
             </div>
+            <p class="ymd-note" id="ymdNote" hidden></p>
           </div>
           <div>
             <label class="flabel" for="areaCustom">동네</label>
@@ -591,7 +609,7 @@ h1,h2,h3,p{margin:0}
         </div>
         <p class="err" id="setupErr" role="alert"></p>
         <div class="setup-actions">
-          <span class="privacy-note">입력한 생일·동네는 쿠폰을 보여드리는 데에만 쓰여요.</span>
+          <span class="privacy-note">입력한 생년월일·동네는 이 기기에만 저장되고, 동네 쿠폰과 연령대 타겟에만 쓰여요.</span>
           <button class="btn-primary" id="setupBtn" type="button">내 생일 쿠폰 보기 <span aria-hidden="true">→</span></button>
         </div>
       </div>
@@ -599,7 +617,7 @@ h1,h2,h3,p{margin:0}
         <div class="ss-left">
           <span class="ss-ico" aria-hidden="true">🎂</span>
           <div>
-            <p class="ss-title" id="ssTitle"></p>
+            <div class="ss-line"><p class="ss-title" id="ssTitle"></p><span class="age-badge" id="ssAge" hidden></span></div>
             <p class="ss-sub" id="ssSub"></p>
             <p class="ss-opt" id="ssOpt"></p>
           </div>
@@ -777,12 +795,12 @@ h1,h2,h3,p{margin:0}
   <div class="wrap mhero">
     <span class="eyebrow">🏪 사장님 선물 등록 · 정산 · 입점</span>
     <h2>생일 손님, 이미<br>동네로 오고 있어요.</h2>
-    <p class="lead">생일자에게 줄 선물을 등록하면 생일 3일 전 카톡·문자로 자동 발송되고, 손님이 매장에서 쓴 생일 쿠폰은 QR로 확인해 수수료를 뺀 정산액까지 바로 계산해 드려요.</p>
+    <p class="lead">매장명·동네·선물만 넣으면 <strong>10초 만에 가입</strong>되고, 가입할 때 받은 생년월일로 <strong>연령대·동네 타겟</strong>을 골라 생일 쿠폰을 보낼 수 있어요. 의향서나 서류 없이 앱 안에서 바로 시작해요.</p>
     <div class="mchips">
+      <span>⚡ 10초 간단 가입</span>
+      <span>🎯 연령대·동네 타겟</span>
       <span>🎁 생일 선물 자동 발송</span>
       <span>🎟️ QR 쿠폰 결제 확인</span>
-      <span>🧮 수수료 자동 계산</span>
-      <span>⚡ 1분 입점 신청</span>
     </div>
   </div>
 
@@ -793,7 +811,7 @@ h1,h2,h3,p{margin:0}
         <div>
           <span class="step-no">STEP 1 · 생일 선물 등록</span>
           <h2 id="giftRegTitle">🎁 생일 선물 등록 &amp; 자동 발송 예약</h2>
-          <p class="sub">생일자에게 줄 선물을 넣으면, 그 동네 생일 손님에게 나갈 카톡·문자와 생일 QR 쿠폰까지 바로 만들어져요.</p>
+          <p class="sub">매장 정보와 선물만 넣으면 바로 가입·등록되고, 고른 연령대·동네 손님에게 나갈 카톡·문자와 생일 QR 쿠폰까지 만들어져요.</p>
         </div>
         <span class="pill-area">🤖 자동 발송 시뮬레이터</span>
       </div>
@@ -801,7 +819,7 @@ h1,h2,h3,p{margin:0}
       <div class="gift-grid">
         <div class="card gift-form">
           <h3>우리 매장 생일 선물</h3>
-          <p class="sub">등록하면 손님 탭의 동네 매장 목록에도 바로 올라가요.</p>
+          <p class="sub">10초 간단 가입 · 등록하면 손님 탭의 동네 매장 목록에도 바로 올라가요.</p>
 
           <div class="gf-field">
             <label class="flabel" for="gfName">매장명</label>
@@ -823,7 +841,7 @@ h1,h2,h3,p{margin:0}
           </div>
 
           <div class="gf-field">
-            <span class="flabel" id="gfAreaLabel">동네</span>
+            <span class="flabel" id="gfAreaLabel">동네 타겟 (이 동네 생일 손님에게)</span>
             <div class="chips" id="gfAreaChips" role="group" aria-labelledby="gfAreaLabel">
               <button type="button" class="chip chip-sm" data-area="화성시 동탄">화성시 동탄</button>
               <button type="button" class="chip chip-sm" data-area="강남구 역삼동">강남구 역삼동</button>
@@ -831,6 +849,18 @@ h1,h2,h3,p{margin:0}
               <button type="button" class="chip chip-sm" data-area="성동구 성수동">성동구 성수동</button>
             </div>
             <input class="input" id="gfArea" type="text" maxlength="30" autocomplete="off" placeholder="직접 입력 (예: 부산 수영구 광안동)" aria-label="동네 직접 입력">
+          </div>
+
+          <div class="gf-field">
+            <span class="flabel" id="gfAgeLabel">연령대 타겟</span>
+            <div class="chips chips-sm" id="gfAges" role="group" aria-labelledby="gfAgeLabel">
+              <button type="button" class="chip chip-sm is-on" data-age="all" aria-pressed="true">전체 연령</button>
+              <button type="button" class="chip chip-sm" data-age="20" aria-pressed="false">20대</button>
+              <button type="button" class="chip chip-sm" data-age="30" aria-pressed="false">30대</button>
+              <button type="button" class="chip chip-sm" data-age="40" aria-pressed="false">40대</button>
+              <button type="button" class="chip chip-sm" data-age="50" aria-pressed="false">50대+</button>
+            </div>
+            <p class="gf-hint" id="gfAgeHint">손님이 가입할 때 넣은 <b>태어난 연도</b>로 연령대를 나눠요. 고른 연령대만 골라서 보낼 수 있어요.</p>
           </div>
 
           <div class="gf-field">
@@ -1323,6 +1353,7 @@ var BPQR = (function () {
   var QR_BASE = 'https://kacandraon78-afk.github.io/Kim12/birthday/';
   var DAY = 86400000;
   var K_BDAY = 'bp.profile.birthday', K_AREA = 'bp.profile.area';
+  var K_YMD = 'bp.profile.ymd'; // 'YYYY-MM-DD' · 새 형식 (연도 포함)
   var K_COUPON = 'bp.coupon.', K_SETTLE = 'bp.settle.', K_APPLY = 'bp.apply.';
   var K_STORE = 'bp.store.', K_GIFT = 'bp.gift.';
   var K_OPTIN = 'bp.profile.optin', K_PHONE = 'bp.profile.phone', K_CH = 'bp.profile.channel';
@@ -1405,16 +1436,34 @@ var BPQR = (function () {
   function isInWindow() { var s = winStart(), e = winEnd(); return !!s && today >= s && today <= e; }
 
   // ---------- state ----------
-  var profile = { bm: null, bd: null, area: '' };
+  var profile = { by: null, bm: null, bd: null, area: '' };
   var sim = false;
   var showOthers = false;
   var rate = 7;
+
+  // 만 나이 · 연령대: 가입할 때 받은 생년월일로 계산한다.
+  function ageOf(by, bm, bd) {
+    if (!by || !bm || !bd) return null;
+    var hadBday = (today.getMonth() + 1 > bm) || (today.getMonth() + 1 === bm && today.getDate() >= bd);
+    var age = today.getFullYear() - by - (hadBday ? 0 : 1);
+    return age < 0 ? 0 : age;
+  }
+  function ageGroupOf(age) {
+    if (age == null) return '';
+    if (age >= 50) return '50대+';
+    return (Math.floor(age / 10) * 10) + '대'; // 20대 · 30대 · 40대 · 10대
+  }
+  function myAge() { return ageOf(profile.by, profile.bm, profile.bd); }
+  function myAgeGroup() { return ageGroupOf(myAge()); }
+  function fmtBirth() {
+    return (profile.by ? profile.by + '년 ' : '') + profile.bm + '월 ' + profile.bd + '일';
+  }
 
   function presetArea(name) {
     for (var i = 0; i < AREAS.length; i++) if (AREAS[i].name === name) return AREAS[i];
     return null;
   }
-  function profileIsSet() { return !!(profile.bm && profile.bd && profile.area); }
+  function profileIsSet() { return !!(profile.by && profile.bm && profile.bd && profile.area); }
 
   // ---------- coupons ----------
   function readCouponRaw(sid) { return readJSON(K_COUPON + sid); }
@@ -1474,9 +1523,15 @@ var BPQR = (function () {
   }
 
   // ---------- setup form ----------
-  var selMonth = $('selMonth'), selDay = $('selDay'), areaCustom = $('areaCustom');
-  var areaChips = $('areaChips');
+  var selYear = $('selYear'), selMonth = $('selMonth'), selDay = $('selDay'), areaCustom = $('areaCustom');
+  var areaChips = $('areaChips'), ymdNote = $('ymdNote');
 
+  var YEAR_MIN = 1950, YEAR_MAX = 2010;
+  function buildYearOptions() {
+    var h = '<option value="">년</option>';
+    for (var y = YEAR_MAX; y >= YEAR_MIN; y--) h += '<option value="' + y + '">' + y + '년</option>';
+    selYear.innerHTML = h;
+  }
   function buildMonthOptions() {
     var h = '<option value="">월</option>';
     for (var m = 1; m <= 12; m++) h += '<option value="' + m + '">' + m + '월</option>';
@@ -1484,7 +1539,8 @@ var BPQR = (function () {
   }
   function buildDayOptions(selected) {
     var m = parseInt(selMonth.value, 10) || 4;
-    var max = daysInMonth(2024, m); // 2024 is leap → Feb shows 29
+    var y = parseInt(selYear.value, 10) || 2024; // 연도 미선택 시 2024(윤년) 기준 → 2월 29일까지 고를 수 있음
+    var max = daysInMonth(y, m);
     var h = '<option value="">일</option>';
     for (var d = 1; d <= max; d++) h += '<option value="' + d + '">' + d + '일</option>';
     selDay.innerHTML = h;
@@ -1505,24 +1561,41 @@ var BPQR = (function () {
   }
   function renderSummary() {
     if (!profileIsSet()) return;
-    $('ssTitle').textContent = profile.bm + '월 ' + profile.bd + '일 · ' + profile.area;
+    $('ssTitle').textContent = fmtBirth() + ' · ' + profile.area;
+    var age = myAge();
+    var badge = $('ssAge');
+    if (badge) {
+      badge.hidden = age == null;
+      badge.textContent = age == null ? '' : myAgeGroup() + ' · 만 ' + age + '세';
+    }
     var preset = presetArea(profile.area);
     $('ssSub').textContent = preset && preset.stores.length ? '제휴 매장 ' + preset.stores.length + '곳에서 생일 쿠폰을 받을 수 있어요' : '이 동네는 아직 제휴 매장을 모집하고 있어요';
     var on = lsGet(K_OPTIN) === 'on';
     $('ssOpt').textContent = on ? '🎁 생일 3일 전 ' + ((lsGet(K_CH) === 'sms') ? '문자' : '카톡·문자') + '로 선물 쿠폰 알림 받기 신청됨 (' + maskPhone(lsGet(K_PHONE)) + ')' : '';
   }
 
+  var migratedOldBday = false; // 예전에 월·일만 저장한 프로필 → 연도만 더 받으면 된다
   function applyProfileFromStore() {
-    var b = lsGet(K_BDAY), a = lsGet(K_AREA);
-    if (!b || !a) return false;
-    var m = /^(\d{1,2})-(\d{1,2})$/.exec(b);
-    if (!m) return false;
-    var bm = parseInt(m[1], 10), bd = parseInt(m[2], 10);
-    if (bm < 1 || bm > 12 || bd < 1 || bd > daysInMonth(2024, bm)) return false;
-    profile = { bm: bm, bd: bd, area: a };
+    var a = lsGet(K_AREA);
+    if (!a) return false;
+    var raw = lsGet(K_YMD), by = null, bm = null, bd = null;
+    var m = raw ? /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(raw) : null;
+    if (m) {
+      by = parseInt(m[1], 10); bm = parseInt(m[2], 10); bd = parseInt(m[3], 10);
+    } else {
+      // 예전 저장 형식(월-일) 마이그레이션: 연도는 비워 두고 폼에 채워 준다
+      var old = lsGet(K_BDAY), o = old ? /^(\d{1,2})-(\d{1,2})$/.exec(old) : null;
+      if (!o) return false;
+      bm = parseInt(o[1], 10); bd = parseInt(o[2], 10);
+      migratedOldBday = true;
+    }
+    if (!(by >= YEAR_MIN && by <= YEAR_MAX)) by = null;
+    if (bm < 1 || bm > 12 || bd < 1 || bd > daysInMonth(by || 2024, bm)) return false;
+    profile = { by: by, bm: bm, bd: bd, area: a };
     return true;
   }
   function fillFormFromProfile() {
+    selYear.value = profile.by ? String(profile.by) : '';
     selMonth.value = profile.bm ? String(profile.bm) : '';
     buildDayOptions(profile.bd);
     if (presetArea(profile.area)) { areaCustom.value = ''; } else { areaCustom.value = profile.area || ''; }
@@ -1532,11 +1605,12 @@ var BPQR = (function () {
   loadCustomStores();
   sealSetup();
   function sealSetup() {
+    buildYearOptions();
     buildMonthOptions();
     buildDayOptions(null);
-    var ok = applyProfileFromStore();
-    if (ok) {
-      fillFormFromProfile();
+    var found = applyProfileFromStore();
+    if (found) fillFormFromProfile();
+    if (found && profileIsSet()) {
       showSetupForm(false);
       $('afterSetup').hidden = false;
       renderSummary();
@@ -1544,10 +1618,20 @@ var BPQR = (function () {
     } else {
       showSetupForm(true);
       $('afterSetup').hidden = true;
+      if (found && migratedOldBday) {
+        ymdNote.hidden = false;
+        ymdNote.textContent = '전에 넣은 생일(' + profile.bm + '월 ' + profile.bd + '일)이 저장돼 있어요. 태어난 연도만 더 넣으면 연령대 타겟까지 맞춰져요.';
+      }
     }
     try { $('stubQr').innerHTML = BPQR.svg('BIRTHDAYPICK', { size: 54, label: '' }); } catch (e) { $('stubQr').textContent = 'QR'; }
   }
 
+  selYear.addEventListener('change', function () {
+    var cur = parseInt(selDay.value, 10) || null;
+    buildDayOptions(cur);
+    ymdNote.hidden = true;
+    $('setupErr').textContent = '';
+  });
   selMonth.addEventListener('change', function () {
     var cur = parseInt(selDay.value, 10) || null;
     buildDayOptions(cur);
@@ -1566,8 +1650,10 @@ var BPQR = (function () {
   });
   $('setupBtn').addEventListener('click', function () {
     var err = $('setupErr');
-    var bm = parseInt(selMonth.value, 10), bd = parseInt(selDay.value, 10);
+    var by = parseInt(selYear.value, 10), bm = parseInt(selMonth.value, 10), bd = parseInt(selDay.value, 10);
+    if (!by) { err.textContent = '태어난 연도를 선택해 주세요.'; selYear.focus(); return; }
     if (!bm || !bd) { err.textContent = '생일의 월과 일을 모두 선택해 주세요.'; selMonth.focus(); return; }
+    if (bd > daysInMonth(by, bm)) { err.textContent = '그 달에 없는 날이에요. 생일을 다시 확인해 주세요.'; selDay.focus(); return; }
     var custom = areaCustom.value.trim();
     var area = custom || profile.area;
     var presetMatch = presetArea(area);
@@ -1575,12 +1661,15 @@ var BPQR = (function () {
     if (!area) { err.textContent = '동네를 선택하거나 직접 입력해 주세요.'; areaCustom.focus(); return; }
     if (optIn.checked && !phoneOk(optPhone.value.trim())) { err.textContent = '알림을 받으려면 휴대폰 번호를 정확히 넣어 주세요. (예: 010-1234-5678)'; optPhone.focus(); return; }
     err.textContent = '';
-    profile = { bm: bm, bd: bd, area: area };
+    profile = { by: by, bm: bm, bd: bd, area: area };
     if (optIn.checked) { lsSet(K_OPTIN, 'on'); lsSet(K_PHONE, optPhone.value.trim()); lsSet(K_CH, optCh); }
     else { lsSet(K_OPTIN, 'off'); lsSet(K_PHONE, ''); lsSet(K_CH, optCh); }
     showOthers = false;
-    lsSet(K_BDAY, pad(bm) + '-' + pad(bd));
+    lsSet(K_YMD, by + '-' + pad(bm) + '-' + pad(bd));
+    lsSet(K_BDAY, pad(bm) + '-' + pad(bd)); // 예전 화면과 섞여도 읽히게 같이 남긴다
     lsSet(K_AREA, area);
+    migratedOldBday = false;
+    ymdNote.hidden = true;
     fillFormFromProfile();
     showSetupForm(false);
     $('afterSetup').hidden = false;
@@ -1591,7 +1680,7 @@ var BPQR = (function () {
       if (sc && sc.scrollIntoView) sc.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, 60);
   });
-  $('editProfileBtn').addEventListener('click', function () { fillFormFromProfile(); showSetupForm(true); selMonth.focus(); });
+  $('editProfileBtn').addEventListener('click', function () { fillFormFromProfile(); showSetupForm(true); selYear.focus(); });
 
   // ---------- customer rendering ----------
   function renderCustomer() {
@@ -1649,6 +1738,7 @@ var BPQR = (function () {
           '<p class="status-desc">' + esc(desc) + '</p>' +
           '<div class="status-pills">' +
             '<span>📍 ' + esc(profile.area) + '</span>' +
+            '<span>🎂 ' + esc(myAgeGroup()) + ' · 만 ' + myAge() + '세</span>' +
             '<span>🏪 매장 ' + storeCount + '곳' + (customCount ? ' · 직접 등록 ' + customCount : '') + '</span>' +
             '<span>🎟️ 발급한 쿠폰 ' + issued + '장</span>' +
           '</div>' +
@@ -2218,6 +2308,29 @@ var BPQR = (function () {
     dday: { label: '생일 당일 오전 9시', short: '오전 9시', off: 0 }
   };
   var curGiftSid = null, dispatchCh = 'kakao', gfChipArea = '';
+  var gfAges = ['all']; // 연령대 타겟 (다중 선택 · 'all' = 전체)
+
+  var AGE_LABELS = { '20': '20대', '30': '30대', '40': '40대', '50': '50대+' };
+  function gfAgeLabel(ages) {
+    if (!ages || !ages.length || ages.indexOf('all') >= 0) return '전체 연령';
+    return ages.slice().sort(function (a, b) { return parseInt(a, 10) - parseInt(b, 10); })
+      .map(function (v) { return AGE_LABELS[v] || v; }).join('·');
+  }
+  function ageMatches(ages, group) {
+    if (!ages || !ages.length || ages.indexOf('all') >= 0) return true;
+    if (!group) return false;
+    var key = group === '50대+' ? '50' : String(parseInt(group, 10));
+    return ages.indexOf(key) >= 0;
+  }
+  function paintGfAges() {
+    var root = $('gfAges'); if (!root) return;
+    var btns = root.querySelectorAll('[data-age]');
+    for (var i = 0; i < btns.length; i++) {
+      var on = gfAges.indexOf(btns[i].getAttribute('data-age')) >= 0;
+      btns[i].classList.toggle('is-on', on);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
 
   function ensureArea(name) {
     for (var i = 0; i < AREAS.length; i++) if (AREAS[i].name === name) return AREAS[i];
@@ -2326,6 +2439,24 @@ var BPQR = (function () {
     gfChipArea = b.getAttribute('data-area'); gfArea.value = '';
     paintGfAreaChips(); gfErr.textContent = '';
   });
+  $('gfAges').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-age]'); if (!b) return;
+    var v = b.getAttribute('data-age');
+    if (v === 'all') {
+      gfAges = ['all'];
+    } else {
+      var i = gfAges.indexOf(v);
+      if (i >= 0) gfAges.splice(i, 1);
+      else { gfAges = gfAges.filter(function (x) { return x !== 'all'; }); gfAges.push(v); }
+      if (!gfAges.length) gfAges = ['all'];
+    }
+    paintGfAges();
+    // 이미 등록한 선물이 있으면 타겟을 바꾸는 즉시 수신자 목록·미리보기가 다시 걸러진다
+    if (curGiftSid) {
+      var g = readJSON(K_GIFT + curGiftSid);
+      if (g) { g.ages = gfAges.slice(); lsSet(K_GIFT + curGiftSid, JSON.stringify(g)); renderDispatch(curGiftSid); toast('발송 타겟: ' + gfAgeLabel(gfAges)); }
+    }
+  });
   gfArea.addEventListener('input', function () { paintGfAreaChips(); gfErr.textContent = ''; });
   gfName.addEventListener('input', function () { gfErr.textContent = ''; });
   gfGift.addEventListener('input', function () { gfErr.textContent = ''; });
@@ -2382,7 +2513,7 @@ var BPQR = (function () {
     var sid = 'gx' + Date.now().toString(36).slice(-4) + CODE_CHARS.charAt(randInt(CODE_CHARS.length)).toLowerCase();
     while (storeBySid[sid]) sid += 'z';
     var st = { sid: sid, name: name, cat: cat, areaName: area, perk: gift, icon: style.icon, tint: style.tint, at: Date.now() };
-    var g = { sid: sid, gift: gift, terms: terms, channel: ch, timing: tm, rate: rt, phone: phone, at: Date.now() };
+    var g = { sid: sid, gift: gift, terms: terms, channel: ch, timing: tm, rate: rt, phone: phone, ages: gfAges.slice(), at: Date.now() };
     lsSet(K_STORE + sid, JSON.stringify(st));
     lsSet(K_GIFT + sid, JSON.stringify(g));
     addCustomStore(st);
@@ -2404,34 +2535,46 @@ var BPQR = (function () {
 
   function buildRecipients(store, g) {
     var timing = g.timing === 'dday' ? 'dday' : 'd3';
+    var ages = (g.ages && g.ages.length) ? g.ages : ['all'];
     var rows = [];
     if (profileIsSet()) {
       var inArea = profile.area === store.areaName;
       var opted = lsGet(K_OPTIN) === 'on';
+      var myGrp = myAgeGroup();
       var bd = inArea ? nextBday(profile.bm, profile.bd) : bdayInYear(today.getFullYear(), profile.bm, profile.bd);
+      var state;
+      if (!inArea) state = { cls: 'is-out', label: '이 동네 아님' };
+      else if (!ageMatches(ages, myGrp)) state = { cls: 'is-out', label: '타겟 연령 아님' };
+      else state = dispatchState(bd, timing);
       rows.push({
         ava: '🙋',
-        name: '손님 탭에 저장된 내 생일',
-        tag: inArea ? '<span class="tag-me">내 프로필</span>' : '<span class="tag-out">다른 동네 · 제외</span>',
-        sub: profile.bm + '월 ' + profile.bd + '일 · ' + profile.area + ' · ' + (opted ? '알림 ' + maskPhone(lsGet(K_PHONE)) + ' (' + (lsGet(K_CH) === 'sms' ? '문자만' : '카톡+문자') + ')' : '알림 미신청'),
-        state: inArea ? dispatchState(bd, timing) : { cls: 'is-out', label: '이 동네 아님' }
+        name: '내 프로필 · ' + profile.by + '년생(' + myGrp + ')',
+        tag: '<span class="tag-me">내 프로필</span>',
+        sub: profile.bm + '월 ' + profile.bd + '일 생일 · ' + profile.area + ' · ' + (opted ? '알림 ' + maskPhone(lsGet(K_PHONE)) + ' (' + (lsGet(K_CH) === 'sms' ? '문자만' : '카톡+문자') + ')' : '알림 미신청 · 앱에서 확인'),
+        state: state
       });
     }
     var sims = [
-      { bd: addDays(today, 3), ava: '👩', name: '김*은', phone: '010-****-4821' },
-      { bd: today, ava: '👨', name: '이*호', phone: '010-****-7390' }
+      { by: 1994, name: '김*은', ava: '👩', phone: '010-****-4821', bd: addDays(today, 3) },
+      { by: 1983, name: '이*호', ava: '👨', phone: '010-****-7390', bd: today },
+      { by: 2001, name: '박*아', ava: '👧', phone: '010-****-6142', bd: addDays(today, 4) }
     ];
+    var simRows = [];
     for (var i = 0; i < sims.length; i++) {
       var s = sims[i];
-      rows.push({
+      var grp = ageGroupOf(ageOf(s.by, s.bd.getMonth() + 1, s.bd.getDate()));
+      if (!ageMatches(ages, grp)) continue;
+      simRows.push({
         ava: s.ava,
-        name: s.name + ' · ' + (s.bd.getMonth() + 1) + '월 ' + s.bd.getDate() + '일 생일',
+        name: s.name + ' · ' + s.by + '년생(' + grp + ')',
         tag: '<span class="tag-sim">시뮬레이션 수신자</span>',
-        sub: store.areaName + ' · ' + s.phone + ' · ' + (g.channel === 'sms' ? '문자(SMS)' : '카카오 알림톡'),
-        state: dispatchState(s.bd, timing)
+        sub: (s.bd.getMonth() + 1) + '월 ' + s.bd.getDate() + '일 생일 · ' + store.areaName + ' · ' + s.phone,
+        state: dispatchState(s.bd, timing),
+        _bd: s.bd
       });
     }
-    return rows;
+    simRows.sort(function (a, b) { return a._bd - b._bd; });
+    return rows.concat(simRows);
   }
 
   function smsText(store, g, who, link) {
@@ -2503,8 +2646,11 @@ var BPQR = (function () {
     if (!s || !g) { curGiftSid = null; panelOff(); return; }
     curGiftSid = sid;
     dispatchCh = g.channel === 'sms' ? 'sms' : 'kakao';
+    gfAges = (g.ages && g.ages.length) ? g.ages.slice() : ['all'];
+    paintGfAges();
     var timing = g.timing === 'dday' ? 'dday' : 'd3';
     var t = TIMINGS[timing];
+    var ages = (g.ages && g.ages.length) ? g.ages : ['all'];
     var rows = buildRecipients(s, g);
     var sendCount = 0;
     var listHtml = rows.map(function (r) {
@@ -2513,6 +2659,7 @@ var BPQR = (function () {
         '<div class="rcp-main"><p class="rcp-name">' + esc(r.name) + ' ' + r.tag + '</p><p class="rcp-sub">' + esc(r.sub) + '</p></div>' +
         '<span class="rcp-state ' + r.state.cls + '">' + esc(r.state.label) + '</span></div>';
     }).join('');
+    if (!rows.length) listHtml = '<p class="rcp-empty">이 조건(연령대·동네)에 맞는 가입 손님이 아직 없어요. 타겟을 넓히면 대상이 늘어나요.</p>';
 
     $('dispatchPanel').innerHTML =
       '<div class="d-head"><div><h3>🎁 ' + esc(s.name) + ' · 생일 선물 자동 발송</h3>' +
@@ -2520,10 +2667,11 @@ var BPQR = (function () {
         '<span class="pill-area">📍 ' + esc(s.areaName) + '</span></div>' +
       '<div class="badge-proto"><span class="b-ico" aria-hidden="true">⚠️</span><span><b>프로토타입 시뮬레이션</b> (실제 문자·카톡 발송은 솔라피/알리고 API + 서버 연동 후 활성화)</span></div>' +
       '<div class="d-sec">' +
-        '<div class="d-sec-h"><h4>발송 대상</h4><span>이 동네 생일 손님 ' + sendCount + '명 · ' + esc(t.label) + '</span></div>' +
+        '<div class="d-sec-h"><h4>발송 대상</h4><span>타겟 대상 ' + sendCount + '명 · ' + esc(gfAgeLabel(ages)) + '</span></div>' +
         '<div class="rcp-list">' + listHtml + '</div></div>' +
       '<div class="d-sec">' +
         '<div class="d-sec-h"><h4>발송 문구 미리보기</h4><span>' + esc(t.label) + '</span></div>' +
+        '<p class="tg-line"><span class="tg-pill">[타겟: ' + esc(gfAgeLabel(ages)) + ' · ' + esc(s.areaName) + ']</span> 이 조건의 손님에게만 발송돼요</p>' +
         '<div class="d-ch" role="group" aria-label="발송 문구 채널">' +
           '<button type="button" aria-pressed="true" data-pch="kakao">카카오 알림톡</button>' +
           '<button type="button" aria-pressed="false" data-pch="sms">문자(SMS)</button></div>' +
@@ -2580,7 +2728,7 @@ var BPQR = (function () {
     lsSet(K_AREA, s.areaName);
     fillFormFromProfile();
     switchTab('customer');
-    if (!(profile.bm && profile.bd)) toast('손님 탭에서 생일을 넣으면 이 매장 쿠폰을 받을 수 있어요');
+    if (!profileIsSet()) toast('손님 탭에서 생일을 넣으면 이 매장 쿠폰을 받을 수 있어요');
     setTimeout(function () { flashStore(s.sid); }, 300);
   }
 
@@ -2647,7 +2795,7 @@ var BPQR = (function () {
         '<span>' + esc(g ? g.gift : s.perk) + ' · ' + esc(s.areaName) + (g ? ' · ' + esc(g.terms) : '') + '</span></div>';
       ban.hidden = false;
     }
-    if (!(profile.bm && profile.bd)) {
+    if (!profileIsSet()) {
       switchTab('customer');
       showSetupForm(true);
       $('afterSetup').hidden = true;
