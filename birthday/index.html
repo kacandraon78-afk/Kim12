@@ -1,0 +1,1955 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>생일픽 — 생일 쿠폰 · 동네 QR</title>
+<meta name="description" content="생일과 동네만 넣으면 생일 전후 3일 동안 쓸 수 있는 동네 매장 생일 쿠폰을 QR로 발급하고, 사장님은 수수료 정산까지 시뮬레이션해 보는 생일픽 프로토타입.">
+<meta name="theme-color" content="#FFFBF7">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<meta property="og:title" content="생일픽 — 생일 쿠폰 · 동네 QR 정산">
+<meta property="og:description" content="생일 전후 3일, 동네 매장 생일 쿠폰을 QR로 발급하고 사장님 수수료 정산까지.">
+<meta property="og:type" content="website">
+<style>
+:root{
+  color-scheme: light dark;
+  --bg:#FFFBF7; --bg-soft:#FFF4EA; --surface:#FFFFFF; --surface-2:#FFF7F0;
+  --ink:#18181B; --ink-2:#55525C; --ink-3:#8E8894;
+  --line:#F1E4D8; --line-strong:#E7D3C0;
+  --coral:#F43F5E; --coral-deep:#E11D48; --coral-soft:#FFE4E9;
+  --amber:#F59E0B; --amber-deep:#B45309; --amber-soft:#FEF3C7;
+  --green:#059669; --green-deep:#047857; --green-soft:#D1FAE5;
+  --paper:#FFFDF8; --paper-line:#E7D8C5;
+  --shadow-sm:0 2px 10px rgba(146,64,14,.07);
+  --shadow:0 18px 40px -16px rgba(146,64,14,.28), 0 2px 8px rgba(146,64,14,.06);
+  --cta:#E11D48; --cta-2:#9F1239;
+  --radius:24px;
+  --font:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#141110; --bg-soft:#1C1815; --surface:#201C19; --surface-2:#28221E;
+    --ink:#FAF6F0; --ink-2:#C9C0B6; --ink-3:#9A8F84;
+    --line:#342C26; --line-strong:#483C33;
+    --coral:#FB7185; --coral-deep:#FDA4AF; --coral-soft:#3C1A23;
+    --amber:#FBBF24; --amber-deep:#FCD34D; --amber-soft:#3A2C10;
+    --green:#34D399; --green-deep:#6EE7B7; --green-soft:#0E3327;
+    --paper:#241F1B; --paper-line:#3D332B;
+    --shadow-sm:0 2px 10px rgba(0,0,0,.3);
+    --shadow:0 18px 40px -16px rgba(0,0,0,.65), 0 2px 8px rgba(0,0,0,.3);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--font); font-size:16px; line-height:1.55; word-break:keep-all; overflow-wrap:anywhere; -webkit-font-smoothing:antialiased}
+[hidden]{display:none !important}
+button, input, select, textarea{font:inherit; color:inherit}
+button{-webkit-tap-highlight-color:transparent}
+img, svg{max-width:100%}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{width:min(1120px, 100% - 32px); margin-inline:auto}
+@media (min-width:720px){ .wrap{width:min(1120px, 100% - 48px)} }
+
+:focus-visible{outline:3px solid var(--amber); outline-offset:2px; border-radius:8px}
+.sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky; top:0; z-index:40; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid var(--line)}
+.topbar-in{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 16px; padding:10px 0}
+.brand{display:flex; align-items:center; gap:10px; text-decoration:none; min-width:0}
+.logo{width:38px; height:38px; flex:none; display:block}
+.logo svg{display:block; width:100%; height:100%}
+.brand-text{display:flex; flex-direction:column; line-height:1.1}
+.brand-name{font-weight:800; font-size:19px; letter-spacing:-.03em}
+.brand-sub{font-size:10.5px; font-weight:700; color:var(--ink-3); letter-spacing:.12em; text-transform:uppercase}
+.tabs{display:flex; gap:3px; padding:4px; background:var(--surface-2); border:1px solid var(--line); border-radius:999px; flex:1 1 100%; order:3}
+@media (min-width:720px){ .tabs{flex:0 0 auto; order:0} }
+.tab{flex:1; display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:42px; padding:0 16px; border:0; border-radius:999px; background:transparent; color:var(--ink-2); font-weight:700; font-size:14.5px; cursor:pointer; white-space:nowrap; transition:background .2s, color .2s, box-shadow .2s}
+@media (min-width:720px){ .tab{flex:0 0 auto; padding:0 20px} }
+.tab[aria-selected="true"]{background:var(--surface); color:var(--ink); box-shadow:var(--shadow-sm)}
+.tab .t-ico{font-size:15px}
+
+/* ---------- hero ---------- */
+.hero{position:relative; overflow:hidden; padding:26px 0 10px;
+  background:
+    radial-gradient(900px 420px at 92% -10%, color-mix(in srgb, var(--coral) 12%, transparent), transparent 62%),
+    radial-gradient(760px 380px at -4% 30%, color-mix(in srgb, var(--amber) 13%, transparent), transparent 60%);
+}
+.hero-grid{display:grid; grid-template-columns:1fr; gap:22px; align-items:center}
+@media (min-width:960px){ .hero-grid{grid-template-columns:1.12fr .88fr; gap:36px} }
+.eyebrow{display:inline-flex; align-items:center; gap:7px; padding:7px 13px; border-radius:999px; background:var(--coral-soft); color:var(--coral-deep); font-size:13px; font-weight:800; letter-spacing:-.01em}
+.hero h1{margin:14px 0 12px; font-size:clamp(34px, 8.6vw, 62px); line-height:1.1; letter-spacing:-.04em; font-weight:800}
+.hero h1 em{font-style:normal; color:var(--coral); background:linear-gradient(180deg, transparent 60%, color-mix(in srgb, var(--amber) 38%, transparent) 60%); border-radius:4px; padding:0 2px}
+.lead{font-size:clamp(15px, 2.3vw, 18px); color:var(--ink-2); max-width:31em; font-weight:500}
+.lead strong{color:var(--ink); font-weight:700}
+
+/* hero art */
+.hero-art{position:relative; height:346px; max-width:352px; width:100%; margin:4px auto 0}
+@media (min-width:960px){ .hero-art{height:380px; max-width:420px; margin:0 0 0 auto} }
+.pass{position:absolute; left:50%; top:54%; width:272px; transform:translate(-50%,-50%) rotate(-3deg); background:var(--surface); border-radius:24px; box-shadow:var(--shadow); border:1px solid var(--line); overflow:visible}
+@media (min-width:960px){ .pass{width:300px; left:47%; top:50%} }
+.pass-head{display:flex; justify-content:space-between; align-items:center; padding:15px 20px 12px; background:linear-gradient(135deg, #BE123C 0%, #C2410C 100%); color:#fff; border-radius:23px 23px 0 0; font-size:11px; font-weight:800; letter-spacing:.14em}
+.pass-head .pass-year{letter-spacing:.06em; opacity:.9}
+.pass-body{padding:18px 20px 16px}
+.pass-d{font-size:34px; font-weight:800; letter-spacing:-.03em; line-height:1; display:flex; align-items:baseline; gap:8px}
+.pass-d span{color:var(--coral); font-size:22px; font-weight:800}
+.pass-body p{margin-top:8px; font-size:15px; font-weight:700; color:var(--ink-2); line-height:1.4}
+.pass-cut{position:relative; border-top:2px dashed var(--line-strong); margin:0 0}
+.pass-cut::before,.pass-cut::after{content:""; position:absolute; top:-10px; width:20px; height:20px; border-radius:50%; background:var(--bg); border:1px solid var(--line)}
+.pass-cut::before{left:-11px}
+.pass-cut::after{right:-11px}
+.pass-stub{display:flex; align-items:center; gap:12px; padding:12px 18px 16px}
+.stub-qr{width:54px; height:54px; flex:none; background:#fff; border-radius:10px; padding:5px; box-shadow:inset 0 0 0 1px #F0E2D4}
+.stub-qr svg{display:block; width:100%; height:100%}
+.pass-stub strong{display:block; font-size:13.5px; font-weight:800}
+.pass-stub span{display:block; font-size:11px; color:var(--ink-3); font-weight:600; margin-top:1px}
+.float-tag{position:absolute; padding:9px 13px; border-radius:14px; background:var(--surface); border:1px solid var(--line); box-shadow:var(--shadow-sm); font-size:12.5px; font-weight:800; white-space:nowrap; animation:floaty 6s ease-in-out infinite alternate}
+.ft1{right:4px; top:0; transform:rotate(3deg); animation-delay:-1s}
+.ft2{left:4px; bottom:0; transform:rotate(-3deg); animation-delay:-3s}
+@media (min-width:960px){ .ft1{right:2px; top:24px; transform:rotate(5deg)} .ft2{left:-6px; bottom:26px; transform:rotate(-4deg)} }
+@keyframes floaty{from{translate:0 0} to{translate:0 -6px}}
+@media (prefers-reduced-motion: reduce){ *{animation:none !important; transition:none !important; scroll-behavior:auto !important} }
+.confetti{position:absolute; inset:0; pointer-events:none}
+.confetti i{position:absolute; display:block; border-radius:3px; opacity:.75}
+.confetti i:nth-child(1){width:10px; height:10px; background:var(--coral); left:10%; top:14%; transform:rotate(24deg)}
+.confetti i:nth-child(2){width:8px; height:8px; border-radius:50%; background:var(--amber); left:22%; top:72%; transform:rotate(0)}
+.confetti i:nth-child(3){width:12px; height:6px; background:var(--amber); right:12%; top:76%; transform:rotate(-28deg)}
+.confetti i:nth-child(4){width:7px; height:7px; border-radius:50%; background:var(--coral); left:5%; top:46%}
+.confetti i:nth-child(5){width:9px; height:9px; background:var(--green); right:4%; top:40%; transform:rotate(16deg); opacity:.5}
+.confetti i:nth-child(6){width:14px; height:5px; border-radius:10px; background:var(--coral); left:16%; top:4%; transform:rotate(-18deg); opacity:.55}
+.confetti i:nth-child(7){width:8px; height:8px; background:var(--amber); right:24%; top:5%; transform:rotate(40deg); opacity:.6}
+.confetti i:nth-child(8){width:6px; height:6px; border-radius:50%; background:var(--coral); right:6%; top:54%; opacity:.5}
+
+/* ---------- shared sections ---------- */
+.card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow-sm)}
+.sec{margin-top:30px}
+#statusCard,#storesSection,#simSection,#applyCard,#brandsSection{scroll-margin-top:128px}
+@media (min-width:720px){ #statusCard,#storesSection,#simSection,#applyCard,#brandsSection{scroll-margin-top:80px} }
+.sec-head{display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:8px 14px; margin-bottom:12px}
+.step-no{display:block; font-size:11.5px; font-weight:800; letter-spacing:.12em; color:var(--coral); margin-bottom:4px}
+.sec-head h2{font-size:clamp(20px, 3.6vw, 27px); font-weight:800; letter-spacing:-.03em; line-height:1.25}
+.sec-head .sub{font-size:13.5px; color:var(--ink-2); font-weight:500}
+.pill-area{display:inline-flex; align-items:center; gap:5px; padding:6px 11px; border-radius:999px; background:var(--surface-2); border:1px solid var(--line); font-size:12.5px; font-weight:700; color:var(--ink-2); white-space:nowrap}
+.sample-note{display:flex; gap:8px; align-items:flex-start; padding:10px 14px; border-radius:14px; background:var(--surface-2); border:1px dashed var(--line-strong); font-size:12.5px; color:var(--ink-2); font-weight:600; line-height:1.5; margin-bottom:14px}
+.sample-note .ico{flex:none}
+.fine{margin-top:12px; font-size:12px; line-height:1.65; color:var(--ink-3); font-weight:500}
+
+/* ---------- setup ---------- */
+.setup{padding:20px; margin-top:18px; position:relative; overflow:hidden}
+@media (min-width:720px){ .setup{padding:26px} }
+.setup h2{font-size:clamp(20px, 3.4vw, 25px); font-weight:800; letter-spacing:-.03em; margin-bottom:4px}
+.setup .sub{font-size:13.5px; color:var(--ink-2); margin-bottom:18px}
+.setup-grid{display:grid; grid-template-columns:1fr; gap:16px}
+@media (min-width:860px){ .setup-grid{grid-template-columns:280px 1fr; gap:26px; align-items:start} }
+.flabel{display:block; font-size:12.5px; font-weight:800; color:var(--ink-2); margin:0 0 7px; letter-spacing:-.01em}
+.bday{display:flex; align-items:center; gap:8px}
+.sel{appearance:none; -webkit-appearance:none; height:56px; border-radius:16px; border:1.5px solid var(--line-strong); background-color:var(--surface); padding:0 36px 0 16px; font-size:18px; font-weight:800; color:var(--ink); cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1.5 7 7.5 13 1.5' fill='none' stroke='%238E8894' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 14px center}
+.sel:focus{outline:none; border-color:var(--coral); box-shadow:0 0 0 4px var(--coral-soft)}
+.bday .sel{flex:1 1 0; min-width:0}
+.bday .tilde{flex:none; color:var(--ink-3); font-weight:800}
+.sel.sel-field{height:52px; font-size:16px; font-weight:600; padding:0 38px 0 14px; border-radius:16px; width:100%}
+.sel.sel-sm{height:44px; font-size:13.5px; font-weight:600; padding:0 34px 0 12px; border-radius:12px; width:100%}
+.input{width:100%; height:52px; border-radius:16px; border:1.5px solid var(--line-strong); background:var(--surface); padding:0 15px; font-size:16px; font-weight:600; color:var(--ink)}
+.input::placeholder, textarea::placeholder{color:var(--ink-3); font-weight:500; opacity:.85}
+.input:focus, textarea:focus{outline:none; border-color:var(--coral); box-shadow:0 0 0 4px var(--coral-soft)}
+.input.is-bad, textarea.is-bad, .sel.is-bad{border-color:var(--coral); box-shadow:0 0 0 4px var(--coral-soft)}
+.chips{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px}
+.chip{display:inline-flex; align-items:center; min-height:44px; padding:0 14px; border-radius:999px; border:1.5px solid var(--line-strong); background:var(--surface); font-size:13.5px; font-weight:700; color:var(--ink); cursor:pointer; transition:background .15s, color .15s, border-color .15s}
+.chip:hover{border-color:var(--coral)}
+.chip.is-on{background:var(--ink); color:var(--bg); border-color:var(--ink)}
+.setup-actions{display:flex; flex-direction:column; gap:8px; margin-top:18px}
+@media (min-width:720px){ .setup-actions{flex-direction:row; align-items:center; justify-content:space-between} }
+.btn-primary{display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:54px; padding:0 26px; border:0; border-radius:18px; background:linear-gradient(135deg, var(--cta) 0%, var(--cta-2) 100%); color:#fff; font-size:16.5px; font-weight:800; letter-spacing:-.02em; cursor:pointer; box-shadow:0 14px 26px -12px rgba(244,63,94,.65); transition:transform .12s ease, box-shadow .2s}
+.btn-primary:hover{box-shadow:0 16px 30px -12px rgba(244,63,94,.8)}
+.btn-primary:active{transform:scale(.985)}
+.btn-primary[disabled]{opacity:.6; cursor:progress}
+.btn-ghost{display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:48px; padding:0 16px; border-radius:14px; border:1.5px solid var(--line-strong); background:var(--surface); color:var(--ink); font-size:14.5px; font-weight:700; cursor:pointer}
+.btn-ghost:hover{border-color:var(--coral)}
+.btn-sm{min-height:40px; padding:0 14px; font-size:13.5px; border-radius:12px}
+.privacy-note{font-size:12px; color:var(--ink-3); font-weight:500; text-align:center}
+@media (min-width:720px){ .privacy-note{text-align:left} }
+.err{color:var(--coral-deep); font-size:13px; font-weight:700; margin-top:8px}
+.err:empty{display:none}
+.setup-summary{display:flex; align-items:center; justify-content:space-between; gap:12px}
+.ss-left{display:flex; align-items:center; gap:12px; min-width:0}
+.ss-ico{width:46px; height:46px; flex:none; border-radius:14px; background:var(--coral-soft); display:grid; place-items:center; font-size:22px}
+.ss-title{font-size:17px; font-weight:800; letter-spacing:-.02em}
+.ss-sub{font-size:12.5px; color:var(--ink-2); font-weight:600; margin-top:1px}
+
+/* ---------- status ticket ---------- */
+.status{position:relative; overflow:hidden; margin-top:22px; padding:20px; border-radius:26px; border:1px solid var(--line); box-shadow:var(--shadow-sm);
+  background:linear-gradient(120deg, color-mix(in srgb, var(--amber) 14%, var(--surface)) 0%, var(--surface) 46%, color-mix(in srgb, var(--coral) 10%, var(--surface)) 100%)}
+.status::after{content:""; position:absolute; right:-40px; top:-50px; width:170px; height:170px; border-radius:50%; background:radial-gradient(circle, color-mix(in srgb, var(--coral) 20%, transparent), transparent 70%); pointer-events:none}
+.status-grid{position:relative; display:grid; grid-template-columns:auto 1fr; gap:14px 16px; align-items:center}
+.dday-badge{width:94px; height:94px; border-radius:24px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; background:linear-gradient(150deg, var(--cta) 0%, var(--cta-2) 100%); color:#fff; box-shadow:0 14px 24px -12px rgba(244,63,94,.7); text-align:center}
+.dday-badge.is-live{background:linear-gradient(150deg, #C2410C 0%, #BE123C 100%)}
+.dday-badge b{font-size:24px; font-weight:800; letter-spacing:-.03em; line-height:1.05}
+.dday-badge span{font-size:10.5px; font-weight:700; opacity:.92; letter-spacing:.02em}
+@media (min-width:720px){ .dday-badge{width:112px; height:112px; border-radius:28px} .dday-badge b{font-size:30px} .dday-badge span{font-size:11.5px} }
+.status-title{font-size:clamp(17px, 3.4vw, 21px); font-weight:800; letter-spacing:-.025em; line-height:1.3}
+.status-desc{font-size:13.5px; color:var(--ink-2); font-weight:600; margin-top:4px}
+.status-pills{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px}
+.status-pills span{display:inline-flex; align-items:center; gap:4px; padding:5px 10px; border-radius:999px; background:color-mix(in srgb, var(--surface) 75%, transparent); border:1px solid var(--line); font-size:11.5px; font-weight:700; color:var(--ink-2); white-space:nowrap}
+.status-foot{position:relative; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 14px; margin-top:16px; padding-top:14px; border-top:1.5px dashed var(--line-strong)}
+.switch{display:inline-flex; align-items:center; gap:9px; cursor:pointer; font-size:13px; font-weight:700; color:var(--ink-2); user-select:none}
+.switch input{position:absolute; opacity:0; width:1px; height:1px}
+.switch .slider{width:42px; height:25px; flex:none; border-radius:999px; background:var(--line-strong); position:relative; transition:background .2s}
+.switch .slider::after{content:""; position:absolute; left:3px; top:3px; width:19px; height:19px; border-radius:50%; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.25); transition:transform .2s}
+.switch input:checked + .slider{background:var(--coral)}
+.switch input:checked + .slider::after{transform:translateX(17px)}
+.switch input:focus-visible + .slider{outline:3px solid var(--amber); outline-offset:2px}
+.issued-mini{font-size:12px; font-weight:700; color:var(--ink-3)}
+
+/* ---------- stores ---------- */
+.store-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap:12px}
+.store{display:flex; flex-direction:column; gap:11px; padding:16px; border-radius:20px; background:var(--surface); border:1px solid var(--line); box-shadow:var(--shadow-sm); transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease}
+@media (hover:hover){ .store:hover{transform:translateY(-2px); box-shadow:var(--shadow); border-color:var(--line-strong)} }
+.store-top{display:flex; align-items:center; gap:11px; min-width:0}
+.store-ico{width:46px; height:46px; flex:none; border-radius:14px; display:grid; place-items:center; font-size:22px; line-height:1}
+.t-warm{background:#FFE8D6} .t-amber{background:#FEF0C3} .t-rose{background:#FFE0E7} .t-aqua{background:#D6F1EF} .t-violet{background:#E8E2FF} .t-green{background:#D8F5E2}
+@media (prefers-color-scheme: dark){ .t-warm{background:#3B2A1D} .t-amber{background:#3A2E12} .t-rose{background:#3E1D26} .t-aqua{background:#123330} .t-violet{background:#282046} .t-green{background:#123324} }
+.store-info{min-width:0; flex:1}
+.store-name-row{display:flex; flex-wrap:wrap; align-items:center; gap:6px}
+.store-name{font-size:16.5px; font-weight:800; letter-spacing:-.02em}
+.tag-sample{flex:none; font-size:10.5px; font-weight:800; color:var(--amber-deep); background:var(--amber-soft); padding:2px 7px; border-radius:999px; white-space:nowrap; letter-spacing:-.01em}
+.store-cat{font-size:12.5px; color:var(--ink-3); font-weight:600; margin-top:1px}
+.store-perk{font-size:14px; font-weight:700; line-height:1.5; background:var(--surface-2); border-radius:12px; padding:10px 12px; color:var(--ink)}
+.store-perk .g{font-size:13px; margin-right:2px}
+.store-foot{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:auto}
+.store-terms{font-size:11.5px; color:var(--ink-3); font-weight:600}
+.mini-code{font-family:var(--mono); font-size:12px; font-weight:700; letter-spacing:.02em; color:var(--coral-deep); background:var(--coral-soft); padding:3px 7px; border-radius:7px}
+.used-tag{font-size:11px; font-weight:800; color:var(--ink-3); margin-left:5px}
+.btn-coupon{flex:none; min-height:44px; padding:0 16px; border:0; border-radius:12px; background:var(--cta); color:#fff; font-size:14px; font-weight:800; letter-spacing:-.01em; cursor:pointer; white-space:nowrap; box-shadow:0 8px 16px -8px rgba(244,63,94,.7); transition:transform .12s}
+.btn-coupon:active{transform:scale(.97)}
+.btn-coupon.is-issued{background:var(--surface); color:var(--coral-deep); border:1.5px solid var(--coral); box-shadow:none}
+.btn-coupon.is-used{background:var(--surface-2); color:var(--ink-3); border:1.5px solid var(--line-strong); box-shadow:none}
+.area-label{display:flex; align-items:center; gap:8px; font-size:13px; font-weight:800; color:var(--ink-2); margin:16px 0 8px}
+.area-label::after{content:""; flex:1; height:1px; background:var(--line)}
+.empty{margin-top:4px; text-align:center; padding:30px 18px; border-radius:22px; border:1.5px dashed var(--line-strong); background:var(--surface-2)}
+.empty .em-ico{font-size:34px; display:block; margin-bottom:8px}
+.empty h3{font-size:17.5px; font-weight:800; letter-spacing:-.02em}
+.empty p{font-size:13.5px; color:var(--ink-2); font-weight:600; margin-top:4px}
+.empty-actions{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:14px}
+
+/* ---------- brands (static) ---------- */
+.brand-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 310px), 1fr)); gap:10px}
+.bcard{display:flex; align-items:center; gap:11px; padding:13px 14px; border-radius:18px; background:var(--surface); border:1px solid var(--line); box-shadow:var(--shadow-sm)}
+.bm{width:40px; height:40px; flex:none; border-radius:50%; display:grid; place-items:center; color:#fff; font-size:15px; font-weight:800; letter-spacing:-.02em}
+.brand-info{flex:1; min-width:0}
+.brand-name{font-size:14.5px; font-weight:800; letter-spacing:-.01em}
+.brand-perk{font-size:13px; font-weight:600; line-height:1.42; margin-top:1px}
+.brand-cond{font-size:11.5px; color:var(--ink-3); font-weight:600; margin-top:2px}
+.brand-go{flex:none; display:inline-flex; align-items:center; min-height:38px; padding:0 10px; border-radius:10px; background:var(--coral-soft); color:var(--coral-deep); font-size:11.5px; font-weight:800; text-decoration:none; white-space:nowrap}
+.brand-go:hover{background:var(--cta); color:#fff}
+.gifts{display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap:10px}
+.gift-card{display:flex; align-items:center; gap:11px; padding:13px 14px; border-radius:18px; background:var(--surface); border:1px solid var(--line)}
+.gift-card.is-slot{border-style:dashed; border-color:var(--line-strong); background:var(--surface-2)}
+.ad-chip{width:40px; height:40px; flex:none; border-radius:12px; display:grid; place-items:center; background:var(--amber-soft); color:var(--amber-deep); font-size:11px; font-weight:800; letter-spacing:.06em}
+
+/* ---------- merchant ---------- */
+.mhero{padding-top:26px}
+.mhero h2{font-size:clamp(26px, 5.2vw, 42px); font-weight:800; letter-spacing:-.035em; line-height:1.15; margin:12px 0 10px}
+.mchips{display:flex; flex-wrap:wrap; gap:7px; margin-top:14px}
+.mchips span{display:inline-flex; align-items:center; gap:5px; padding:7px 12px; border-radius:999px; background:var(--surface); border:1px solid var(--line); font-size:12.5px; font-weight:700; color:var(--ink-2); white-space:nowrap}
+.sim-grid{display:grid; grid-template-columns:1fr; gap:16px; align-items:start}
+@media (min-width:960px){ .sim-grid{grid-template-columns:1.04fr .96fr; gap:24px} }
+.sim-form{padding:20px}
+@media (min-width:720px){ .sim-form{padding:24px} }
+.sim-form h3, .apply-card h3{font-size:19px; font-weight:800; letter-spacing:-.02em; margin-bottom:2px}
+.sim-form .sub, .apply-card .sub{font-size:13px; color:var(--ink-2); font-weight:600; margin-bottom:14px}
+.field + .field{margin-top:14px}
+.amount-wrap{position:relative}
+.amount-wrap .input{padding-right:34px; font-size:19px; font-weight:800; font-variant-numeric:tabular-nums}
+.amount-wrap .unit{position:absolute; right:14px; top:50%; transform:translateY(-50%); font-weight:700; color:var(--ink-2); font-size:15px; pointer-events:none}
+.seg{display:flex; gap:6px}
+.seg button{flex:1 1 0; min-width:0; min-height:46px; padding:0 6px; border-radius:12px; border:1.5px solid var(--line-strong); background:var(--surface); color:var(--ink); font-size:13.5px; font-weight:700; cursor:pointer; white-space:nowrap}
+.seg button.is-on{background:var(--ink); color:var(--bg); border-color:var(--ink)}
+.seg.seg-amt button{font-size:13px}
+.receipt-wrap{padding-bottom:12px}
+.receipt{position:relative; background:var(--paper); border:1px solid var(--paper-line); border-bottom:0; border-radius:18px 18px 0 0; padding:20px 20px 24px; box-shadow:var(--shadow); font-variant-numeric:tabular-nums}
+.receipt::after{content:""; position:absolute; left:0; right:0; bottom:-11px; height:12px;
+  background:
+    linear-gradient(135deg, var(--paper) 50%, transparent 50%) 0 0 / 12px 12px repeat-x,
+    linear-gradient(-135deg, var(--paper) 50%, transparent 50%) 6px 0 / 12px 6px repeat-x;
+  filter:drop-shadow(0 1px 0 var(--paper-line))}
+.r-head{display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:34px}
+.r-head .rh-left{font-size:11px; font-weight:800; letter-spacing:.1em; color:var(--ink-3)}
+.r-head .rh-left b{display:block; font-size:13.5px; letter-spacing:-.01em; color:var(--ink); margin-top:1px}
+.stamp{visibility:hidden; opacity:0; flex:none; padding:5px 10px; border:2.5px solid var(--coral); border-radius:10px; color:var(--coral-deep); font-size:12.5px; font-weight:800; letter-spacing:.14em; transform:rotate(-7deg); white-space:nowrap}
+.stamp.show{visibility:visible; opacity:1; animation:stampIn .38s cubic-bezier(.2,1.5,.4,1)}
+@keyframes stampIn{from{transform:rotate(-7deg) scale(1.9); opacity:0} to{transform:rotate(-7deg) scale(1); opacity:1}}
+.r-dash{border-top:1.5px dashed var(--paper-line); margin:13px 0 8px}
+.r-row{display:flex; align-items:baseline; justify-content:space-between; gap:12px; padding:5px 0; font-size:13px}
+.r-row .k{color:var(--ink-3); font-weight:700; flex:none}
+.r-row .v{font-weight:700; text-align:right; min-width:0; overflow-wrap:anywhere}
+.r-row .v.mono{font-family:var(--mono); letter-spacing:.02em}
+.r-row .v.neg{color:var(--coral-deep)}
+.r-total{display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-top:10px; padding-top:12px; border-top:2px dashed var(--paper-line)}
+.r-total .k{font-size:13px; font-weight:800; color:var(--ink-2)}
+.r-total .v{font-size:clamp(22px, 5.6vw, 30px); font-weight:800; letter-spacing:-.03em; color:var(--ink)}
+.r-total .v.bump{animation:bump .3s ease}
+@keyframes bump{50%{transform:scale(1.045)}}
+.btn-settle{width:100%; min-height:54px; margin-top:16px; border:0; border-radius:14px; background:var(--ink); color:var(--bg); font-size:16px; font-weight:800; letter-spacing:-.01em; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; transition:transform .12s}
+.btn-settle:active{transform:scale(.985)}
+.stats{display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin-top:24px}
+.stat{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:12px 12px 11px; min-width:0}
+.stat .k{display:block; font-size:11px; font-weight:800; color:var(--ink-3); letter-spacing:-.01em; margin-bottom:3px; white-space:nowrap}
+.stat .v{display:block; font-size:clamp(14px, 3.9vw, 21px); font-weight:800; letter-spacing:-.03em; line-height:1.2; font-variant-numeric:tabular-nums; overflow-wrap:anywhere}
+.stat.is-hi .v{color:var(--coral-deep)}
+.log-head{display:flex; align-items:center; justify-content:space-between; gap:10px; margin:22px 0 8px}
+.log-head h3{font-size:16px; font-weight:800; letter-spacing:-.02em}
+.log-head span{font-size:12px; font-weight:600; color:var(--ink-3)}
+.log-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:7px}
+.log-row{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:11px 14px; border-radius:14px; background:var(--surface); border:1px solid var(--line)}
+.log-main{min-width:0; flex:1}
+.log-store{display:block; font-size:13.5px; font-weight:800; letter-spacing:-.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.log-sub{display:flex; flex-wrap:wrap; align-items:center; gap:5px 7px; margin-top:2px}
+.log-sub code{font-family:var(--mono); font-size:11px; font-weight:700; color:var(--coral-deep)}
+.log-sub time{font-size:11px; color:var(--ink-3); font-weight:600}
+.log-amt{flex:none; text-align:right}
+.log-amt strong{display:block; font-size:14px; font-weight:800; letter-spacing:-.01em; font-variant-numeric:tabular-nums}
+.log-amt span{display:block; font-size:10.5px; color:var(--ink-3); font-weight:600; margin-top:1px}
+.log-empty{padding:18px; text-align:center; font-size:13px; font-weight:600; color:var(--ink-3); border:1.5px dashed var(--line-strong); border-radius:16px}
+
+/* ---------- apply ---------- */
+.steps{display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin-bottom:14px}
+.step-card{padding:11px 12px; border-radius:14px; background:var(--surface); border:1px solid var(--line); min-width:0}
+.step-card b{display:block; font-size:11px; font-weight:800; color:var(--coral); letter-spacing:.08em}
+.step-card span{display:block; font-size:12.5px; font-weight:700; margin-top:2px; line-height:1.35}
+.apply-card{padding:20px}
+@media (min-width:720px){ .apply-card{padding:26px} }
+.form-grid{display:grid; grid-template-columns:1fr; gap:12px}
+@media (min-width:720px){ .form-grid{grid-template-columns:1fr 1fr} .span2{grid-column:1 / -1} }
+.form-grid textarea{min-height:78px; padding:13px 15px; resize:vertical; line-height:1.5}
+.apply-foot{display:flex; flex-direction:column; gap:10px; margin-top:16px}
+@media (min-width:720px){ .apply-foot{flex-direction:row; align-items:center; justify-content:space-between} }
+.apply-count{font-size:12px; font-weight:600; color:var(--ink-3)}
+.done-card{text-align:center; padding:8px 0 2px}
+.done-check{width:62px; height:62px; margin:0 auto 12px; border-radius:50%; background:var(--green-soft); color:var(--green-deep); display:grid; place-items:center; font-size:28px; font-weight:800}
+.done-card h3{font-size:21px; font-weight:800; letter-spacing:-.02em}
+.done-no{font-size:13px; color:var(--ink-2); font-weight:600; margin-top:4px}
+.done-no strong{font-family:var(--mono); color:var(--coral-deep); letter-spacing:.04em}
+.done-list{display:grid; grid-template-columns:auto 1fr; gap:6px 14px; text-align:left; margin:16px auto 0; padding:14px 16px; max-width:400px; border-radius:16px; background:var(--surface-2); border:1px solid var(--line); font-size:13px}
+.done-list dt{color:var(--ink-3); font-weight:700}
+.done-list dd{margin:0; font-weight:700; overflow-wrap:anywhere}
+.done-status{margin:14px auto 16px; max-width:420px; font-size:13px; line-height:1.55; font-weight:600; color:var(--ink-2)}
+.done-status.is-sent{color:var(--green-deep)}
+.done-status.is-local{color:var(--amber-deep)}
+
+/* ---------- modal ---------- */
+.modal{position:fixed; inset:0; z-index:100; display:flex; align-items:flex-end; justify-content:center}
+@media (min-width:720px){ .modal{align-items:center; padding:24px} }
+.modal-backdrop{position:absolute; inset:0; background:rgba(24,24,27,.55); backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px); opacity:0; transition:opacity .2s}
+.modal.open .modal-backdrop{opacity:1}
+.modal-card{position:relative; width:min(440px, 100%); max-height:92dvh; overflow-y:auto; overscroll-behavior:contain; background:var(--bg); border-radius:28px 28px 0 0; padding:20px 18px calc(18px + env(safe-area-inset-bottom)); box-shadow:0 -12px 44px rgba(0,0,0,.25); transform:translateY(34px); opacity:.5; transition:transform .26s cubic-bezier(.2,.9,.3,1), opacity .2s}
+.modal.open .modal-card{transform:translateY(0); opacity:1}
+@media (min-width:720px){ .modal-card{border-radius:28px; padding:26px; max-height:88vh; box-shadow:0 30px 70px -20px rgba(0,0,0,.45)} }
+.modal-x{position:absolute; right:14px; top:14px; width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--surface); font-size:18px; line-height:1; cursor:pointer; display:grid; place-items:center; color:var(--ink-2); z-index:2}
+.modal-eyebrow{display:block; font-size:11px; font-weight:800; letter-spacing:.14em; color:var(--coral); margin-bottom:4px; padding-right:44px}
+.modal-head h2{font-size:22px; font-weight:800; letter-spacing:-.03em; line-height:1.25; padding-right:30px}
+.modal-hint{font-size:12.5px; line-height:1.6; color:var(--ink-2); font-weight:600; margin-top:10px}
+.modal-actions{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:14px}
+.modal-actions .btn-primary{grid-column:1 / -1}
+.ct-ticket{margin-top:14px; border-radius:22px; border:1px solid var(--line); overflow:hidden; background:var(--surface)}
+.ct-top{padding:15px 18px 12px; background:linear-gradient(135deg, #BE123C 0%, #C2410C 100%); color:#fff}
+.ct-top .t-sample{display:inline-block; font-size:10.5px; font-weight:800; background:rgba(255,255,255,.22); padding:2px 8px; border-radius:999px; letter-spacing:.02em}
+.ct-top h3{font-size:20px; font-weight:800; letter-spacing:-.02em; margin-top:5px; line-height:1.25}
+.ct-top p{font-size:12.5px; font-weight:600; opacity:.92; margin-top:1px}
+.ct-body{padding:12px 16px 14px}
+.ct-perk{font-size:14px; font-weight:700; line-height:1.5; text-align:center; background:var(--surface-2); border-radius:13px; padding:10px 12px}
+.ct-qr{width:min(196px, 56vw); margin:10px auto 6px; padding:9px; background:#fff; border-radius:18px; box-shadow:inset 0 0 0 1px #F1E4D8}
+.ct-qr svg{display:block; width:100%; height:auto}
+.qr-fail{padding:24px; text-align:center; font-size:13px; color:#E11D48}
+.ct-code{text-align:center}
+.ct-code span{display:block; font-size:11px; font-weight:800; color:var(--ink-3); letter-spacing:.1em}
+.ct-code strong{display:block; font-family:var(--mono); font-size:clamp(21px, 6vw, 26px); font-weight:800; letter-spacing:.08em; margin-top:2px}
+.ct-meta{text-align:center; font-size:12.5px; color:var(--ink-2); font-weight:600; margin-top:6px; line-height:1.5}
+.ct-status-row{display:flex; justify-content:center; margin-top:10px}
+.pill{display:inline-flex; align-items:center; gap:5px; padding:6px 12px; border-radius:999px; font-size:12.5px; font-weight:800}
+.pill-ok{background:var(--green-soft); color:var(--green-deep)}
+.pill-wait{background:var(--amber-soft); color:var(--amber-deep)}
+.pill-used{background:var(--surface-2); color:var(--ink-3); border:1px solid var(--line)}
+.v-info{margin-top:14px; border-radius:20px; border:1px solid var(--line); background:var(--surface); padding:16px}
+.v-store{font-size:18px; font-weight:800; letter-spacing:-.02em}
+.v-cat{font-size:12.5px; color:var(--ink-3); font-weight:600}
+.v-rows{margin-top:12px; border-top:1.5px dashed var(--line); padding-top:10px; display:grid; grid-template-columns:auto 1fr; gap:6px 14px; font-size:13px}
+.v-rows dt{color:var(--ink-3); font-weight:700}
+.v-rows dd{margin:0; font-weight:700; text-align:right; overflow-wrap:anywhere}
+
+/* ---------- toast ---------- */
+.toast{position:fixed; left:50%; bottom:calc(22px + env(safe-area-inset-bottom)); transform:translate(-50%, 16px); z-index:120; max-width:calc(100% - 32px); padding:12px 18px; border-radius:14px; background:var(--ink); color:var(--bg); font-size:13.5px; font-weight:700; box-shadow:var(--shadow); opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; text-align:center}
+.toast.show{opacity:1; transform:translate(-50%, 0)}
+
+/* ---------- footer ---------- */
+.foot{margin-top:48px; padding:26px 0 calc(30px + env(safe-area-inset-bottom)); border-top:1px solid var(--line); background:var(--bg-soft)}
+.foot-in{display:flex; flex-direction:column; gap:8px}
+.foot-brand{display:flex; align-items:center; gap:8px; font-weight:800; font-size:15px; letter-spacing:-.02em}
+.foot-brand .logo{width:26px; height:26px}
+.foot p{font-size:12px; line-height:1.65; color:var(--ink-3); font-weight:500}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#" id="brandHome" aria-label="생일픽 처음으로">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 40 40"><rect width="40" height="40" rx="13" fill="#F43F5E"/><rect x="9" y="22" width="22" height="9" rx="2.6" fill="#fff"/><rect x="12.5" y="16" width="15" height="7" rx="2.2" fill="#FFE4E9"/><path d="M12.5 22c1.6 0 1.6-1.6 3.2-1.6s1.6 1.6 3.2 1.6 1.6-1.6 3.2-1.6 1.6 1.6 3.2 1.6 1.6-1.6 3.2-1.6" fill="none" stroke="#F43F5E" stroke-width="1.3" stroke-linecap="round"/><rect x="19" y="9" width="2" height="6" rx="1" fill="#FDE68A"/><circle cx="20" cy="8" r="2" fill="#FDE68A"/><circle cx="15.5" cy="26.5" r="1.1" fill="#F43F5E"/><circle cx="20" cy="26.5" r="1.1" fill="#F59E0B"/><circle cx="24.5" cy="26.5" r="1.1" fill="#F43F5E"/></svg>
+      </span>
+      <span class="brand-text"><span class="brand-name">생일픽</span><span class="brand-sub">BirthdayPick</span></span>
+    </a>
+    <div class="tabs" role="tablist" aria-label="생일픽 화면">
+      <button class="tab" id="tabCustomer" role="tab" aria-selected="true" aria-controls="viewCustomer" type="button"><span class="t-ico" aria-hidden="true">🎂</span>생일 혜택</button>
+      <button class="tab" id="tabMerchant" role="tab" aria-selected="false" aria-controls="viewMerchant" type="button"><span class="t-ico" aria-hidden="true">🏪</span>사장님 정산·입점</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ===================== CUSTOMER VIEW ===================== -->
+<section id="viewCustomer" role="tabpanel" aria-labelledby="tabCustomer">
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">🎂 생일 전후 3일 · 동네 제휴 매장 쿠폰</span>
+        <h1>생일엔, 동네가<br><em>한턱</em> 쏜다.</h1>
+        <p class="lead">생일과 동네만 알려주세요. 생일 전후 3일 동안 쓸 수 있는 <strong>동네 매장 생일 쿠폰</strong>을 QR로 바로 발급해 드려요.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="confetti"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="pass">
+          <div class="pass-head"><span>BIRTHDAY PASS</span><span class="pass-year">D-3 ~ D+3</span></div>
+          <div class="pass-body">
+            <div class="pass-d">D-3 <span>~</span> D+3</div>
+            <p>생일 전후 3일,<br>동네가 한턱 쏜다</p>
+          </div>
+          <div class="pass-cut"></div>
+          <div class="pass-stub">
+            <div class="stub-qr" id="stubQr"></div>
+            <div><strong>동네 제휴 매장 12곳</strong><span>예시 화면 · 실제 제휴 아님</span></div>
+          </div>
+        </div>
+        <div class="float-tag ft1">🎁 생일 쿠폰 QR 발급</div>
+        <div class="float-tag ft2">🏪 사장님 정산 7%</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <!-- setup -->
+    <section class="card setup" id="setupCard" aria-labelledby="setupTitle">
+      <div id="setupForm">
+        <span class="step-no">STEP 1</span>
+        <h2 id="setupTitle">생일과 동네를 알려주세요</h2>
+        <p class="sub">딱 두 가지만 넣으면 바로 쓸 수 있는 생일 쿠폰을 모아드려요.</p>
+        <div class="setup-grid">
+          <div>
+            <label class="flabel" for="selMonth">생일</label>
+            <div class="bday">
+              <select class="sel" id="selMonth" aria-label="생일 월"></select>
+              <span class="tilde" aria-hidden="true">/</span>
+              <select class="sel" id="selDay" aria-label="생일 일"></select>
+            </div>
+          </div>
+          <div>
+            <label class="flabel" for="areaCustom">동네</label>
+            <div class="chips" id="areaChips" role="group" aria-label="동네 선택">
+              <button type="button" class="chip" data-area="화성시 동탄">화성시 동탄</button>
+              <button type="button" class="chip" data-area="강남구 역삼동">강남구 역삼동</button>
+              <button type="button" class="chip" data-area="마포구 연남동">마포구 연남동</button>
+              <button type="button" class="chip" data-area="성동구 성수동">성동구 성수동</button>
+            </div>
+            <input class="input" id="areaCustom" type="text" maxlength="30" autocomplete="off" placeholder="우리 동네 직접 입력 (예: 부산 수영구 광안동)" aria-label="동네 직접 입력">
+          </div>
+        </div>
+        <p class="err" id="setupErr" role="alert"></p>
+        <div class="setup-actions">
+          <span class="privacy-note">입력한 생일·동네는 쿠폰을 보여드리는 데에만 쓰여요.</span>
+          <button class="btn-primary" id="setupBtn" type="button">내 생일 쿠폰 보기 <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+      <div class="setup-summary" id="setupSummary" hidden>
+        <div class="ss-left">
+          <span class="ss-ico" aria-hidden="true">🎂</span>
+          <div>
+            <p class="ss-title" id="ssTitle"></p>
+            <p class="ss-sub" id="ssSub"></p>
+          </div>
+        </div>
+        <button class="btn-ghost btn-sm" id="editProfileBtn" type="button">변경</button>
+      </div>
+    </section>
+
+    <!-- after setup -->
+    <div id="afterSetup" hidden>
+      <section class="status" id="statusCard" aria-live="polite"></section>
+
+      <section class="sec" id="storesSection" aria-labelledby="storesTitle">
+        <div class="sec-head">
+          <div>
+            <span class="step-no">STEP 2</span>
+            <h2 id="storesTitle">동네 제휴 매장</h2>
+            <p class="sub">마음에 드는 매장을 골라 생일 쿠폰을 받아보세요.</p>
+          </div>
+          <span class="pill-area" id="storeAreaPill">📍</span>
+        </div>
+        <div class="sample-note"><span class="ico" aria-hidden="true">ℹ️</span><span>아래 매장들은 화면을 보여드리기 위한 <b>예시 제휴 매장</b>이에요. 실제 제휴 계약이 아닌 프로토타입이라 결제·사용은 일어나지 않아요.</span></div>
+        <div id="storeList"></div>
+        <div id="emptyArea" hidden></div>
+      </section>
+    </div>
+
+    <!-- national brands -->
+    <section class="sec" id="brandsSection" aria-labelledby="brandsTitle">
+      <div class="sec-head">
+        <div>
+          <span class="step-no">STEP 3 · 전국 어디서나</span>
+          <h2 id="brandsTitle">전국 프랜차이즈 생일 혜택</h2>
+          <p class="sub">동네 매장이 아직 없어도, 브랜드 생일 혜택부터 챙겨보세요.</p>
+        </div>
+        <span class="pill-area">🎁 생일픽 정리</span>
+      </div>
+
+      <div class="brand-grid">
+        <article class="bcard">
+          <span class="bm" style="background:#00704A" aria-hidden="true">스</span>
+          <div class="brand-info">
+            <h3 class="brand-name">스타벅스</h3>
+            <p class="brand-perk">톨 사이즈 음료 1잔 무료 쿠폰</p>
+            <p class="brand-cond">그린 등급 이상 · 생일 전후 14일</p>
+          </div>
+          <a class="brand-go" href="https://www.starbucks.co.kr" target="_blank" rel="noopener noreferrer">공식 앱 ↗</a>
+        </article>
+        <article class="bcard">
+          <span class="bm" style="background:#E85D8A" aria-hidden="true">배</span>
+          <div class="brand-info">
+            <h3 class="brand-name">배스킨라빈스</h3>
+            <p class="brand-perk">싱글레귤러 1+1 쿠폰</p>
+            <p class="brand-cond">해피포인트 등급 조건 · 생일 달 1일~다음 달 15일</p>
+          </div>
+          <a class="brand-go" href="https://www.baskinrobbins.co.kr" target="_blank" rel="noopener noreferrer">공식 앱 ↗</a>
+        </article>
+        <article class="bcard">
+          <span class="bm" style="background:#F26B21" aria-hidden="true">던</span>
+          <div class="brand-info">
+            <h3 class="brand-name">던킨</h3>
+            <p class="brand-perk">도넛 1개 + 아메리카노 1잔 무료</p>
+            <p class="brand-cond">해피포인트 패밀리 등급 이상 · 생일 전후 14일</p>
+          </div>
+          <a class="brand-go" href="https://www.dunkindonuts.co.kr" target="_blank" rel="noopener noreferrer">공식 앱 ↗</a>
+        </article>
+        <article class="bcard">
+          <span class="bm" style="background:#1D3F8F" aria-hidden="true">파</span>
+          <div class="brand-info">
+            <h3 class="brand-name">파리바게뜨</h3>
+            <p class="brand-perk">2,000원 할인 쿠폰</p>
+            <p class="brand-cond">해피포인트 등급 조건 · 생일 전후 14일</p>
+          </div>
+          <a class="brand-go" href="https://www.paris.co.kr" target="_blank" rel="noopener noreferrer">공식 앱 ↗</a>
+        </article>
+        <article class="bcard">
+          <span class="bm" style="background:#E71A0F" aria-hidden="true">C</span>
+          <div class="brand-info">
+            <h3 class="brand-name">CGV</h3>
+            <p class="brand-perk">매점 콤보 50% 할인 · VIP 이상 생일 콤보 무료</p>
+            <p class="brand-cond">CJ ONE 회원 · 발급 후 2개월</p>
+          </div>
+          <a class="brand-go" href="https://www.cgv.co.kr" target="_blank" rel="noopener noreferrer">공식 앱 ↗</a>
+        </article>
+        <article class="bcard">
+          <span class="bm" style="background:#5C2D91" aria-hidden="true">M</span>
+          <div class="brand-info">
+            <h3 class="brand-name">메가박스</h3>
+            <p class="brand-perk">회원 생일 쿠폰 제공</p>
+            <p class="brand-cond">혜택 내용·조건은 공식 앱에서 확인</p>
+          </div>
+          <a class="brand-go" href="https://www.megabox.co.kr" target="_blank" rel="noopener noreferrer">공식 앱 ↗</a>
+        </article>
+        <article class="bcard">
+          <span class="bm" style="background:#9B1C2E" aria-hidden="true">빕</span>
+          <div class="brand-info">
+            <h3 class="brand-name">빕스</h3>
+            <p class="brand-perk">4만원 이상 주문 시 1만원 할인</p>
+            <p class="brand-cond">CJ ONE 생일 쿠폰 · 생일 15일 전 발급</p>
+          </div>
+          <a class="brand-go" href="https://www.ivips.co.kr" target="_blank" rel="noopener noreferrer">공식 앱 ↗</a>
+        </article>
+        <article class="bcard">
+          <span class="bm" style="background:#A51E24" aria-hidden="true">투</span>
+          <div class="brand-info">
+            <h3 class="brand-name">투썸플레이스</h3>
+            <p class="brand-perk">기념일 조각 케이크 무료 쿠폰</p>
+            <p class="brand-cond">RED 등급 이상 (하트 20개) · 생일 전 14일</p>
+          </div>
+          <a class="brand-go" href="https://www.twosome.co.kr" target="_blank" rel="noopener noreferrer">공식 앱 ↗</a>
+        </article>
+        <article class="bcard">
+          <span class="bm" style="background:#B5121B" aria-hidden="true">할</span>
+          <div class="brand-info">
+            <h3 class="brand-name">할리스</h3>
+            <p class="brand-perk">미니 라운드 케이크 쿠폰</p>
+            <p class="brand-cond">레드 등급 이상 · 등급 조건은 앱에서 확인</p>
+          </div>
+          <a class="brand-go" href="https://www.hollys.co.kr" target="_blank" rel="noopener noreferrer">공식 앱 ↗</a>
+        </article>
+        <article class="bcard">
+          <span class="bm" style="background:#7A1F1F" aria-hidden="true">아</span>
+          <div class="brand-info">
+            <h3 class="brand-name">아웃백</h3>
+            <p class="brand-perk">생일 등록 시 디저트·사이드 혜택</p>
+            <p class="brand-cond">지점·시즌별 상이 · 앱에서 확인</p>
+          </div>
+          <a class="brand-go" href="https://www.outback.co.kr" target="_blank" rel="noopener noreferrer">공식 앱 ↗</a>
+        </article>
+      </div>
+      <p class="fine">※ 브랜드 생일 혜택은 2025년에 공개된 정리 정보를 바탕으로 모은 참고용이에요. 등급·기간·혜택은 언제든 바뀔 수 있으니 꼭 각 브랜드 공식 앱에서 최신 조건을 확인한 뒤 받아가세요. 생일픽은 해당 브랜드들과 제휴 관계가 아닙니다.</p>
+    </section>
+
+    <!-- gifticon / affiliate slots -->
+    <section class="sec" aria-labelledby="giftTitle">
+      <div class="sec-head">
+        <div>
+          <span class="step-no">BONUS</span>
+          <h2 id="giftTitle">생일 선물, 기프티콘으로 바로 보내기</h2>
+          <p class="sub">생일인 친구에게, 부모님께 — 브랜드 공식 사이트로 연결돼요.</p>
+        </div>
+      </div>
+      <div class="gifts">
+        <article class="gift-card">
+          <span class="bm" style="background:#00704A" aria-hidden="true">스</span>
+          <div class="brand-info">
+            <h3 class="brand-name">스타벅스 e-카드 선물</h3>
+            <p class="brand-cond">공식 사이트에서 카드 고르기</p>
+          </div>
+          <a class="brand-go" href="https://www.starbucks.co.kr" target="_blank" rel="noopener noreferrer">이동 ↗</a>
+        </article>
+        <article class="gift-card">
+          <span class="bm" style="background:#E85D8A" aria-hidden="true">배</span>
+          <div class="brand-info">
+            <h3 class="brand-name">배스킨라빈스 기프트카드</h3>
+            <p class="brand-cond">공식 사이트에서 선물하기</p>
+          </div>
+          <a class="brand-go" href="https://www.baskinrobbins.co.kr" target="_blank" rel="noopener noreferrer">이동 ↗</a>
+        </article>
+        <article class="gift-card is-slot">
+          <span class="ad-chip" aria-hidden="true">AD</span>
+          <div class="brand-info">
+            <h3 class="brand-name">제휴 링크 자리</h3>
+            <p class="brand-cond">기프티콘 제휴가 연결되면 이 자리에 바로 들어가요</p>
+          </div>
+          <a class="brand-go" href="#applyCard" data-goto="merchant" data-target="apply">문의 →</a>
+        </article>
+      </div>
+    </section>
+  </div>
+</section>
+
+<!-- ===================== MERCHANT VIEW ===================== -->
+<section id="viewMerchant" role="tabpanel" aria-labelledby="tabMerchant" hidden>
+  <div class="wrap mhero">
+    <span class="eyebrow">🏪 사장님 정산 · 입점</span>
+    <h2>생일 손님, 이미<br>동네로 오고 있어요.</h2>
+    <p class="lead">생일픽은 손님이 동네 매장에서 쓴 생일 쿠폰 결제를 QR로 확인하고, 수수료를 뺀 정산액을 바로 계산해 드려요.</p>
+    <div class="mchips">
+      <span>🎟️ QR 쿠폰 결제 확인</span>
+      <span>🧮 수수료 자동 계산</span>
+      <span>⚡ 1분 입점 신청</span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <!-- simulator -->
+    <section class="sec" id="simSection" aria-labelledby="simTitle">
+      <div class="sec-head">
+        <div>
+          <span class="step-no">STEP 1 · 정산 시뮬레이터</span>
+          <h2 id="simTitle">쿠폰 QR 결제 → 수수료 정산</h2>
+          <p class="sub">손님이 보여준 쿠폰 코드와 결제 금액을 넣으면 정산액이 바로 나와요.</p>
+        </div>
+      </div>
+
+      <div class="sim-grid">
+        <div class="card sim-form">
+          <h3>결제 정보 입력</h3>
+          <p class="sub">예시 금액이 미리 들어가 있어요. 금액만 바꿔도 바로 계산돼요.</p>
+
+          <div class="field">
+            <label class="flabel" for="simCode">손님의 쿠폰 코드</label>
+            <input class="input" id="simCode" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="14" placeholder="BP-1224-7K3M" aria-describedby="simErr">
+            <select class="sel sel-sm" id="couponPick" aria-label="발급된 쿠폰에서 선택" style="margin-top:8px"></select>
+          </div>
+
+          <div class="field">
+            <label class="flabel" for="simAmount">결제 금액</label>
+            <div class="amount-wrap">
+              <input class="input" id="simAmount" type="text" inputmode="numeric" autocomplete="off" value="48,000" aria-describedby="simErr">
+              <span class="unit" aria-hidden="true">원</span>
+            </div>
+            <div class="seg seg-amt" id="amtChips" role="group" aria-label="빠른 금액 선택" style="margin-top:8px">
+              <button type="button" data-amt="25000">2.5만</button>
+              <button type="button" data-amt="48000">4.8만</button>
+              <button type="button" data-amt="88000">8.8만</button>
+              <button type="button" data-amt="120000">12만</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="flabel" id="rateLabel">플랫폼 수수료율</span>
+            <div class="seg" id="rateChips" role="group" aria-labelledby="rateLabel">
+              <button type="button" data-rate="5">5%</button>
+              <button type="button" data-rate="7" class="is-on" aria-pressed="true">7% 기본</button>
+              <button type="button" data-rate="10">10%</button>
+            </div>
+          </div>
+
+          <p class="err" id="simErr" role="alert"></p>
+        </div>
+
+        <div class="receipt-wrap">
+          <div class="receipt" id="receipt">
+            <div class="r-head">
+              <div class="rh-left">BIRTHDAYPICK<b>정산 영수증</b></div>
+              <div class="stamp" id="stamp" aria-hidden="true">정산 완료</div>
+            </div>
+            <div class="r-dash"></div>
+            <div class="r-row"><span class="k">매장</span><span class="v" id="rStore">—</span></div>
+            <div class="r-row"><span class="k">쿠폰 코드</span><span class="v mono" id="rCode">—</span></div>
+            <div class="r-row"><span class="k">결제 금액</span><span class="v" id="rAmount">0원</span></div>
+            <div class="r-row"><span class="k" id="rFeeLabel">플랫폼 수수료 (7%)</span><span class="v neg" id="rFee">-0원</span></div>
+            <div class="r-total"><span class="k">사장님 정산액</span><span class="v" id="rPayout">0원</span></div>
+            <button class="btn-settle" id="settleBtn" type="button"><span aria-hidden="true">✓</span> 정산 완료 처리</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats" aria-live="polite">
+        <div class="stat"><span class="k">누적 정산</span><span class="v" id="statCount">0건</span></div>
+        <div class="stat"><span class="k">누적 결제액</span><span class="v" id="statAmount">0원</span></div>
+        <div class="stat is-hi"><span class="k">플랫폼 수수료 수익</span><span class="v" id="statFee">0원</span></div>
+      </div>
+
+      <div class="log-head"><h3>최근 정산 내역</h3><span id="logCount"></span></div>
+      <ul class="log-list" id="logList"></ul>
+      <div class="log-empty" id="logEmpty">아직 정산 내역이 없어요. 위에서 첫 정산을 해보세요.</div>
+    </section>
+
+    <!-- apply -->
+    <section class="sec" id="applyCard" aria-labelledby="applyTitle">
+      <div class="sec-head">
+        <div>
+          <span class="step-no">STEP 2 · 가맹점 입점</span>
+          <h2 id="applyTitle">1분 만에 입점 신청</h2>
+          <p class="sub">동네 사장님이라면 생일 쿠폰을 준비해 드려요. 아래 내용만 남겨주시면 확인 후 연락드려요.</p>
+        </div>
+      </div>
+
+      <div class="steps" aria-hidden="true">
+        <div class="step-card"><b>01</b><span>신청서 작성</span></div>
+        <div class="step-card"><b>02</b><span>담당자 확인 · 연락</span></div>
+        <div class="step-card"><b>03</b><span>생일 쿠폰 세팅</span></div>
+      </div>
+
+      <div class="card apply-card">
+        <div id="applyFormWrap">
+          <h3>우리 매장 생일 혜택 알리기</h3>
+          <p class="sub">✱ 표시는 꼭 필요한 항목이에요.</p>
+          <form id="applyForm" novalidate>
+            <div class="form-grid">
+              <div>
+                <label class="flabel" for="apName">매장명 ✱</label>
+                <input class="input" id="apName" type="text" maxlength="40" autocomplete="organization" placeholder="예: 온기식당 동탄점">
+              </div>
+              <div>
+                <label class="flabel" for="apCat">업종 ✱</label>
+                <select class="sel sel-field" id="apCat">
+                  <option value="">업종 선택</option>
+                  <option>한식·고기</option>
+                  <option>일식·양식</option>
+                  <option>카페·디저트</option>
+                  <option>베이커리</option>
+                  <option>주점·바</option>
+                  <option>뷰티·생활</option>
+                  <option>기타</option>
+                </select>
+              </div>
+              <div>
+                <label class="flabel" for="apArea">동네 ✱</label>
+                <input class="input" id="apArea" type="text" maxlength="30" autocomplete="off" placeholder="예: 화성시 동탄">
+              </div>
+              <div>
+                <label class="flabel" for="apPhone">연락처 ✱</label>
+                <input class="input" id="apPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="010-0000-0000">
+              </div>
+              <div class="span2">
+                <label class="flabel" for="apPerk">생일 혜택 한 줄 ✱</label>
+                <textarea class="input" id="apPerk" rows="2" maxlength="120" placeholder="예: 생일 오시는 테이블에 디저트 1접시 무료"></textarea>
+              </div>
+            </div>
+            <p class="err" id="apErr" role="alert"></p>
+            <div class="apply-foot">
+              <span class="privacy-note">남겨주신 연락처는 입점 안내에만 사용해요.</span>
+              <button class="btn-primary" id="applySubmit" type="submit">입점 신청 보내기 <span aria-hidden="true">→</span></button>
+            </div>
+          </form>
+          <p class="apply-count" id="applyCount" style="margin-top:10px"></p>
+        </div>
+
+        <div id="applyDone" hidden>
+          <div class="done-card">
+            <div class="done-check" aria-hidden="true">✓</div>
+            <h3>입점 신청이 접수됐어요</h3>
+            <p class="done-no">접수번호 <strong id="doneNo"></strong></p>
+            <dl class="done-list" id="doneList"></dl>
+            <p class="done-status" id="doneStatus"></p>
+            <button class="btn-primary" id="applyAgain" type="button">새 매장 신청하기</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="13" fill="#F43F5E"/><rect x="9" y="22" width="22" height="9" rx="2.6" fill="#fff"/><rect x="12.5" y="16" width="15" height="7" rx="2.2" fill="#FFE4E9"/><rect x="19" y="9" width="2" height="6" rx="1" fill="#FDE68A"/><circle cx="20" cy="8" r="2" fill="#FDE68A"/></svg></span>생일픽 BirthdayPick</div>
+    <p>생일 쿠폰 · 동네 QR 정산 플랫폼 프로토타입이에요. 화면에 나오는 동네 제휴 매장은 예시이며 실제 제휴 계약·결제·정산은 일어나지 않아요. 프랜차이즈 생일 혜택은 공개 정보를 정리한 참고용이에요.</p>
+  </div>
+</footer>
+
+<!-- coupon modal -->
+<div class="modal" id="couponModal" role="dialog" aria-modal="true" aria-labelledby="couponModalTitle" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-card" id="couponCard"></div>
+</div>
+
+<!-- verify modal -->
+<div class="modal" id="verifyModal" role="dialog" aria-modal="true" aria-labelledby="verifyModalTitle" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-card" id="verifyCard"></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* 생일픽 — 자체 내장 QR 인코더 (byte 모드, ECC M, 버전 1~10). 외부 라이브러리 없음. */
+var BPQR = (function () {
+  var EXP = [], LOG = [];
+  (function () {
+    var x = 1;
+    for (var i = 0; i < 255; i++) { EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 0x100) x ^= 0x11d; }
+    for (var j = 255; j < 512; j++) EXP[j] = EXP[j - 255];
+  })();
+  function mul(a, b) { return (a === 0 || b === 0) ? 0 : EXP[LOG[a] + LOG[b]]; }
+  function genPoly(deg) {
+    var p = [1];
+    for (var i = 0; i < deg; i++) {
+      var n = new Array(p.length + 1);
+      for (var k = 0; k < n.length; k++) n[k] = 0;
+      for (var j = 0; j < p.length; j++) { n[j] ^= p[j]; n[j + 1] ^= mul(p[j], EXP[i]); }
+      p = n;
+    }
+    return p;
+  }
+  function rsEncode(data, deg) {
+    var g = genPoly(deg);
+    var res = data.concat(new Array(deg).fill(0));
+    for (var i = 0; i < data.length; i++) {
+      var f = res[i];
+      if (f) for (var j = 0; j < g.length; j++) res[i + j] ^= mul(g[j], f);
+    }
+    return res.slice(data.length);
+  }
+  var VER = {
+    1: { d: 16, ec: 10, g: [16] },
+    2: { d: 28, ec: 16, g: [28] },
+    3: { d: 44, ec: 26, g: [44] },
+    4: { d: 64, ec: 18, g: [32, 32] },
+    5: { d: 86, ec: 24, g: [43, 43] },
+    6: { d: 108, ec: 16, g: [27, 27, 27, 27] },
+    7: { d: 124, ec: 18, g: [31, 31, 31, 31] },
+    8: { d: 154, ec: 22, g: [38, 38, 39, 39] },
+    9: { d: 182, ec: 22, g: [36, 36, 36, 37, 37] },
+    10: { d: 216, ec: 26, g: [43, 43, 43, 43, 44] }
+  };
+  var ALIGN = {
+    1: [], 2: [6, 18], 3: [6, 22], 4: [6, 26], 5: [6, 30],
+    6: [6, 34], 7: [6, 22, 38], 8: [6, 24, 42], 9: [6, 26, 46], 10: [6, 28, 50]
+  };
+  function utf8(s) {
+    var o = [];
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charCodeAt(i);
+      if (c >= 0xd800 && c <= 0xdbff && i + 1 < s.length) {
+        var c2 = s.charCodeAt(++i);
+        c = 0x10000 + ((c - 0xd800) << 10) + (c2 - 0xdc00);
+      }
+      if (c < 0x80) o.push(c);
+      else if (c < 0x800) o.push(0xc0 | (c >> 6), 0x80 | (c & 63));
+      else if (c < 0x10000) o.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+      else o.push(0xf0 | (c >> 18), 0x80 | ((c >> 12) & 63), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+    }
+    return o;
+  }
+  function formatBits(mask) { // ECC M = 00
+    var data = (0 << 3) | mask, rem = data;
+    for (var i = 0; i < 10; i++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
+    return ((data << 10) | rem) ^ 0x5412;
+  }
+  function versionBits(ver) {
+    var rem = ver;
+    for (var i = 0; i < 12; i++) rem = (rem << 1) ^ ((rem >>> 11) * 0x1f25);
+    return (ver << 12) | rem;
+  }
+  function maskAt(mask, r, c) {
+    switch (mask) {
+      case 0: return (r + c) % 2 === 0;
+      case 1: return r % 2 === 0;
+      case 2: return c % 3 === 0;
+      case 3: return (r + c) % 3 === 0;
+      case 4: return (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0;
+      case 5: return ((r * c) % 2) + ((r * c) % 3) === 0;
+      case 6: return (((r * c) % 2) + ((r * c) % 3)) % 2 === 0;
+      default: return (((r + c) % 2) + ((r * c) % 3)) % 2 === 0;
+    }
+  }
+  function penalty(M) {
+    var n = M.length, score = 0, r, c, run;
+    for (r = 0; r < n; r++) {
+      run = 1;
+      for (c = 1; c < n; c++) { if (M[r][c] === M[r][c - 1]) run++; else { if (run >= 5) score += run - 2; run = 1; } }
+      if (run >= 5) score += run - 2;
+    }
+    for (c = 0; c < n; c++) {
+      run = 1;
+      for (r = 1; r < n; r++) { if (M[r][c] === M[r - 1][c]) run++; else { if (run >= 5) score += run - 2; run = 1; } }
+      if (run >= 5) score += run - 2;
+    }
+    for (r = 0; r < n - 1; r++) for (c = 0; c < n - 1; c++) {
+      var v = M[r][c];
+      if (v === M[r][c + 1] && v === M[r + 1][c] && v === M[r + 1][c + 1]) score += 3;
+    }
+    var p1 = [1, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0], p2 = [0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 1];
+    function scan(line) {
+      for (var i = 0; i + 11 <= line.length; i++) {
+        var a = true, b = true;
+        for (var j = 0; j < 11; j++) { if (line[i + j] !== p1[j]) a = false; if (line[i + j] !== p2[j]) b = false; }
+        if (a) score += 40; if (b) score += 40;
+      }
+    }
+    for (r = 0; r < n; r++) scan(M[r]);
+    for (c = 0; c < n; c++) { var col = []; for (r = 0; r < n; r++) col.push(M[r][c]); scan(col); }
+    var dark = 0;
+    for (r = 0; r < n; r++) for (c = 0; c < n; c++) dark += M[r][c];
+    score += Math.floor(Math.abs((dark * 100) / (n * n) - 50) / 5) * 10;
+    return score;
+  }
+
+  function encode(text) {
+    var bytes = utf8(text), ver = 0;
+    for (var k = 1; k <= 10; k++) {
+      var cc = k < 10 ? 8 : 16;
+      if (bytes.length * 8 <= VER[k].d * 8 - 4 - cc) { ver = k; break; }
+    }
+    if (!ver) throw new Error('QR payload too long');
+    var v = VER[ver], cc = ver < 10 ? 8 : 16;
+    var bits = [];
+    function put(val, len) { for (var i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); }
+    put(4, 4); put(bytes.length, cc);
+    for (var i = 0; i < bytes.length; i++) put(bytes[i], 8);
+    var cap = v.d * 8;
+    for (i = 0; i < 4 && bits.length < cap; i++) bits.push(0);
+    while (bits.length % 8) bits.push(0);
+    var cw = [];
+    for (i = 0; i < bits.length; i += 8) { var b = 0; for (var j = 0; j < 8; j++) b = (b << 1) | bits[i + j]; cw.push(b); }
+    var pads = [0xec, 0x11], pi = 0;
+    while (cw.length < v.d) cw.push(pads[pi++ & 1]);
+    var blocks = [], pos = 0;
+    for (i = 0; i < v.g.length; i++) {
+      var dlen = v.g[i], dat = cw.slice(pos, pos + dlen); pos += dlen;
+      blocks.push({ data: dat, ec: rsEncode(dat, v.ec) });
+    }
+    var maxD = Math.max.apply(null, v.g), inter = [];
+    for (i = 0; i < maxD; i++) for (var bi = 0; bi < blocks.length; bi++) if (i < blocks[bi].data.length) inter.push(blocks[bi].data[i]);
+    for (i = 0; i < v.ec; i++) for (bi = 0; bi < blocks.length; bi++) inter.push(blocks[bi].ec[i]);
+    var allBits = [];
+    for (i = 0; i < inter.length; i++) for (j = 7; j >= 0; j--) allBits.push((inter[i] >> j) & 1);
+
+    var size = ver * 4 + 17;
+    var base = [], fn = [];
+    for (var r = 0; r < size; r++) { base.push(new Array(size).fill(0)); fn.push(new Array(size).fill(0)); }
+    function setF(rr, c2, val) { if (rr < 0 || c2 < 0 || rr >= size || c2 >= size) return; base[rr][c2] = val; fn[rr][c2] = 1; }
+    function finder(r0, c0) {
+      for (var dr = -1; dr <= 7; dr++) for (var dc = -1; dc <= 7; dc++) {
+        var val = 0;
+        if (dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6) {
+          val = (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4)) ? 1 : 0;
+        }
+        setF(r0 + dr, c0 + dc, val);
+      }
+    }
+    finder(0, 0); finder(0, size - 7); finder(size - 7, 0);
+    for (i = 8; i < size - 8; i++) { setF(6, i, i % 2 === 0 ? 1 : 0); setF(i, 6, i % 2 === 0 ? 1 : 0); }
+    var ap = ALIGN[ver], lastAp = ap[ap.length - 1];
+    for (var a = 0; a < ap.length; a++) for (var b2 = 0; b2 < ap.length; b2++) {
+      var ar = ap[a], ac = ap[b2];
+      if ((ar === 6 && ac === 6) || (ar === 6 && ac === lastAp) || (ar === lastAp && ac === 6)) continue;
+      for (var dr2 = -2; dr2 <= 2; dr2++) for (var dc2 = -2; dc2 <= 2; dc2++)
+        setF(ar + dr2, ac + dc2, Math.max(Math.abs(dr2), Math.abs(dc2)) === 1 ? 0 : 1);
+    }
+    if (ver >= 7) {
+      var vb = versionBits(ver);
+      for (i = 0; i < 18; i++) {
+        var vbit = (vb >> i) & 1, vr = Math.floor(i / 3), vc = size - 11 + (i % 3);
+        setF(vr, vc, vbit); setF(vc, vr, vbit);
+      }
+    }
+    for (i = 0; i <= 8; i++) { if (i !== 6) { setF(8, i, 0); setF(i, 8, 0); } }
+    for (i = 0; i < 8; i++) { setF(8, size - 1 - i, 0); setF(size - 1 - i, 8, 0); }
+    setF(4 * ver + 9, 8, 1);
+
+    function build(mask) {
+      var M = base.map(function (row) { return row.slice(); });
+      var idx = 0, inc = -1, row = size - 1, col;
+      for (col = size - 1; col > 0; col -= 2) {
+        if (col === 6) col--;
+        while (true) {
+          for (var c2 = 0; c2 < 2; c2++) {
+            var cc2 = col - c2;
+            if (!fn[row][cc2]) {
+              var bit = idx < allBits.length ? allBits[idx] : 0;
+              if (maskAt(mask, row, cc2)) bit ^= 1;
+              M[row][cc2] = bit; idx++;
+            }
+          }
+          row += inc;
+          if (row < 0 || row >= size) { row -= inc; inc = -inc; break; }
+        }
+      }
+      var fb = formatBits(mask);
+      for (var i2 = 0; i2 < 15; i2++) {
+        var mod = (fb >> i2) & 1;
+        if (i2 < 6) M[i2][8] = mod;
+        else if (i2 < 8) M[i2 + 1][8] = mod;
+        else M[size - 15 + i2][8] = mod;
+      }
+      for (i2 = 0; i2 < 15; i2++) {
+        var mod2 = (fb >> i2) & 1;
+        if (i2 < 8) M[8][size - i2 - 1] = mod2;
+        else if (i2 < 9) M[8][15 - i2 - 1 + 1] = mod2;
+        else M[8][15 - i2 - 1] = mod2;
+      }
+      M[size - 8][8] = 1;
+      return M;
+    }
+
+    var best = null, bestScore = Infinity, bestMask = 0;
+    for (var m = 0; m < 8; m++) {
+      var cand = build(m), sc = penalty(cand);
+      if (sc < bestScore) { bestScore = sc; best = cand; bestMask = m; }
+    }
+    return { version: ver, size: size, mask: bestMask, modules: best };
+  }
+
+  function svg(text, opts) {
+    opts = opts || {};
+    var q = encode(text), n = q.size, quiet = 4, total = n + quiet * 2;
+    var d = '';
+    for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) {
+      if (q.modules[r][c]) d += 'M' + (c + quiet) + ' ' + (r + quiet) + 'h1v1h-1z';
+    }
+    var px = opts.size || 220;
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + total + ' ' + total + '" width="' + px + '" height="' + px +
+      '" role="img" aria-label="' + (opts.label || 'QR 코드') + '" shape-rendering="crispEdges">' +
+      '<rect width="' + total + '" height="' + total + '" fill="#FFFFFF"/>' +
+      '<path d="' + d + '" fill="#18181B"/></svg>';
+  }
+  return { encode: encode, svg: svg };
+})();
+
+</script>
+<script>
+(function () {
+  'use strict';
+
+  var QR_BASE = 'https://kacandraon78-afk.github.io/Kim12/birthday/';
+  var DAY = 86400000;
+  var K_BDAY = 'bp.profile.birthday', K_AREA = 'bp.profile.area';
+  var K_COUPON = 'bp.coupon.', K_SETTLE = 'bp.settle.', K_APPLY = 'bp.apply.';
+  var WD = ['일', '월', '화', '수', '목', '금', '토'];
+  var CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+
+  var AREAS = [
+    { id: 'dongtan', name: '화성시 동탄', stores: [
+      { sid: 'dt1', name: '온기식당', cat: '한식당', perk: '생일 상에 수제 미니케이크 + 음료 2잔 무료', icon: '🍚', tint: 't-warm' },
+      { sid: 'dt2', name: '모아 베이커리', cat: '베이커리', perk: '생일 케이크 15% 할인 + 초 캔들 서비스', icon: '🥐', tint: 't-amber' },
+      { sid: 'dt3', name: '플라워살롱 달', cat: '플라워', perk: '생일 꽃다발 20% 할인', icon: '💐', tint: 't-rose' }
+    ]},
+    { id: 'yeoksam', name: '강남구 역삼동', stores: [
+      { sid: 'ys1', name: '스시 카이로', cat: '일식', perk: '생일 디저트 & 무알콜 하이볼 2잔 서비스', icon: '🍣', tint: 't-aqua' },
+      { sid: 'ys2', name: '브루웍스 커피', cat: '카페', perk: '음료 주문 시 생일 케이크 조각 1개 무료', icon: '☕', tint: 't-warm' },
+      { sid: 'ys3', name: '그레이 스튜디오', cat: '사진관', perk: '생일 프로필 사진 20% 할인', icon: '📷', tint: 't-violet' }
+    ]},
+    { id: 'yeonnam', name: '마포구 연남동', stores: [
+      { sid: 'yn1', name: '연남 파스타 하우스', cat: '양식', perk: '생일 파스타 10% 할인 + 티라미수 서비스', icon: '🍝', tint: 't-rose' },
+      { sid: 'yn2', name: '플라워 앤 북', cat: '소품샵', perk: '생일 꽃+책 패키지 5,000원 할인', icon: '📚', tint: 't-green' },
+      { sid: 'yn3', name: '카페 모먼트 연남', cat: '카페', perk: '생일 음료 라지 사이즈 무료 업그레이드', icon: '🧋', tint: 't-amber' }
+    ]},
+    { id: 'seongsu', name: '성동구 성수동', stores: [
+      { sid: 'ss1', name: '성수 베이커리 랩', cat: '베이커리', perk: '생일 케이크 15% 할인', icon: '🍰', tint: 't-amber' },
+      { sid: 'ss2', name: '씨푸드 바 성수', cat: '레스토랑', perk: '생일 식사 시 디저트 플레이트 서비스', icon: '🦐', tint: 't-aqua' },
+      { sid: 'ss3', name: '라떼 클럽 성수', cat: '카페', perk: '생일 라떼 무료 업그레이드 + 샷 추가', icon: '☕', tint: 't-warm' }
+    ]}
+  ];
+
+  var storeBySid = {};
+  AREAS.forEach(function (a) { a.stores.forEach(function (s) { storeBySid[s.sid] = Object.assign({ areaId: a.id, areaName: a.name }, s); }); });
+
+  // ---------- tiny helpers ----------
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function ymd(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function ymdCompact(d) { return '' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()); }
+  function addDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+  function startOfDay(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  function fmtWon(n) { return Math.round(n).toLocaleString('ko-KR') + '원'; }
+  function fmtNum(n) { return Math.round(n).toLocaleString('ko-KR'); }
+  function fmtDateShort(d) { return (d.getMonth() + 1) + '.' + d.getDate() + '(' + WD[d.getDay()] + ')'; }
+  function fmtDateFull(d) { return d.getFullYear() + '.' + (d.getMonth() + 1) + '.' + d.getDate() + '(' + WD[d.getDay()] + ')'; }
+  function fmtRange(a, b) {
+    if (a.getFullYear() === b.getFullYear()) return fmtDateFull(a) + ' ~ ' + fmtDateShort(b);
+    return fmtDateFull(a) + ' ~ ' + fmtDateFull(b);
+  }
+  function fmtTime(ts) { var d = new Date(ts); return pad(d.getMonth() + 1) + '.' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  function lsKeys(prefix) {
+    var out = [];
+    try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf(prefix) === 0) out.push(k); } } catch (e) {}
+    return out;
+  }
+  function readJSON(k) { var raw = lsGet(k); if (!raw) return null; try { return JSON.parse(raw); } catch (e) { return null; } }
+  function isLeap(y) { return (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0; }
+
+  // ---------- date logic ----------
+  var today = startOfDay(new Date());
+
+  function daysInMonth(y, m) { return new Date(y, m, 0).getDate(); }
+  function bdayInYear(y, bm, bd) {
+    var dim = daysInMonth(y, bm);
+    return new Date(y, bm - 1, Math.min(bd, dim));
+  }
+  function getAnchor() {
+    if (!profile.bm || !profile.bd) return null;
+    var y = today.getFullYear();
+    for (var yy = y - 1; yy <= y + 5; yy++) {
+      var c = bdayInYear(yy, profile.bm, profile.bd);
+      if (c.getTime() + 3 * DAY >= today.getTime()) return c;
+    }
+    return null;
+  }
+  function winStart() { var a = getAnchor(); return a ? addDays(a, -3) : null; }
+  function winEnd() { var a = getAnchor(); return a ? addDays(a, 3) : null; }
+  function isInWindow() { var s = winStart(), e = winEnd(); return !!s && today >= s && today <= e; }
+
+  // ---------- state ----------
+  var profile = { bm: null, bd: null, area: '' };
+  var sim = false;
+  var showOthers = false;
+  var rate = 7;
+
+  function presetArea(name) {
+    for (var i = 0; i < AREAS.length; i++) if (AREAS[i].name === name) return AREAS[i];
+    return null;
+  }
+  function profileIsSet() { return !!(profile.bm && profile.bd && profile.area); }
+
+  // ---------- coupons ----------
+  function readCouponRaw(sid) { return readJSON(K_COUPON + sid); }
+  function getCoupon(sid) {
+    var c = readCouponRaw(sid);
+    if (!c) return null;
+    var a = getAnchor();
+    if (a && c.anchor !== ymd(a)) return null;
+    return c;
+  }
+  function saveCoupon(c) { lsSet(K_COUPON + c.sid, JSON.stringify(c)); }
+  function codeExists(code) {
+    for (var i = 0; i < AREAS.length; i++) for (var j = 0; j < AREAS[i].stores.length; j++) {
+      var c = readCouponRaw(AREAS[i].stores[j].sid);
+      if (c && c.code === code) return true;
+    }
+    return false;
+  }
+  function randInt(max) {
+    if (window.crypto && window.crypto.getRandomValues) {
+      var arr = new Uint32Array(1); window.crypto.getRandomValues(arr); return arr[0] % max;
+    }
+    return Math.floor(Math.random() * max);
+  }
+  function newCode() {
+    var code;
+    do {
+      code = 'BP-' + pad(profile.bm) + pad(profile.bd) + '-';
+      for (var i = 0; i < 4; i++) code += CODE_CHARS.charAt(randInt(CODE_CHARS.length));
+    } while (codeExists(code));
+    return code;
+  }
+  function issueCoupon(sid) {
+    var existing = getCoupon(sid);
+    if (existing) return existing;
+    var a = getAnchor();
+    var c = { code: newCode(), sid: sid, anchor: ymd(a), issuedAt: Date.now(), used: false };
+    saveCoupon(c);
+    return c;
+  }
+  function findCouponByCode(code) {
+    for (var i = 0; i < AREAS.length; i++) for (var j = 0; j < AREAS[i].stores.length; j++) {
+      var sid = AREAS[i].stores[j].sid;
+      var c = readCouponRaw(sid);
+      if (c && c.code === code) return { coupon: c, sid: sid, store: storeBySid[sid] };
+    }
+    return null;
+  }
+  function qrPayload(c, s) {
+    var a = getAnchor();
+    var start = a ? addDays(a, -3) : today;
+    return QR_BASE + '?c=' + encodeURIComponent(c.code) + '&s=' + encodeURIComponent(s.sid) + '&v=' + ymdCompact(start);
+  }
+  function issuedCountForArea(areaName) {
+    var a = presetArea(areaName); if (!a) return 0;
+    var n = 0; a.stores.forEach(function (s) { if (getCoupon(s.sid)) n++; }); return n;
+  }
+
+  // ---------- setup form ----------
+  var selMonth = $('selMonth'), selDay = $('selDay'), areaCustom = $('areaCustom');
+  var areaChips = $('areaChips');
+
+  function buildMonthOptions() {
+    var h = '<option value="">월</option>';
+    for (var m = 1; m <= 12; m++) h += '<option value="' + m + '">' + m + '월</option>';
+    selMonth.innerHTML = h;
+  }
+  function buildDayOptions(selected) {
+    var m = parseInt(selMonth.value, 10) || 4;
+    var max = daysInMonth(2024, m); // 2024 is leap → Feb shows 29
+    var h = '<option value="">일</option>';
+    for (var d = 1; d <= max; d++) h += '<option value="' + d + '">' + d + '일</option>';
+    selDay.innerHTML = h;
+    selDay.value = selected && selected <= max ? String(selected) : '';
+  }
+  function syncAreaChips() {
+    var btns = areaChips.querySelectorAll('.chip');
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].dataset.area === profile.area && !areaCustom.value.trim();
+      btns[i].classList.toggle('is-on', on);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+
+  function showSetupForm(on) {
+    $('setupForm').hidden = on ? false : true;
+    $('setupSummary').hidden = on ? true : false;
+  }
+  function renderSummary() {
+    if (!profileIsSet()) return;
+    $('ssTitle').textContent = profile.bm + '월 ' + profile.bd + '일 · ' + profile.area;
+    var preset = presetArea(profile.area);
+    $('ssSub').textContent = preset ? '예시 제휴 매장 ' + preset.stores.length + '곳에서 생일 쿠폰을 받을 수 있어요' : '이 동네는 아직 제휴 매장을 모집하고 있어요';
+  }
+
+  function applyProfileFromStore() {
+    var b = lsGet(K_BDAY), a = lsGet(K_AREA);
+    if (!b || !a) return false;
+    var m = /^(\d{1,2})-(\d{1,2})$/.exec(b);
+    if (!m) return false;
+    var bm = parseInt(m[1], 10), bd = parseInt(m[2], 10);
+    if (bm < 1 || bm > 12 || bd < 1 || bd > daysInMonth(2024, bm)) return false;
+    profile = { bm: bm, bd: bd, area: a };
+    return true;
+  }
+  function fillFormFromProfile() {
+    selMonth.value = profile.bm ? String(profile.bm) : '';
+    buildDayOptions(profile.bd);
+    if (presetArea(profile.area)) { areaCustom.value = ''; } else { areaCustom.value = profile.area || ''; }
+    syncAreaChips();
+  }
+
+  sealSetup();
+  function sealSetup() {
+    buildMonthOptions();
+    buildDayOptions(null);
+    var ok = applyProfileFromStore();
+    if (ok) {
+      fillFormFromProfile();
+      showSetupForm(false);
+      $('afterSetup').hidden = false;
+      renderSummary();
+      renderCustomer();
+    } else {
+      showSetupForm(true);
+      $('afterSetup').hidden = true;
+    }
+    try { $('stubQr').innerHTML = BPQR.svg('BIRTHDAYPICK', { size: 54, label: '' }); } catch (e) { $('stubQr').textContent = 'QR'; }
+  }
+
+  selMonth.addEventListener('change', function () {
+    var cur = parseInt(selDay.value, 10) || null;
+    buildDayOptions(cur);
+    $('setupErr').textContent = '';
+  });
+  areaChips.addEventListener('click', function (e) {
+    var btn = e.target.closest('.chip'); if (!btn) return;
+    profile.area = btn.dataset.area;
+    areaCustom.value = '';
+    syncAreaChips();
+    $('setupErr').textContent = '';
+  });
+  areaCustom.addEventListener('input', function () {
+    syncAreaChips();
+    $('setupErr').textContent = '';
+  });
+  $('setupBtn').addEventListener('click', function () {
+    var err = $('setupErr');
+    var bm = parseInt(selMonth.value, 10), bd = parseInt(selDay.value, 10);
+    if (!bm || !bd) { err.textContent = '생일의 월과 일을 모두 선택해 주세요.'; selMonth.focus(); return; }
+    var custom = areaCustom.value.trim();
+    var area = custom || profile.area;
+    var presetMatch = presetArea(area);
+    if (presetMatch) area = presetMatch.name;
+    if (!area) { err.textContent = '동네를 선택하거나 직접 입력해 주세요.'; areaCustom.focus(); return; }
+    err.textContent = '';
+    profile = { bm: bm, bd: bd, area: area };
+    showOthers = false;
+    lsSet(K_BDAY, pad(bm) + '-' + pad(bd));
+    lsSet(K_AREA, area);
+    fillFormFromProfile();
+    showSetupForm(false);
+    $('afterSetup').hidden = false;
+    renderSummary();
+    renderCustomer();
+    setTimeout(function () {
+      var sc = $('statusCard');
+      if (sc && sc.scrollIntoView) sc.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 60);
+  });
+  $('editProfileBtn').addEventListener('click', function () { fillFormFromProfile(); showSetupForm(true); selMonth.focus(); });
+
+  // ---------- customer rendering ----------
+  function renderCustomer() {
+    if (!profileIsSet()) return;
+    renderStatus();
+    renderStores();
+  }
+
+  function statusData() {
+    var anchor = getAnchor(); if (!anchor) return null;
+    var start = addDays(anchor, -3), end = addDays(anchor, 3);
+    var dday = Math.round((today - anchor) / DAY); // + 면 생일이 지난 날수, - 면 생일까지 남은 날수
+    var active = today >= start && today <= end;
+    return { anchor: anchor, start: start, end: end, dday: dday, active: active, eff: active || sim };
+  }
+
+  function renderStatus() {
+    var d = statusData(); if (!d) return;
+    var big, small, title, desc, live = false;
+    if (sim && !d.active) {
+      big = 'D-DAY'; small = '미리보기'; live = true;
+      title = '미리보기 · 오늘을 생일로 보고 있어요 🎉';
+      desc = '실제 쿠폰 사용 기간은 ' + fmtRange(d.start, d.end) + ' 예요.';
+    } else if (d.active) {
+      live = true;
+      if (d.dday === 0) {
+        big = 'D-DAY'; small = '오늘이 생일';
+        title = '오늘이 생일이에요! 🎉';
+      } else if (d.dday < 0) {
+        big = 'D-' + (-d.dday); small = '생일 주간';
+        title = '생일까지 ' + (-d.dday) + '일 · 지금 쿠폰을 쓸 수 있어요 🎉';
+      } else {
+        big = 'D+' + d.dday; small = '생일 주간';
+        title = d.dday >= 3 ? '생일 주간 마지막 날 · 오늘까지 쿠폰을 쓸 수 있어요' : '생일 지나고 ' + d.dday + '일째 · 아직 쿠폰을 쓸 수 있어요';
+      }
+      desc = '쿠폰 사용 기간은 ' + fmtRange(d.start, d.end) + ' · 생일 전후 3일이에요.';
+    } else {
+      var left = -d.dday;
+      big = 'D-' + left; small = '생일까지';
+      title = '생일까지 ' + left + '일 남았어요';
+      desc = '쿠폰 사용 기간은 ' + fmtRange(d.start, d.end) + ' · 생일 전후 3일이에요.';
+    }
+    var preset = presetArea(profile.area);
+    var storeCount = preset ? preset.stores.length : 0;
+    var issued = issuedCountForArea(profile.area);
+    var used = 0;
+    if (preset) preset.stores.forEach(function (s) { var c = getCoupon(s.sid); if (c && c.used) used++; });
+
+    $('statusCard').innerHTML =
+      '<div class="status-grid">' +
+        '<div class="dday-badge' + (live ? ' is-live' : '') + '"><b>' + esc(big) + '</b><span>' + esc(small) + '</span></div>' +
+        '<div>' +
+          '<p class="status-title">' + esc(title) + '</p>' +
+          '<p class="status-desc">' + esc(desc) + '</p>' +
+          '<div class="status-pills">' +
+            '<span>📍 ' + esc(profile.area) + '</span>' +
+            '<span>🏪 예시 매장 ' + storeCount + '곳</span>' +
+            '<span>🎟️ 발급한 쿠폰 ' + issued + '장</span>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="status-foot">' +
+        '<label class="switch"><input type="checkbox" id="simToggle"' + (sim ? ' checked' : '') + '><span class="slider"></span><span>생일 당일로 미리보기</span></label>' +
+        '<span class="issued-mini">' + (used > 0 ? '사용 완료 ' + used + '장' : '쿠폰을 받으면 여기에 표시돼요') + '</span>' +
+      '</div>';
+
+    var tgl = $('simToggle');
+    if (tgl) tgl.addEventListener('change', function () { sim = tgl.checked; renderStatus(); renderStores(); });
+  }
+
+  function storeCard(s) {
+    var c = getCoupon(s.sid);
+    var used = !!(c && c.used);
+    var btnCls = 'btn-coupon' + (c ? (used ? ' is-used' : ' is-issued') : '');
+    var btnTxt = c ? (used ? '사용 완료 · 보기' : '쿠폰 보기') : '생일 쿠폰 받기';
+    var footLeft = c
+      ? '<span class="mini-code">' + esc(c.code) + '</span>' + (used ? '<span class="used-tag">사용 완료</span>' : '')
+      : '<span class="store-terms">생일 전후 3일 · 1인 1회</span>';
+    return '<article class="store">' +
+      '<div class="store-top">' +
+        '<div class="store-ico ' + s.tint + '" aria-hidden="true">' + s.icon + '</div>' +
+        '<div class="store-info">' +
+          '<div class="store-name-row"><h3 class="store-name">' + esc(s.name) + '</h3><span class="tag-sample">예시 제휴 매장</span></div>' +
+          '<p class="store-cat">' + esc(s.cat) + ' · ' + esc(s.areaName) + '</p>' +
+        '</div>' +
+      '</div>' +
+      '<p class="store-perk"><span class="g" aria-hidden="true">🎁</span>' + esc(s.perk) + '</p>' +
+      '<div class="store-foot">' + footLeft +
+        '<button type="button" class="' + btnCls + '" data-issue="' + esc(s.sid) + '">' + esc(btnTxt) + '</button>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function renderStores() {
+    if (!profileIsSet()) return;
+    var list = $('storeList'), empty = $('emptyArea');
+    $('storeAreaPill').textContent = '📍 ' + profile.area;
+    var preset = presetArea(profile.area);
+    if (preset) {
+      showOthers = false;
+      list.innerHTML = '<div class="store-grid">' + preset.stores.map(function (s) { return storeCard(storeBySid[s.sid]); }).join('') + '</div>';
+      empty.hidden = true;
+      return;
+    }
+    list.innerHTML = '';
+    var html = '<div class="empty"><span class="em-ico" aria-hidden="true">🏘️</span>' +
+      '<h3>아직 ' + esc(profile.area) + '에는 제휴 매장이 없어요</h3>' +
+      '<p>우리 동네 사장님이 입점하면 가장 먼저 생일 쿠폰이 열려요.</p>' +
+      '<div class="empty-actions">' +
+        '<button type="button" class="btn-coupon" data-goto="merchant" data-target="apply">우리 동네 사장님 추천하기 →</button>' +
+        '<button type="button" class="btn-ghost btn-sm" id="toggleOthersBtn">' + (showOthers ? '다른 동네 예시 접기' : '다른 동네 예시 매장 보기') + '</button>' +
+      '</div></div>';
+    if (showOthers) {
+      html += '<p class="area-label">다른 동네 예시 매장</p>';
+      AREAS.forEach(function (a) {
+        html += '<p class="area-label">' + esc(a.name) + '</p><div class="store-grid">' + a.stores.map(function (s) { return storeCard(storeBySid[s.sid]); }).join('') + '</div>';
+      });
+    }
+    empty.innerHTML = html;
+    empty.hidden = false;
+  }
+
+  document.addEventListener('click', function (e) {
+    var issueBtn = e.target.closest('[data-issue]');
+    if (issueBtn) { openCoupon(issueBtn.dataset.issue); return; }
+    var toOther = e.target.closest('#toggleOthersBtn');
+    if (toOther) { showOthers = !showOthers; renderStores(); return; }
+    var goto = e.target.closest('[data-goto]');
+    if (goto) { e.preventDefault(); switchTab(goto.dataset.goto); focusMerchantTarget(goto.dataset.target); return; }
+  });
+
+  function focusMerchantTarget(target) {
+    setTimeout(function () {
+      var el = target === 'apply' ? $('applyCard') : $('simSection');
+      if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 80);
+  }
+
+  // ---------- coupon modal ----------
+  var lastFocus = null, openModalEl = null;
+
+  function openModal(el) {
+    if (openModalEl) { closeModal(openModalEl, true); }
+    else { lastFocus = document.activeElement; }
+    el.hidden = false;
+    openModalEl = el;
+    document.documentElement.style.overflow = 'hidden';
+    requestAnimationFrame(function () { el.classList.add('open'); });
+    setTimeout(function () {
+      var f = el.querySelector('[data-autofocus]') || el.querySelector('button, a, input');
+      if (f) f.focus({ preventScroll: true });
+    }, 60);
+  }
+  function closeModal(el, silent) {
+    el.classList.remove('open');
+    if (openModalEl === el) { openModalEl = null; document.documentElement.style.overflow = ''; }
+    setTimeout(function () { el.hidden = true; }, 200);
+    if (!silent && lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  document.addEventListener('keydown', function (e) {
+    if (!openModalEl) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeModal(openModalEl); return; }
+    if (e.key === 'Tab') {
+      var f = openModalEl.querySelectorAll('button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+      var vis = [];
+      for (var i = 0; i < f.length; i++) if (f[i].offsetParent !== null) vis.push(f[i]);
+      if (!vis.length) return;
+      var first = vis[0], last = vis[vis.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  function validityTextFor(start, end) {
+    return fmtFullDot(start) + ' ~ ' + fmtFullDot(end);
+  }
+  function fmtFullDot(d) { return d.getFullYear() + '.' + pad(d.getMonth() + 1) + '.' + pad(d.getDate()); }
+
+  function openCoupon(sid) {
+    var s = storeBySid[sid]; if (!s) return;
+    var c = issueCoupon(sid);
+    var d = statusData(); if (!d) return;
+    var payload = qrPayload(c, s);
+    var qrSvg;
+    try { qrSvg = BPQR.svg(payload, { size: 230, label: s.name + ' 생일 쿠폰 QR 코드' }); }
+    catch (e) { qrSvg = '<div class="qr-fail">QR을 만들지 못했어요.</div>'; }
+
+    var pill;
+    if (c.used) pill = '<span class="pill pill-used">사용 완료' + (c.usedAt ? ' · ' + fmtTime(c.usedAt) : '') + '</span>';
+    else if (d.eff) pill = '<span class="pill pill-ok">' + (sim && !d.active ? '미리보기 · 지금 사용 가능' : '지금 사용 가능') + '</span>';
+    else pill = '<span class="pill pill-wait">' + (d.start.getMonth() + 1) + '.' + d.start.getDate() + '부터 사용 가능</span>';
+
+    $('couponCard').innerHTML =
+      '<button type="button" class="modal-x" data-close aria-label="닫기">✕</button>' +
+      '<div class="modal-head"><span class="modal-eyebrow">BIRTHDAY COUPON</span><h2 id="couponModalTitle">생일 쿠폰이 발급됐어요!</h2></div>' +
+      '<div class="ct-ticket">' +
+        '<div class="ct-top"><span class="t-sample">예시 제휴 매장</span><h3>' + esc(s.name) + '</h3><p>' + esc(s.cat) + ' · ' + esc(s.areaName) + '</p></div>' +
+        '<div class="ct-body">' +
+          '<p class="ct-perk"><span aria-hidden="true">🎁</span> ' + esc(s.perk) + '</p>' +
+          '<div class="ct-qr">' + qrSvg + '</div>' +
+          '<div class="ct-code"><span>쿠폰 코드</span><strong>' + esc(c.code) + '</strong></div>' +
+          '<p class="ct-meta">사용 기간 ' + esc(validityTextFor(d.start, d.end)) + '<br>생일 전후 3일 · 1인 1회</p>' +
+          '<div class="ct-status-row">' + pill + '</div>' +
+        '</div>' +
+      '</div>' +
+      '<p class="modal-hint">매장에서 위 QR을 보여주거나 쿠폰 코드를 말씀하세요. 사장님은 ‘사장님 정산’ 탭에서 이 코드로 정산할 수 있어요.</p>' +
+      '<div class="modal-actions">' +
+        '<button type="button" class="btn-ghost" id="couponSave">이미지로 저장</button>' +
+        '<button type="button" class="btn-ghost" id="couponToSettle">정산 테스트</button>' +
+        '<button type="button" class="btn-primary" id="couponClose" data-autofocus>확인</button>' +
+      '</div>';
+
+    $('couponClose').addEventListener('click', function () { closeModal($('couponModal')); });
+    $('couponSave').addEventListener('click', function () { downloadCoupon(sid); });
+    $('couponToSettle').addEventListener('click', function () {
+      closeModal($('couponModal'), true);
+      switchTab('merchant');
+      $('simCode').value = c.code;
+      clearStamp();
+      updateReceipt();
+      focusMerchantTarget('sim');
+    });
+    openModal($('couponModal'));
+    renderStores(); renderStatus();
+  }
+
+  document.addEventListener('click', function (e) {
+    var closer = e.target.closest('[data-close]');
+    if (closer) { var m = closer.closest('.modal'); if (m) closeModal(m); }
+  });
+
+  function downloadCoupon(sid) {
+    var c = getCoupon(sid), s = storeBySid[sid];
+    if (!c || !s) return;
+    var d = statusData();
+    var q;
+    try { q = BPQR.encode(qrPayload(c, s)); } catch (e) { toast('QR 이미지를 만들지 못했어요'); return; }
+    var scale = 8, quiet = 4, dim = q.size + quiet * 2, qpix = dim * scale;
+    var W = Math.max(qpix + 80, 640), H = qpix + 300;
+    var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    var ctx = cv.getContext('2d');
+    ctx.fillStyle = '#FFFBF7'; ctx.fillRect(0, 0, W, H);
+    var ox = Math.round((W - qpix) / 2), oy = 36;
+    ctx.fillStyle = '#FFFFFF'; ctx.fillRect(ox - 12, oy - 12, qpix + 24, qpix + 24);
+    ctx.fillStyle = '#18181B';
+    for (var r = 0; r < q.size; r++) for (var col = 0; col < q.size; col++) {
+      if (q.modules[r][col]) ctx.fillRect(ox + (col + quiet) * scale, oy + (r + quiet) * scale, scale, scale);
+    }
+    var baseY = oy + qpix;
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#18181B'; ctx.font = '800 40px Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif';
+    ctx.fillText(s.name, W / 2, baseY + 56);
+    ctx.fillStyle = '#55525C'; ctx.font = '600 23px Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif';
+    ctx.fillText(s.cat + ' · ' + s.areaName + ' (예시 제휴 매장)', W / 2, baseY + 96);
+    ctx.fillStyle = '#18181B'; ctx.font = '800 44px "JetBrains Mono", ui-monospace, Menlo, monospace';
+    ctx.fillText(c.code, W / 2, baseY + 160);
+    ctx.fillStyle = '#E11D48'; ctx.font = '700 24px Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif';
+    ctx.fillText(d ? validityTextFor(d.start, d.end) : '', W / 2, baseY + 206);
+    ctx.fillStyle = '#8E8894'; ctx.font = '600 20px Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif';
+    ctx.fillText('생일픽 BirthdayPick · 생일 전후 3일 · 1인 1회', W / 2, baseY + 252);
+    try {
+      var a = document.createElement('a');
+      a.download = '생일픽_' + c.code + '.png';
+      a.href = cv.toDataURL('image/png');
+      document.body.appendChild(a); a.click(); a.remove();
+      toast('쿠폰 이미지를 저장했어요');
+    } catch (e) { toast('이미지 저장을 지원하지 않는 화면이에요'); }
+  }
+
+  // ---------- toast ----------
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $('toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2400);
+  }
+
+  // ---------- tabs ----------
+  var tabCustomer = $('tabCustomer'), tabMerchant = $('tabMerchant');
+  function switchTab(tab) {
+    var isC = tab !== 'merchant';
+    tabCustomer.setAttribute('aria-selected', isC ? 'true' : 'false');
+    tabMerchant.setAttribute('aria-selected', isC ? 'false' : 'true');
+    $('viewCustomer').hidden = !isC;
+    $('viewMerchant').hidden = isC;
+    try { sessionStorage.setItem('bp.tab', isC ? 'customer' : 'merchant'); } catch (e) {}
+    if (isC) { renderCustomer(); window.scrollTo(0, 0); } else { renderMerchant(); window.scrollTo(0, 0); }
+  }
+  tabCustomer.addEventListener('click', function () { switchTab('customer'); });
+  tabMerchant.addEventListener('click', function () { switchTab('merchant'); });
+  $('brandHome').addEventListener('click', function (e) { e.preventDefault(); switchTab('customer'); });
+
+  // ---------- merchant: simulator ----------
+  var simCode = $('simCode'), simAmount = $('simAmount'), couponPick = $('couponPick');
+
+  function amountNum() {
+    var digits = (simAmount.value || '').replace(/[^\d]/g, '');
+    return digits ? parseInt(digits, 10) : 0;
+  }
+  function formatAmountInput() {
+    var n = amountNum();
+    simAmount.value = n ? n.toLocaleString('ko-KR') : '';
+  }
+  function codeNorm() { return (simCode.value || '').toUpperCase().replace(/\s+/g, ''); }
+
+  function calc() {
+    var amount = amountNum();
+    var fee = amount > 0 ? Math.round(amount * rate / 100) : 0;
+    return { amount: amount, fee: fee, payout: amount - fee };
+  }
+  function clearStamp() { var st = $('stamp'); if (st) st.classList.remove('show'); $('receipt').removeAttribute('data-settled'); }
+  function bump(el) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
+
+  function updateReceipt() {
+    var code = codeNorm();
+    var r = calc();
+    var found = /^BP-\d{4}-[A-Z0-9]{4}$/.test(code) ? findCouponByCode(code) : null;
+    var err = $('simErr');
+
+    var storeTxt = '—';
+    if (found) storeTxt = found.store.name + ' · ' + found.store.areaName;
+    else if (code) storeTxt = '직접 입력한 쿠폰';
+    $('rStore').textContent = storeTxt;
+    $('rCode').textContent = code || '—';
+    $('rAmount').textContent = fmtWon(r.amount);
+    $('rFeeLabel').textContent = '플랫폼 수수료 (' + rate + '%)';
+    $('rFee').textContent = '-' + fmtWon(r.fee);
+    $('rPayout').textContent = fmtWon(r.payout);
+    bump($('rPayout'));
+
+    if (found && found.coupon.used) {
+      err.textContent = '이미 사용 처리된 쿠폰이에요. (' + found.coupon.code + ')';
+      $('rStore').textContent = found.store.name + ' · 사용 완료';
+    } else {
+      err.textContent = '';
+    }
+  }
+
+  function syncAmountChips() {
+    var n = amountNum();
+    var btns = $('amtChips').querySelectorAll('button');
+    for (var i = 0; i < btns.length; i++) btns[i].classList.toggle('is-on', parseInt(btns[i].dataset.amt, 10) === n);
+  }
+  function syncRateChips() {
+    var btns = $('rateChips').querySelectorAll('button');
+    for (var i = 0; i < btns.length; i++) {
+      var on = parseInt(btns[i].dataset.rate, 10) === rate;
+      btns[i].classList.toggle('is-on', on);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+
+  simCode.addEventListener('input', function () {
+    var pos = simCode.selectionStart;
+    var up = simCode.value.toUpperCase();
+    if (up !== simCode.value) { simCode.value = up; try { simCode.setSelectionRange(pos, pos); } catch (e) {} }
+    if (couponPick.value && couponPick.value !== up) couponPick.value = '';
+    clearStamp(); updateReceipt();
+  });
+  simAmount.addEventListener('input', function () {
+    formatAmountInput(); syncAmountChips(); clearStamp(); updateReceipt();
+  });
+  $('amtChips').addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-amt]'); if (!btn) return;
+    simAmount.value = parseInt(btn.dataset.amt, 10).toLocaleString('ko-KR');
+    syncAmountChips(); clearStamp(); updateReceipt();
+  });
+  $('rateChips').addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-rate]'); if (!btn) return;
+    rate = parseInt(btn.dataset.rate, 10);
+    syncRateChips(); clearStamp(); updateReceipt();
+  });
+  couponPick.addEventListener('change', function () {
+    if (!couponPick.value) return;
+    simCode.value = couponPick.value;
+    clearStamp(); updateReceipt();
+  });
+
+  function renderCouponPick() {
+    var opts = [];
+    var count = 0;
+    AREAS.forEach(function (a) { a.stores.forEach(function (s) {
+      var c = getCoupon(s.sid);
+      if (c) { count++; opts.push('<option value="' + esc(c.code) + '">' + esc(c.code) + ' · ' + esc(s.name) + (c.used ? ' (사용 완료)' : '') + '</option>'); }
+    }); });
+    var h = count ? '<option value="">발급된 쿠폰 불러오기 (' + count + '장)…</option>' + opts.join('')
+                  : '<option value="">아직 발급된 쿠폰이 없어요 — 생일 혜택 탭에서 발급</option>';
+    var cur = couponPick.value;
+    couponPick.innerHTML = h;
+    if (cur) couponPick.value = cur;
+    if (!couponPick.value && simCode.value && findCouponByCode(codeNorm())) couponPick.value = codeNorm();
+  }
+
+  function getLogs() {
+    var keys = lsKeys(K_SETTLE), out = [];
+    for (var i = 0; i < keys.length; i++) { var l = readJSON(keys[i]); if (l && typeof l.at === 'number') out.push(l); }
+    out.sort(function (a, b) { return b.at - a.at; });
+    return out;
+  }
+
+  function renderStats() {
+    var logs = getLogs(), amount = 0, fee = 0;
+    logs.forEach(function (l) { amount += l.amount || 0; fee += l.fee || 0; });
+    $('statCount').textContent = logs.length + '건';
+    $('statAmount').textContent = fmtWon(amount);
+    $('statFee').textContent = fmtWon(fee);
+  }
+
+  function renderLog() {
+    var logs = getLogs();
+    var list = $('logList');
+    $('logCount').textContent = logs.length ? '총 ' + logs.length + '건' : '';
+    if (!logs.length) { list.innerHTML = ''; $('logEmpty').hidden = false; return; }
+    $('logEmpty').hidden = true;
+    list.innerHTML = logs.slice(0, 10).map(function (l) {
+      return '<li class="log-row">' +
+        '<div class="log-main">' +
+          '<span class="log-store">' + esc(l.storeName) + '</span>' +
+          '<span class="log-sub"><code>' + esc(l.code) + '</code><time>' + esc(fmtTime(l.at)) + '</time></span>' +
+        '</div>' +
+        '<div class="log-amt"><strong>+' + esc(fmtWon(l.payout)) + '</strong><span>결제 ' + esc(fmtWon(l.amount)) + ' · 수수료 ' + esc(fmtWon(l.fee)) + ' (' + l.rate + '%)</span></div>' +
+      '</li>';
+    }).join('');
+  }
+
+  $('settleBtn').addEventListener('click', function () {
+    var err = $('simErr');
+    var code = codeNorm();
+    var amt = amountNum();
+    if (!code) { err.textContent = '손님의 쿠폰 코드를 입력해 주세요. (예: BP-1224-7K3M)'; simCode.focus(); return; }
+    if (!/^BP-\d{4}-[A-Z0-9]{4}$/.test(code)) { err.textContent = '쿠폰 코드 형식이 올바르지 않아요. 예: BP-1224-7K3M'; simCode.focus(); return; }
+    if (amt < 1000) { err.textContent = '결제 금액을 1,000원 이상 입력해 주세요.'; simAmount.focus(); return; }
+    var found = /^BP-\d{4}-[A-Z0-9]{4}$/.test(code) ? findCouponByCode(code) : null;
+    if (found && found.coupon.used) { err.textContent = '이미 사용 처리된 쿠폰이에요. (' + found.coupon.code + ')'; return; }
+    err.textContent = '';
+    var r = calc();
+    var storeName = found ? found.store.name + ' · ' + found.store.areaName : '직접 입력한 쿠폰';
+    var entry = {
+      id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      code: code, sid: found ? found.sid : null, storeName: storeName,
+      amount: r.amount, rate: rate, fee: r.fee, payout: r.payout, at: Date.now()
+    };
+    lsSet(K_SETTLE + entry.id, JSON.stringify(entry));
+    if (found) { found.coupon.used = true; found.coupon.usedAt = entry.at; saveCoupon(found.coupon); }
+
+    renderStats(); renderLog(); renderCouponPick(); renderStores(); renderStatus();
+    $('stamp').classList.add('show');
+    simCode.value = ''; couponPick.value = '';
+    toast('정산 완료 · 사장님 정산액 ' + fmtWon(r.payout));
+  });
+
+  function renderMerchant() {
+    syncRateChips(); syncAmountChips();
+    updateReceipt(); renderCouponPick(); renderStats(); renderLog(); renderApplyCount();
+    if (!$('apArea').value && profile.area) $('apArea').value = profile.area;
+  }
+
+  // ---------- merchant: apply ----------
+  function getApps() {
+    return lsKeys(K_APPLY).map(function (k) { return readJSON(k); }).filter(function (x) { return x && x.id; }).sort(function (a, b) { return b.at - a.at; });
+  }
+  function renderApplyCount() {
+    var apps = getApps(), el = $('applyCount');
+    if (!apps.length) { el.textContent = ''; return; }
+    var names = apps.slice(0, 3).map(function (a) { return a.name; }).join(', ');
+    el.textContent = '이 기기에서 접수한 신청 ' + apps.length + '건 · ' + names + (apps.length > 3 ? ' 외' : '');
+  }
+  function phoneOk(v) { var d = v.replace(/[^\d]/g, ''); return /^0\d{8,10}$/.test(d); }
+  function markBad(el, bad) { el.classList.toggle('is-bad', !!bad); }
+
+  $('applyForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var err = $('apErr');
+    var name = $('apName').value.trim();
+    var cat = $('apCat').value;
+    var area = $('apArea').value.trim();
+    var phone = $('apPhone').value.trim();
+    var perk = $('apPerk').value.trim();
+    markBad($('apName'), false); markBad($('apCat'), false); markBad($('apArea'), false); markBad($('apPhone'), false); markBad($('apPerk'), false);
+    if (name.length < 2) { err.textContent = '매장명을 입력해 주세요.'; markBad($('apName'), true); $('apName').focus(); return; }
+    if (!cat) { err.textContent = '업종을 선택해 주세요.'; markBad($('apCat'), true); $('apCat').focus(); return; }
+    if (area.length < 2) { err.textContent = '동네를 입력해 주세요. (예: 화성시 동탄)'; markBad($('apArea'), true); $('apArea').focus(); return; }
+    if (!phoneOk(phone)) { err.textContent = '연락처를 정확히 입력해 주세요. (예: 010-1234-5678)'; markBad($('apPhone'), true); $('apPhone').focus(); return; }
+    if (perk.length < 4) { err.textContent = '생일 혜택을 한 줄로 적어 주세요. (예: 생일 디저트 1접시 무료)'; markBad($('apPerk'), true); $('apPerk').focus(); return; }
+    err.textContent = '';
+
+    var id = 'BP-S-' + (function () {
+      var s = ''; for (var i = 0; i < 4; i++) s += CODE_CHARS.charAt(randInt(CODE_CHARS.length)); return s;
+    })();
+    var app = { id: id, name: name, cat: cat, area: area, phone: phone, perk: perk, at: Date.now(), sent: false };
+
+    var btn = $('applySubmit');
+    btn.disabled = true; btn.textContent = '보내는 중…';
+
+    var payload = {
+      _subject: '[생일픽] 입점 신청 · ' + name,
+      _template: 'table',
+      접수번호: id, 매장명: name, 업종: cat, 동네: area, '생일 혜택': perk, 연락처: phone
+    };
+    var ctrl = null, timer = null;
+    var p;
+    try {
+      if (typeof AbortController !== 'undefined') { ctrl = new AbortController(); timer = setTimeout(function () { ctrl.abort(); }, 6000); }
+      p = fetch('https://formsubmit.co/ajax/t1111117@naver.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload),
+        signal: ctrl ? ctrl.signal : undefined
+      });
+    } catch (err0) { p = Promise.reject(err0); }
+
+    Promise.resolve(p).then(function (resp) {
+      app.sent = !!(resp && resp.ok);
+    }).catch(function () {
+      app.sent = false;
+    }).then(function () {
+      if (timer) clearTimeout(timer);
+      lsSet(K_APPLY + id, JSON.stringify(app));
+      btn.disabled = false; btn.innerHTML = '입점 신청 보내기 <span aria-hidden="true">→</span>';
+      showApplyDone(app);
+      renderApplyCount();
+    });
+  });
+
+  function showApplyDone(app) {
+    $('doneNo').textContent = app.id;
+    $('doneList').innerHTML =
+      '<dt>매장명</dt><dd>' + esc(app.name) + '</dd>' +
+      '<dt>업종</dt><dd>' + esc(app.cat) + '</dd>' +
+      '<dt>동네</dt><dd>' + esc(app.area) + '</dd>' +
+      '<dt>생일 혜택</dt><dd>' + esc(app.perk) + '</dd>' +
+      '<dt>연락처</dt><dd>' + esc(app.phone) + '</dd>';
+    var st = $('doneStatus');
+    if (app.sent) {
+      st.className = 'done-status is-sent';
+      st.textContent = '신청 내용이 담당자에게 전달됐어요. 내용을 확인한 뒤 남겨주신 번호로 연락드릴게요.';
+    } else {
+      st.className = 'done-status is-local';
+      st.textContent = '지금은 온라인 전송이 연결되지 않아 이 기기에만 저장했어요. 접수번호와 내용은 남아 있으니 연결된 화면에서 다시 보내 주세요.';
+    }
+    $('applyFormWrap').hidden = true;
+    $('applyDone').hidden = false;
+    $('applyCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  $('applyAgain').addEventListener('click', function () {
+    $('applyForm').reset();
+    if (profile.area) $('apArea').value = profile.area;
+    $('apErr').textContent = '';
+    $('applyDone').hidden = true;
+    $('applyFormWrap').hidden = false;
+    $('apName').focus();
+  });
+
+  // ---------- QR verify view (?c=...&s=...&v=YYYYMMDD) ----------
+  function checkVerify() {
+    if (!window.location || !window.location.search) return;
+    var qs = new URLSearchParams(window.location.search);
+    var code = (qs.get('c') || '').toUpperCase();
+    if (!/^BP-\d{4}-[A-Z0-9]{4}$/.test(code)) return;
+    var sid = qs.get('s') || '';
+    var store = storeBySid[sid] || null;
+    var v = qs.get('v') || '';
+    var start = null, end = null;
+    var mm = /^(\d{4})(\d{2})(\d{2})$/.exec(v);
+    if (mm) { start = new Date(+mm[1], +mm[2] - 1, +mm[3]); end = addDays(start, 6); }
+    var pill;
+    if (start && end) {
+      if (today < start) pill = '<span class="pill pill-wait">사용 기간 전 · ' + fmtDateShort(start) + '부터</span>';
+      else if (today > end) pill = '<span class="pill pill-used">사용 기간 만료</span>';
+      else pill = '<span class="pill pill-ok">사용 가능</span>';
+    } else pill = '<span class="pill pill-wait">사용 기간 정보 없음</span>';
+
+    $('verifyCard').innerHTML =
+      '<button type="button" class="modal-x" data-close aria-label="닫기">✕</button>' +
+      '<div class="modal-head"><span class="modal-eyebrow">COUPON CHECK</span><h2 id="verifyModalTitle">생일픽 쿠폰 확인</h2></div>' +
+      '<div class="v-info">' +
+        '<p class="v-store">' + esc(store ? store.name : '제휴 매장') + '</p>' +
+        '<p class="v-cat">' + esc(store ? store.cat + ' · ' + store.areaName + ' · 예시 제휴 매장' : '매장 정보 없음') + '</p>' +
+        (store ? '<p class="ct-perk" style="margin-top:10px; text-align:left">🎁 ' + esc(store.perk) + '</p>' : '') +
+        '<dl class="v-rows">' +
+          '<dt>쿠폰 코드</dt><dd style="font-family:var(--mono); letter-spacing:.05em">' + esc(code) + '</dd>' +
+          '<dt>사용 기간</dt><dd>' + (start && end ? esc(validityTextFor(start, end)) + ' (생일 전후 3일)' : '—') + '</dd>' +
+          '<dt>상태</dt><dd id="verifyPillCell">' + pill + '</dd>' +
+        '</dl>' +
+      '</div>' +
+      '<p class="modal-hint">프로토타입 확인 화면이에요. 정식 버전에서는 매장 단말에서 쿠폰 사용 여부를 실시간으로 검증해요.</p>' +
+      '<div class="modal-actions">' +
+        '<button type="button" class="btn-ghost" id="verifySettle">사장님 정산에서 정산하기</button>' +
+        '<button type="button" class="btn-primary" id="verifyClose" data-autofocus>확인</button>' +
+      '</div>';
+    $('verifyClose').addEventListener('click', function () { closeModal($('verifyModal')); });
+    $('verifySettle').addEventListener('click', function () {
+      closeModal($('verifyModal'), true);
+      switchTab('merchant');
+      $('simCode').value = code; clearStamp(); updateReceipt(); focusMerchantTarget('sim');
+    });
+    openModal($('verifyModal'));
+  }
+
+  // ---------- init ----------
+  (function init() {
+    // exposed for tests/debug
+    window.BPApp = { today: today };
+    var savedTab = null;
+    try { savedTab = sessionStorage.getItem('bp.tab'); } catch (e) {}
+    renderMerchant();
+    renderCustomer();
+    if (savedTab === 'merchant') switchTab('merchant');
+    setTimeout(checkVerify, 120);
+  })();
+})();
+</script>
+</body>
+</html>
