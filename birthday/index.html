@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>생일픽 — 생일 쿠폰 · 동네 QR</title>
-<meta name="description" content="생일과 동네만 넣으면 생일 전후 3일 동안 쓸 수 있는 동네 매장 생일 쿠폰을 QR로 발급하고, 사장님은 현장 수수료 0원·선불 발송 크레딧까지 시뮬레이션해 보는 생일픽 프로토타입.">
+<meta name="description" content="생일과 동네만 넣으면 생일 전후 3일 동안 쓸 수 있는 동네 매장 생일 쿠폰을 QR로 발급하고, 사장님은 초기 비용 0원으로 시작해 매출이 났을 때만 수수료를 정산하는 생일픽 프로토타입.">
 <meta name="theme-color" content="#E11D48">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <meta property="og:title" content="생일픽 — 생일 쿠폰 · 동네 QR">
-<meta property="og:description" content="생일 전후 3일, 동네 매장 생일 쿠폰을 QR로 발급. 사장님은 현장 결제 수수료 0원에 손님에게 보낼 발송 크레딧만 충전해요.">
+<meta property="og:description" content="생일 전후 3일, 동네 매장 생일 쿠폰을 QR로 발급. 사장님은 초기 비용 0원으로 시작하고 매출이 났을 때만 수수료를 정산해요.">
 <meta property="og:type" content="website">
 <style>
 :root{
@@ -288,35 +288,19 @@ h1,h2,h3,p{margin:0}
 .seg button{flex:1 1 0; min-width:0; min-height:46px; padding:0 6px; border-radius:12px; border:1.5px solid var(--line-strong); background:var(--surface); color:var(--ink); font-size:13.5px; font-weight:700; cursor:pointer; white-space:nowrap}
 .seg button.is-on{background:var(--ink); color:var(--bg); border-color:var(--ink)}
 .seg.seg-amt button{font-size:13px}
-/* ---------- 선불 발송 크레딧 팩 ---------- */
-.packs{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px}
-.pack{display:flex; flex-direction:column; gap:2px; min-height:82px; padding:10px 12px; border-radius:14px; border:1.5px solid var(--line-strong); background:var(--surface); color:var(--ink); text-align:left; cursor:pointer; transition:border-color .18s, background .18s, box-shadow .18s}
-.pack:active{transform:scale(.985)}
-.pk-name{display:flex; align-items:center; gap:4px; font-size:11.5px; font-weight:800; color:var(--ink-2); letter-spacing:-.01em; white-space:nowrap}
-.pk-cnt{font-size:16.5px; font-weight:800; letter-spacing:-.03em; line-height:1.2; font-variant-numeric:tabular-nums; white-space:nowrap}
-.pk-price{font-size:12.5px; font-weight:800; color:var(--coral-deep); font-variant-numeric:tabular-nums; white-space:nowrap}
-.pk-unit{font-size:10.5px; font-weight:700; color:var(--ink-3); white-space:nowrap}
-.pack[aria-pressed="true"]{border-color:var(--coral); background:var(--coral-soft); box-shadow:0 0 0 1px var(--coral) inset}
-.pack[aria-pressed="true"] .pk-name{color:var(--coral-deep)}
-.pack[aria-pressed="true"] .pk-unit{color:var(--ink-2)}
-.pack-free .pk-price{color:var(--green-deep)}
-.fee-free{display:flex; align-items:flex-start; gap:9px; padding:11px 13px; border-radius:13px; background:var(--green-soft); color:var(--green-deep); font-size:13px; font-weight:800; line-height:1.4}
-.fee-free small{display:block; font-size:11px; font-weight:700; opacity:.85; margin-top:1px}
-.r-free{display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin:10px 0 0; padding:10px 12px; border-radius:12px; background:var(--green-soft); color:var(--green-deep); font-size:12.5px; font-weight:800}
-.r-free b{font-size:17px; letter-spacing:-.02em}
-.r-free-note{margin-top:5px; font-size:10.5px; font-weight:700; color:var(--ink-3); text-align:right}
-.r-row.is-bal .v{color:var(--coral-deep); font-size:14.5px}
-.r-row .v.bump{animation:bump .3s ease}
-.btn-refill{width:100%; min-height:44px; margin-top:14px; border:1.5px dashed var(--line-strong); border-radius:12px; background:var(--surface); color:var(--ink-2); font-size:12.5px; font-weight:800; cursor:pointer; transition:background .2s, border-color .2s}
-.btn-refill:hover{background:var(--surface-2); border-color:var(--ink-3)}
-.btn-refill:active{transform:scale(.985)}
-.credit-box{margin-top:10px; padding:12px 14px; border-radius:14px; border:1.5px dashed var(--line-strong); background:var(--surface-2)}
-.cr-line{display:flex; align-items:baseline; justify-content:space-between; gap:10px; font-size:12.5px; font-weight:700}
-.cr-line + .cr-line{margin-top:6px}
-.cr-line .k{color:var(--ink-3); font-weight:700; min-width:0}
-.cr-line .v{font-weight:800; font-variant-numeric:tabular-nums; text-align:right; white-space:nowrap}
-.cr-line.is-bal .v{color:var(--coral-deep); font-size:15.5px; letter-spacing:-.02em}
-.cr-note{margin-top:9px; padding-top:8px; border-top:1px dashed var(--line-strong); font-size:10.5px; line-height:1.5; color:var(--ink-3); font-weight:600}
+/* ---------- 초기 비용 0원 · 성과 수수료 ---------- */
+.free-trial{display:flex; align-items:flex-start; gap:9px; padding:11px 13px; border-radius:13px; background:var(--green-soft); color:var(--green-deep); font-size:13px; font-weight:800; line-height:1.4}
+.free-trial .ft-ico{flex:none; font-size:15px; line-height:1.25}
+.free-trial b{display:block; letter-spacing:-.01em}
+.free-trial small{display:block; margin-top:2px; font-size:11px; font-weight:700; line-height:1.45; opacity:.88}
+.rate-label{display:block; margin-top:14px}
+.seg.seg-rate button{font-size:13.5px}
+.zero-box{margin-top:10px; padding:12px 14px; border-radius:14px; border:1.5px dashed var(--line-strong); background:var(--surface-2)}
+.zero-main{margin:0; font-size:12.5px; font-weight:800; line-height:1.5; color:var(--ink)}
+.zero-main b{color:var(--coral-deep)}
+.zero-note{margin-top:6px; padding-top:7px; border-top:1px dashed var(--line-strong); font-size:10.5px; line-height:1.5; color:var(--ink-3); font-weight:600}
+.r-total-note{margin-top:7px; font-size:10.5px; font-weight:700; color:var(--ink-3); text-align:right}
+.settle-note{margin-top:10px; padding:9px 12px; border-radius:11px; background:var(--surface-2); border:1px dashed var(--line-strong); color:var(--ink-2); font-size:11.5px; line-height:1.55; font-weight:600}
 .receipt-wrap{padding-bottom:12px}
 .receipt{position:relative; background:var(--paper); border:1px solid var(--paper-line); border-bottom:0; border-radius:18px 18px 0 0; padding:20px 20px 24px; box-shadow:var(--shadow); font-variant-numeric:tabular-nums}
 .receipt::after{content:""; position:absolute; left:0; right:0; bottom:-11px; height:12px;
@@ -645,7 +629,7 @@ h1,h2,h3,p{margin:0}
     </a>
     <div class="tabs" role="tablist" aria-label="생일픽 화면">
       <button class="tab" id="tabCustomer" role="tab" aria-selected="true" aria-controls="viewCustomer" type="button"><span class="t-ico" aria-hidden="true">🎂</span>생일 혜택</button>
-      <button class="tab" id="tabMerchant" role="tab" aria-selected="false" aria-controls="viewMerchant" type="button"><span class="t-ico" aria-hidden="true">🏪</span>사장님 크레딧·입점</button>
+      <button class="tab" id="tabMerchant" role="tab" aria-selected="false" aria-controls="viewMerchant" type="button"><span class="t-ico" aria-hidden="true">🏪</span>사장님 정산·입점</button>
     </div>
     <button type="button" class="pwa-pill" id="pwaInstallBtn" hidden aria-haspopup="dialog" aria-controls="pwaGuideModal" aria-label="폰에 생일픽 앱으로 설치하기 (0원)"><span class="pwa-pill-ico" aria-hidden="true">📲</span><span class="pwa-pill-txt">폰에 앱으로 설치</span> <span class="pwa-pill-free">(0원)</span></button>
   </div>
@@ -676,7 +660,7 @@ h1,h2,h3,p{margin:0}
           </div>
         </div>
         <div class="float-tag ft1">🎁 생일 쿠폰 QR 발급</div>
-        <div class="float-tag ft2">🏪 현장 수수료 0원</div>
+        <div class="float-tag ft2">🏪 매출 시에만 정산</div>
       </div>
     </div>
   </div>
@@ -918,15 +902,13 @@ h1,h2,h3,p{margin:0}
 <!-- ===================== MERCHANT VIEW ===================== -->
 <section id="viewMerchant" role="tabpanel" aria-labelledby="tabMerchant" hidden>
   <div class="wrap mhero">
-    <span class="eyebrow">🏪 사장님 선물 등록 · 발송 크레딧 · 입점</span>
+    <span class="eyebrow">🏪 사장님 선물 등록 · 정산 · 입점</span>
     <h2>생일 손님, 이미<br>동네로 오고 있어요.</h2>
-    <p class="lead">현장 결제 수수료 <strong>0원</strong> · 매장에서 얼마를 쓰든 <strong>100% 사장님 몫</strong>! 매장명·동네·선물만 넣으면 10초 만에 가입되고, 생일 손님에게 보낼 <strong>발송 크레딧</strong>만 충전하면 끝이에요. 의향서나 서류 없이 앱 안에서 바로 시작해요.</p>
+    <p class="lead"><strong>초기 비용 0원 · 매출이 났을 때만 정산</strong> — 가입비·월 고정비·선불 충전이 없습니다. 첫 100건 무료 발송 체험으로 부담 없이 시작하고, <strong>생일 손님이 실제로 매장에서 결제해 매출이 났을 때만</strong> 수수료를 나눕니다.</p>
     <div class="mchips">
-      <span>⚡ 10초 간단 가입</span>
-      <span>💸 현장 결제 수수료 0원</span>
-      <span>🎯 연령대·동네 타겟</span>
-      <span>💌 선불 발송 크레딧</span>
-      <span>🎟️ QR 쿠폰 사용 확인</span>
+      <span>🆓 초기 비용·선결제 0원</span>
+      <span>📈 매출 발생 시에만 5~10% 정산</span>
+      <span>🧾 영수증·QR 간편 확인</span>
     </div>
   </div>
 
@@ -935,9 +917,9 @@ h1,h2,h3,p{margin:0}
     <section class="sec" id="giftSection" aria-labelledby="giftRegTitle">
       <div class="sec-head">
         <div>
-          <span class="step-no">STEP 1 · 생일 선물 등록</span>
+          <span class="step-no">STEP 1 · 10초 무료 시작</span>
           <h2 id="giftRegTitle">🎁 생일 선물 등록 &amp; 자동 발송 예약</h2>
-          <p class="sub">매장 정보와 선물만 넣으면 바로 가입·등록되고, 고른 연령대·동네 손님에게 나갈 카톡·문자와 생일 QR 쿠폰까지 만들어져요.</p>
+          <p class="sub">가입비·선불 충전 없이 10초 만에 시작하고, 고른 연령대·동네 손님에게 나갈 카톡·문자와 생일 QR 쿠폰까지 만들어져요. 첫 100건은 발송비 0원이에요.</p>
         </div>
         <span class="pill-area">🤖 자동 발송 시뮬레이터</span>
       </div>
@@ -945,7 +927,18 @@ h1,h2,h3,p{margin:0}
       <div class="gift-grid">
         <div class="card gift-form">
           <h3>우리 매장 생일 선물</h3>
-          <p class="sub">10초 간단 가입 · 등록하면 손님 탭의 동네 매장 목록에도 바로 올라가요.</p>
+          <p class="sub">10초 무료 가입 · 등록하면 손님 탭의 동네 매장 목록에도 바로 올라가요.</p>
+
+          <div class="gf-field">
+            <div class="free-trial"><span class="ft-ico" aria-hidden="true">🆓</span><div><b>초기 무료 체험 (첫 100건 발송비 0원)</b><small>가입비·월 고정비·선불 충전 없음 · 카드 등록도 필요 없어요</small></div></div>
+            <span class="flabel rate-label" id="gfRateLabel">매출 발생 시 수수료율</span>
+            <div class="seg seg-rate" id="gfRates" role="group" aria-labelledby="gfRateLabel">
+              <button type="button" data-grate="5" aria-pressed="false">5%</button>
+              <button type="button" data-grate="7" class="is-on" aria-pressed="true">7% 기본</button>
+              <button type="button" data-grate="10" aria-pressed="false">10%</button>
+            </div>
+            <p class="gf-hint">매출이 발생한 건에만 선택한 수수료율을 적용해요. 매출이 없으면 비용은 <b>0원</b>이에요. 지금은 프로토타입이라 실제 결제는 일어나지 않아요.</p>
+          </div>
 
           <div class="gf-field">
             <label class="flabel" for="gfName">매장명</label>
@@ -1028,37 +1021,6 @@ h1,h2,h3,p{margin:0}
           </div>
 
           <div class="gf-field">
-            <span class="flabel" id="gfPackLabel">발송 크레딧 팩 (선불 충전)</span>
-            <div class="packs" id="gfPacks" role="group" aria-labelledby="gfPackLabel">
-              <button type="button" class="pack pack-free" data-pack="free" aria-pressed="false">
-                <span class="pk-name">무료 베타</span>
-                <span class="pk-cnt">100건</span>
-                <span class="pk-price">0원</span>
-                <span class="pk-unit">초기 체험</span>
-              </button>
-              <button type="button" class="pack is-on" data-pack="starter" aria-pressed="true">
-                <span class="pk-name">스타터</span>
-                <span class="pk-cnt">500건</span>
-                <span class="pk-price">15,000원</span>
-                <span class="pk-unit">건당 30원</span>
-              </button>
-              <button type="button" class="pack" data-pack="focus" aria-pressed="false">
-                <span class="pk-name">집중</span>
-                <span class="pk-cnt">1,000건</span>
-                <span class="pk-price">25,000원</span>
-                <span class="pk-unit">건당 25원</span>
-              </button>
-              <button type="button" class="pack" data-pack="bulk" aria-pressed="false">
-                <span class="pk-name">대량</span>
-                <span class="pk-cnt">3,000건</span>
-                <span class="pk-price">60,000원</span>
-                <span class="pk-unit">건당 20원</span>
-              </button>
-            </div>
-            <p class="gf-hint">현장 결제 금액은 보지 않아요. 손님에게 보낼 카톡·문자 <b>건수만큼만</b> 미리 충전하고, 매장 매출은 100% 사장님 몫이에요. 지금은 테스트 크레딧이라 실제 결제는 일어나지 않아요.</p>
-          </div>
-
-          <div class="gf-field">
             <label class="flabel" for="gfPhone">사장님 연락처</label>
             <input class="input" id="gfPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="010-0000-0000">
           </div>
@@ -1072,7 +1034,7 @@ h1,h2,h3,p{margin:0}
           </div>
           <p class="err" id="gfErr" role="alert"></p>
           <button class="btn-primary gf-submit" id="gfSubmit" type="button">선물 등록하고 자동 발송 예약하기 <span aria-hidden="true">→</span></button>
-          <p class="fine">등록한 매장과 선물은 이 기기에만 저장돼요. 실제 발송은 문자·카톡 발송 서비스 연동 후에 켜지고, 발송은 플랫폼이 대신 해요. 발송 크레딧도 지금은 테스트로만 차감돼요.</p>
+          <p class="fine">등록한 매장과 선물은 이 기기에만 저장돼요. 실제 발송은 문자·카톡 발송 서비스 연동 후에 켜지고, 발송은 플랫폼이 대신 해요. 첫 100건은 발송비 0원이고, 매출이 난 건에만 수수료가 정산돼요.</p>
         </div>
 
         <div>
@@ -1091,20 +1053,20 @@ h1,h2,h3,p{margin:0}
       </div>
     </section>
 
-    <!-- QR 사용 확인 · 크레딧 -->
+    <!-- 매출 발생 시 수수료 정산 -->
     <section class="sec" id="simSection" aria-labelledby="simTitle">
       <div class="sec-head">
         <div>
-          <span class="step-no">STEP 2 · QR 사용 확인 · 크레딧</span>
-          <h2 id="simTitle">쿠폰 QR 사용 확인 — 현장 수수료 0원</h2>
-          <p class="sub">손님이 보여준 쿠폰 코드만 확인하면 끝이에요. 결제 금액은 받지 않아요 — 매장 매출 100%가 사장님 몫이에요.</p>
+          <span class="step-no">STEP 2 · 매출 정산 시뮬레이터</span>
+          <h2 id="simTitle">쿠폰 QR 결제 → 수수료 정산</h2>
+          <p class="sub">매출이 난 결제에만 수수료를 정산해요. 쿠폰 코드와 매장 결제 금액을 넣으면 사장님 실수령 매출이 바로 계산돼요.</p>
         </div>
       </div>
 
       <div class="sim-grid">
         <div class="card sim-form">
-          <h3>쿠폰 사용 완료 처리</h3>
-          <p class="sub">발급된 쿠폰을 고르거나 코드를 직접 입력하세요.</p>
+          <h3>결제 정보 입력</h3>
+          <p class="sub">매출이 발생한 건만 정산해요. 쿠폰 없이도 결제 금액만 넣어 수수료를 계산해 볼 수 있어요.</p>
 
           <div class="field">
             <label class="flabel" for="simCode">손님의 쿠폰 코드</label>
@@ -1113,43 +1075,60 @@ h1,h2,h3,p{margin:0}
           </div>
 
           <div class="field">
-            <span class="flabel">현장 결제 수수료</span>
-            <div class="fee-free"><span aria-hidden="true">🙌</span><span>0원 · 결제 금액을 보지 않아요<small>매출 100% 매장 수익 · 포스기 연동 필요 없음</small></span></div>
+            <label class="flabel" for="simAmount">매장 결제 금액</label>
+            <div class="amount-wrap">
+              <input class="input" id="simAmount" type="text" inputmode="numeric" autocomplete="off" value="48,000" aria-describedby="simErr">
+              <span class="unit">원</span>
+            </div>
+            <div class="seg seg-amt" id="amtChips" role="group" aria-label="결제 금액 빠른 선택" style="margin-top:8px">
+              <button type="button" data-amt="25000" aria-pressed="false">2.5만</button>
+              <button type="button" data-amt="48000" class="is-on" aria-pressed="true">4.8만</button>
+              <button type="button" data-amt="88000" aria-pressed="false">8.8만</button>
+              <button type="button" data-amt="120000" aria-pressed="false">12만</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="flabel" id="simRateLabel">성과 수수료율</span>
+            <div class="seg seg-rate" id="rateChips" role="group" aria-labelledby="simRateLabel">
+              <button type="button" data-rate="5" aria-pressed="false">5%</button>
+              <button type="button" data-rate="7" class="is-on" aria-pressed="true">7% 기본</button>
+              <button type="button" data-rate="10" aria-pressed="false">10%</button>
+            </div>
           </div>
 
           <p class="err" id="simErr" role="alert"></p>
-          <button class="btn-settle" id="settleBtn" type="button"><span aria-hidden="true">✅</span> 쿠폰 사용 완료 처리 (수수료 0원)</button>
-          <p class="fine">사용 완료 처리에는 크레딧이 들지 않아요. 크레딧은 손님에게 생일 쿠폰을 보낼 때만 나가요.</p>
+          <button class="btn-settle" id="settleBtn" type="button"><span aria-hidden="true">✓</span> 정산 완료 처리</button>
+          <p class="fine settle-note">※ 실제 운영 시 손님 영수증 사진 인증 또는 앱 내 생일 세트 선결제로 매출 누락을 방지합니다.</p>
         </div>
 
         <div class="receipt-wrap">
           <div class="receipt" id="receipt">
             <div class="r-head">
-              <div class="rh-left">BIRTHDAYPICK<b>쿠폰 사용 확인서</b></div>
-              <div class="stamp" id="stamp" aria-hidden="true">수수료 0원</div>
+              <div class="rh-left">BIRTHDAYPICK<b>정산 영수증</b></div>
+              <div class="stamp" id="stamp" aria-hidden="true">정산 완료</div>
             </div>
             <div class="r-dash"></div>
             <div class="r-row"><span class="k">매장</span><span class="v" id="rStore">—</span></div>
             <div class="r-row"><span class="k">쿠폰 코드</span><span class="v mono" id="rCode">—</span></div>
-            <div class="r-free"><span>현장 결제 수수료</span><b>0원</b></div>
-            <p class="r-free-note">매출 100% 매장 수익 · 결제 금액 추적 없음</p>
             <div class="r-dash"></div>
-            <div class="r-row"><span class="k">누적 방문·사용 완료</span><span class="v" id="rUsedCount">0건</span></div>
-            <div class="r-row is-bal"><span class="k">남은 발송 크레딧</span><span class="v" id="rCredit">—</span></div>
-            <button class="btn-refill" id="refillBtn" type="button">🔄 테스트 크레딧 충전 시뮬레이션</button>
+            <div class="r-row"><span class="k">결제 금액</span><span class="v" id="rAmount">48,000원</span></div>
+            <div class="r-row"><span class="k" id="rFeeLabel">플랫폼 수수료 (7%)</span><span class="v neg" id="rFee">-3,360원</span></div>
+            <div class="r-total"><span class="k">사장님 실수령 매출</span><span class="v" id="rPayout">44,640원</span></div>
+            <p class="r-total-note">매출이 발생한 건에만 정산 · 매출이 없으면 0원</p>
           </div>
         </div>
       </div>
 
       <div class="stats" aria-live="polite">
-        <div class="stat"><span class="k">누적 사용 완료</span><span class="v" id="statCount">0건</span></div>
-        <div class="stat"><span class="k">현장 수수료 수익</span><span class="v" id="statFee">0원</span></div>
-        <div class="stat is-hi"><span class="k">남은 발송 크레딧</span><span class="v" id="statCredit">—</span></div>
+        <div class="stat"><span class="k">누적 정산</span><span class="v" id="statCount">0건</span></div>
+        <div class="stat"><span class="k">누적 결제</span><span class="v" id="statAmount">0원</span></div>
+        <div class="stat is-hi"><span class="k">플랫폼 수수료 수익</span><span class="v" id="statFee">0원</span></div>
       </div>
 
-      <div class="log-head"><h3>최근 QR 사용 확인</h3><span id="logCount"></span></div>
+      <div class="log-head"><h3>최근 정산 내역</h3><span id="logCount"></span></div>
       <ul class="log-list" id="logList"></ul>
-      <div class="log-empty" id="logEmpty">아직 사용 확인 내역이 없어요. 위에서 첫 쿠폰을 확인해 보세요.</div>
+      <div class="log-empty" id="logEmpty">아직 정산 내역이 없어요. 위에서 쿠폰과 결제 금액을 넣고 첫 정산을 확인해 보세요.</div>
     </section>
 
     <!-- apply -->
@@ -1239,7 +1218,7 @@ h1,h2,h3,p{margin:0}
 <footer class="foot">
   <div class="wrap foot-in">
     <div class="foot-brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="13" fill="#F43F5E"/><rect x="9" y="22" width="22" height="9" rx="2.6" fill="#fff"/><rect x="12.5" y="16" width="15" height="7" rx="2.2" fill="#FFE4E9"/><rect x="19" y="9" width="2" height="6" rx="1" fill="#FDE68A"/><circle cx="20" cy="8" r="2" fill="#FDE68A"/></svg></span>생일픽 BirthdayPick</div>
-    <p>생일 쿠폰 · 동네 QR 쿠폰 플랫폼 프로토타입이에요. 현장 결제 수수료는 0원이고, 사장님은 손님에게 보낼 발송 크레딧만 충전해요. 화면에 나오는 동네 제휴 매장은 예시이며 실제 제휴 계약·결제·발송은 일어나지 않아요. 프랜차이즈 생일 혜택은 공개 정보를 정리한 참고용이에요.</p>
+    <p>생일 쿠폰 · 동네 QR 쿠폰 플랫폼 프로토타입이에요. 사장님은 초기 비용 0원으로 시작하고, 매출이 난 건에만 수수료를 정산해요. 화면에 나오는 동네 제휴 매장은 예시이며 실제 제휴 계약·결제·발송은 일어나지 않아요. 프랜차이즈 생일 혜택은 공개 정보를 정리한 참고용이에요.</p>
     <div class="foot-links">
       <button type="button" class="foot-link" data-open-privacy>개인정보 처리방침</button>
       <span>상호 더블더블 · 대표 김태훈 · 사업자등록번호 726-46-01230</span>
@@ -1285,7 +1264,7 @@ h1,h2,h3,p{margin:0}
         <h3><span>①</span> 수집 항목</h3>
         <ul>
           <li><b>손님:</b> [필수] 태어난 연도·월·일, 동네 · [선택] 휴대폰 번호, 알림 받을 채널(카톡·문자)</li>
-          <li><b>사장님(가맹점):</b> [필수] 매장명, 업종, 동네, 생일 혜택, 사장님 연락처</li>
+          <li><b>사장님(가맹점):</b> [필수] 매장명, 업종, 동네, 생일 혜택, 사장님 연락처 · [정산 시] 결제 금액, 수수료율, 정산 내역</li>
           <li><b>자동 수집 없음:</b> 쿠키·광고 식별자·위치정보는 수집하지 않아요.</li>
           <li><b>저장 위치:</b> 지금은 프로토타입이라 입력한 내용이 이용자 기기(브라우저 저장소)에만 저장돼요.</li>
         </ul>
@@ -1296,7 +1275,7 @@ h1,h2,h3,p{margin:0}
           <li>생일 전후 3일 생일 쿠폰 발급·사용 확인</li>
           <li>동네·연령대(생년월일 기준) 타겟 매칭과 익명 집계</li>
           <li>동의한 손님에게 생일 쿠폰·매장 혜택 등 광고성 정보 발송(카톡·문자)</li>
-          <li>가맹점 등록·입점 신청 접수와 안내</li>
+          <li>가맹점 등록·입점 신청 접수와 안내, 매출 발생 시 수수료 정산·영수증 확인</li>
           <li>부정 사용 방지 및 서비스 운영</li>
         </ul>
       </section>
@@ -1315,7 +1294,7 @@ h1,h2,h3,p{margin:0}
           <li><b>더블더블은 손님의 개인정보를 가맹점(매장 사장님)에게 제공하지 않아요.</b></li>
           <li>가맹점 화면에는 손님 이름·전화번호가 보이지 않고, 동네·연령대·생일 시점·수신 동의 인원 등 <b>집계 정보만</b> 표시돼요.</li>
           <li>생일 쿠폰·광고성 정보는 <b>플랫폼이 대신 발송</b>하며, 매장에는 쿠폰 코드와 사용 여부만 확인돼요.</li>
-          <li>현장 결제 금액·카드 정보는 수집하지 않아요. 사장님은 손님에게 보낼 <b>발송 크레딧</b>만 충전하고, 매출은 100% 매장 수익이에요.</li>
+          <li>정산 확인을 위해 쿠폰 코드·결제 금액·수수료율·정산 내역을 처리하며, 카드번호 등 결제수단 정보는 저장하지 않아요. 실제 운영 시 손님 영수증 사진 인증 또는 앱 내 생일 세트 선결제로 매출을 확인해요.</li>
         </ul>
       </section>
       <section class="pp-sec">
@@ -2214,10 +2193,10 @@ var BPQR = (function () {
           '<div class="ct-status-row">' + pill + '</div>' +
         '</div>' +
       '</div>' +
-      '<p class="modal-hint">매장에서 위 QR을 보여주거나 쿠폰 코드를 말씀하세요. 사장님은 ‘사장님 크레딧’ 탭에서 이 코드로 사용 확인을 해요. 현장 결제 수수료는 0원이에요.</p>' +
+      '<p class="modal-hint">매장에서 위 QR을 보여주거나 쿠폰 코드를 말씀하세요. 사장님은 ‘사장님 정산’ 탭에서 이 코드와 결제 금액으로 정산을 확인해요. 초기 비용은 0원, 매출이 난 경우에만 수수료가 정산돼요.</p>' +
       '<div class="modal-actions">' +
         '<button type="button" class="btn-ghost" id="couponSave">이미지로 저장</button>' +
-        '<button type="button" class="btn-ghost" id="couponToSettle">사용 확인 테스트</button>' +
+        '<button type="button" class="btn-ghost" id="couponToSettle">정산 테스트</button>' +
         '<button type="button" class="btn-primary" id="couponClose" data-autofocus>확인</button>' +
       '</div>';
 
@@ -2302,66 +2281,38 @@ var BPQR = (function () {
   tabMerchant.addEventListener('click', function () { switchTab('merchant'); });
   $('brandHome').addEventListener('click', function (e) { e.preventDefault(); switchTab('customer'); });
 
-  // ---------- merchant: 선불 발송 크레딧 팩 ----------
-  var PACKS = {
-    free:    { id: 'free',    name: '무료 베타', cnt: 100,  price: 0,     per: 0,  unit: '초기 체험' },
-    starter: { id: 'starter', name: '스타터',    cnt: 500,  price: 15000, per: 30, unit: '건당 30원' },
-    focus:   { id: 'focus',   name: '집중',      cnt: 1000, price: 25000, per: 25, unit: '건당 25원' },
-    bulk:    { id: 'bulk',    name: '대량',      cnt: 3000, price: 60000, per: 20, unit: '건당 20원' }
-  };
-  var K_CREDIT = 'bp.credit.state';
-  var credit = { pack: 'starter', total: PACKS.starter.cnt, balance: PACKS.starter.cnt, spent: 0 };
+  // ---------- merchant: 초기 비용 0원 · 성과 수수료 정산 ----------
+  var gfRate = '7', simRate = '7';
+  var FREE_TRIAL_LIMIT = 100;
 
-  function packInfo(id) { return PACKS[id] || PACKS.starter; }
-  function loadCredit() {
-    var c = readJSON(K_CREDIT);
-    if (c && PACKS[c.pack] && typeof c.balance === 'number') {
-      credit = { pack: c.pack, total: PACKS[c.pack].cnt, balance: Math.max(0, c.balance), spent: Math.max(0, c.spent || 0) };
-    }
-  }
-  function saveCredit() { lsSet(K_CREDIT, JSON.stringify(credit)); }
-  function packFull(id) { var p = packInfo(id); return p.name + ' ' + fmtNum(p.cnt) + '건 (' + (p.price ? fmtWon(p.price) : '0원') + ')'; }
-  function syncPacks() {
-    var root = $('gfPacks'); if (!root) return;
-    var btns = root.querySelectorAll('[data-pack]');
-    for (var i = 0; i < btns.length; i++) {
-      var on = btns[i].getAttribute('data-pack') === credit.pack;
-      btns[i].classList.toggle('is-on', on);
-      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
-    }
-  }
-  // 팩을 바꾸면 테스트 크레딧을 새 팩 기준으로 채우고, 이미 등록한 선물의 발송 예정 건수를 새 팩에서 다시 차감한다.
-  function repoolCredit(packId) {
-    var p = packInfo(packId);
-    credit.pack = p.id; credit.total = p.cnt; credit.balance = p.cnt; credit.spent = 0;
-    var list = customStores();
-    for (var i = 0; i < list.length; i++) {
-      var g = readJSON(K_GIFT + list[i].sid);
-      if (!g) continue;
-      var need = buildTargets(list[i], g).total;
-      g.charged = 0;
-      if (need <= credit.balance) { credit.balance -= need; credit.spent += need; g.charged = need; }
-      lsSet(K_GIFT + list[i].sid, JSON.stringify(g));
-    }
-    saveCredit();
-  }
-  // 선물 1건 등록·타겟 변경 시 발송 예정 건수만큼 선불 크레딧을 차감한다.
-  function chargeGift(store, g, prevCharged) {
-    var need = buildTargets(store, g).total;
-    var delta = need - (prevCharged || 0);
-    if (delta > credit.balance) return { ok: false, need: delta, balance: credit.balance, total: need };
-    credit.balance -= delta; credit.spent += delta;
-    g.charged = need;
-    saveCredit();
-    return { ok: true, total: need, delta: delta };
+  function rateNorm(v) { var n = parseInt(v, 10); return (n === 5 || n === 7 || n === 10) ? String(n) : '7'; }
+  function rateInt(v) { return parseInt(rateNorm(v), 10); }
+  function syncRates() {
+    paintPressed('gfRates', 'grate', gfRate);
+    paintPressed('rateChips', 'rate', simRate);
   }
 
-  // ---------- merchant: QR 사용 확인 ----------
-  var simCode = $('simCode'), couponPick = $('couponPick');
+  // ---------- merchant: 매출 발생 시 수수료 정산 ----------
+  var simCode = $('simCode'), couponPick = $('couponPick'), simAmount = $('simAmount');
 
   function codeNorm() { return (simCode.value || '').toUpperCase().replace(/\s+/g, ''); }
   function clearStamp() { var st = $('stamp'); if (st) st.classList.remove('show'); $('receipt').removeAttribute('data-used'); }
   function bump(el) { if (!el) return; el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
+  function amountVal() { return Math.max(0, parseInt(String(simAmount.value || '').replace(/[^\d]/g, ''), 10) || 0); }
+  function calcSettlement() {
+    var amount = amountVal(), rate = rateInt(simRate);
+    var fee = Math.round(amount * rate / 100);
+    return { amount: amount, rate: rate, fee: fee, payout: amount - fee };
+  }
+  function paintAmtChips() {
+    var root = $('amtChips'); if (!root) return;
+    var n = amountVal(), btns = root.querySelectorAll('[data-amt]');
+    for (var i = 0; i < btns.length; i++) {
+      var on = parseInt(btns[i].getAttribute('data-amt'), 10) === n;
+      btns[i].classList.toggle('is-on', on);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
 
   function updateReceipt() {
     var code = codeNorm();
@@ -2373,6 +2324,12 @@ var BPQR = (function () {
     else if (code) storeTxt = '직접 입력한 쿠폰';
     $('rStore').textContent = storeTxt;
     $('rCode').textContent = code || '—';
+
+    var c = calcSettlement();
+    $('rAmount').textContent = fmtWon(c.amount);
+    $('rFeeLabel').textContent = '플랫폼 수수료 (' + c.rate + '%)';
+    $('rFee').textContent = c.fee ? '-' + fmtWon(c.fee) : '0원';
+    $('rPayout').textContent = fmtWon(c.payout);
 
     if (found && found.coupon.used) {
       err.textContent = '이미 사용 처리된 쿠폰이에요. (' + found.coupon.code + ')';
@@ -2394,24 +2351,40 @@ var BPQR = (function () {
     simCode.value = couponPick.value;
     clearStamp(); updateReceipt();
   });
-
-  // STEP 1 크레딧 팩 선택 — 고르면 테스트 크레딧이 그 팩으로 채워진다.
-  $('gfPacks').addEventListener('click', function (e) {
-    var btn = e.target.closest('[data-pack]'); if (!btn) return;
-    var id = btn.getAttribute('data-pack');
-    if (id === credit.pack) { syncPacks(); return; }
-    repoolCredit(id);
-    syncPacks(); updateReceipt(); renderStats();
-    $('gfErr').textContent = '';
-    if (curGiftSid) renderDispatch(curGiftSid);
-    toast('테스트 크레딧 충전 · ' + packFull(id));
+  simAmount.addEventListener('input', function () {
+    var raw = simAmount.value.replace(/[^\d]/g, '').slice(0, 9);
+    var n = parseInt(raw, 10) || 0;
+    simAmount.value = raw ? fmtNum(n) : '';
+    paintAmtChips(); clearStamp(); updateReceipt();
   });
-  $('refillBtn').addEventListener('click', function () {
-    repoolCredit(credit.pack);
-    syncPacks(); updateReceipt(); renderStats();
-    if (curGiftSid) renderDispatch(curGiftSid);
-    bump($('rCredit'));
-    toast('테스트 크레딧 충전 · ' + packFull(credit.pack));
+  simAmount.addEventListener('blur', function () {
+    var n = amountVal();
+    if (n > 0) simAmount.value = fmtNum(n);
+  });
+
+  $('amtChips').addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-amt]'); if (!btn) return;
+    var amt = parseInt(btn.getAttribute('data-amt'), 10) || 0;
+    simAmount.value = fmtNum(amt);
+    paintAmtChips(); clearStamp(); updateReceipt();
+    $('simErr').textContent = '';
+  });
+  $('rateChips').addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-rate]'); if (!btn) return;
+    simRate = rateNorm(btn.getAttribute('data-rate'));
+    syncRates(); clearStamp(); updateReceipt();
+    $('simErr').textContent = '';
+  });
+  $('gfRates').addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-grate]'); if (!btn) return;
+    gfRate = rateNorm(btn.getAttribute('data-grate'));
+    simRate = gfRate;
+    syncRates(); clearStamp(); updateReceipt();
+    $('gfErr').textContent = '';
+    if (curGiftSid) {
+      var g = readJSON(K_GIFT + curGiftSid);
+      if (g) { g.rate = rateInt(gfRate); lsSet(K_GIFT + curGiftSid, JSON.stringify(g)); renderDispatch(curGiftSid); }
+    }
   });
 
   function renderCouponPick() {
@@ -2431,18 +2404,24 @@ var BPQR = (function () {
 
   function getLogs() {
     var keys = lsKeys(K_SETTLE), out = [];
-    for (var i = 0; i < keys.length; i++) { var l = readJSON(keys[i]); if (l && typeof l.at === 'number') out.push(l); }
+    for (var i = 0; i < keys.length; i++) {
+      var l = readJSON(keys[i]);
+      // 이전 무료 사용 확인 모델의 기록(kind:'use')은 정산 합계에서 제외한다.
+      if (l && typeof l.at === 'number' && l.kind !== 'use') out.push(l);
+    }
     out.sort(function (a, b) { return b.at - a.at; });
     return out;
   }
 
   function renderStats() {
-    var logs = getLogs();
+    var logs = getLogs(), totalAmount = 0, totalFee = 0;
+    for (var i = 0; i < logs.length; i++) {
+      totalAmount += Number(logs[i].amount) || 0;
+      totalFee += Number(logs[i].fee) || 0;
+    }
     $('statCount').textContent = logs.length + '건';
-    $('statFee').textContent = '0원';
-    $('statCredit').textContent = fmtNum(credit.balance) + '건';
-    $('rUsedCount').textContent = logs.length + '건';
-    $('rCredit').textContent = fmtNum(credit.balance) + ' / ' + fmtNum(credit.total) + '건';
+    $('statAmount').textContent = fmtWon(totalAmount);
+    $('statFee').textContent = fmtWon(totalFee);
   }
 
   function renderLog() {
@@ -2452,10 +2431,8 @@ var BPQR = (function () {
     if (!logs.length) { list.innerHTML = ''; $('logEmpty').hidden = false; return; }
     $('logEmpty').hidden = true;
     list.innerHTML = logs.slice(0, 10).map(function (l) {
-      var isOld = l.kind !== 'use' && ((l.amount || 0) > 0 || (l.fee || 0) > 0);
-      var amountHtml = isOld
-        ? '<strong>+' + esc(fmtWon(l.payout || 0)) + '</strong><span>이전 정산 기록 · 결제 ' + esc(fmtWon(l.amount || 0)) + ' · 수수료 ' + esc(fmtWon(l.fee || 0)) + '</span>'
-        : '<strong>0원</strong><span>현장 수수료 0원 · 매출 100% 매장</span>';
+      var rate = Number(l.rate) || 0;
+      var amountHtml = '<strong>+' + esc(fmtWon(l.payout || 0)) + '</strong><span>결제 ' + esc(fmtWon(l.amount || 0)) + ' · 수수료 ' + esc(fmtWon(l.fee || 0)) + (rate ? ' (' + rate + '%)' : '') + '</span>';
       return '<li class="log-row">' +
         '<div class="log-main">' +
           '<span class="log-store">' + esc(l.storeName) + '</span>' +
@@ -2473,12 +2450,15 @@ var BPQR = (function () {
     if (!/^BP-\d{4}-[A-Z0-9]{4}$/.test(code)) { err.textContent = '쿠폰 코드 형식이 올바르지 않아요. 예: BP-1224-7K3M'; simCode.focus(); return; }
     var found = findCouponByCode(code);
     if (found && found.coupon.used) { err.textContent = '이미 사용 처리된 쿠폰이에요. (' + found.coupon.code + ')'; return; }
+    var c = calcSettlement();
+    if (!c.amount) { err.textContent = '매장 결제 금액을 입력해 주세요. (예: 48,000)'; markBad(simAmount, true); simAmount.focus(); return; }
+    markBad(simAmount, false);
     err.textContent = '';
     var storeName = found ? found.store.name + ' · ' + found.store.areaName : '직접 입력한 쿠폰';
     var entry = {
       id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-      kind: 'use', code: code, sid: found ? found.sid : null, storeName: storeName,
-      amount: 0, rate: 0, fee: 0, payout: 0, at: Date.now()
+      kind: 'settle', code: code, sid: found ? found.sid : null, storeName: storeName,
+      amount: c.amount, rate: c.rate, fee: c.fee, payout: c.payout, at: Date.now()
     };
     lsSet(K_SETTLE + entry.id, JSON.stringify(entry));
     if (found) { found.coupon.used = true; found.coupon.usedAt = entry.at; saveCoupon(found.coupon); }
@@ -2487,15 +2467,15 @@ var BPQR = (function () {
     $('stamp').classList.add('show');
     simCode.value = ''; couponPick.value = '';
     err.textContent = '';
-    // 방금 처리한 쿠폰을 확인서에 그대로 남긴다 (입력값만 비움)
+    // 방금 처리한 정산 내용을 영수증에 그대로 남긴다 (입력값만 비움)
     $('rStore').textContent = storeName;
     $('rCode').textContent = code;
-    bump($('rCredit'));
-    toast('쿠폰 사용 완료 · 현장 수수료 0원 (매출 100% 사장님)');
+    bump($('rPayout'));
+    toast('정산 완료 · 수수료 ' + fmtWon(c.fee) + ' · 실수령 ' + fmtWon(c.payout));
   });
 
   function renderMerchant() {
-    syncPacks(); updateReceipt();
+    syncRates(); paintAmtChips(); updateReceipt();
     renderStats(); renderLog(); renderCouponPick(); renderApplyCount();
     if (!$('apArea').value && profile.area) $('apArea').value = profile.area;
     if (!gfChipArea && !gfArea.value && profile.area) setGfArea(profile.area);
@@ -2636,7 +2616,7 @@ var BPQR = (function () {
       '</div>' +
       '<p class="modal-hint">프로토타입 확인 화면이에요. 정식 버전에서는 매장 단말에서 쿠폰 사용 여부를 실시간으로 검증해요.</p>' +
       '<div class="modal-actions">' +
-        '<button type="button" class="btn-ghost" id="verifySettle">사장님 탭에서 사용 확인하기</button>' +
+        '<button type="button" class="btn-ghost" id="verifySettle">사장님 탭에서 정산하기</button>' +
         '<button type="button" class="btn-primary" id="verifyClose" data-autofocus>확인</button>' +
       '</div>';
     $('verifyClose').addEventListener('click', function () { closeModal($('verifyModal')); });
@@ -2806,25 +2786,15 @@ var BPQR = (function () {
       if (!gfAges.length) gfAges = ['all'];
     }
     paintGfAges();
-    // 이미 등록한 선물이 있으면 타겟을 바꾸는 즉시 수신자 목록과 크레딧 차감이 다시 계산된다
+    // 이미 등록한 선물이 있으면 타겟을 바꾸는 즉시 수신자 목록이 다시 계산된다 (초기 비용 0원 · 매출 발생 시에만 정산)
     if (curGiftSid) {
       var g2 = readJSON(K_GIFT + curGiftSid);
       var st2 = storeBySid[curGiftSid];
       if (g2 && st2) {
-        var prevCharged = g2.charged || 0;
         var need = buildTargets(st2, { timing: g2.timing, ages: gfAges.slice() }).total;
-        var delta = need - prevCharged;
-        if (delta > credit.balance) {
-          gfAges = (g2.ages && g2.ages.length) ? g2.ages.slice() : ['all'];
-          paintGfAges();
-          toast('발송 크레딧이 부족해요 · 남은 ' + fmtNum(credit.balance) + '건');
-          return;
-        }
         g2.ages = gfAges.slice();
-        credit.balance -= delta; credit.spent += delta; g2.charged = need;
-        saveCredit();
         lsSet(K_GIFT + curGiftSid, JSON.stringify(g2));
-        updateReceipt(); renderStats(); renderDispatch(curGiftSid);
+        renderDispatch(curGiftSid);
         toast('발송 타겟: ' + gfAgeLabel(gfAges) + ' · ' + need + '건');
       }
     }
@@ -2865,7 +2835,7 @@ var BPQR = (function () {
     var phone = gfPhone.value.trim();
     var ch = pressedVal('gfChannel', 'ch') || 'kakao';
     var tm = pressedVal('gfTiming', 't') || 'd3';
-    var pk = credit.pack;
+    var rate = rateInt(pressedVal('gfRates', 'grate') || gfRate);
 
     markBad(gfName, false); markBad(gfCat, false); markBad(gfArea, false);
     markBad(gfGift, false); markBad(gfTerms, false); markBad(gfPhone, false);
@@ -2883,23 +2853,18 @@ var BPQR = (function () {
     var sid = 'gx' + Date.now().toString(36).slice(-4) + CODE_CHARS.charAt(randInt(CODE_CHARS.length)).toLowerCase();
     while (storeBySid[sid]) sid += 'z';
     var st = { sid: sid, name: name, cat: cat, areaName: area, perk: gift, icon: style.icon, tint: style.tint, at: Date.now() };
-    var g = { sid: sid, gift: gift, terms: terms, channel: ch, timing: tm, pack: pk, phone: phone, ages: gfAges.slice(), at: Date.now() };
-    // 선불 발송 크레딧이 모자라면 등록하지 않고 충전을 안내한다.
-    var charge = chargeGift(st, g, 0);
-    if (!charge.ok) {
-      gfErr.textContent = '발송 크레딧이 부족해요 (이번 발송 ' + charge.need + '건 · 남은 ' + charge.balance + '건). 위에서 크레딧 팩을 충전하거나 연령대 타겟을 좁혀 주세요.';
-      if (gfErr.scrollIntoView) gfErr.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      return;
-    }
+    var g = { sid: sid, gift: gift, terms: terms, channel: ch, timing: tm, rate: rate, phone: phone, ages: gfAges.slice(), at: Date.now() };
     lsSet(K_STORE + sid, JSON.stringify(st));
     lsSet(K_GIFT + sid, JSON.stringify(g));
     addCustomStore(st);
 
-    syncPacks(); updateReceipt(); renderStats();
+    var regCount = buildTargets(st, g).total;
+    simRate = String(rate);
+    syncRates(); updateReceipt(); renderStats();
     renderDispatch(sid);
     renderMyStores();
     if (profileIsSet()) renderCustomer();
-    toast('선물을 등록했어요 · ' + charge.total + '건 발송 예약 · 크레딧 ' + charge.delta + '건 차감');
+    toast('선물을 등록했어요 · ' + regCount + '건 발송 예약 · 초기 비용 0원 · 매출 발생 시 ' + rate + '% 정산');
     setTimeout(function () {
       var p = $('dispatchPanel');
       if (p && p.scrollIntoView) p.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -3037,6 +3002,9 @@ var BPQR = (function () {
     dispatchCh = g.channel === 'sms' ? 'sms' : 'kakao';
     gfAges = (g.ages && g.ages.length) ? g.ages.slice() : ['all'];
     paintGfAges();
+    var giftRate = rateNorm(g.rate || gfRate);
+    gfRate = giftRate; simRate = giftRate;
+    syncRates(); updateReceipt();
     var timing = g.timing === 'dday' ? 'dday' : 'd3';
     var t = TIMINGS[timing];
     var ages = (g.ages && g.ages.length) ? g.ages : ['all'];
@@ -3052,15 +3020,13 @@ var BPQR = (function () {
     if (!listHtml) listHtml = '<p class="rcp-empty">이 조건(연령대·동네)에 맞는 가입 손님이 아직 없어요. 타겟을 넓히면 대상이 늘어나요.</p>';
     var targetScope = '시뮬레이션' + (profileIsSet() ? (targets.meIncluded ? ' · 내 조건 포함' : ' · 내 조건 미포함') : '');
 
-    // 선불 발송 크레딧: 이번 발송 건수만큼 선불 크레딧이 차감된다(현장 수수료 0원).
-    var cp = packInfo(credit.pack);
-    var charged = g.charged || 0;
-    var creditHtml = '<div class="d-sec">' +
-      '<div class="d-sec-h"><h4>선불 발송 크레딧</h4><span>현장 수수료 0원</span></div>' +
-      '<div class="credit-box">' +
-        '<div class="cr-line"><span class="k">선택한 크레딧</span><span class="v">' + esc(packFull(cp.id)) + '</span></div>' +
-        '<div class="cr-line is-bal"><span class="k">발송 예정 ' + charged + '건 차감 → 잔여</span><span class="v">' + fmtNum(credit.balance) + '건</span></div>' +
-        '<p class="cr-note">실비(알림톡 건당 약 14.3원 VAT포함) 제외 후 플랫폼 수익 발생 · 선지출 0원</p>' +
+    // 초기 비용 0원 · 첫 100건 무료 체험 · 매출이 발생한 건에만 정산
+    var rateTxt = rateNorm(giftRate) + '%';
+    var zeroHtml = '<div class="d-sec">' +
+      '<div class="d-sec-h"><h4>비용·정산 조건</h4><span>초기 비용 0원</span></div>' +
+      '<div class="zero-box">' +
+        '<p class="zero-main">초기 비용 0원 (첫 100건 무료 체험) · 매출 발생 시 <b>' + esc(rateTxt) + '</b> 정산</p>' +
+        '<p class="zero-note">가입비·월 고정비·선불 충전 없음 · 매출이 난 건에만 수수료 정산</p>' +
       '</div></div>';
 
     $('dispatchPanel').innerHTML =
@@ -3072,7 +3038,7 @@ var BPQR = (function () {
         '<div class="d-sec-h"><h4>발송 대상</h4><span>타겟 일치: 총 ' + targets.total + '명 (' + targetScope + ')</span></div>' +
         '<p class="pii-badge" role="note"><span class="p-ico" aria-hidden="true">🔒</span><span><b>손님 이름·전화번호는 사장님께 공개되지 않고 플랫폼이 대신 발송합니다.</b> 동네·연령대·생일 시점·수신 동의 인원 집계만 보여요.</span></p>' +
         '<div class="rcp-list">' + listHtml + '</div></div>' +
-      creditHtml +
+      zeroHtml +
       '<div class="d-sec">' +
         '<div class="d-sec-h"><h4>발송 문구 미리보기</h4><span>' + esc(t.label) + '</span></div>' +
         '<p class="tg-line"><span class="tg-pill">[타겟: ' + esc(gfAgeLabel(ages)) + ' · ' + esc(s.areaName) + ']</span> 이 조건의 손님에게만, 플랫폼이 대신 발송해요</p>' +
@@ -3217,7 +3183,7 @@ var BPQR = (function () {
     var savedTab = null;
     try { savedTab = sessionStorage.getItem('bp.tab'); } catch (e) {}
     restoreOptin();
-    loadCredit();
+    syncRates();
     renderMerchant();
     renderCustomer();
     if (savedTab === 'merchant') switchTab('merchant');
