@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>더블더블 · 보험·손사·누수 통합 매칭센터</title>
-<meta name="description" content="월 5천원대 운전자보험·일상생활배상책임 비교부터 사고 손해사정사 연결, 누수 피해 업체 연결까지 한 번에. 35개 보험사 조건을 한 자리에서 비교하고 무료로 초기 상담을 받아보세요.">
+<title>더블더블 · 사고 보상·손해사정·누수 전문가 연결</title>
+<meta name="description" content="교통사고·상해·누수 피해 뒤 보상 청구 절차 안내와 손해사정사 연결, 누수 탐지·복구 업체 연결을 한 번의 접수로. 보험 상품의 비교·추천·모집과 보험료 견적은 제공하지 않습니다.">
 <meta name="theme-color" content="#0F2342">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%230F2342'/%3E%3Ccircle cx='16.9' cy='24' r='10' fill='none' stroke='%23FFFFFF' stroke-width='3.4'/%3E%3Ccircle cx='31.1' cy='24' r='10' fill='none' stroke='%230D9488' stroke-width='3.4'/%3E%3C/svg%3E">
-<meta property="og:title" content="더블더블 · 보험·손사·누수 통합 매칭센터">
-<meta property="og:description" content="월 5천원대 운전자·일배책 최저가 비교부터, 사고 손해사정·누수 해결까지 한 번에.">
+<meta property="og:title" content="더블더블 · 사고 보상·손해사정·누수 전문가 연결">
+<meta property="og:description" content="사고 보상·손해사정·누수 전문가 연결 플랫폼 — 청구 절차 안내와 손해사정사·누수 업체 연결까지 한 번에.">
 <meta property="og:image" content="images/hero-care.jpg">
 <style>
 /* ---------------------------------------------------------------
-   더블더블 (DOUBLE DOUBLE) — 보험·손사·누수 통합 매칭센터
+   더블더블 (DOUBLE DOUBLE) — 사고 보상·손해사정·누수 전문가 연결
    팔레트: 딥 네이비(#0F2342) + 에메랄드 민트(#0D9488) + 화이트/슬레이트
 ----------------------------------------------------------------*/
 *,*::before,*::after{box-sizing:border-box}
@@ -909,6 +909,12 @@ html.has-rv .rv.in{opacity:1;translate:0 0}
   .leak-rule{padding:18px 16px}
 }
 /* DD-BENCH:END */
+/* ---------------------------------------------------------------
+   심의 비대상 고지 · 새 사례 배지
+   --------------------------------------------------------------- */
+.legal-note{margin:16px 0 0;padding:13px 15px;border:1px solid #E4ECF7;border-radius:12px;background:#F7FAFF;font-size:12px;line-height:1.7;color:#42566F}
+.legal-note b{display:inline-block;margin-right:6px;color:var(--navy);font-weight:800}
+.c50-badge.is-claim{color:#1E3A63;background:#E9EFF8}
 </style>
 </head>
 <body>
@@ -925,12 +931,12 @@ html.has-rv .rv.in{opacity:1;translate:0 0}
       </svg>
       <span class="brand-txt">
         <strong>더블더블</strong>
-        <em>DOUBLE DOUBLE<span class="tag"> · 보험·손사·누수 매칭센터</span></em>
+        <em>DOUBLE DOUBLE<span class="tag"> · 사고 보상·손해사정·누수 연결</span></em>
       </span>
     </a>
     <nav class="nav" aria-label="주요 메뉴">
       <a href="#service">서비스</a>
-      <a href="#compare">보험 비교</a>
+      <a href="#check">보상 청구 체크</a>
       <a href="#diagnose">무료 진단</a>
       <a href="#cases">사례</a>
       <a href="#faq">자주 묻는 질문</a>
@@ -953,13 +959,12 @@ html.has-rv .rv.in{opacity:1;translate:0 0}
   </div>
   <div class="dd-mq-view">
     <div class="dd-mq-track" id="ddMqTrack">
-      <div class="dd-mq-group"><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">운전자·일배책</span><span class="dd-card-where">경기 화성 · 30대 직장인</span></span><span class="dd-card-story">야간 접촉사고 뒤 상대방이 형사합의금 500만 원을 요구한 상황.</span><span class="dd-card-tag">월 5,400원 세팅</span></a><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">운전자·일배책</span><span class="dd-card-where">서울 강서 · 40대 자영업자</span></span><span class="dd-card-story">신호 위반 접촉사고로 벌금 200만 원이 나온 뒤에야 운전자보험을 찾은 사례.</span><span class="dd-card-tag">벌금 담보 한도 비교</span></a><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">운전자·일배책</span><span class="dd-card-where">인천 부평 · 20대 대학생</span></span><span class="dd-card-story">부모 명의 차량을 주말에만 운전하는 20대.</span><span class="dd-card-tag">가족운전자 특약 점검</span></a><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">운전자·일배책</span><span class="dd-card-where">부산 해운대 · 50대 주부</span></span><span class="dd-card-story">장보고 오는 길의 저속 접촉사고였는데 상대방 진단 주수가 8주로 늘어난 경우.</span><span class="dd-card-tag">형사합의·변호사비 담보</span></a><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">운전자·일배책</span><span class="dd-card-where">대구 수성 · 30대 워킹맘</span></span><span class="dd-card-story">마트에서 아이가 진열대 향수를 떨어뜨려 배상 요구를 받은 상황.</span><span class="dd-card-tag">보유 증권 일배책 확인</span></a><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">운전자·일배책</span><span class="dd-card-where">경기 성남 · 40대 아파트 세대주</span></span><span class="dd-card-story">산책 중 반려견이 이웃을 넘어뜨려 치료비와 위자료를 청구받은 사례.</span><span class="dd-card-tag">동물 배상 조항 확인</span></a><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">운전자·일배책</span><span class="dd-card-where">서울 마포 · 20대 1인가구</span></span><span class="dd-card-story">자전거로 보행자를 접촉해 전치 2주 진단이 나온 경우.</span><span class="dd-card-tag">자전거 사고 배상 담보</span></a><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">운전자·일배책</span><span class="dd-card-where">광주 광산 · 60대 은퇴자</span></span><span class="dd-card-story">주말 골프 라운딩 중 공이 옆 차량 유리에 맞아 수리비 90만 원이 나온 상황.</span><span class="dd-card-tag">여가활동 배상 특약</span></a><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">운전자·일배책</span><span class="dd-card-where">경기 용인 · 30대 배달 종사자</span></span><span class="dd-card-story">이륜차 사고로 형사합의와 휴업 손해가 동시에 걸린 사례.</span><span class="dd-card-tag">이륜차 전용 특약</span></a><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">운전자·일배책</span><span class="dd-card-where">서울 노원 · 40대 교사</span></span><span class="dd-card-story">고속도로에서 타이어가 파열돼 견인과 렌터카를 써야 했던 경우.</span><span class="dd-card-tag">긴급견인·렌터카 담보</span></a><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">운전자·일배책</span><span class="dd-card-where">울산 남구 · 50대 회사원</span></span><span class="dd-card-story">중학생 자녀가 주차된 옆 차를 긁어 수리비 180만 원이 청구된 상황.</span><span class="dd-card-tag">자녀 배상책임 포함</span></a><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">운전자·일배책</span><span class="dd-card-where">제주 제주시 · 30대 신혼부부</span></span><span class="dd-card-story">제주 여행 중 렌터카로 접촉사고를 낸 신혼부부.</span><span class="dd-card-tag">렌터카 특약·면책 조건</span></a><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">운전자·일배책</span><span class="dd-card-where">경기 고양 · 40대 프리랜서</span></span><span class="dd-card-story">무보험 차량에 받힌 피해자인데 자동차상해 담보가 없어 치료비를 먼저 물어야 했던 사례.</span><span class="dd-card-tag">자동차상해(자부상) 점검</span></a><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">운전자·일배책</span><span class="dd-card-where">충북 청주 · 30대 공무원</span></span><span class="dd-card-story">이사 중 엘리베이터 문과 공용부 벽을 손상해 관리사무소에서 수리비를 요구한 경우.</span><span class="dd-card-tag">공용부 손해 배상 범위</span></a><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">운전자·일배책</span><span class="dd-card-where">경남 창원 · 30대 자영업자</span></span><span class="dd-card-story">가게에서 손님이 미끄러져 다쳐 치료비를 청구한 상황.</span><span class="dd-card-tag">사업장 배상 별도 확인</span></a><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">운전자·일배책</span><span class="dd-card-where">대전 유성 · 20대 대학원생</span></span><span class="dd-card-story">원룸에서 음식 조리 중 화재가 나 옆방 벽지까지 탄 사례.</span><span class="dd-card-tag">세입자 일배책</span></a><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">운전자·일배책</span><span class="dd-card-where">경기 부천 · 30대 직장인</span></span><span class="dd-card-story">부부가 한 차를 번갈아 운전하는데 운전자 범위가 &#x27;본인 한정&#x27;으로 돼 있던 경우.</span><span class="dd-card-tag">부부 한정 특약 전환</span></a><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">운전자·일배책</span><span class="dd-card-where">서울 영등포 · 50대 영업직</span></span><span class="dd-card-story">영업으로 장거리 운전이 잦은데 운전자보험이 3건 겹쳐 있던 사례.</span><span class="dd-card-tag">중복 보험료 정리</span></a><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">운전자·일배책</span><span class="dd-card-where">인천 연수 · 40대 주부</span></span><span class="dd-card-story">아파트 입주 때 든 주택화재보험에 일배책이 붙어 있는지 몰랐던 분.</span><span class="dd-card-tag">숨은 특약 찾기</span></a><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">운전자·일배책</span><span class="dd-card-where">강원 원주 · 60대 농업인</span></span><span class="dd-card-story">경운기로 이동 중 옆 밭 비닐하우스를 손상시킨 사례.</span><span class="dd-card-tag">농기계 배상 담보</span></a><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">사고·손해사정</span><span class="dd-card-where">서울 종로 · 50대 직장인</span></span><span class="dd-card-story">교통사고 뒤 허리 통증이 남아 후유장해 진단을 받았지만 보험사가 합의를 서두른 경우.</span><span class="dd-card-tag">손사 매칭(합의 전 검토)</span></a><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">사고·손해사정</span><span class="dd-card-where">경기 안양 · 40대 주부</span></span><span class="dd-card-story">추돌사고로 12주 진단이 나왔는데 보험사 제시액이 치료비 수준이었던 사례.</span><span class="dd-card-tag">일실수입·휴업손해 산정</span></a><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">사고·손해사정</span><span class="dd-card-where">부산 동래 · 30대 직장인</span></span><span class="dd-card-story">뺑소니를 당해 상대 차량을 찾지 못한 피해자.</span><span class="dd-card-tag">뺑소니 보장사업 안내</span></a><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">사고·손해사정</span><span class="dd-card-where">인천 계양 · 60대 은퇴자</span></span><span class="dd-card-story">횡단보도 보행자 사고에서 과실 40%가 잡힌 경우.</span><span class="dd-card-tag">과실비율 이의신청</span></a><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">사고·손해사정</span><span class="dd-card-where">경기 수원 · 40대 자영업자</span></span><span class="dd-card-story">공장 배선 문제로 화재가 나 설비와 재고가 탄 사례.</span><span class="dd-card-tag">화재 손해사정</span></a><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">사고·손해사정</span><span class="dd-card-where">대구 달서 · 30대 워킹맘</span></span><span class="dd-card-story">수술비를 실손으로만 청구하고 지나간 경우.</span><span class="dd-card-tag">중복·누락 담보 점검</span></a><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">사고·손해사정</span><span class="dd-card-where">서울 강남 · 50대 회사원</span></span><span class="dd-card-story">암 진단비 청구가 &#x27;약관상 정의 미충족&#x27;으로 거절된 사례.</span><span class="dd-card-tag">약관 근거 재정리</span></a><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">사고·손해사정</span><span class="dd-card-where">경기 파주 · 20대 학생</span></span><span class="dd-card-story">오토바이 사고로 후유장해 2급 판정을 받았는데 보험사 평가가 달랐던 경우.</span><span class="dd-card-tag">후유장해 감정</span></a><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">사고·손해사정</span><span class="dd-card-where">광주 북구 · 40대 교사</span></span><span class="dd-card-story">집중호우로 차량이 침수돼 전손 처리를 해야 했던 사례.</span><span class="dd-card-tag">침수 전손 협의</span></a><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">사고·손해사정</span><span class="dd-card-where">충남 천안 · 50대 직장인</span></span><span class="dd-card-story">업무 중 다친 상해로 산재와 개인보험이 겹친 경우.</span><span class="dd-card-tag">산재·보험 동시 검토</span></a><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">사고·손해사정</span><span class="dd-card-where">서울 은평 · 30대 신혼</span></span><span class="dd-card-story">배우자의 갑작스러운 사고로 재해사망 담보를 청구해야 했던 사례.</span><span class="dd-card-tag">재해사망 청구 절차</span></a><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">사고·손해사정</span><span class="dd-card-where">경기 이천 · 60대 부부</span></span><span class="dd-card-story">뇌졸중 후유증으로 장해등급이 낮게 나온 경우.</span><span class="dd-card-tag">장해등급 재검토</span></a><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">사고·손해사정</span><span class="dd-card-where">부산 사하 · 40대 자영업자</span></span><span class="dd-card-story">가게 계단에서 넘어져 상해보험을 청구한 사례.</span><span class="dd-card-tag">상해보험 서류 정리</span></a><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">사고·손해사정</span><span class="dd-card-where">울산 동구 · 30대 회사원</span></span><span class="dd-card-story">자전거 출퇴근 중 사고로 자동차보험과 개인보험 중 어디로 청구할지 헷갈렸던 경우.</span><span class="dd-card-tag">보상 경로 비교</span></a><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">사고·손해사정</span><span class="dd-card-where">서울 서초 · 50대 프리랜서</span></span><span class="dd-card-story">병원비 400만 원이 나왔는데 실손보험이 3개 겹쳐 있던 사례.</span><span class="dd-card-tag">중복 실손 정리</span></a><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">누수 해결</span><span class="dd-card-where">서울 송파 · 아파트 아랫집 누수</span></span><span class="dd-card-story">욕실 방수층이 상해 아래집 천장과 벽지가 젖은 상황.</span><span class="dd-card-tag">탐지 후 배상 협의</span></a><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">누수 해결</span><span class="dd-card-where">경기 부천 · 빌라 윗집 누수</span></span><span class="dd-card-story">윗집 누수를 3개월 방치해 곰팡이까지 번진 사례.</span><span class="dd-card-tag">원인 확인서 + 일배책</span></a><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">누수 해결</span><span class="dd-card-where">인천 남동 · 상가 천장 물방울</span></span><span class="dd-card-story">1층 상가 천장에서 물이 떨어져 영업이 어려웠던 경우.</span><span class="dd-card-tag">긴급 차단 + 손실 자료</span></a><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">누수 해결</span><span class="dd-card-where">서울 관악 · 원룸 곰팡이·결로</span></span><span class="dd-card-story">벽 곰팡이가 누수인지 결로인지 다투던 사례.</span><span class="dd-card-tag">원인 감정(누수/결로)</span></a><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">누수 해결</span><span class="dd-card-where">경기 성남 · 오피스텔 베란다 누수</span></span><span class="dd-card-story">외벽 균열로 비가 새 베란다와 아래 세대가 젖은 경우.</span><span class="dd-card-tag">관리사무소·시공사 연결</span></a><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">누수 해결</span><span class="dd-card-where">대전 서구 · 아파트 지하주차장</span></span><span class="dd-card-story">급수관 파열로 지하주차장에 물이 차 오른 긴급 상황.</span><span class="dd-card-tag">야간 긴급 출동</span></a><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">누수 해결</span><span class="dd-card-where">부산 남구 · 주택 보일러 배관 누수</span></span><span class="dd-card-story">바닥 난방 배관이 새 온수가 계속 빠지던 집.</span><span class="dd-card-tag">최소 철거 배관 탐지</span></a><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">누수 해결</span><span class="dd-card-where">서울 강동 · 신축 아파트 하자 누수</span></span><span class="dd-card-story">입주 1년 차인데 화장실에서 물이 새는 신축 세대.</span><span class="dd-card-tag">하자보수 접수</span></a><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">누수 해결</span><span class="dd-card-where">경기 화성 · 단독주택 지하실 습기</span></span><span class="dd-card-story">지하실 벽이 계속 젖어 곰팡이가 생긴 단독주택.</span><span class="dd-card-tag">지하 방수 견적 비교</span></a><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">누수 해결</span><span class="dd-card-where">광주 서구 · 아파트 엘리베이터 앞</span></span><span class="dd-card-story">엘리베이터 앞 복도가 매일 젖어 미끄럼 사고가 걱정이던 세대.</span><span class="dd-card-tag">호스 연결부 누수 교체</span></a><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">누수 해결</span><span class="dd-card-where">울산 중구 · 사무실 벽면 젖음</span></span><span class="dd-card-story">사무실 벽 하단이 젖어 옆 사무실 누수를 의심한 경우.</span><span class="dd-card-tag">이웃 상가 배상 협의</span></a><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">누수 해결</span><span class="dd-card-where">서울 마포 · 오래된 상가 화장실</span></span><span class="dd-card-story">30년 된 상가 화장실 배관이 부식돼 아래층 상가까지 피해가 간 사례.</span><span class="dd-card-tag">노후 배관 교체 견적</span></a><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">누수 해결</span><span class="dd-card-where">경기 김포 · 아파트 세탁실 배수 역류</span></span><span class="dd-card-story">세탁기 배수구가 역류해 거실까지 물이 번진 경우.</span><span class="dd-card-tag">배수 역류 점검</span></a><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">누수 해결</span><span class="dd-card-where">제주 서귀포 · 아파트 외벽 빗물</span></span><span class="dd-card-story">태풍 뒤 외벽으로 빗물이 스며들어 안방 벽지가 젖은 세대.</span><span class="dd-card-tag">외벽 방수 시공</span></a><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">누수 해결</span><span class="dd-card-where">강원 춘천 · 아파트 윗집 누수 배상</span></span><span class="dd-card-story">윗집 누수로 천장이 얼룩졌는데 배상을 거부한 경우.</span><span class="dd-card-tag">증빙 정리 + 중재 협의</span></a></div>
-      <div class="dd-mq-group" aria-hidden="true"><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">운전자·일배책</span><span class="dd-card-where">경기 화성 · 30대 직장인</span></span><span class="dd-card-story">야간 접촉사고 뒤 상대방이 형사합의금 500만 원을 요구한 상황.</span><span class="dd-card-tag">월 5,400원 세팅</span></a><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">운전자·일배책</span><span class="dd-card-where">서울 강서 · 40대 자영업자</span></span><span class="dd-card-story">신호 위반 접촉사고로 벌금 200만 원이 나온 뒤에야 운전자보험을 찾은 사례.</span><span class="dd-card-tag">벌금 담보 한도 비교</span></a><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">운전자·일배책</span><span class="dd-card-where">인천 부평 · 20대 대학생</span></span><span class="dd-card-story">부모 명의 차량을 주말에만 운전하는 20대.</span><span class="dd-card-tag">가족운전자 특약 점검</span></a><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">운전자·일배책</span><span class="dd-card-where">부산 해운대 · 50대 주부</span></span><span class="dd-card-story">장보고 오는 길의 저속 접촉사고였는데 상대방 진단 주수가 8주로 늘어난 경우.</span><span class="dd-card-tag">형사합의·변호사비 담보</span></a><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">운전자·일배책</span><span class="dd-card-where">대구 수성 · 30대 워킹맘</span></span><span class="dd-card-story">마트에서 아이가 진열대 향수를 떨어뜨려 배상 요구를 받은 상황.</span><span class="dd-card-tag">보유 증권 일배책 확인</span></a><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">운전자·일배책</span><span class="dd-card-where">경기 성남 · 40대 아파트 세대주</span></span><span class="dd-card-story">산책 중 반려견이 이웃을 넘어뜨려 치료비와 위자료를 청구받은 사례.</span><span class="dd-card-tag">동물 배상 조항 확인</span></a><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">운전자·일배책</span><span class="dd-card-where">서울 마포 · 20대 1인가구</span></span><span class="dd-card-story">자전거로 보행자를 접촉해 전치 2주 진단이 나온 경우.</span><span class="dd-card-tag">자전거 사고 배상 담보</span></a><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">운전자·일배책</span><span class="dd-card-where">광주 광산 · 60대 은퇴자</span></span><span class="dd-card-story">주말 골프 라운딩 중 공이 옆 차량 유리에 맞아 수리비 90만 원이 나온 상황.</span><span class="dd-card-tag">여가활동 배상 특약</span></a><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">운전자·일배책</span><span class="dd-card-where">경기 용인 · 30대 배달 종사자</span></span><span class="dd-card-story">이륜차 사고로 형사합의와 휴업 손해가 동시에 걸린 사례.</span><span class="dd-card-tag">이륜차 전용 특약</span></a><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">운전자·일배책</span><span class="dd-card-where">서울 노원 · 40대 교사</span></span><span class="dd-card-story">고속도로에서 타이어가 파열돼 견인과 렌터카를 써야 했던 경우.</span><span class="dd-card-tag">긴급견인·렌터카 담보</span></a><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">운전자·일배책</span><span class="dd-card-where">울산 남구 · 50대 회사원</span></span><span class="dd-card-story">중학생 자녀가 주차된 옆 차를 긁어 수리비 180만 원이 청구된 상황.</span><span class="dd-card-tag">자녀 배상책임 포함</span></a><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">운전자·일배책</span><span class="dd-card-where">제주 제주시 · 30대 신혼부부</span></span><span class="dd-card-story">제주 여행 중 렌터카로 접촉사고를 낸 신혼부부.</span><span class="dd-card-tag">렌터카 특약·면책 조건</span></a><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">운전자·일배책</span><span class="dd-card-where">경기 고양 · 40대 프리랜서</span></span><span class="dd-card-story">무보험 차량에 받힌 피해자인데 자동차상해 담보가 없어 치료비를 먼저 물어야 했던 사례.</span><span class="dd-card-tag">자동차상해(자부상) 점검</span></a><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">운전자·일배책</span><span class="dd-card-where">충북 청주 · 30대 공무원</span></span><span class="dd-card-story">이사 중 엘리베이터 문과 공용부 벽을 손상해 관리사무소에서 수리비를 요구한 경우.</span><span class="dd-card-tag">공용부 손해 배상 범위</span></a><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">운전자·일배책</span><span class="dd-card-where">경남 창원 · 30대 자영업자</span></span><span class="dd-card-story">가게에서 손님이 미끄러져 다쳐 치료비를 청구한 상황.</span><span class="dd-card-tag">사업장 배상 별도 확인</span></a><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">운전자·일배책</span><span class="dd-card-where">대전 유성 · 20대 대학원생</span></span><span class="dd-card-story">원룸에서 음식 조리 중 화재가 나 옆방 벽지까지 탄 사례.</span><span class="dd-card-tag">세입자 일배책</span></a><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">운전자·일배책</span><span class="dd-card-where">경기 부천 · 30대 직장인</span></span><span class="dd-card-story">부부가 한 차를 번갈아 운전하는데 운전자 범위가 &#x27;본인 한정&#x27;으로 돼 있던 경우.</span><span class="dd-card-tag">부부 한정 특약 전환</span></a><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">운전자·일배책</span><span class="dd-card-where">서울 영등포 · 50대 영업직</span></span><span class="dd-card-story">영업으로 장거리 운전이 잦은데 운전자보험이 3건 겹쳐 있던 사례.</span><span class="dd-card-tag">중복 보험료 정리</span></a><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">운전자·일배책</span><span class="dd-card-where">인천 연수 · 40대 주부</span></span><span class="dd-card-story">아파트 입주 때 든 주택화재보험에 일배책이 붙어 있는지 몰랐던 분.</span><span class="dd-card-tag">숨은 특약 찾기</span></a><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">운전자·일배책</span><span class="dd-card-where">강원 원주 · 60대 농업인</span></span><span class="dd-card-story">경운기로 이동 중 옆 밭 비닐하우스를 손상시킨 사례.</span><span class="dd-card-tag">농기계 배상 담보</span></a><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">사고·손해사정</span><span class="dd-card-where">서울 종로 · 50대 직장인</span></span><span class="dd-card-story">교통사고 뒤 허리 통증이 남아 후유장해 진단을 받았지만 보험사가 합의를 서두른 경우.</span><span class="dd-card-tag">손사 매칭(합의 전 검토)</span></a><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">사고·손해사정</span><span class="dd-card-where">경기 안양 · 40대 주부</span></span><span class="dd-card-story">추돌사고로 12주 진단이 나왔는데 보험사 제시액이 치료비 수준이었던 사례.</span><span class="dd-card-tag">일실수입·휴업손해 산정</span></a><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">사고·손해사정</span><span class="dd-card-where">부산 동래 · 30대 직장인</span></span><span class="dd-card-story">뺑소니를 당해 상대 차량을 찾지 못한 피해자.</span><span class="dd-card-tag">뺑소니 보장사업 안내</span></a><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">사고·손해사정</span><span class="dd-card-where">인천 계양 · 60대 은퇴자</span></span><span class="dd-card-story">횡단보도 보행자 사고에서 과실 40%가 잡힌 경우.</span><span class="dd-card-tag">과실비율 이의신청</span></a><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">사고·손해사정</span><span class="dd-card-where">경기 수원 · 40대 자영업자</span></span><span class="dd-card-story">공장 배선 문제로 화재가 나 설비와 재고가 탄 사례.</span><span class="dd-card-tag">화재 손해사정</span></a><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">사고·손해사정</span><span class="dd-card-where">대구 달서 · 30대 워킹맘</span></span><span class="dd-card-story">수술비를 실손으로만 청구하고 지나간 경우.</span><span class="dd-card-tag">중복·누락 담보 점검</span></a><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">사고·손해사정</span><span class="dd-card-where">서울 강남 · 50대 회사원</span></span><span class="dd-card-story">암 진단비 청구가 &#x27;약관상 정의 미충족&#x27;으로 거절된 사례.</span><span class="dd-card-tag">약관 근거 재정리</span></a><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">사고·손해사정</span><span class="dd-card-where">경기 파주 · 20대 학생</span></span><span class="dd-card-story">오토바이 사고로 후유장해 2급 판정을 받았는데 보험사 평가가 달랐던 경우.</span><span class="dd-card-tag">후유장해 감정</span></a><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">사고·손해사정</span><span class="dd-card-where">광주 북구 · 40대 교사</span></span><span class="dd-card-story">집중호우로 차량이 침수돼 전손 처리를 해야 했던 사례.</span><span class="dd-card-tag">침수 전손 협의</span></a><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">사고·손해사정</span><span class="dd-card-where">충남 천안 · 50대 직장인</span></span><span class="dd-card-story">업무 중 다친 상해로 산재와 개인보험이 겹친 경우.</span><span class="dd-card-tag">산재·보험 동시 검토</span></a><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">사고·손해사정</span><span class="dd-card-where">서울 은평 · 30대 신혼</span></span><span class="dd-card-story">배우자의 갑작스러운 사고로 재해사망 담보를 청구해야 했던 사례.</span><span class="dd-card-tag">재해사망 청구 절차</span></a><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">사고·손해사정</span><span class="dd-card-where">경기 이천 · 60대 부부</span></span><span class="dd-card-story">뇌졸중 후유증으로 장해등급이 낮게 나온 경우.</span><span class="dd-card-tag">장해등급 재검토</span></a><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">사고·손해사정</span><span class="dd-card-where">부산 사하 · 40대 자영업자</span></span><span class="dd-card-story">가게 계단에서 넘어져 상해보험을 청구한 사례.</span><span class="dd-card-tag">상해보험 서류 정리</span></a><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">사고·손해사정</span><span class="dd-card-where">울산 동구 · 30대 회사원</span></span><span class="dd-card-story">자전거 출퇴근 중 사고로 자동차보험과 개인보험 중 어디로 청구할지 헷갈렸던 경우.</span><span class="dd-card-tag">보상 경로 비교</span></a><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">사고·손해사정</span><span class="dd-card-where">서울 서초 · 50대 프리랜서</span></span><span class="dd-card-story">병원비 400만 원이 나왔는데 실손보험이 3개 겹쳐 있던 사례.</span><span class="dd-card-tag">중복 실손 정리</span></a><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">누수 해결</span><span class="dd-card-where">서울 송파 · 아파트 아랫집 누수</span></span><span class="dd-card-story">욕실 방수층이 상해 아래집 천장과 벽지가 젖은 상황.</span><span class="dd-card-tag">탐지 후 배상 협의</span></a><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">누수 해결</span><span class="dd-card-where">경기 부천 · 빌라 윗집 누수</span></span><span class="dd-card-story">윗집 누수를 3개월 방치해 곰팡이까지 번진 사례.</span><span class="dd-card-tag">원인 확인서 + 일배책</span></a><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">누수 해결</span><span class="dd-card-where">인천 남동 · 상가 천장 물방울</span></span><span class="dd-card-story">1층 상가 천장에서 물이 떨어져 영업이 어려웠던 경우.</span><span class="dd-card-tag">긴급 차단 + 손실 자료</span></a><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">누수 해결</span><span class="dd-card-where">서울 관악 · 원룸 곰팡이·결로</span></span><span class="dd-card-story">벽 곰팡이가 누수인지 결로인지 다투던 사례.</span><span class="dd-card-tag">원인 감정(누수/결로)</span></a><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">누수 해결</span><span class="dd-card-where">경기 성남 · 오피스텔 베란다 누수</span></span><span class="dd-card-story">외벽 균열로 비가 새 베란다와 아래 세대가 젖은 경우.</span><span class="dd-card-tag">관리사무소·시공사 연결</span></a><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">누수 해결</span><span class="dd-card-where">대전 서구 · 아파트 지하주차장</span></span><span class="dd-card-story">급수관 파열로 지하주차장에 물이 차 오른 긴급 상황.</span><span class="dd-card-tag">야간 긴급 출동</span></a><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">누수 해결</span><span class="dd-card-where">부산 남구 · 주택 보일러 배관 누수</span></span><span class="dd-card-story">바닥 난방 배관이 새 온수가 계속 빠지던 집.</span><span class="dd-card-tag">최소 철거 배관 탐지</span></a><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">누수 해결</span><span class="dd-card-where">서울 강동 · 신축 아파트 하자 누수</span></span><span class="dd-card-story">입주 1년 차인데 화장실에서 물이 새는 신축 세대.</span><span class="dd-card-tag">하자보수 접수</span></a><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">누수 해결</span><span class="dd-card-where">경기 화성 · 단독주택 지하실 습기</span></span><span class="dd-card-story">지하실 벽이 계속 젖어 곰팡이가 생긴 단독주택.</span><span class="dd-card-tag">지하 방수 견적 비교</span></a><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">누수 해결</span><span class="dd-card-where">광주 서구 · 아파트 엘리베이터 앞</span></span><span class="dd-card-story">엘리베이터 앞 복도가 매일 젖어 미끄럼 사고가 걱정이던 세대.</span><span class="dd-card-tag">호스 연결부 누수 교체</span></a><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">누수 해결</span><span class="dd-card-where">울산 중구 · 사무실 벽면 젖음</span></span><span class="dd-card-story">사무실 벽 하단이 젖어 옆 사무실 누수를 의심한 경우.</span><span class="dd-card-tag">이웃 상가 배상 협의</span></a><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">누수 해결</span><span class="dd-card-where">서울 마포 · 오래된 상가 화장실</span></span><span class="dd-card-story">30년 된 상가 화장실 배관이 부식돼 아래층 상가까지 피해가 간 사례.</span><span class="dd-card-tag">노후 배관 교체 견적</span></a><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">누수 해결</span><span class="dd-card-where">경기 김포 · 아파트 세탁실 배수 역류</span></span><span class="dd-card-story">세탁기 배수구가 역류해 거실까지 물이 번진 경우.</span><span class="dd-card-tag">배수 역류 점검</span></a><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">누수 해결</span><span class="dd-card-where">제주 서귀포 · 아파트 외벽 빗물</span></span><span class="dd-card-story">태풍 뒤 외벽으로 빗물이 스며들어 안방 벽지가 젖은 세대.</span><span class="dd-card-tag">외벽 방수 시공</span></a><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">누수 해결</span><span class="dd-card-where">강원 춘천 · 아파트 윗집 누수 배상</span></span><span class="dd-card-story">윗집 누수로 천장이 얼룩졌는데 배상을 거부한 경우.</span><span class="dd-card-tag">증빙 정리 + 중재 협의</span></a></div>
+      <div class="dd-mq-group"><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">보상·약관</span><span class="dd-card-where">서울 강남 · 40대 직장인</span></span><span class="dd-card-story">지급 불가 통보만 받고 이유를 못 들은 경우.</span><span class="dd-card-tag">거절 사유 확인</span></a><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">보상·약관</span><span class="dd-card-where">경기 성남 · 30대 워킹맘</span></span><span class="dd-card-story">실손만 청구하고 진단비를 그대로 둔 경우.</span><span class="dd-card-tag">청구 누락 점검</span></a><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">보상·약관</span><span class="dd-card-where">인천 부평 · 20대 대학생</span></span><span class="dd-card-story">운전자 범위가 본인 한정이라 보상이 막힌 경우.</span><span class="dd-card-tag">운전자 범위 확인</span></a><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">보상·약관</span><span class="dd-card-where">부산 해운대 · 50대 주부</span></span><span class="dd-card-story">진단 주수가 8주로 늘어난 접촉사고.</span><span class="dd-card-tag">합의 전 기록 정리</span></a><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">보상·약관</span><span class="dd-card-where">대구 수성 · 30대 워킹맘</span></span><span class="dd-card-story">아이가 진열대 물건을 떨어뜨린 상황.</span><span class="dd-card-tag">보유 증권 특약 확인</span></a><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">보상·약관</span><span class="dd-card-where">경기 성남 · 40대 세대주</span></span><span class="dd-card-story">반려견이 이웃을 넘어뜨린 사례.</span><span class="dd-card-tag">동물 배상 조항</span></a><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">손해사정</span><span class="dd-card-where">서울 종로 · 50대 직장인</span></span><span class="dd-card-story">합의 전 후유장해 진단을 받은 경우.</span><span class="dd-card-tag">손사 연결(합의 전 검토)</span></a><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">손해사정</span><span class="dd-card-where">경기 안양 · 40대 주부</span></span><span class="dd-card-story">보험사 제시액이 치료비 수준이던 사례.</span><span class="dd-card-tag">일실수입·휴업손해 산정</span></a><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">손해사정</span><span class="dd-card-where">부산 동래 · 30대 직장인</span></span><span class="dd-card-story">뺑소니로 상대 차량을 찾지 못한 피해자.</span><span class="dd-card-tag">뺑소니 보장사업 안내</span></a><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">손해사정</span><span class="dd-card-where">인천 계양 · 60대 은퇴자</span></span><span class="dd-card-story">과실 40%가 잡힌 보행자 사고.</span><span class="dd-card-tag">과실비율 이의신청</span></a><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">손해사정</span><span class="dd-card-where">경기 수원 · 40대 자영업자</span></span><span class="dd-card-story">배선 문제로 공장에 화재가 난 사례.</span><span class="dd-card-tag">화재 손해사정</span></a><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">손해사정</span><span class="dd-card-where">대구 달서 · 30대 워킹맘</span></span><span class="dd-card-story">수술비를 실손으로만 청구한 경우.</span><span class="dd-card-tag">중복·누락 담보 점검</span></a><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">누수 해결</span><span class="dd-card-where">서울 송파 · 아파트 아랫집 누수</span></span><span class="dd-card-story">욕실 방수층이 상해 아래집 천장이 젖은 상황.</span><span class="dd-card-tag">탐지 후 배상 협의</span></a><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">누수 해결</span><span class="dd-card-where">경기 부천 · 빌라 윗집 누수</span></span><span class="dd-card-story">윗집 누수를 3개월 방치해 곰팡이가 번진 사례.</span><span class="dd-card-tag">원인 확인서 + 일배책</span></a><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">누수 해결</span><span class="dd-card-where">인천 남동 · 상가 천장 물방울</span></span><span class="dd-card-story">1층 상가 천장에서 물이 떨어진 경우.</span><span class="dd-card-tag">긴급 차단 + 손실 자료</span></a><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">누수 해결</span><span class="dd-card-where">서울 관악 · 원룸 곰팡이·결로</span></span><span class="dd-card-story">곰팡이가 누수인지 결로인지 다투던 사례.</span><span class="dd-card-tag">원인 감정(누수/결로)</span></a><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">누수 해결</span><span class="dd-card-where">경기 성남 · 오피스텔 베란다 누수</span></span><span class="dd-card-story">외벽 균열로 비가 새 베란다가 젖은 경우.</span><span class="dd-card-tag">관리사무소·시공사 연결</span></a><a class="dd-card" href="#cases50"><span class="dd-card-top"><span class="dd-card-badge">누수 해결</span><span class="dd-card-where">대전 서구 · 아파트 지하주차장</span></span><span class="dd-card-story">급수관 파열로 지하주차장에 물이 찬 상황.</span><span class="dd-card-tag">야간 긴급 출동</span></a></div>
+      <div class="dd-mq-group" aria-hidden="true"><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">보상·약관</span><span class="dd-card-where">서울 강남 · 40대 직장인</span></span><span class="dd-card-story">지급 불가 통보만 받고 이유를 못 들은 경우.</span><span class="dd-card-tag">거절 사유 확인</span></a><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">보상·약관</span><span class="dd-card-where">경기 성남 · 30대 워킹맘</span></span><span class="dd-card-story">실손만 청구하고 진단비를 그대로 둔 경우.</span><span class="dd-card-tag">청구 누락 점검</span></a><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">보상·약관</span><span class="dd-card-where">인천 부평 · 20대 대학생</span></span><span class="dd-card-story">운전자 범위가 본인 한정이라 보상이 막힌 경우.</span><span class="dd-card-tag">운전자 범위 확인</span></a><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">보상·약관</span><span class="dd-card-where">부산 해운대 · 50대 주부</span></span><span class="dd-card-story">진단 주수가 8주로 늘어난 접촉사고.</span><span class="dd-card-tag">합의 전 기록 정리</span></a><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">보상·약관</span><span class="dd-card-where">대구 수성 · 30대 워킹맘</span></span><span class="dd-card-story">아이가 진열대 물건을 떨어뜨린 상황.</span><span class="dd-card-tag">보유 증권 특약 확인</span></a><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">보상·약관</span><span class="dd-card-where">경기 성남 · 40대 세대주</span></span><span class="dd-card-story">반려견이 이웃을 넘어뜨린 사례.</span><span class="dd-card-tag">동물 배상 조항</span></a><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">손해사정</span><span class="dd-card-where">서울 종로 · 50대 직장인</span></span><span class="dd-card-story">합의 전 후유장해 진단을 받은 경우.</span><span class="dd-card-tag">손사 연결(합의 전 검토)</span></a><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">손해사정</span><span class="dd-card-where">경기 안양 · 40대 주부</span></span><span class="dd-card-story">보험사 제시액이 치료비 수준이던 사례.</span><span class="dd-card-tag">일실수입·휴업손해 산정</span></a><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">손해사정</span><span class="dd-card-where">부산 동래 · 30대 직장인</span></span><span class="dd-card-story">뺑소니로 상대 차량을 찾지 못한 피해자.</span><span class="dd-card-tag">뺑소니 보장사업 안내</span></a><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">손해사정</span><span class="dd-card-where">인천 계양 · 60대 은퇴자</span></span><span class="dd-card-story">과실 40%가 잡힌 보행자 사고.</span><span class="dd-card-tag">과실비율 이의신청</span></a><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">손해사정</span><span class="dd-card-where">경기 수원 · 40대 자영업자</span></span><span class="dd-card-story">배선 문제로 공장에 화재가 난 사례.</span><span class="dd-card-tag">화재 손해사정</span></a><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">손해사정</span><span class="dd-card-where">대구 달서 · 30대 워킹맘</span></span><span class="dd-card-story">수술비를 실손으로만 청구한 경우.</span><span class="dd-card-tag">중복·누락 담보 점검</span></a><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">누수 해결</span><span class="dd-card-where">서울 송파 · 아파트 아랫집 누수</span></span><span class="dd-card-story">욕실 방수층이 상해 아래집 천장이 젖은 상황.</span><span class="dd-card-tag">탐지 후 배상 협의</span></a><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">누수 해결</span><span class="dd-card-where">경기 부천 · 빌라 윗집 누수</span></span><span class="dd-card-story">윗집 누수를 3개월 방치해 곰팡이가 번진 사례.</span><span class="dd-card-tag">원인 확인서 + 일배책</span></a><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">누수 해결</span><span class="dd-card-where">인천 남동 · 상가 천장 물방울</span></span><span class="dd-card-story">1층 상가 천장에서 물이 떨어진 경우.</span><span class="dd-card-tag">긴급 차단 + 손실 자료</span></a><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">누수 해결</span><span class="dd-card-where">서울 관악 · 원룸 곰팡이·결로</span></span><span class="dd-card-story">곰팡이가 누수인지 결로인지 다투던 사례.</span><span class="dd-card-tag">원인 감정(누수/결로)</span></a><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">누수 해결</span><span class="dd-card-where">경기 성남 · 오피스텔 베란다 누수</span></span><span class="dd-card-story">외벽 균열로 비가 새 베란다가 젖은 경우.</span><span class="dd-card-tag">관리사무소·시공사 연결</span></a><a class="dd-card" href="#cases50" tabindex="-1"><span class="dd-card-top"><span class="dd-card-badge">누수 해결</span><span class="dd-card-where">대전 서구 · 아파트 지하주차장</span></span><span class="dd-card-story">급수관 파열로 지하주차장에 물이 찬 상황.</span><span class="dd-card-tag">야간 긴급 출동</span></a></div>
     </div>
   </div>
 </div>
 
-<!-- DD-CARDMQ-HTML:END -->
 <!-- ============ HERO ============ -->
 <section class="hero" id="top">
   <svg class="hero-deco" viewBox="0 0 1440 600" preserveAspectRatio="none" aria-hidden="true">
@@ -976,9 +981,9 @@ html.has-rv .rv.in{opacity:1;translate:0 0}
   </svg>
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow"><i></i>보험 · 손해사정 · 누수 통합 매칭센터</p>
-      <h1>월 <span class="hl">5천원대</span> 운전자·일배책 비교부터,<br>사고 손해사정·누수 해결까지 <span class="nw">한 번에</span></h1>
-      <p class="lede">35개 보험사의 운전자보험·일상생활배상책임 조건을 한 자리에서 비교하고, 사고가 났을 때는 제휴 손해사정사가, 집이 젖었을 때는 검증된 누수 전문업체가 이어받습니다. 접수와 초기 상담은 무료입니다.</p>
+      <p class="eyebrow"><i></i>사고 보상 · 손해사정 · 누수 전문가 연결 플랫폼</p>
+      <h1>사고 보상부터 누수 해결까지,<br>절차 안내와 전문가 연결을 <span class="nw">한 번에</span></h1>
+      <p class="lede">교통사고·상해·질병 뒤 청구하지 못한 보험금이 있는지, 집이 젖었을 때 무엇부터 해야 하는지 정리해 드리고 손해사정사·누수 전문 업체로 연결합니다. 보험 상품의 비교·추천·모집이나 보험료 견적은 하지 않으며, 접수와 초기 상담은 무료입니다.</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="#diagnose">
           30초 무료 진단 시작
@@ -988,28 +993,28 @@ html.has-rv .rv.in{opacity:1;translate:0 0}
       </div>
       <div class="hero-quick" role="group" aria-label="상황별 바로 진단">
         <span class="ql">상황별 1초 진단</span>
-        <button class="qchip" type="button" data-quick="compare"><span class="qemo" aria-hidden="true">🚗</span>5천원대 운전자·일배책<span class="qarw" aria-hidden="true">→</span></button>
-        <button class="qchip" type="button" data-quick="claim"><span class="qemo" aria-hidden="true">⚖️</span>교통·상해 손해사정<span class="qarw" aria-hidden="true">→</span></button>
-        <button class="qchip" type="button" data-quick="leak"><span class="qemo" aria-hidden="true">💧</span>우리집·아랫집 누수<span class="qarw" aria-hidden="true">→</span></button>
+        <button class="qchip" type="button" data-quick="handsa"><span class="qemo" aria-hidden="true">⚖️</span>손해사정사 연결<span class="qarw" aria-hidden="true">→</span></button>
+        <button class="qchip" type="button" data-quick="leak"><span class="qemo" aria-hidden="true">💧</span>누수 탐지·복구<span class="qarw" aria-hidden="true">→</span></button>
+        <button class="qchip" type="button" data-quick="claim"><span class="qemo" aria-hidden="true">📋</span>보상 청구·약관 확인<span class="qarw" aria-hidden="true">→</span></button>
       </div>
       <ul class="hero-facts">
-        <li><b>35</b><span>개 보험사 비교</span></li>
-        <li><b>4단계</b><span>접수 → 매칭</span></li>
+        <li><b>3</b><span>갈래 전문가 연결</span></li>
+        <li><b>4단계</b><span>접수 → 연결</span></li>
         <li><b>0원</b><span>초기 상담</span></li>
       </ul>
     </div>
     <div class="hero-visual">
       <figure class="hero-figure">
-        <img src="images/hero-care.jpg" width="1200" height="800" alt="상담사가 부부와 함께 보험 설계 내용을 검토하고 있는 밝은 사무실 풍경" fetchpriority="high" decoding="async">
+        <img src="images/hero-care.jpg" width="1200" height="800" alt="상담사가 고객과 함께 보험금 청구 서류를 검토하고 있는 밝은 사무실 풍경" fetchpriority="high" decoding="async">
         <span class="hero-badge">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.3-2.9 7.6-7 9.5-4.1-1.9-7-5.2-7-9.5V6l7-3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          제휴 전문가 1:1 매칭
+          제휴 전문가 1:1 연결
         </span>
       </figure>
       <div class="hero-card">
         <h3>접수하면 이렇게 진행됩니다</h3>
         <ul class="hero-steps">
-          <li><span class="n">1</span>진단 내용 확인 <span class="free">무료</span></li>
+          <li><span class="n">1</span>상황 확인 <span class="free">무료</span></li>
           <li><span class="n">2</span>담당 전문가 배정 <span class="free">1:1</span></li>
           <li><span class="n">3</span>전화·문자로 상담</li>
         </ul>
@@ -1023,20 +1028,20 @@ html.has-rv .rv.in{opacity:1;translate:0 0}
   <div class="wrap">
     <div class="trust-inner">
       <div class="trust-item">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 20v-6h6v6" stroke="currentColor" stroke-width="1.7"/></svg>
-        <div><b>35개 보험사 한 번에</b><span>운전자 · 일배책 조건 비교</span></div>
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.3-2.9 7.6-7 9.5-4.1-1.9-7-5.2-7-9.5V6l7-3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.2 12.3l2 2 3.8-4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div><b>무료선임권 안내</b><span>손해사정사 선임 절차</span></div>
       </div>
       <div class="trust-item">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3h7l5 5v13H7z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 3v5h5M10 13h6M10 17h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-        <div><b>제휴 손해사정사</b><span>보험금 누락 점검 · 매칭</span></div>
+        <div><b>제휴 손해사정사</b><span>보험금 누락 점검 · 연결</span></div>
       </div>
       <div class="trust-item">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3s6 6.2 6 10a6 6 0 0 1-12 0c0-3.8 6-10 6-10Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 13.5a2.5 2.5 0 0 0 5 0" stroke="currentColor" stroke-width="1.7"/></svg>
-        <div><b>검증된 누수 전문업체</b><span>탐지 · 복구 즉시 연결</span></div>
+        <div><b>누수 탐지·복구 업체</b><span>원인 탐지 · 복구 연결</span></div>
       </div>
       <div class="trust-item">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.7"/><path d="M8.8 12.2l2.3 2.3 4.2-4.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <div><b>초기 상담 전액 무료</b><span>가입 · 진행 강요 없음</span></div>
+        <div><b>초기 상담 전액 무료</b><span>상품 권유 없음</span></div>
       </div>
     </div>
   </div>
@@ -1048,42 +1053,25 @@ html.has-rv .rv.in{opacity:1;translate:0 0}
     <div class="sec-head">
       <p class="kicker">Three Services</p>
       <h2>생활에서 갑자기 생기는 세 가지 문제,<br>한 곳에서 접수합니다</h2>
-      <p>보험료를 아끼는 일, 사고 뒤 보상받는 일, 집이 젖었을 때 수습하는 일은 서로 다른 전문가가 필요합니다. 더블더블은 세 갈래를 한 번의 접수로 연결합니다.</p>
+      <p>사고 뒤 보상받는 일, 보험금 분쟁을 정리하는 일, 집이 젖었을 때 수습하는 일은 서로 다른 전문가가 필요합니다. 더블더블은 세 갈래를 한 번의 접수로 연결합니다.</p>
     </div>
 
     <div class="services">
       <article class="svc">
         <div class="svc-top">
           <span class="svc-ico">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 20V9.5L12 4l9 5.5V20" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M6.5 20v-6.5h4V20M13.5 20v-6.5h4V20" stroke="currentColor" stroke-width="1.7"/><path d="M3 20h18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3h7l5 5v13H7z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 3v5h5" stroke="currentColor" stroke-width="1.7"/><path d="M9.5 16.5l2-2 1.5 1.5 3-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </span>
           <span class="svc-n">01</span>
         </div>
-        <h3>35개 보험사 5천원대<br>운전자 + 일배책 비교</h3>
-        <p class="desc">같은 보장도 보험사마다 보험료가 다릅니다. 운전자보험과 일상생활배상책임을 한 번에 놓고 조건을 비교합니다.</p>
+        <h3>손해사정사<br>연결</h3>
+        <p class="desc">실손·질병·상해 보험금이 거절되거나 일부만 지급된 경우, 약관과 진단 기록을 기준으로 무엇이 문제인지 정리하고 등록 손해사정사 연결로 이어드립니다.</p>
         <ul class="svc-list">
-          <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>교통사고 형사합의금 · 변호사선임비 · 벌금</li>
-          <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>아랫집 누수 · 반려동물 · 자전거 배상</li>
-          <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>중복 보장 · 빠진 보장 점검</li>
+          <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>보험금 분쟁 · 거절 사유 검토</li>
+          <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>무료선임권 대상 여부 안내</li>
+          <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>실손 · 진단비 · 수술비 누락 점검</li>
         </ul>
-        <div class="svc-foot"><a class="svc-link" href="#compare">보장 항목 자세히 보기 →</a></div>
-      </article>
-
-      <article class="svc">
-        <div class="svc-top">
-          <span class="svc-ico">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3h7l5 5v13H7z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 3v5h5" stroke="currentColor" stroke-width="1.7"/><path d="M9.5 16.5l2-2 1.5 1.5 3-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </span>
-          <span class="svc-n">02</span>
-        </div>
-        <h3>사고 보상 &amp;<br>제휴 손해사정사 연결</h3>
-        <p class="desc">사고·상해·질병 뒤 청구하지 못한 보험금이 있는지 확인하고, 제휴 손해사정사의 무료 초기 검토로 이어드립니다.</p>
-        <ul class="svc-list">
-          <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>교통사고 · 상해 · 질병 보험금 점검</li>
-          <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>누락된 진단비 · 수술비 · 입원일당 확인</li>
-          <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>올받음 등 제휴 손해사정사 매칭</li>
-        </ul>
-        <div class="svc-foot"><a class="svc-link" href="#diagnose">손사 연결 접수하기 →</a></div>
+        <div class="svc-foot"><a class="svc-link" href="#golden">무료선임 자가진단 →</a></div>
       </article>
 
       <article class="svc">
@@ -1091,149 +1079,167 @@ html.has-rv .rv.in{opacity:1;translate:0 0}
           <span class="svc-ico">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3s6 6.2 6 10a6 6 0 0 1-12 0c0-3.8 6-10 6-10Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 13.5a2.5 2.5 0 0 0 5 0" stroke="currentColor" stroke-width="1.7"/></svg>
           </span>
-          <span class="svc-n">03</span>
+          <span class="svc-n">02</span>
         </div>
-        <h3>우리집 · 아랫집 누수<br>원스톱 연결</h3>
-        <p class="desc">물이 새면 원인 찾는 것부터가 일입니다. 배상책임 적용 여부를 먼저 확인하고, 탐지·복구 업체로 바로 연결합니다.</p>
+        <h3>누수 탐지·복구<br>연결</h3>
+        <p class="desc">물이 새면 원인 찾는 것부터가 일입니다. 탐지 장비로 원인 지점을 먼저 좁히고 방수·복구 업체로 연결합니다. 기존에 가입된 일배책 담보의 청구 서류도 함께 안내합니다.</p>
         <ul class="svc-list">
-          <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>일상생활배상책임 적용 여부 확인</li>
-          <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>누수 탐지 · 배관 · 방수 업체 연결</li>
-          <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>아랫집 협의 · 증빙 사진 정리 안내</li>
+          <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>배관 · 방수층 원인 탐지</li>
+          <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>방수 · 피해 복구 업체 연결</li>
+          <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>기존 일배책 청구 서류 안내</li>
         </ul>
         <div class="svc-foot"><a class="svc-link" href="#diagnose">누수 접수하기 →</a></div>
+      </article>
+
+      <article class="svc">
+        <div class="svc-top">
+          <span class="svc-ico">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h9l5 5v11H5z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 4v5h5" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 12.5h7M8.5 16h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </span>
+          <span class="svc-n">03</span>
+        </div>
+        <h3>보상 청구·약관<br>확인 안내</h3>
+        <p class="desc">이미 가입된 운전자보험·일상생활배상책임 담보에서 사고 시 무엇을 청구할 수 있는지, 어떤 서류가 필요한지 일반 절차를 정리해 드립니다. 새 상품 권유나 보험료 안내는 하지 않습니다.</p>
+        <ul class="svc-list">
+          <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>사고 시 청구 절차 일반 안내</li>
+          <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>약관상 지급 · 면책 조건 확인</li>
+          <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>청구 서류 목록 정리</li>
+        </ul>
+        <div class="svc-foot"><a class="svc-link" href="#check">보상 청구 체크표 →</a></div>
       </article>
     </div>
   </div>
 </section>
 
-<!-- ============ COMPARE DETAIL ============ -->
-<section class="sec sec-alt" id="compare">
+<!-- ============ 보상 청구 체크표 ============ -->
+<section class="sec sec-alt" id="check">
   <div class="wrap">
     <div class="sec-head">
-      <p class="kicker">Coverage</p>
-      <h2>월 5천원대로 챙기는 두 가지 보장,<br>무엇을 확인해야 할까요</h2>
-      <p>보험료만 낮추면 정작 필요한 순간에 받을 수 있는 금액이 줄어듭니다. 비교할 때 실제로 봐야 하는 항목을 정리했습니다.</p>
+      <p class="kicker">Claim Check</p>
+      <h2>교통사고·누수 발생 시<br>손해사정·보상 청구 체크표</h2>
+      <p>사고가 난 뒤 무엇부터 해야 하는지 순서대로 정리했습니다. 상품을 고르는 표가 아니라, 이미 가진 보험으로 청구할 때 확인할 항목입니다.</p>
     </div>
 
-    <!-- ① 자동차보험 vs 운전자보험 10초 비교 -->
     <div class="cmp10">
       <div class="cmp10-top">
-        <span class="cmp10-k">10초 비교</span>
-        <h3>자동차보험과 운전자보험,<br>무엇이 다른가요?</h3>
-        <p>두 보험은 서로 대체가 아니라 <b>역할이 다릅니다.</b> 같은 사고라도 돈이 나가는 곳이 다릅니다.</p>
+        <span class="cmp10-k">절차 체크표</span>
+        <h3>교통사고·상해와 누수 피해,<br>확인 순서가 다릅니다</h3>
+        <p>두 상황 모두 <b>사실관계 정리 → 자료 확보 → 청구 → 이의·분쟁</b> 순서로 진행됩니다. 놓치기 쉬운 지점만 다릅니다.</p>
       </div>
       <div class="cmp10-cols">
         <div class="cmp10-col is-car">
           <div class="cmp10-h">
-            <span class="cmp10-badge">자동차보험</span>
-            <b>상대방 피해 · 내 차 수리 중심</b>
+            <span class="cmp10-badge">교통사고 · 상해</span>
+            <b>사고 접수 · 치료 기록 · 합의 단계</b>
           </div>
           <ul class="cmp10-list">
-            <li>내가 낸 사고로 <b>다른 사람</b>이 다치거나 차가 망가진 손해 (대인·대물)</li>
-            <li><b>내 차</b>의 수리비 (자기차량손해 담보)</li>
-            <li>긴급출동·견인 같은 차량 지원</li>
+            <li>사고 일시·장소·상대방 정보와 <b>보험 접수번호</b> 정리</li>
+            <li><b>진단서·진료비 영수증·입퇴원 확인서</b> 확보</li>
+            <li>보험사 안내(현장심사·조사) 내용과 <b>받은 날짜</b> 기록</li>
+            <li>합의·형사 절차를 진행하기 전에 지급 기준 먼저 확인</li>
           </ul>
-          <p class="cmp10-note">내 벌금·형사합의금은 여기서 나오지 않습니다</p>
+          <p class="cmp10-note">합의금·벌금은 자동차보험만으로 처리되지 않는 영역이 있습니다</p>
         </div>
         <div class="cmp10-col is-driver">
           <div class="cmp10-h">
-            <span class="cmp10-badge mint">운전자보험</span>
-            <b>내 벌금 · 형사합의금 · 변호사 선임비 중심</b>
+            <span class="cmp10-badge mint">누수 피해</span>
+            <b>피해 사진 · 원인 확인 · 배상 협의</b>
           </div>
           <ul class="cmp10-list">
-            <li>교통사고처리지원금 <span class="s">(형사합의금)</span></li>
-            <li><b>벌금</b> — 벌금형이 확정된 경우</li>
-            <li>변호사 선임비용 · 사고 처리 비용</li>
+            <li>물이 번지는 모습과 <b>계량기 숫자</b>를 시간이 보이게 촬영</li>
+            <li><b>원인 확인서(탐지 결과)</b>를 받아 두기</li>
+            <li>아랫집·관리사무소와의 협의 내용을 <b>문자로 남기기</b></li>
+            <li>보유한 일배책의 <b>특약·자기부담금·면책</b> 확인</li>
           </ul>
-          <p class="cmp10-note is-mint">자동차보험으로 처리되지 않는 ‘형사’ 영역</p>
+          <p class="cmp10-note is-mint">물이 마르고 수리하면 사진은 다시 만들 수 없습니다</p>
         </div>
       </div>
       <div class="cmp10-foot">
-        <p>자동차보험은 <b>상대방·차량 손해</b>를, 운전자보험은 <b>내 형사 비용</b>을 덮습니다. 담보 한도와 자기부담금은 상품마다 다르니 비교 견적에서 함께 확인하세요.</p>
-        <a class="cmp10-cta" href="#consult">내 운전 목적 넣고 비교하기 <span aria-hidden="true">→</span></a>
+        <p>정리한 자료와 보험사 안내 내용을 접수해 주시면, 청구 절차와 손해사정 검토가 필요한 지점을 담당이 확인해 안내합니다.</p>
+        <a class="cmp10-cta" href="#diagnose">내 상황으로 체크하기 <span aria-hidden="true">→</span></a>
       </div>
     </div>
 
     <div class="compare-grid">
       <div class="panel">
         <div class="panel-head">
-          <span class="tag">운전자보험</span>
+          <span class="tag">교통사고 · 상해</span>
           <div>
-            <h3>사고 뒤 ‘형사’ 비용을 덮는 보장</h3>
-            <p>자동차보험으로 해결되지 않는 형사합의금 · 벌금 영역</p>
+            <h3>청구 전에 챙길 자료</h3>
+            <p>사고·치료 기록이 판단의 기준이 됩니다</p>
           </div>
         </div>
         <div class="cov">
           <div class="cov-row">
-            <div class="k"><i></i>교통사고 형사합의금</div>
-            <div class="v">사망 · 중상해 사고에서 형사합의 과정에 필요한 비용</div>
-            <div class="p">상품별 한도 확인</div>
+            <div class="k"><i></i>진단서 · 소견서</div>
+            <div class="v">상해 부위와 치료 기간, 향후 치료 필요 여부가 적힌 서류</div>
+            <div class="p">발급일 확인</div>
           </div>
           <div class="cov-row">
-            <div class="k"><i></i>변호사 선임비용</div>
-            <div class="v">경찰 조사 · 검찰 · 재판 단계의 변호사 선임 비용</div>
-            <div class="p">단계별 지급 여부 확인</div>
+            <div class="k"><i></i>진료비 영수증 · 세부내역</div>
+            <div class="v">실손 청구에 쓰이는 치료비 증빙</div>
+            <div class="p">항목별 내역</div>
           </div>
           <div class="cov-row">
-            <div class="k"><i></i>벌금</div>
-            <div class="v">교통사고로 벌금형이 확정된 경우 납부할 벌금</div>
-            <div class="p">자기부담금 확인</div>
+            <div class="k"><i></i>교통사고 사실확인원</div>
+            <div class="v">사고 경위와 가해·피해 관계를 확인하는 경찰 서류</div>
+            <div class="p">경찰서 발급</div>
           </div>
           <div class="cov-row">
-            <div class="k"><i></i>자동차사고 부상 보장</div>
-            <div class="v">입원 · 통원 치료 시 정해진 금액을 지급하는 담보</div>
-            <div class="p">일당 · 한도 비교</div>
+            <div class="k"><i></i>보험사 안내 통지서</div>
+            <div class="v">현장심사·조사 안내, 지급·거절 통보 내용</div>
+            <div class="p">받은 날짜 기록</div>
           </div>
           <div class="cov-row">
-            <div class="k"><i></i>긴급견인 · 사고 처리 비용</div>
-            <div class="v">사고 직후 견인, 긴급 출동 등 부수 비용</div>
-            <div class="p">특약 포함 여부</div>
+            <div class="k"><i></i>합의서 · 처분 결과</div>
+            <div class="v">합의금 지급 내역, 벌금·처분 결과가 있다면 함께</div>
+            <div class="p">진행 단계 확인</div>
           </div>
         </div>
       </div>
 
       <div class="panel">
         <div class="panel-head">
-          <span class="tag mint">일상생활배상책임</span>
+          <span class="tag mint">누수 피해</span>
           <div>
-            <h3>집 밖 · 집 안의 ‘배상’ 책임을 덮는 보장</h3>
-            <p>세입자도 가입할 수 있는 생활 속 배상책임</p>
+            <h3>청구 전에 챙길 자료</h3>
+            <p>원인과 피해 범위를 보여 주는 자료가 핵심입니다</p>
           </div>
         </div>
         <div class="cov">
           <div class="cov-row">
-            <div class="k"><i></i>아랫집 누수 배상</div>
-            <div class="v">욕실 · 주방 배관 누출로 아래집 천장 · 벽지가 손상된 경우</div>
-            <div class="p">급배수시설 누출 특약 확인</div>
+            <div class="k"><i></i>피해 사진 · 영상</div>
+            <div class="v">천장·벽지·바닥이 젖은 모습, 시간이 표시된 촬영본</div>
+            <div class="p">수리 전 촬영</div>
           </div>
           <div class="cov-row">
-            <div class="k"><i></i>반려동물 배상</div>
-            <div class="v">반려견이 다른 사람을 물거나 물건을 망가뜨린 경우</div>
-            <div class="p">맹견 · 견종 제한 확인</div>
+            <div class="k"><i></i>탐지 · 원인 확인서</div>
+            <div class="v">누수 지점과 원인을 정리한 업체 확인서</div>
+            <div class="p">배상 협의 근거</div>
           </div>
           <div class="cov-row">
-            <div class="k"><i></i>자전거 · 킥보드 사고</div>
-            <div class="v">자전거 · 전동킥보드로 타인에게 입힌 신체 · 재물 손해</div>
-            <div class="p">개인형 이동장치 특약</div>
+            <div class="k"><i></i>수리 견적서 · 영수증</div>
+            <div class="v">복구 범위와 비용을 확인하는 자료</div>
+            <div class="p">탐지비와 구분</div>
           </div>
           <div class="cov-row">
-            <div class="k"><i></i>가족 확장 배상</div>
-            <div class="v">배우자 · 자녀가 일으킨 배상 사고까지 포함하는지</div>
-            <div class="p">가족 범위 확인</div>
+            <div class="k"><i></i>협의 기록</div>
+            <div class="v">아랫집·관리사무소와 주고받은 문자·통화 내용</div>
+            <div class="p">일시 정리</div>
           </div>
           <div class="cov-row">
-            <div class="k"><i></i>자기부담금 · 면책</div>
-            <div class="v">사고 1건당 자기부담금과 보상하지 않는 사유</div>
-            <div class="p">노후 · 고의 손상 면책 확인</div>
+            <div class="k"><i></i>보유 증권 · 특약 사항</div>
+            <div class="v">기존에 가입된 배상 담보의 한도·자기부담금·면책</div>
+            <div class="p">약관 확인</div>
           </div>
         </div>
       </div>
     </div>
 
     <div class="price-note">
-      <b>왜 ‘월 5천원대’부터 가능한가요</b>
-      <p>운전자보험은 보장 한도와 가입 조건을 최소로 설계하면 월 5천원대 구간의 상품이 있습니다. 실제 보험료는 <b style="color:#fff">연령 · 운전 경력 · 보장 한도 · 납입 기간</b>에 따라 달라지며, 일상생활배상책임은 주택화재보험 등에 특약으로 붙이는 경우가 많아 함께 설계하면 총 보험료가 달라집니다.</p>
-      <p class="tiny">※ 본 페이지의 금액은 최저 조건 기준 예시이며, 특정 보험료를 확정하거나 보장을 보장하지 않습니다. 최종 보험료와 보장 내용은 각 보험사 인수 심사와 약관에 따릅니다.</p>
+      <b>더블더블이 하지 않는 일</b>
+      <p>더블더블은 보험회사·보험대리점(GA)·보험설계사가 아니며, 특정 보험상품의 비교·추천·모집·계약 체결 및 보험료 견적을 제공하지 않습니다. 본 사이트는 사고·누수 발생 시 손해사정사 및 누수 전문 업체 연결과 일반 보상 절차 안내를 제공합니다.</p>
+      <p class="tiny">※ 게재된 내용은 일반적인 절차 안내입니다. 실제 지급 여부와 금액은 가입하신 상품의 약관과 보험사 심사에 따릅니다.</p>
     </div>
   </div>
 </section>
@@ -1314,7 +1320,7 @@ html.has-rv .rv.in{opacity:1;translate:0 0}
           </li>
           <li class="is-key">
             <span class="ln">3</span>
-            <div><b>천장·벽지 피해 사진·영상 먼저 찍기</b><p><span class="hl">일상생활배상책임보험 청구의 핵심 증거입니다.</span> 물자국이 퍼지는 모습과 계량기 숫자를 시간이 보이게 촬영해 두세요.</p></div>
+            <div><b>천장·벽지 피해 사진·영상 먼저 찍기</b><p><span class="hl">기존에 가입된 일상생활배상책임 담보 청구의 핵심 증거입니다.</span> 물자국이 퍼지는 모습과 계량기 숫자를 시간이 보이게 촬영해 두세요.</p></div>
           </li>
         </ol>
       </div>
@@ -1349,8 +1355,8 @@ html.has-rv .rv.in{opacity:1;translate:0 0}
   <div class="wrap">
     <div class="sec-head">
       <p class="kicker">Free Check · 30초</p>
-      <h2>30초 맞춤 진단 &amp; 상담 접수</h2>
-      <p>세 가지 중 해당하는 상황을 고르고 몇 가지만 선택해 주세요. 접수번호가 발급되면 담당 전문가가 확인 후 연락드립니다.</p>
+      <h2>30초 상황 정리 &amp; 상담 접수</h2>
+      <p>세 갈래 중 해당하는 상황을 고르고 몇 가지만 선택해 주세요. 접수번호가 발급되면 담당이 확인 후 연락드립니다.</p>
     </div>
 
     <span class="anchor-target" id="consult" aria-hidden="true"></span>
@@ -1366,83 +1372,34 @@ html.has-rv .rv.in{opacity:1;translate:0 0}
       </div>
 
       <div class="tabs" role="tablist" aria-label="상담 유형 선택">
-        <button class="tab" role="tab" id="tab-compare" aria-selected="true" aria-controls="panel-compare" data-type="compare" type="button">
+        <button class="tab" role="tab" id="tab-handsa" aria-selected="true" aria-controls="panel-handsa" data-type="handsa" type="button">
           <span class="tnum">1</span>
-          <span><span class="tt">운전자·일배책<br>최저가 비교</span><span class="ts">보험료 줄이기</span></span>
-        </button>
-        <button class="tab" role="tab" id="tab-claim" aria-selected="false" aria-controls="panel-claim" data-type="claim" type="button">
-          <span class="tnum">2</span>
-          <span><span class="tt">사고 보상<br>손사 연결</span><span class="ts">보험금 점검</span></span>
+          <span><span class="tt">손해사정사<br>연결</span><span class="ts">보험금·분쟁</span></span>
         </button>
         <button class="tab" role="tab" id="tab-leak" aria-selected="false" aria-controls="panel-leak" data-type="leak" type="button">
+          <span class="tnum">2</span>
+          <span><span class="tt">누수 탐지·복구<br>연결</span><span class="ts">집 긴급 상황</span></span>
+        </button>
+        <button class="tab" role="tab" id="tab-claim" aria-selected="false" aria-controls="panel-claim" data-type="claim" type="button">
           <span class="tnum">3</span>
-          <span><span class="tt">누수 피해<br>업체 연결</span><span class="ts">집 긴급 상황</span></span>
+          <span><span class="tt">보상 청구·약관<br>확인</span><span class="ts">청구 절차 안내</span></span>
         </button>
       </div>
 
       <form class="form-body" id="reqForm" novalidate>
-        <!-- 유형 1 -->
-        <div class="panel-step active" id="panel-compare" role="tabpanel" aria-labelledby="tab-compare" data-panel="compare">
-          <div class="q" data-group="purpose" data-q="주 운전 목적" data-required="1">
-            <div class="q-head"><span class="qi">Q1</span><h4>주로 어떤 목적으로 운전하시나요?</h4></div>
+        <!-- 유형 1 · 손해사정사 연결 -->
+        <div class="panel-step active" id="panel-handsa" role="tabpanel" aria-labelledby="tab-handsa" data-panel="handsa">
+          <div class="q" data-group="issue" data-q="보험금 상황" data-required="1">
+            <div class="q-head"><span class="qi">Q1</span><h4>어떤 보험금 문제로 문의하시나요?</h4></div>
             <div class="chips">
-              <button type="button" class="chip" data-value="출퇴근·일상">출퇴근·일상</button>
-              <button type="button" class="chip" data-value="영업·자영업">영업·자영업</button>
-              <button type="button" class="chip" data-value="배달·화물">배달·화물</button>
-            </div>
-            <p class="qtip" id="purposeTip" hidden></p>
-          </div>
-          <div class="q" data-group="drive" data-q="운전 빈도" data-required="1">
-            <div class="q-head"><span class="qi">Q2</span><h4>운전은 얼마나 자주 하시나요?</h4></div>
-            <div class="chips">
-              <button type="button" class="chip" data-value="매일">매일</button>
-              <button type="button" class="chip" data-value="주 3~4회">주 3~4회</button>
-              <button type="button" class="chip" data-value="주말·가끔">주말·가끔</button>
-              <button type="button" class="chip" data-value="거의 하지 않음">거의 하지 않음</button>
+              <button type="button" class="chip" data-value="청구 거절·일부 지급">청구 거절·일부 지급</button>
+              <button type="button" class="chip" data-value="진단비·수술비 분쟁">진단비·수술비 분쟁</button>
+              <button type="button" class="chip" data-value="교통사고 합의·후유장해">교통사고 합의·후유장해</button>
+              <button type="button" class="chip" data-value="청구 방법 문의">청구 방법 문의</button>
             </div>
           </div>
-          <div class="q" data-group="existing" data-q="현재 운전자보험" data-required="1">
-            <div class="q-head"><span class="qi">Q3</span><h4>운전자보험에 지금 가입되어 있나요?</h4></div>
-            <div class="chips">
-              <button type="button" class="chip" data-value="있음">있음</button>
-              <button type="button" class="chip" data-value="없음">없음</button>
-              <button type="button" class="chip" data-value="잘 모름">잘 모름</button>
-            </div>
-          </div>
-          <div class="q" data-group="addons" data-q="함께 챙길 배상" data-multi="1">
-            <div class="q-head"><span class="qi">Q4</span><h4>함께 챙길 배상이 있나요?</h4><span class="hint">여러 개 선택</span></div>
-            <div class="chips">
-              <button type="button" class="chip" data-value="아랫집 누수">아랫집 누수</button>
-              <button type="button" class="chip" data-value="반려동물">반려동물</button>
-              <button type="button" class="chip" data-value="자전거·킥보드">자전거·킥보드</button>
-              <button type="button" class="chip" data-value="아이 배상책임">아이 배상책임</button>
-              <button type="button" class="chip" data-value="아직 모름">아직 모름</button>
-            </div>
-          </div>
-          <div class="q" data-group="housing" data-q="주거 형태" data-required="1">
-            <div class="q-head"><span class="qi">Q5</span><h4>현재 주거 형태는 어떻게 되나요?</h4></div>
-            <div class="chips">
-              <button type="button" class="chip" data-value="자가">자가</button>
-              <button type="button" class="chip" data-value="전세">전세</button>
-              <button type="button" class="chip" data-value="월세·원룸">월세·원룸</button>
-              <button type="button" class="chip" data-value="오피스텔">오피스텔</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- 유형 2 -->
-        <div class="panel-step" id="panel-claim" role="tabpanel" aria-labelledby="tab-claim" data-panel="claim">
-          <div class="q" data-group="accident" data-q="사고·질병 종류" data-required="1">
-            <div class="q-head"><span class="qi">Q1</span><h4>어떤 사고나 질병 때문에 문의하시나요?</h4></div>
-            <div class="chips">
-              <button type="button" class="chip" data-value="교통사고">교통사고</button>
-              <button type="button" class="chip" data-value="산재·업무상해">산재·업무상해</button>
-              <button type="button" class="chip" data-value="질병·수술">질병·수술</button>
-              <button type="button" class="chip" data-value="기타 상해">기타 상해</button>
-            </div>
-          </div>
-          <div class="q" data-group="when" data-q="발생 시점" data-required="1">
-            <div class="q-head"><span class="qi">Q2</span><h4>사고는 언제 발생했나요?</h4></div>
+          <div class="q" data-group="when" data-q="사고·진단 시점" data-required="1">
+            <div class="q-head"><span class="qi">Q2</span><h4>사고나 진단은 언제 있었나요?</h4></div>
             <div class="chips">
               <button type="button" class="chip" data-value="1개월 이내">1개월 이내</button>
               <button type="button" class="chip" data-value="6개월 이내">6개월 이내</button>
@@ -1450,13 +1407,13 @@ html.has-rv .rv.in{opacity:1;translate:0 0}
               <button type="button" class="chip" data-value="1년 이상 지남">1년 이상 지남</button>
             </div>
           </div>
-          <div class="q" data-group="claimed" data-q="보험금 청구" data-required="1">
-            <div class="q-head"><span class="qi">Q3</span><h4>보험금은 청구하셨나요?</h4></div>
+          <div class="q" data-group="notice" data-q="보험사 안내" data-required="1">
+            <div class="q-head"><span class="qi">Q3</span><h4>보험사에서 어떤 안내를 받으셨나요?</h4></div>
             <div class="chips">
-              <button type="button" class="chip" data-value="청구해서 받음">청구해서 받음</button>
-              <button type="button" class="chip" data-value="일부만 받음">일부만 받음</button>
-              <button type="button" class="chip" data-value="청구 안 함">청구 안 함</button>
-              <button type="button" class="chip" data-value="잘 모름">잘 모름</button>
+              <button type="button" class="chip" data-value="현장심사·조사 안내">현장심사·조사 안내</button>
+              <button type="button" class="chip" data-value="지급 거절 통보">지급 거절 통보</button>
+              <button type="button" class="chip" data-value="일부 지급 통보">일부 지급 통보</button>
+              <button type="button" class="chip" data-value="아직 청구 전">아직 청구 전</button>
             </div>
           </div>
           <div class="q" data-group="contact" data-q="희망 연락 방법" data-required="1">
@@ -1469,7 +1426,7 @@ html.has-rv .rv.in{opacity:1;translate:0 0}
           </div>
         </div>
 
-        <!-- 유형 3 -->
+        <!-- 유형 2 · 누수 탐지·복구 연결 -->
         <div class="panel-step" id="panel-leak" role="tabpanel" aria-labelledby="tab-leak" data-panel="leak">
           <div class="q" data-group="where" data-q="누수 위치" data-required="1">
             <div class="q-head"><span class="qi">Q1</span><h4>물이 어디서 새고 있나요?</h4></div>
@@ -1489,8 +1446,8 @@ html.has-rv .rv.in{opacity:1;translate:0 0}
               <button type="button" class="chip" data-value="아직 모름">아직 모름</button>
             </div>
           </div>
-          <div class="q" data-group="policy" data-q="일배책 가입" data-required="1">
-            <div class="q-head"><span class="qi">Q3</span><h4>일상생활배상책임 보험이 있으신가요?</h4></div>
+          <div class="q" data-group="policy" data-q="기존 일배책 담보" data-required="1">
+            <div class="q-head"><span class="qi">Q3</span><h4>일상생활배상책임 담보를 가지고 계신가요?</h4></div>
             <div class="chips">
               <button type="button" class="chip" data-value="있음">있음</button>
               <button type="button" class="chip" data-value="없음">없음</button>
@@ -1516,6 +1473,45 @@ html.has-rv .rv.in{opacity:1;translate:0 0}
           </div>
         </div>
 
+        <!-- 유형 3 · 보상 청구·약관 확인 안내 -->
+        <div class="panel-step" id="panel-claim" role="tabpanel" aria-labelledby="tab-claim" data-panel="claim">
+          <div class="q" data-group="situation" data-q="확인할 담보·상황" data-multi="1">
+            <div class="q-head"><span class="qi">Q1</span><h4>어떤 상황을 확인하고 싶으신가요?</h4><span class="hint">여러 개 선택</span></div>
+            <div class="chips">
+              <button type="button" class="chip" data-value="교통사고 처리(합의·벌금)">교통사고 처리(합의·벌금)</button>
+              <button type="button" class="chip" data-value="일상생활배상(누수·반려동물)">일상생활배상(누수·반려동물)</button>
+              <button type="button" class="chip" data-value="실손·진단비">실손·진단비</button>
+              <button type="button" class="chip" data-value="내 부상(자동차상해)">내 부상(자동차상해)</button>
+            </div>
+          </div>
+          <div class="q" data-group="timing" data-q="사고 시점" data-required="1">
+            <div class="q-head"><span class="qi">Q2</span><h4>사고는 언제 있었나요?</h4></div>
+            <div class="chips">
+              <button type="button" class="chip" data-value="사고 전 미리 확인">사고 전 미리 확인</button>
+              <button type="button" class="chip" data-value="1개월 이내">1개월 이내</button>
+              <button type="button" class="chip" data-value="6개월 이내">6개월 이내</button>
+              <button type="button" class="chip" data-value="1년 이상 지남">1년 이상 지남</button>
+            </div>
+          </div>
+          <div class="q" data-group="want" data-q="확인하고 싶은 것" data-multi="1">
+            <div class="q-head"><span class="qi">Q3</span><h4>무엇을 확인하고 싶으신가요?</h4><span class="hint">여러 개 선택</span></div>
+            <div class="chips">
+              <button type="button" class="chip" data-value="청구 서류 목록">청구 서류 목록</button>
+              <button type="button" class="chip" data-value="약관상 지급 조건">약관상 지급 조건</button>
+              <button type="button" class="chip" data-value="청구 절차 순서">청구 절차 순서</button>
+              <button type="button" class="chip" data-value="거절 사유 확인">거절 사유 확인</button>
+            </div>
+          </div>
+          <div class="q" data-group="contact" data-q="희망 연락 방법" data-required="1">
+            <div class="q-head"><span class="qi">Q4</span><h4>어떤 방법으로 연락드릴까요?</h4></div>
+            <div class="chips">
+              <button type="button" class="chip" data-value="전화">전화</button>
+              <button type="button" class="chip" data-value="문자">문자</button>
+              <button type="button" class="chip" data-value="카카오톡">카카오톡</button>
+            </div>
+          </div>
+        </div>
+
         <div class="fields">
           <div class="field">
             <label for="fName">성함 <em>필수</em></label>
@@ -1529,7 +1525,7 @@ html.has-rv .rv.in{opacity:1;translate:0 0}
           </div>
           <div class="field full">
             <label for="fMemo">상담 메모 <em>선택</em></label>
-            <textarea id="fMemo" name="memo" maxlength="300" placeholder="예: 아랫집 천장에 물자국이 생겼고, 3년 전 화재보험에 가입했는지 기억이 나지 않습니다."></textarea>
+            <textarea id="fMemo" name="memo" maxlength="300" placeholder="예: 보험사에서 현장심사 안내를 받았고, 3년 전 화재보험에 일배책 특약이 있는지 기억이 나지 않습니다."></textarea>
           </div>
         </div>
 
@@ -1538,10 +1534,12 @@ html.has-rv .rv.in{opacity:1;translate:0 0}
           <span><b>개인정보 수집·이용에 동의합니다.</b> 상담 연결을 위해 성함·연락처를 수집하며, 상담 목적에 한해 제휴 상담사에게 전달될 수 있습니다. 목적 달성 후 파기하며, 동의는 언제든 철회할 수 있습니다.</span>
         </label>
 
-        <p class="assure"><span class="ic" aria-hidden="true">🔒</span>전화 영업 없이 카톡/이메일로만 비교 견적표를 보내드립니다.</p>
+        <p class="assure"><span class="ic" aria-hidden="true">🔒</span>전화 영업 없이 카카오톡·문자로 안내드립니다. 상품 권유나 보험료 안내는 하지 않습니다.</p>
+
+        <p class="legal-note"><b>알림</b> 더블더블은 보험회사·보험대리점(GA)·보험설계사가 아니며, 특정 보험상품의 비교·추천·모집·계약 체결 및 보험료 견적을 제공하지 않습니다. 본 사이트는 사고·누수 발생 시 손해사정사 및 누수 전문 업체 연결과 일반 보상 절차 안내를 제공합니다.</p>
 
         <div class="submit-row">
-          <p class="note">접수·비교 상담은 무료이며, 상담 과정에서 가입이나 시공을 강요하지 않습니다.</p>
+          <p class="note">접수·초기 상담은 무료이며, 상품 가입이나 시공을 권하지 않습니다.</p>
           <button class="btn btn-primary" type="submit">
             진단 내용 접수하기
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -1569,7 +1567,7 @@ html.has-rv .rv.in{opacity:1;translate:0 0}
     <div class="steps4">
       <div class="step4"><span class="sn">1</span><h4>진단 접수</h4><p>위 진단에서 상황을 고르고 연락처를 남깁니다. 접수번호가 즉시 발급됩니다.</p><span class="who">고객</span></div>
       <div class="step4"><span class="sn">2</span><h4>내용 확인</h4><p>접수 내용을 확인해 필요한 서류와 확인 사항을 정리합니다.</p><span class="who">더블더블</span></div>
-      <div class="step4"><span class="sn">3</span><h4>전문가 매칭</h4><p>보험 비교는 보험대리점, 보상은 손해사정사, 누수는 검증 업체로 배정합니다.</p><span class="who">제휴 전문가</span></div>
+      <div class="step4"><span class="sn">3</span><h4>전문가 매칭</h4><p>보험금 분쟁·보상은 손해사정사, 누수는 검증된 탐지·복구 업체로 배정합니다.</p><span class="who">제휴 전문가</span></div>
       <div class="step4"><span class="sn">4</span><h4>상담 · 진행</h4><p>희망 방법으로 연락드리고, 실제 진행 여부는 상담 후 고객이 결정합니다.</p><span class="who">고객 결정</span></div>
     </div>
   </div>
@@ -1591,8 +1589,8 @@ html.has-rv .rv.in{opacity:1;translate:0 0}
           <h3>아랫집 천장이 젖었을 때</h3>
           <p class="story">욕실 배관 누출로 아래집 천장과 벽지가 손상되고, 배상 요구가 수백만 원에 이르는 경우가 있습니다.</p>
           <dl class="dl">
-            <div><dt>일배책이 없었다면</dt><dd class="was">배상금 · 복구비를 전액 본인 부담</dd></div>
-            <div><dt>일배책이 있었다면</dt><dd class="now">보험사가 배상 협의를 맡아 부담 경감</dd></div>
+            <div><dt>사진 · 원인 확인서가 없으면</dt><dd class="was">피해 범위와 책임 주체를 입증하기 어려움</dd></div>
+            <div><dt>자료를 먼저 갖추면</dt><dd class="now">배상 협의에서 책임 범위를 정리하기 쉬움</dd></div>
             <div><dt>확인할 것</dt><dd>급배수시설 누출 특약, 자기부담금, 노후 면책</dd></div>
           </dl>
         </div>
@@ -1602,12 +1600,12 @@ html.has-rv .rv.in{opacity:1;translate:0 0}
         <div class="case-img"><img src="images/driver-care.jpg" width="1200" height="800" alt="햇살이 비치는 도로를 달리는 차 안에서 운전대를 잡은 모습" loading="lazy" decoding="async"></div>
         <div class="case-body">
           <span class="case-tag">사례 02 · 교통사고</span>
-          <h3>형사합의금을 요구받았을 때</h3>
-          <p class="story">경미해 보이는 접촉사고도 상대방 진단 주수가 길어지면 형사합의금과 벌금 문제로 번집니다. 자동차보험만으로는 이 영역이 채워지지 않습니다.</p>
+          <h3>합의를 서두르기 전에</h3>
+          <p class="story">경미해 보이는 접촉사고도 상대방 진단 주수가 길어지면 합의금과 형사 절차 문제로 번집니다. 자동차보험으로 처리되는 범위와 별개로 확인할 지점이 있습니다.</p>
           <dl class="dl">
-            <div><dt>운전자보험이 없었다면</dt><dd class="was">합의금 · 벌금 · 변호사비 전액 본인 부담</dd></div>
-            <div><dt>있었다면</dt><dd class="now">형사합의금 · 변호사선임비 · 벌금 담보로 대응</dd></div>
-            <div><dt>비교 포인트</dt><dd>보장 한도, 지급 단계, 월 보험료</dd></div>
+            <div><dt>합의를 서두르면</dt><dd class="was">치료가 끝나기 전 합의해 청구할 항목을 놓칠 수 있음</dd></div>
+            <div><dt>절차를 먼저 확인하면</dt><dd class="now">치료 기록과 진단 시점을 기준으로 청구 항목 정리</dd></div>
+            <div><dt>확인할 것</dt><dd>자동차보험 처리 범위, 형사 절차 진행 상황, 손해사정 검토 시점</dd></div>
           </dl>
         </div>
       </article>
@@ -1617,7 +1615,7 @@ html.has-rv .rv.in{opacity:1;translate:0 0}
         <div class="case-body">
           <span class="case-tag">사례 03 · 보상</span>
           <h3>실손만 청구하고 끝냈을 때</h3>
-          <p class="story">수술비를 실손으로만 받고, 가입한 보험의 진단비 · 수술비 · 입원일당 담보를 그대로 두는 경우가 흔합니다.</p>
+          <p class="story">수술비를 실손으로만 받고, 보유한 보험의 진단비 · 수술비 · 입원일당 담보를 그대로 두는 경우가 흔합니다.</p>
           <dl class="dl">
             <div><dt>점검 없이 지나가면</dt><dd class="was">청구할 수 있었던 담보를 그냥 지나침</dd></div>
             <div><dt>손해사정 검토</dt><dd class="now">중복 · 누락 담보 확인 후 청구 방향 정리</dd></div>
@@ -1635,190 +1633,190 @@ html.has-rv .rv.in{opacity:1;translate:0 0}
     <div class="sec-head">
       <p class="kicker">Cases · 50</p>
       <h2>대표 상담·해결 사례 50선</h2>
-      <p>운전자·일배책 20건, 사고·손해사정 15건, 누수 해결 15건. 자주 접수되는 상황을 유형별로 정리해 두었으니, 비슷한 상황이 있다면 카테고리를 골라 확인해 보세요.</p>
+      <p>보상·약관 확인 20건, 손해사정 15건, 누수 해결 15건. 자주 접수되는 상황을 유형별로 정리한 예시이니, 비슷한 상황이 있다면 카테고리를 골라 확인해 보세요.</p>
     </div>
 
     <div class="c50-tabs" role="group" aria-label="사례 카테고리 필터">
       <button class="c50-tab" type="button" data-filter="all" aria-pressed="true" aria-controls="c50Grid">전체 <span class="n">50</span></button>
-      <button class="c50-tab" type="button" data-filter="driver" aria-pressed="false" aria-controls="c50Grid">운전자·일배책 <span class="n">20</span></button>
-      <button class="c50-tab" type="button" data-filter="accident" aria-pressed="false" aria-controls="c50Grid">사고·손해사정 <span class="n">15</span></button>
+      <button class="c50-tab" type="button" data-filter="claim" aria-pressed="false" aria-controls="c50Grid">보상·약관 확인 <span class="n">20</span></button>
+      <button class="c50-tab" type="button" data-filter="handsa" aria-pressed="false" aria-controls="c50Grid">손해사정 <span class="n">15</span></button>
       <button class="c50-tab" type="button" data-filter="leak" aria-pressed="false" aria-controls="c50Grid">누수 해결 <span class="n">15</span></button>
     </div>
 
     <div class="c50-grid" id="c50Grid">
-      <article class="c50" data-cat="driver">
-        <div class="c50-top"><span class="c50-badge is-driver">운전자·일배책</span><span class="c50-where">경기 화성 · 30대 직장인</span></div>
-        <p class="c50-story">야간 접촉사고 뒤 상대방이 형사합의금 500만 원을 요구한 상황. 자동차보험만 있던 분이라 형사합의금·벌금 담보가 비어 있었고, 조건 비교로 월 5,400원 구간을 확인했습니다.</p>
-        <span class="c50-tag">월 5,400원 세팅</span>
+      <article class="c50" data-cat="claim">
+        <div class="c50-top"><span class="c50-badge is-claim">보상·약관 확인</span><span class="c50-where">서울 강남 · 40대 직장인</span></div>
+        <p class="c50-story">보험사에서 '지급 불가' 통보만 받고 이유를 설명 듣지 못한 분. 통보서에 적힌 조항을 약관과 대조해 어떤 근거로 판단했는지 먼저 정리했습니다.</p>
+        <span class="c50-tag">거절 사유 확인</span>
       </article>
-      <article class="c50" data-cat="driver">
-        <div class="c50-top"><span class="c50-badge is-driver">운전자·일배책</span><span class="c50-where">서울 강서 · 40대 자영업자</span></div>
-        <p class="c50-story">신호 위반 접촉사고로 벌금 200만 원이 나온 뒤에야 운전자보험을 찾은 사례. 벌금 담보 2,000만 원 상품과 500만 원 상품을 나란히 놓고 한도를 비교했습니다.</p>
-        <span class="c50-tag">벌금 담보 한도 비교</span>
+      <article class="c50" data-cat="claim">
+        <div class="c50-top"><span class="c50-badge is-claim">보상·약관 확인</span><span class="c50-where">경기 성남 · 30대 워킹맘</span></div>
+        <p class="c50-story">수술비를 실손으로만 청구하고 진단비·수술비·입원일당을 그대로 둔 경우. 보유한 증권을 다시 확인해 청구하지 않은 담보를 찾았습니다.</p>
+        <span class="c50-tag">청구 누락 점검</span>
       </article>
-      <article class="c50" data-cat="driver">
-        <div class="c50-top"><span class="c50-badge is-driver">운전자·일배책</span><span class="c50-where">인천 부평 · 20대 대학생</span></div>
-        <p class="c50-story">부모 명의 차량을 주말에만 운전하는 20대. 가족운전자 한정 특약이 없으면 사고 보상이 막히는 구조라, 특약 추가 비용과 별도 가입을 함께 계산했습니다.</p>
-        <span class="c50-tag">가족운전자 특약 점검</span>
+      <article class="c50" data-cat="claim">
+        <div class="c50-top"><span class="c50-badge is-claim">보상·약관 확인</span><span class="c50-where">인천 부평 · 20대 대학생</span></div>
+        <p class="c50-story">부모 차량을 주말에만 운전하다 접촉사고를 낸 경우. 운전자 범위가 '본인 한정'이라 보상이 막힌 지점을 확인하고 사고 처리 절차부터 안내했습니다.</p>
+        <span class="c50-tag">운전자 범위 확인</span>
       </article>
-      <article class="c50" data-cat="driver">
-        <div class="c50-top"><span class="c50-badge is-driver">운전자·일배책</span><span class="c50-where">부산 해운대 · 50대 주부</span></div>
-        <p class="c50-story">장보고 오는 길의 저속 접촉사고였는데 상대방 진단 주수가 8주로 늘어난 경우. 형사합의 단계까지 간 상황에서 변호사선임비 담보 유무가 갈림길이었습니다.</p>
-        <span class="c50-tag">형사합의·변호사비 담보</span>
+      <article class="c50" data-cat="claim">
+        <div class="c50-top"><span class="c50-badge is-claim">보상·약관 확인</span><span class="c50-where">부산 해운대 · 50대 주부</span></div>
+        <p class="c50-story">저속 접촉사고였는데 상대방 진단 주수가 8주로 늘어난 사례. 합의 전에 진단 기록과 사고 경위를 정리해 두어야 하는 이유를 설명했습니다.</p>
+        <span class="c50-tag">합의 전 기록 정리</span>
       </article>
-      <article class="c50" data-cat="driver">
-        <div class="c50-top"><span class="c50-badge is-driver">운전자·일배책</span><span class="c50-where">대구 수성 · 30대 워킹맘</span></div>
-        <p class="c50-story">마트에서 아이가 진열대 향수를 떨어뜨려 배상 요구를 받은 상황. 주택화재보험에 일배책 특약이 붙어 있는지 약관으로 먼저 확인한 케이스입니다.</p>
-        <span class="c50-tag">보유 증권 일배책 확인</span>
+      <article class="c50" data-cat="claim">
+        <div class="c50-top"><span class="c50-badge is-claim">보상·약관 확인</span><span class="c50-where">대구 수성 · 30대 워킹맘</span></div>
+        <p class="c50-story">마트에서 아이가 진열대 물건을 떨어뜨려 배상 요구를 받은 상황. 기존 주택화재보험에 일배책 특약이 붙어 있는지 약관으로 확인했습니다.</p>
+        <span class="c50-tag">보유 증권 특약 확인</span>
       </article>
-      <article class="c50" data-cat="driver">
-        <div class="c50-top"><span class="c50-badge is-driver">운전자·일배책</span><span class="c50-where">경기 성남 · 40대 아파트 세대주</span></div>
-        <p class="c50-story">산책 중 반려견이 이웃을 넘어뜨려 치료비와 위자료를 청구받은 사례. 일배책의 가족·동물 배상 조항 포함 여부에 따라 보상 범위가 크게 달라졌습니다.</p>
-        <span class="c50-tag">동물 배상 조항 확인</span>
+      <article class="c50" data-cat="claim">
+        <div class="c50-top"><span class="c50-badge is-claim">보상·약관 확인</span><span class="c50-where">경기 성남 · 40대 세대주</span></div>
+        <p class="c50-story">산책 중 반려견이 이웃을 넘어뜨려 치료비를 청구받은 사례. 일배책의 가족·동물 배상 조항 포함 여부를 확인해 보상 범위를 정리했습니다.</p>
+        <span class="c50-tag">동물 배상 조항</span>
       </article>
-      <article class="c50" data-cat="driver" hidden>
-        <div class="c50-top"><span class="c50-badge is-driver">운전자·일배책</span><span class="c50-where">서울 마포 · 20대 1인가구</span></div>
-        <p class="c50-story">자전거로 보행자를 접촉해 전치 2주 진단이 나온 경우. 자동차보험이 없는 분이라 일배책의 자전거 사고 배상 담보로 처리할 수 있는지부터 확인했습니다.</p>
-        <span class="c50-tag">자전거 사고 배상 담보</span>
+      <article class="c50" data-cat="claim" hidden>
+        <div class="c50-top"><span class="c50-badge is-claim">보상·약관 확인</span><span class="c50-where">서울 마포 · 20대 1인가구</span></div>
+        <p class="c50-story">자전거로 보행자를 접촉해 전치 2주 진단이 나온 경우. 자동차보험이 없는 상태에서 어떤 담보로 청구할 수 있는지 확인했습니다.</p>
+        <span class="c50-tag">자전거 사고 배상</span>
       </article>
-      <article class="c50" data-cat="driver" hidden>
-        <div class="c50-top"><span class="c50-badge is-driver">운전자·일배책</span><span class="c50-where">광주 광산 · 60대 은퇴자</span></div>
-        <p class="c50-story">주말 골프 라운딩 중 공이 옆 차량 유리에 맞아 수리비 90만 원이 나온 상황. 여가활동 배상 특약이 있는 상품과 없는 상품을 구분해 안내했습니다.</p>
-        <span class="c50-tag">여가활동 배상 특약</span>
+      <article class="c50" data-cat="claim" hidden>
+        <div class="c50-top"><span class="c50-badge is-claim">보상·약관 확인</span><span class="c50-where">광주 광산 · 60대 은퇴자</span></div>
+        <p class="c50-story">주말 라운딩 중 공이 옆 차량 유리에 맞아 수리비가 나온 상황. 여가활동 배상 특약이 있는지 증권으로 확인했습니다.</p>
+        <span class="c50-tag">여가활동 배상 확인</span>
       </article>
-      <article class="c50" data-cat="driver" hidden>
-        <div class="c50-top"><span class="c50-badge is-driver">운전자·일배책</span><span class="c50-where">경기 용인 · 30대 배달 종사자</span></div>
-        <p class="c50-story">이륜차 사고로 형사합의와 휴업 손해가 동시에 걸린 사례. 일반 운전자보험에서는 이륜차가 빠지는 경우가 많아 이륜차 전용 특약을 따로 확인했습니다.</p>
-        <span class="c50-tag">이륜차 전용 특약</span>
+      <article class="c50" data-cat="claim" hidden>
+        <div class="c50-top"><span class="c50-badge is-claim">보상·약관 확인</span><span class="c50-where">경기 용인 · 30대 배달 종사자</span></div>
+        <p class="c50-story">이륜차 사고로 형사합의와 휴업 손해가 동시에 걸린 사례. 일반 담보에서 이륜차가 빠지는 경우가 많아 사고 처리 절차와 청구 순서를 나눠 안내했습니다.</p>
+        <span class="c50-tag">이륜차 사고 절차</span>
       </article>
-      <article class="c50" data-cat="driver" hidden>
-        <div class="c50-top"><span class="c50-badge is-driver">운전자·일배책</span><span class="c50-where">서울 노원 · 40대 교사</span></div>
-        <p class="c50-story">고속도로에서 타이어가 파열돼 견인과 렌터카를 써야 했던 경우. 긴급견인·렌터카 담보가 있는 보험과 없는 보험의 실제 차액을 비교해 보여 드렸습니다.</p>
-        <span class="c50-tag">긴급견인·렌터카 담보</span>
+      <article class="c50" data-cat="claim" hidden>
+        <div class="c50-top"><span class="c50-badge is-claim">보상·약관 확인</span><span class="c50-where">서울 노원 · 40대 교사</span></div>
+        <p class="c50-story">고속도로에서 타이어가 파열돼 견인과 렌터카를 써야 했던 경우. 긴급출동 서비스와 별도로 청구할 수 있는 항목이 있는지 확인했습니다.</p>
+        <span class="c50-tag">긴급출동·부수 비용</span>
       </article>
-      <article class="c50" data-cat="driver" hidden>
-        <div class="c50-top"><span class="c50-badge is-driver">운전자·일배책</span><span class="c50-where">울산 남구 · 50대 회사원</span></div>
-        <p class="c50-story">중학생 자녀가 주차된 옆 차를 긁어 수리비 180만 원이 청구된 상황. 자녀의 배상 책임까지 담보되는 일배책인지 확인이 먼저였습니다.</p>
-        <span class="c50-tag">자녀 배상책임 포함</span>
+      <article class="c50" data-cat="claim" hidden>
+        <div class="c50-top"><span class="c50-badge is-claim">보상·약관 확인</span><span class="c50-where">울산 남구 · 50대 회사원</span></div>
+        <p class="c50-story">중학생 자녀가 주차된 옆 차를 긁어 수리비가 청구된 상황. 자녀의 배상 책임까지 담보되는지 약관으로 확인했습니다.</p>
+        <span class="c50-tag">자녀 배상책임 확인</span>
       </article>
-      <article class="c50" data-cat="driver" hidden>
-        <div class="c50-top"><span class="c50-badge is-driver">운전자·일배책</span><span class="c50-where">제주 제주시 · 30대 신혼부부</span></div>
-        <p class="c50-story">제주 여행 중 렌터카로 접촉사고를 낸 신혼부부. 렌터카 운전자 특약과 자차 면책 조건을 함께 확인해 여행 일정 중 추가 비용을 정리했습니다.</p>
-        <span class="c50-tag">렌터카 특약·면책 조건</span>
+      <article class="c50" data-cat="claim" hidden>
+        <div class="c50-top"><span class="c50-badge is-claim">보상·약관 확인</span><span class="c50-where">제주 제주시 · 30대 신혼부부</span></div>
+        <p class="c50-story">여행 중 렌터카로 접촉사고를 낸 신혼부부. 렌터카 면책 조건과 사고 접수 절차를 함께 확인해 추가 비용을 정리했습니다.</p>
+        <span class="c50-tag">렌터카 면책 조건</span>
       </article>
-      <article class="c50" data-cat="driver" hidden>
-        <div class="c50-top"><span class="c50-badge is-driver">운전자·일배책</span><span class="c50-where">경기 고양 · 40대 프리랜서</span></div>
-        <p class="c50-story">무보험 차량에 받힌 피해자인데 자동차상해 담보가 없어 치료비를 먼저 물어야 했던 사례. 본인 보험에서 자부상으로 처리할 수 있는 범위를 찾아냈습니다.</p>
-        <span class="c50-tag">자동차상해(자부상) 점검</span>
+      <article class="c50" data-cat="claim" hidden>
+        <div class="c50-top"><span class="c50-badge is-claim">보상·약관 확인</span><span class="c50-where">경기 고양 · 40대 프리랜서</span></div>
+        <p class="c50-story">무보험 차량에 받힌 피해자인데 치료비를 먼저 물어야 했던 사례. 본인 자동차보험의 자동차상해 담보로 처리할 수 있는 범위를 확인했습니다.</p>
+        <span class="c50-tag">자동차상해(자부상)</span>
       </article>
-      <article class="c50" data-cat="driver" hidden>
-        <div class="c50-top"><span class="c50-badge is-driver">운전자·일배책</span><span class="c50-where">충북 청주 · 30대 공무원</span></div>
-        <p class="c50-story">이사 중 엘리베이터 문과 공용부 벽을 손상해 관리사무소에서 수리비를 요구한 경우. 일배책이 공용부 손해까지 보상하는지 약관 조항으로 확인했습니다.</p>
-        <span class="c50-tag">공용부 손해 배상 범위</span>
+      <article class="c50" data-cat="claim" hidden>
+        <div class="c50-top"><span class="c50-badge is-claim">보상·약관 확인</span><span class="c50-where">충북 청주 · 30대 공무원</span></div>
+        <p class="c50-story">이사 중 엘리베이터 문과 공용부 벽을 손상해 수리비를 요구받은 경우. 일배책이 공용부 손해까지 보상하는지 조항으로 확인했습니다.</p>
+        <span class="c50-tag">공용부 배상 범위</span>
       </article>
-      <article class="c50" data-cat="driver" hidden>
-        <div class="c50-top"><span class="c50-badge is-driver">운전자·일배책</span><span class="c50-where">경남 창원 · 30대 자영업자</span></div>
-        <p class="c50-story">가게에서 손님이 미끄러져 다쳐 치료비를 청구한 상황. 사업장 배상은 일배책과 별개라 시설배상보험을 따로 살펴야 한다는 점을 안내했습니다.</p>
-        <span class="c50-tag">사업장 배상 별도 확인</span>
+      <article class="c50" data-cat="claim" hidden>
+        <div class="c50-top"><span class="c50-badge is-claim">보상·약관 확인</span><span class="c50-where">경남 창원 · 30대 자영업자</span></div>
+        <p class="c50-story">가게에서 손님이 미끄러져 다쳐 치료비를 청구한 상황. 사업장 배상은 가정의 일배책과 별개라는 점을 안내했습니다.</p>
+        <span class="c50-tag">사업장 배상 구분</span>
       </article>
-      <article class="c50" data-cat="driver" hidden>
-        <div class="c50-top"><span class="c50-badge is-driver">운전자·일배책</span><span class="c50-where">대전 유성 · 20대 대학원생</span></div>
-        <p class="c50-story">원룸에서 음식 조리 중 화재가 나 옆방 벽지까지 탄 사례. 세입자도 가입할 수 있는 일배책과 화재 배상 범위를 함께 정리했습니다.</p>
-        <span class="c50-tag">세입자 일배책</span>
+      <article class="c50" data-cat="claim" hidden>
+        <div class="c50-top"><span class="c50-badge is-claim">보상·약관 확인</span><span class="c50-where">대전 유성 · 20대 대학원생</span></div>
+        <p class="c50-story">원룸에서 조리 중 화재가 나 옆방 벽지까지 탄 사례. 세입자 명의로 보유한 배상 담보와 화재 배상 범위를 확인했습니다.</p>
+        <span class="c50-tag">세입자 배상 담보</span>
       </article>
-      <article class="c50" data-cat="driver" hidden>
-        <div class="c50-top"><span class="c50-badge is-driver">운전자·일배책</span><span class="c50-where">경기 부천 · 30대 직장인</span></div>
-        <p class="c50-story">부부가 한 차를 번갈아 운전하는데 운전자 범위가 &#x27;본인 한정&#x27;으로 돼 있던 경우. 부부 한정 특약으로 바꿀 때 보험료가 얼마나 오르는지 계산해 드렸습니다.</p>
-        <span class="c50-tag">부부 한정 특약 전환</span>
+      <article class="c50" data-cat="claim" hidden>
+        <div class="c50-top"><span class="c50-badge is-claim">보상·약관 확인</span><span class="c50-where">서울 영등포 · 50대 영업직</span></div>
+        <p class="c50-story">운전자보험이 3건 겹쳐 있던 사례. 중복으로 청구할 수 있는 항목과 한 번만 지급되는 항목을 구분해 정리했습니다.</p>
+        <span class="c50-tag">중복 담보 정리</span>
       </article>
-      <article class="c50" data-cat="driver" hidden>
-        <div class="c50-top"><span class="c50-badge is-driver">운전자·일배책</span><span class="c50-where">서울 영등포 · 50대 영업직</span></div>
-        <p class="c50-story">영업으로 장거리 운전이 잦은데 운전자보험이 3건 겹쳐 있던 사례. 중복 담보를 정리해 월 보험료는 줄이고 한도는 유지하는 방향을 잡았습니다.</p>
-        <span class="c50-tag">중복 보험료 정리</span>
-      </article>
-      <article class="c50" data-cat="driver" hidden>
-        <div class="c50-top"><span class="c50-badge is-driver">운전자·일배책</span><span class="c50-where">인천 연수 · 40대 주부</span></div>
-        <p class="c50-story">아파트 입주 때 든 주택화재보험에 일배책이 붙어 있는지 몰랐던 분. 증권을 확인해 보니 1억 원 한도 특약이 이미 있어 추가 가입 없이 정리됐습니다.</p>
+      <article class="c50" data-cat="claim" hidden>
+        <div class="c50-top"><span class="c50-badge is-claim">보상·약관 확인</span><span class="c50-where">인천 연수 · 40대 주부</span></div>
+        <p class="c50-story">아파트 입주 때 든 주택화재보험에 일배책이 붙어 있는지 몰랐던 분. 증권을 확인해 보니 1억 원 한도 특약이 이미 있어 추가 부담 없이 정리됐습니다.</p>
         <span class="c50-tag">숨은 특약 찾기</span>
       </article>
-      <article class="c50" data-cat="driver" hidden>
-        <div class="c50-top"><span class="c50-badge is-driver">운전자·일배책</span><span class="c50-where">강원 원주 · 60대 농업인</span></div>
-        <p class="c50-story">경운기로 이동 중 옆 밭 비닐하우스를 손상시킨 사례. 농기계 사고는 자동차보험 적용이 애매해 배상 담보를 따로 확인해야 했습니다.</p>
-        <span class="c50-tag">농기계 배상 담보</span>
+      <article class="c50" data-cat="claim" hidden>
+        <div class="c50-top"><span class="c50-badge is-claim">보상·약관 확인</span><span class="c50-where">강원 원주 · 60대 농업인</span></div>
+        <p class="c50-story">경운기로 이동 중 옆 밭 비닐하우스를 손상시킨 사례. 농기계 사고는 자동차보험 적용이 애매해 어떤 담보로 청구할지 확인이 필요했습니다.</p>
+        <span class="c50-tag">농기계 배상 확인</span>
       </article>
-      <article class="c50" data-cat="accident" hidden>
-        <div class="c50-top"><span class="c50-badge is-accident">사고·손해사정</span><span class="c50-where">서울 종로 · 50대 직장인</span></div>
+      <article class="c50" data-cat="claim" hidden>
+        <div class="c50-top"><span class="c50-badge is-claim">보상·약관 확인</span><span class="c50-where">서울 서초 · 50대 프리랜서</span></div>
+        <p class="c50-story">청구 가능 기간이 지난 줄 알고 포기하려던 분. 보험금 청구권 소멸시효(3년)와 사고 시점을 확인해 청구 가능 여부부터 점검했습니다.</p>
+        <span class="c50-tag">청구 기간 점검</span>
+      </article>
+      <article class="c50" data-cat="handsa" hidden>
+        <div class="c50-top"><span class="c50-badge is-accident">손해사정</span><span class="c50-where">서울 종로 · 50대 직장인</span></div>
         <p class="c50-story">교통사고 뒤 허리 통증이 남아 후유장해 진단을 받았지만 보험사가 합의를 서두른 경우. 합의 전에 손해사정 검토를 넣어 장해등급과 일실수입을 먼저 계산했습니다.</p>
-        <span class="c50-tag">손사 매칭(합의 전 검토)</span>
+        <span class="c50-tag">손사 연결(합의 전 검토)</span>
       </article>
-      <article class="c50" data-cat="accident" hidden>
-        <div class="c50-top"><span class="c50-badge is-accident">사고·손해사정</span><span class="c50-where">경기 안양 · 40대 주부</span></div>
+      <article class="c50" data-cat="handsa" hidden>
+        <div class="c50-top"><span class="c50-badge is-accident">손해사정</span><span class="c50-where">경기 안양 · 40대 주부</span></div>
         <p class="c50-story">추돌사고로 12주 진단이 나왔는데 보험사 제시액이 치료비 수준이었던 사례. 휴업 손해와 향후 치료비를 항목별로 다시 산정했습니다.</p>
         <span class="c50-tag">일실수입·휴업손해 산정</span>
       </article>
-      <article class="c50" data-cat="accident" hidden>
-        <div class="c50-top"><span class="c50-badge is-accident">사고·손해사정</span><span class="c50-where">부산 동래 · 30대 직장인</span></div>
+      <article class="c50" data-cat="handsa" hidden>
+        <div class="c50-top"><span class="c50-badge is-accident">손해사정</span><span class="c50-where">부산 동래 · 30대 직장인</span></div>
         <p class="c50-story">뺑소니를 당해 상대 차량을 찾지 못한 피해자. 대인·대물 처리 절차와 정부 보장사업 신청 요건을 함께 확인해 청구 경로를 정리했습니다.</p>
         <span class="c50-tag">뺑소니 보장사업 안내</span>
       </article>
-      <article class="c50" data-cat="accident" hidden>
-        <div class="c50-top"><span class="c50-badge is-accident">사고·손해사정</span><span class="c50-where">인천 계양 · 60대 은퇴자</span></div>
+      <article class="c50" data-cat="handsa" hidden>
+        <div class="c50-top"><span class="c50-badge is-accident">손해사정</span><span class="c50-where">인천 계양 · 60대 은퇴자</span></div>
         <p class="c50-story">횡단보도 보행자 사고에서 과실 40%가 잡힌 경우. 블랙박스 영상과 신호 주기 자료를 모아 과실비율 이의신청을 준비했습니다.</p>
         <span class="c50-tag">과실비율 이의신청</span>
       </article>
-      <article class="c50" data-cat="accident" hidden>
-        <div class="c50-top"><span class="c50-badge is-accident">사고·손해사정</span><span class="c50-where">경기 수원 · 40대 자영업자</span></div>
+      <article class="c50" data-cat="handsa" hidden>
+        <div class="c50-top"><span class="c50-badge is-accident">손해사정</span><span class="c50-where">경기 수원 · 40대 자영업자</span></div>
         <p class="c50-story">공장 배선 문제로 화재가 나 설비와 재고가 탄 사례. 화재보험 손해사정에서 재고 평가 기준과 감가상각 적용이 쟁점이었습니다.</p>
         <span class="c50-tag">화재 손해사정</span>
       </article>
-      <article class="c50" data-cat="accident" hidden>
-        <div class="c50-top"><span class="c50-badge is-accident">사고·손해사정</span><span class="c50-where">대구 달서 · 30대 워킹맘</span></div>
-        <p class="c50-story">수술비를 실손으로만 청구하고 지나간 경우. 가입한 보험을 다시 확인하니 진단비·수술비·입원일당이 따로 붙어 있어 추가 청구가 가능했습니다.</p>
+      <article class="c50" data-cat="handsa" hidden>
+        <div class="c50-top"><span class="c50-badge is-accident">손해사정</span><span class="c50-where">대구 달서 · 30대 워킹맘</span></div>
+        <p class="c50-story">수술비를 실손으로만 청구하고 지나간 경우. 보유한 보험을 다시 확인하니 진단비·수술비·입원일당이 따로 붙어 있어 추가 청구가 가능했습니다.</p>
         <span class="c50-tag">중복·누락 담보 점검</span>
       </article>
-      <article class="c50" data-cat="accident" hidden>
-        <div class="c50-top"><span class="c50-badge is-accident">사고·손해사정</span><span class="c50-where">서울 강남 · 50대 회사원</span></div>
-        <p class="c50-story">암 진단비 청구가 &#x27;약관상 정의 미충족&#x27;으로 거절된 사례. 진단서와 병리 결과지를 약관 문구와 하나씩 맞춰 청구 근거를 다시 정리했습니다.</p>
+      <article class="c50" data-cat="handsa" hidden>
+        <div class="c50-top"><span class="c50-badge is-accident">손해사정</span><span class="c50-where">서울 강남 · 50대 회사원</span></div>
+        <p class="c50-story">암 진단비 청구가 '약관상 정의 미충족'으로 거절된 사례. 진단서와 병리 결과지를 약관 문구와 하나씩 맞춰 청구 근거를 다시 정리했습니다.</p>
         <span class="c50-tag">약관 근거 재정리</span>
       </article>
-      <article class="c50" data-cat="accident" hidden>
-        <div class="c50-top"><span class="c50-badge is-accident">사고·손해사정</span><span class="c50-where">경기 파주 · 20대 학생</span></div>
+      <article class="c50" data-cat="handsa" hidden>
+        <div class="c50-top"><span class="c50-badge is-accident">손해사정</span><span class="c50-where">경기 파주 · 20대 학생</span></div>
         <p class="c50-story">오토바이 사고로 후유장해 2급 판정을 받았는데 보험사 평가가 달랐던 경우. 감정 결과와 장해 지급률 산정 방식을 놓고 재검토를 진행했습니다.</p>
         <span class="c50-tag">후유장해 감정</span>
       </article>
-      <article class="c50" data-cat="accident" hidden>
-        <div class="c50-top"><span class="c50-badge is-accident">사고·손해사정</span><span class="c50-where">광주 북구 · 40대 교사</span></div>
+      <article class="c50" data-cat="handsa" hidden>
+        <div class="c50-top"><span class="c50-badge is-accident">손해사정</span><span class="c50-where">광주 북구 · 40대 교사</span></div>
         <p class="c50-story">집중호우로 차량이 침수돼 전손 처리를 해야 했던 사례. 침수 차량의 시세 반영 방식과 자기부담금을 함께 확인해 협의했습니다.</p>
         <span class="c50-tag">침수 전손 협의</span>
       </article>
-      <article class="c50" data-cat="accident" hidden>
-        <div class="c50-top"><span class="c50-badge is-accident">사고·손해사정</span><span class="c50-where">충남 천안 · 50대 직장인</span></div>
+      <article class="c50" data-cat="handsa" hidden>
+        <div class="c50-top"><span class="c50-badge is-accident">손해사정</span><span class="c50-where">충남 천안 · 50대 직장인</span></div>
         <p class="c50-story">업무 중 다친 상해로 산재와 개인보험이 겹친 경우. 산재 처리와 상해보험 청구를 함께 진행할 때 순서와 중복 조정을 정리했습니다.</p>
         <span class="c50-tag">산재·보험 동시 검토</span>
       </article>
-      <article class="c50" data-cat="accident" hidden>
-        <div class="c50-top"><span class="c50-badge is-accident">사고·손해사정</span><span class="c50-where">서울 은평 · 30대 신혼</span></div>
+      <article class="c50" data-cat="handsa" hidden>
+        <div class="c50-top"><span class="c50-badge is-accident">손해사정</span><span class="c50-where">서울 은평 · 30대 신혼</span></div>
         <p class="c50-story">배우자의 갑작스러운 사고로 재해사망 담보를 청구해야 했던 사례. 재해 인정 요건과 필요 서류를 미리 안내해 청구 기간을 줄였습니다.</p>
         <span class="c50-tag">재해사망 청구 절차</span>
       </article>
-      <article class="c50" data-cat="accident" hidden>
-        <div class="c50-top"><span class="c50-badge is-accident">사고·손해사정</span><span class="c50-where">경기 이천 · 60대 부부</span></div>
+      <article class="c50" data-cat="handsa" hidden>
+        <div class="c50-top"><span class="c50-badge is-accident">손해사정</span><span class="c50-where">경기 이천 · 60대 부부</span></div>
         <p class="c50-story">뇌졸중 후유증으로 장해등급이 낮게 나온 경우. 진단 시점과 후유증 고정 시점을 다시 확인해 등급 재검토를 요청했습니다.</p>
         <span class="c50-tag">장해등급 재검토</span>
       </article>
-      <article class="c50" data-cat="accident" hidden>
-        <div class="c50-top"><span class="c50-badge is-accident">사고·손해사정</span><span class="c50-where">부산 사하 · 40대 자영업자</span></div>
+      <article class="c50" data-cat="handsa" hidden>
+        <div class="c50-top"><span class="c50-badge is-accident">손해사정</span><span class="c50-where">부산 사하 · 40대 자영업자</span></div>
         <p class="c50-story">가게 계단에서 넘어져 상해보험을 청구한 사례. 사고 경위 확인서와 진료 기록을 갖춰 청구가 반려되지 않도록 서류를 정리했습니다.</p>
         <span class="c50-tag">상해보험 서류 정리</span>
       </article>
-      <article class="c50" data-cat="accident" hidden>
-        <div class="c50-top"><span class="c50-badge is-accident">사고·손해사정</span><span class="c50-where">울산 동구 · 30대 회사원</span></div>
-        <p class="c50-story">자전거 출퇴근 중 사고로 자동차보험과 개인보험 중 어디로 청구할지 헷갈렸던 경우. 두 경로의 보상 항목을 비교해 유리한 쪽을 골랐습니다.</p>
-        <span class="c50-tag">보상 경로 비교</span>
+      <article class="c50" data-cat="handsa" hidden>
+        <div class="c50-top"><span class="c50-badge is-accident">손해사정</span><span class="c50-where">울산 동구 · 30대 회사원</span></div>
+        <p class="c50-story">자전거 출퇴근 중 사고로 자동차보험과 개인보험 중 어디로 청구할지 헷갈렸던 경우. 두 경로의 보상 항목을 나란히 정리해 청구 방향을 잡았습니다.</p>
+        <span class="c50-tag">보상 경로 정리</span>
       </article>
-      <article class="c50" data-cat="accident" hidden>
-        <div class="c50-top"><span class="c50-badge is-accident">사고·손해사정</span><span class="c50-where">서울 서초 · 50대 프리랜서</span></div>
-        <p class="c50-story">병원비 400만 원이 나왔는데 실손보험이 3개 겹쳐 있던 사례. 중복 가입을 정리하고 실제 청구 가능한 보험을 골라 안내했습니다.</p>
+      <article class="c50" data-cat="handsa" hidden>
+        <div class="c50-top"><span class="c50-badge is-accident">손해사정</span><span class="c50-where">서울 서초 · 50대 프리랜서</span></div>
+        <p class="c50-story">병원비 400만 원이 나왔는데 실손보험이 3개 겹쳐 있던 사례. 중복되는 부분을 정리하고 실제로 청구할 수 있는 담보를 확인해 안내했습니다.</p>
         <span class="c50-tag">중복 실손 정리</span>
       </article>
       <article class="c50" data-cat="leak" hidden>
@@ -1903,7 +1901,7 @@ html.has-rv .rv.in{opacity:1;translate:0 0}
       <button class="btn btn-navy btn-sm" type="button" id="c50All">전체 50건 보기</button>
     </div>
 
-    <p class="c50-note">※ 아래 50건의 사례는 자주 접수되는 상황을 바탕으로 정리한 대표 상담 예시입니다. 실제 고객 후기가 등록되면 순차 반영됩니다.<br><b>금액과 처리 결과는 사안·약관·업체 조건에 따라 달라지며, 보상이나 해결을 보장하지 않습니다.</b></p>
+    <p class="c50-note">※ 위 50건은 자주 접수되는 상황을 바탕으로 정리한 대표 상담 예시입니다. 특정 개인의 실제 후기가 아니며, 실제 고객 후기가 등록되면 순차 반영됩니다.<br><b>금액과 처리 결과는 사안·약관·업체 조건에 따라 달라지며, 보상이나 해결을 보장하지 않습니다.</b></p>
   </div>
 </section>
 
@@ -1916,16 +1914,20 @@ html.has-rv .rv.in{opacity:1;translate:0 0}
     </div>
     <div class="faq" id="faqList">
       <div class="faq-item">
-        <button class="faq-q" type="button" aria-expanded="false"><span class="qn">Q</span>운전자보험 5천원대 플랜과 자동차보험은 무엇이 다른가요?<span class="pm"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
-        <div class="faq-a"><p>자동차보험은 <b>상대방 피해와 내 차 수리</b>를 덮고, 운전자보험은 그때 나오지 않는 <b>내 벌금·형사합의금(교통사고처리지원금)·변호사 선임비</b>를 덮습니다. 5천원대는 보장 한도를 최소로 설계하고 연령·운전 경력 조건이 맞을 때 나오는 구간이며, 같은 상품이라도 한도와 납입 기간에 따라 보험료가 크게 달라집니다. 실제 보험료는 인수 심사 결과에 따릅니다.</p></div>
+        <button class="faq-q" type="button" aria-expanded="false"><span class="qn">Q</span>더블더블에서는 어떤 도움을 받을 수 있나요?<span class="pm"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+        <div class="faq-a"><p>사고·질병 뒤 <b>보험금 청구 절차 안내와 손해사정사 연결</b>, 누수 피해의 <b>원인 탐지·복구 업체 연결</b>, 이미 가입된 담보의 <b>청구 서류·약관 확인 안내</b>를 합니다. 접수와 초기 상담은 무료입니다.</p></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" type="button" aria-expanded="false"><span class="qn">Q</span>일상생활배상책임(일배책)으로 아랫집 누수 피해도 처리되나요?<span class="pm"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
-        <div class="faq-a"><p><b>급배수시설 누출 특약</b>이 있는 상품이면 검토할 수 있습니다. 다만 보장 한도·자기부담금·면책 사유에 따라 달라지고, 노후 배관의 자연 마모만으로 생긴 손해나 고의로 손상시킨 경우는 보상되지 않을 수 있습니다. 이미 가입한 주택화재보험·전세 관련 보장에 특약으로 붙어 있는 경우가 많으니, 접수하시면 약관상 적용 가능 여부를 먼저 확인해 드립니다.</p></div>
+        <button class="faq-q" type="button" aria-expanded="false"><span class="qn">Q</span>보험 상품 비교나 추천, 보험료 견적도 해주나요?<span class="pm"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+        <div class="faq-a"><p><b>하지 않습니다.</b> 더블더블은 보험회사·보험대리점(GA)·보험설계사가 아니며, 특정 보험상품의 비교·추천·모집·계약 체결과 보험료 견적을 제공하지 않습니다. 사고·누수 발생 시 전문가 연결과 일반 보상 절차 안내만 합니다. 이미 가입된 담보의 청구 서류와 약관 확인은 도와드립니다.</p></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" type="button" aria-expanded="false"><span class="qn">Q</span>손해사정사 무료선임 3영업일 기준이 뭔가요?<span class="pm"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
         <div class="faq-a"><p>보험사가 현장조사·심사를 예고한 뒤 <b>평일 기준으로 세는 선임 가능 기간</b>입니다. 주말·공휴일은 빠지고, 접수 시점과 안내 방식에 따라 계산이 달라질 수 있습니다. 안내를 받은 날짜와 내용을 그대로 알려주시면 남은 기간과 준비할 서류를 함께 확인합니다. 대상 여부는 보험사 동의와 약관에 따릅니다.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false"><span class="qn">Q</span>이미 가입된 일상생활배상책임(일배책)으로 아랫집 누수 피해도 처리되나요?<span class="pm"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+        <div class="faq-a"><p>보유하신 담보에 <b>급배수시설 누출 특약</b>이 있으면 검토할 수 있습니다. 다만 보장 한도·자기부담금·면책 사유에 따라 달라지고, 노후 배관의 자연 마모만으로 생긴 손해나 고의로 손상시킨 경우는 보상되지 않을 수 있습니다. 주택화재보험·전세 관련 보장에 특약으로 붙어 있는 경우가 많으니, 접수하시면 <b>약관상 적용 가능 여부를 먼저 확인</b>해 드립니다.</p></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" type="button" aria-expanded="false"><span class="qn">Q</span>누수 탐지비와 수리비는 왜 따로 안내하나요?<span class="pm"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -1933,11 +1935,11 @@ html.has-rv .rv.in{opacity:1;translate:0 0}
       </div>
       <div class="faq-item">
         <button class="faq-q" type="button" aria-expanded="false"><span class="qn">Q</span>접수하면 전화가 계속 오나요?<span class="pm"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
-        <div class="faq-a"><p>아닙니다. 접수 건은 담당 한 곳으로 배정되어 <b>1:1로 연락</b>드리고, 비교 견적표는 카톡이나 이메일로 보내드립니다. 여러 업체에 동시에 넘겨 전화가 몰리는 방식이나 전화 영업은 하지 않습니다. 희망 연락 방법(전화·문자·카카오톡)도 접수할 때 고르실 수 있습니다.</p></div>
+        <div class="faq-a"><p>아닙니다. 접수 건은 담당 한 곳으로 배정되어 <b>1:1로 연락</b>드리며, 여러 업체에 동시에 넘겨 전화가 몰리는 방식이나 전화 영업은 하지 않습니다. 희망 연락 방법(전화·문자·카카오톡)도 접수할 때 고르실 수 있습니다.</p></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" type="button" aria-expanded="false"><span class="qn">Q</span>상담 신청만 해도 비용이 드나요?<span class="pm"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
-        <div class="faq-a"><p>접수와 초기 상담은 <b>무료</b>입니다. 실제 손해사정을 진행하실 때만 수수료가 발생하며(보통 받은 보험금의 일정 비율), 수수료율과 지급 방식은 진행 전 계약서로 미리 안내합니다. 누수 수리나 보험 가입도 견적·조건을 확인한 뒤 정하시면 됩니다. 상담은 평일 09:00 ~ 18:00이며, 접수 후 영업일 기준 24시간 안에 연락드리는 것을 기준으로 합니다. 성함·연락처는 상담 연결 목적에만 사용하고, 제휴 상담사 전달에 동의하신 경우에만 전달합니다.</p></div>
+        <div class="faq-a"><p>접수와 초기 상담은 <b>무료</b>입니다. 실제 손해사정을 진행하실 때만 수수료가 발생하며(보통 받은 보험금의 일정 비율), 수수료율과 지급 방식은 진행 전 계약서로 미리 안내합니다. 누수 수리도 견적을 확인한 뒤 정하시면 됩니다. 상담은 평일 09:00 ~ 18:00이며, 접수 후 영업일 기준 24시간 안에 연락드리는 것을 기준으로 합니다. 성함·연락처는 상담 연결 목적에만 사용하고, 제휴 상담사 전달에 동의하신 경우에만 전달합니다.</p></div>
       </div>
     </div>
   </div>
@@ -1948,7 +1950,7 @@ html.has-rv .rv.in{opacity:1;translate:0 0}
   <div class="wrap cta-in">
     <div>
       <h2>지금 상황을 30초로 정리해 두세요</h2>
-      <p>보험료 비교든, 사고 보상이든, 누수든 — 접수번호 하나로 담당이 이어받습니다. 초기 상담은 무료이고, 진행 여부는 상담 후 결정하시면 됩니다.</p>
+      <p>보험금 청구든, 손해사정이든, 누수든 — 접수번호 하나로 담당이 이어받습니다. 초기 상담은 무료이고, 진행 여부는 상담 후 결정하시면 됩니다.</p>
     </div>
     <div class="cta-actions">
       <a class="btn btn-primary" href="#diagnose">무료 진단 접수</a>
@@ -1969,18 +1971,18 @@ html.has-rv .rv.in{opacity:1;translate:0 0}
             <path d="M15 27.9 24 21" stroke="#0F2342" stroke-width="2.6" stroke-linecap="round"/>
             <path d="M24 21 33 27.9" stroke="#0D9488" stroke-width="2.6" stroke-linecap="round"/>
           </svg>
-          <span class="brand-txt"><strong>더블더블</strong><em>DOUBLE DOUBLE<span class="tag"> · 보험·손사·누수 매칭센터</span></em></span>
+          <span class="brand-txt"><strong>더블더블</strong><em>DOUBLE DOUBLE<span class="tag"> · 사고 보상·손해사정·누수 연결</span></em></span>
         </a>
-        <p class="foot-lead">보험 비교·사고 손해사정·누수 대응을 한 번의 접수로 연결하는 통합 매칭센터입니다.</p>
+        <p class="foot-lead">사고 보상·손해사정·누수 대응을 한 번의 접수로 연결하는 플랫폼입니다. 보험 상품의 비교·추천·모집은 하지 않습니다.</p>
       </div>
       <div>
         <h5>서비스</h5>
         <ul>
-          <li><a href="#compare">운전자 · 일배책 비교</a></li>
+          <li><a href="#diagnose">손해사정사 연결</a></li>
           <li><a href="#golden">손해사정사 무료선임 자가진단</a></li>
           <li><a href="#leakhelp">누수 응급조치 · 증상 체크</a></li>
-          <li><a href="#diagnose">사고 보상 · 손사 연결</a></li>
-          <li><a href="#diagnose">누수 피해 · 업체 연결</a></li>
+          <li><a href="#check">보상 청구 · 약관 확인</a></li>
+          <li><a href="#diagnose">누수 탐지·복구 연결</a></li>
           <li><a href="#faq">자주 묻는 질문</a></li>
         </ul>
       </div>
@@ -2003,14 +2005,14 @@ html.has-rv .rv.in{opacity:1;translate:0 0}
 
     <div class="disclaimer">
       <b>안내 및 유의사항</b><br>
-      · 본 페이지는 상담 접수·연결 서비스이며, 보험 상품의 비교·추천 및 모집은 관련 자격을 갖춘 제휴 보험대리점·설계사를 통해 이루어집니다. 손해사정 업무는 등록된 제휴 손해사정사가 수행하며, 누수 공사는 제휴 시공업체가 진행합니다.<br>
-      · 게재된 보험료·보장 금액은 조건에 따른 예시이며, 실제 보험료와 보장 내용은 개인 조건·인수 심사·약관에 따라 달라집니다. 보험금 지급 여부와 손해사정 결과는 보험사 약관과 심사에 따르며, 어떤 경우에도 보상을 확정하거나 보장하지 않습니다.<br>
+      · <b>더블더블은 보험회사·보험대리점(GA)·보험설계사가 아니며, 특정 보험상품의 비교·추천·모집·계약 체결 및 보험료 견적을 제공하지 않습니다. 본 사이트는 사고·누수 발생 시 손해사정사 및 누수 전문 업체 연결과 일반 보상 절차 안내를 제공합니다.</b><br>
+      · 손해사정 업무는 등록된 제휴 손해사정사가 수행하며, 누수 공사는 제휴 시공업체가 진행합니다. 보험금 지급 여부와 손해사정 결과는 보험사 약관과 심사에 따르며, 어떤 경우에도 보상을 확정하거나 보장하지 않습니다.<br>
       · 통신판매업 신고 번호는 예시값으로, 실제 운영 시 교체가 필요합니다. 접수하신 상담 내용은 담당자(<b>t1111117@naver.com</b>)에게 전달되어 순차적으로 연락드립니다.
     </div>
 
     <div class="foot-bottom">
       <span>© 2026 더블더블 (DOUBLE DOUBLE). All rights reserved.</span>
-      <span>보험·손사·누수 통합 매칭센터</span>
+      <span>사고 보상 · 손해사정 · 누수 전문가 연결</span>
     </div>
   </div>
 </footer>
@@ -2061,11 +2063,11 @@ html.has-rv .rv.in{opacity:1;translate:0 0}
   var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
 
   var TYPE_LABEL = {
-    compare: "운전자·일배책 최저가 비교",
-    claim:   "사고 보상·손사 연결",
-    leak:    "누수 피해·업체 연결"
+    handsa: "손해사정사 연결",
+    leak:   "누수 탐지·복구 연결",
+    claim:  "보상 청구·약관 확인 안내"
   };
-  var TYPE_SHORT = { compare: "보험 비교", claim: "손사 연결", leak: "누수 연결" };
+  var TYPE_SHORT = { handsa: "손해사정", leak: "누수 연결", claim: "보상 안내" };
 
   /* ---------- 접수 전송 설정 ---------- */
   /* 담당자 이메일 — 접수 내역이 이 주소로 그대로 전달됩니다. */
@@ -2078,7 +2080,7 @@ html.has-rv .rv.in{opacity:1;translate:0 0}
   var KAKAO_CONTACT_PHONE = "010-7929-6848";
   var KAKAO_CONTACT_NAME = "더블더블";
 
-  var state = { type: "compare" };
+  var state = { type: "handsa" };
 
   /* ---------- tabs ---------- */
   var tabs = $$(".tab");
@@ -2894,11 +2896,11 @@ html.has-rv .rv.in{opacity:1;translate:0 0}
     var grCta = $("#grCta");
     if(grCta){
       grCta.addEventListener("click", function(){
-        pickTab("claim");
+        pickTab("handsa");
         var memo = $("#fMemo");
         if(memo && !memo.value.trim()){
           memo.value = lastHigh
-            ? "무료선임 자가진단: 현장심사 안내 받음 · 3영업일 이내 · 실손/배상책임 건 → 무료선임 가능성 높음으로 확인됨. 선임 가능 여부 상담 희망."
+            ? "무료선임 자가진단: 현장심사 안내 받음 · 3영업일 이내 · 실손/배상책임 건 → 손해사정사 연결 가능성 높음으로 확인됨. 선임 가능 여부 상담 희망."
             : "무료선임 자가진단: 무료선임 조건 일부 미해당 → 일반 상담·청구 전 사전 점검 희망.";
         }
         goConsult();
@@ -2935,28 +2937,6 @@ html.has-rv .rv.in{opacity:1;translate:0 0}
     });
   }
 
-  /* ---------- ③ 주 운전 목적에 따른 안내 문구 ---------- */
-  var purposeQ = $('#panel-compare .q[data-group="purpose"]');
-  var purposeTip = $("#purposeTip");
-  if(purposeQ && purposeTip){
-    var TIPS = {
-      "출퇴근·일상": "출퇴근·일상 운전은 형사합의금과 변호사 선임비 한도를 먼저 확인합니다.",
-      "영업·자영업": "영업·자영업은 운전 시간이 길어 벌금·형사합의금 한도를 넉넉히 잡는 편이 좋습니다.",
-      "배달·화물": "배달·화물은 운전자보험 외에 이륜차·사업자 배상 담보를 함께 봐야 합니다."
-    };
-    $$(".chip", purposeQ).forEach(function(ch){
-      ch.addEventListener("click", function(){
-        var v = ch.getAttribute("aria-pressed") === "true" ? ch.getAttribute("data-value") : "";
-        if(v && TIPS[v]){
-          purposeTip.textContent = TIPS[v];
-          purposeTip.hidden = false;
-        } else {
-          purposeTip.hidden = true;
-          purposeTip.textContent = "";
-        }
-      });
-    });
-  }
 })();
 </script>
 <!-- DD-BENCH-JS:END -->
