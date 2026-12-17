@@ -226,6 +226,8 @@ input[type="tel"].err,textarea.err{border-color:#E0625F;box-shadow:0 0 0 3px rgb
 .kg{font-size:12px;line-height:1.65;color:#4A5C74}
 .plain{margin:8px 0 0;padding:11px 12px;border-radius:10px;background:#fff;border:1px solid var(--line);font-family:inherit;font-size:12px;line-height:1.7;color:#2B3B52;white-space:pre-wrap;word-break:break-word;max-height:170px;overflow:auto}
 .plain[hidden]{display:none}
+.mail-fallback{width:100%;margin-top:8px;padding:12px;font-size:13.5px}
+.mail-fallback[hidden]{display:none}
 .spin{display:inline-block;width:15px;height:15px;margin-right:6px;border:2px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;animation:sp .8s linear infinite;vertical-align:-2px}
 @keyframes sp{to{transform:rotate(360deg)}}
 
@@ -678,6 +680,17 @@ input[type="tel"].err,textarea.err{border-color:#E0625F;box-shadow:0 0 0 3px rgb
 
   /* ---------- 모달 ---------- */
   var modal = $("#modalWrap"), lastFocus = null;
+
+  /* 사이트(https)에서만: 자동 전송이 실패했을 때 메일 앱으로 보낼 수 있는 링크 */
+  var mailFallback = null;
+  if(/^https?:$/.test(location.protocol)){
+    mailFallback = document.createElement("a");
+    mailFallback.id = "mMail";
+    mailFallback.className = "btn btn-line mail-fallback";
+    mailFallback.hidden = true;
+    mailFallback.textContent = "✉️ 메일 앱으로 접수 내용 보내기";
+    $("#mSendNote").parentNode.insertBefore(mailFallback, $("#mSendNote").nextSibling);
+  }
   function selectContents(el){
     try{
       var sel = window.getSelection();
@@ -712,6 +725,16 @@ input[type="tel"].err,textarea.err{border-color:#E0625F;box-shadow:0 0 0 3px rgb
     var st = live || rec.sent;
     var help = $(".help", modal);
     if(help) help.style.display = (st === "ok") ? "none" : "";
+    if(mailFallback){
+      if(st === "fail"){
+        mailFallback.href = "mailto:" + REPORT_EMAIL +
+          "?subject=" + encodeURIComponent("[더블더블 접수] " + (rec.no || "")) +
+          "&body=" + encodeURIComponent(receiptText(rec));
+        mailFallback.hidden = false;
+      }else{
+        mailFallback.hidden = true;
+      }
+    }
     if(st === "sending"){
       setSendNote("wait", "●", ["접수 내용을 담당자에게 보내는 중입니다…"]);
     }else if(st === "ok"){
@@ -721,9 +744,9 @@ input[type="tel"].err,textarea.err{border-color:#E0625F;box-shadow:0 0 0 3px rgb
       ]);
     }else if(st === "fail"){
       setSendNote("fail", "!", [
-        "메일 자동 전송이 지금은 되지 않았습니다. 접수 내용은 ",
+        "자동 전송이 지금은 되지 않았습니다. 접수 내용은 ",
         { b: "이 기기에 저장" },
-        "되어 있으니 아래 전화 상담이나 카카오톡으로 함께 보내주세요."
+        "되어 있으니, 아래 메일·카카오톡·전화로 함께 보내주세요."
       ], reason);
     }else{
       setSendNote(null);
@@ -886,10 +909,14 @@ input[type="tel"].err,textarea.err{border-color:#E0625F;box-shadow:0 0 0 3px rgb
     }
     var ctrl = (typeof AbortController === "function") ? new AbortController() : null;
     var timer = setTimeout(function(){ if(ctrl){ try{ ctrl.abort(); }catch(e){} } }, 12000);
+    /* content-type을 urlencoded로 보내면 브라우저가 사전 요청(preflight) 없이 바로 전송한다 */
+    var form = [];
+    var payload = sendPayload(rec);
+    Object.keys(payload).forEach(function(k){ form.push(encodeURIComponent(k) + "=" + encodeURIComponent(payload[k])); });
     var opts = {
       method: "POST",
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify(sendPayload(rec))
+      headers: { "Content-Type": "application/x-www-form-urlencoded", "Accept": "application/json" },
+      body: form.join("&")
     };
     if(ctrl) opts.signal = ctrl.signal;
     return fetch(FORMSUBMIT_URL, opts).then(function(res){
