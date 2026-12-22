@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>더블더블 · 사고 보상·손해사정·누수 전문가 연결</title>
-<meta name="description" content="갑작스러운 교통사고·누수 피해 뒤 보상 청구 절차 안내와 손해사정사·누수 전문 업체 연결을 한 번의 접수로. 접수와 초기 상담은 무료이며, 보험상품의 비교·추천·모집·견적은 하지 않습니다.">
+<title>커피 한 잔 값도 아껴 가며 대비한 줄 알았는데, 사고 나면 왜 막힐까요? | 더블더블</title>
+<meta name="description" content="교통사고 합의금부터 아랫집 누수까지, 정작 닥치면 놓치는 게 너무 많습니다. 전문가 연결과 보상 절차 확인, 접수·초기 상담은 0원입니다. 더블더블은 보험사·GA·설계사가 아니며 보험상품 비교·추천·모집·견적을 하지 않습니다.">
 <meta name="theme-color" content="#0F2342">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%230F2342'/%3E%3Ccircle cx='16.9' cy='24' r='10' fill='none' stroke='%23FFFFFF' stroke-width='3.4'/%3E%3Ccircle cx='31.1' cy='24' r='10' fill='none' stroke='%230D9488' stroke-width='3.4'/%3E%3C/svg%3E">
-<meta property="og:title" content="더블더블 · 사고 보상·손해사정·누수 전문가 연결">
-<meta property="og:description" content="사고·누수 뒤 보상 절차 안내와 손해사정사·누수 전문가 연결을 한 번에. 접수·초기 상담 무료.">
+<meta property="og:title" content="커피 한 잔 값도 아껴 가며 대비한 줄 알았는데, 사고 나면 왜 막힐까요? | 더블더블">
+<meta property="og:description" content="교통사고 합의금부터 아랫집 누수까지, 정작 닥치면 놓치는 게 너무 많습니다. 전문가 연결과 보상 절차 확인, 접수·초기 상담은 0원입니다.">
 <meta property="og:image" content="images/hero-care.jpg">
 <style>
 /* 더블더블 (DOUBLE DOUBLE) — ddcare.kr
@@ -74,7 +74,7 @@ ul{margin:0;padding:0;list-style:none}
 h1{margin:18px 0 0;font-size:clamp(29px,5.1vw,48px);letter-spacing:-.045em;color:var(--navy)}
 h1 em{font-style:normal;color:var(--mint-700)}
 .lede{margin:16px auto 0;max-width:620px;font-size:clamp(15px,2.1vw,17px);color:#41546C;line-height:1.68}
-.lede b{color:var(--navy)}
+.lede b{color:var(--navy);white-space:nowrap}
 
 /* 상황 버튼 3개 */
 .sits{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:30px 0 0;text-align:left}
@@ -240,11 +240,11 @@ input[type="tel"].err,textarea.err{border-color:#E0625F;box-shadow:0 0 0 3px rgb
   .sec{padding:48px 0}
   .hero{padding:32px 0 26px}
   .sits{grid-template-columns:1fr;gap:9px;margin-top:24px}
-  .sit{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:15px 16px}
-  .sit-emo{font-size:22px;margin:0}
-  .sit-t{margin:0;font-size:16px}
-  .sit-d{display:none}
-  .sit-arw{position:static}
+  .sit{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:2px 12px;padding:14px 16px}
+  .sit-emo{font-size:22px;margin:0;grid-column:1;grid-row:1/3;align-self:center}
+  .sit-t{margin:0;font-size:16px;grid-column:2;grid-row:1}
+  .sit-d{display:block;margin:0;font-size:12.5px;line-height:1.45;grid-column:2;grid-row:2}
+  .sit-arw{position:static;grid-column:3;grid-row:1/3;align-self:center}
   .cards{grid-template-columns:1fr;gap:10px}
   .card{padding:18px 18px 20px}
   .card ul{margin-top:10px}
@@ -266,6 +266,9 @@ input[type="tel"].err,textarea.err{border-color:#E0625F;box-shadow:0 0 0 3px rgb
 @media (max-width:360px){
   .hd-act .btn{padding:8px 11px;font-size:12.5px}
   h1{font-size:27px}
+}
+@media (max-width:340px){
+  h1{font-size:25px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -301,34 +304,34 @@ input[type="tel"].err,textarea.err{border-color:#E0625F;box-shadow:0 0 0 3px rgb
 <!-- ===== 1. 히어로 ===== -->
 <section class="hero" id="top">
   <div class="wrap hero-in">
-    <p class="eyebrow"><i aria-hidden="true"></i>사고 보상 · 손해사정 · 누수 전문가 연결</p>
-    <h1>갑작스러운 사고·누수,<br>어디에 맡길지 <em>막막할 때</em></h1>
-    <p class="lede">손해사정사·누수 전문가 연결과 보상 절차 안내를 한 번에.<br><b>접수와 초기 상담은 0원</b>입니다.</p>
+    <p class="eyebrow"><i aria-hidden="true"></i>모르고 지나치는 사고·누수 보상 체크</p>
+    <h1>커피 한 잔 값도 아껴 가며<br>대비한 줄 알았는데,<br>사고 나면 <em>왜 막힐까요?</em></h1>
+    <p class="lede">교통사고 합의금부터 아랫집 누수까지, 정작 닥치면 놓치는 게 너무 많습니다.<br>전문가 연결과 보상 절차 확인, <b>접수·초기 상담은 0원</b>입니다.</p>
 
     <div class="sits">
       <button class="sit" type="button" data-pick="handsa">
         <span class="sit-emo" aria-hidden="true">🚗</span>
         <span class="sit-t">교통사고 · 손해사정</span>
-        <span class="sit-d">합의금·후유장해·진단금 확인</span>
+        <span class="sit-d">내가 놓친 합의금·진단금이 있는지 확인</span>
         <span class="sit-arw" aria-hidden="true">→</span>
       </button>
       <button class="sit" type="button" data-pick="leak">
         <span class="sit-emo" aria-hidden="true">💧</span>
         <span class="sit-t">누수 · 배관 · 일배책</span>
-        <span class="sit-d">원인 탐지·복구 업체 연결</span>
+        <span class="sit-d">아랫집 배상·수리, 어디서부터 막히는지 확인</span>
         <span class="sit-arw" aria-hidden="true">→</span>
       </button>
       <button class="sit" type="button" data-pick="claim">
         <span class="sit-emo" aria-hidden="true">📋</span>
         <span class="sit-t">보상 청구 · 서류 안내</span>
-        <span class="sit-d">청구 전 준비 순서 정리</span>
+        <span class="sit-d">청구 전 모르면 손해 보는 순서 정리</span>
         <span class="sit-arw" aria-hidden="true">→</span>
       </button>
     </div>
 
     <div class="hero-cta">
-      <a class="btn btn-primary btn-lg" href="#diagnose">바로 상황 남기기</a>
-      <a class="btn btn-ghost btn-lg" href="https://open.kakao.com/o/sc7sVw1i" target="_blank" rel="noopener noreferrer">💬 카카오톡으로 물어보기</a>
+      <a class="btn btn-primary btn-lg" href="#diagnose">내 상황 15초 만에 확인하기</a>
+      <a class="btn btn-ghost btn-lg" href="https://open.kakao.com/o/sc7sVw1i" target="_blank" rel="noopener noreferrer">💬 카카오톡으로 바로 물어보기</a>
     </div>
     <p class="hero-note">더블더블은 보험사·GA·설계사가 아니며 보험상품 비교·추천·모집·견적을 하지 않습니다.</p>
   </div>
