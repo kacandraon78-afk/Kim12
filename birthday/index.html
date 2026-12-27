@@ -31,7 +31,7 @@
 <style>
 :root{
   color-scheme: light dark;
-  --bg:#FFFFFF; --bg-soft:#F7F8FA; --section:#F2F4F6; --surface:#FFFFFF; --surface-2:#F2F4F6;
+  --bg:#FFFFFF; --bg-soft:#F7F8FA; --section:#F5F6F8; --surface:#FFFFFF; --surface-2:#F2F4F6; --tile:#F5F6F8;
   --ink:#191F28; --ink-2:#4E5968; --ink-mute:#6B7684; --ink-3:#8B95A1;
   --line:#E5E8EB; --line-strong:#D1D6DB;
   --coral:#F04452; --coral-deep:#D92D3E; --coral-soft:#FFF0F2; --coral-line:#FFD4D9;
@@ -39,6 +39,7 @@
   --amber:#F59E0B; --amber-deep:#B45309; --amber-soft:#FFF4E6; --amber-badge:#FFE4C2;
   --green:#00A66A; --green-deep:#00875A; --green-soft:#E6F7EF;
   --blue-deep:#1B64DA; --blue-soft:#EAF2FF;
+  --sum-bg:#F0F6FF;
   --shadow-sm:0 1px 2px rgba(25,31,40,.05);
   --shadow:0 12px 28px -14px rgba(25,31,40,.18), 0 2px 6px rgba(25,31,40,.05);
   --radius:20px;
@@ -47,7 +48,7 @@
 }
 @media (prefers-color-scheme: dark){
   :root{
-    --bg:#101012; --bg-soft:#16161A; --section:#1B1B1F; --surface:#1B1B1F; --surface-2:#26262C;
+    --bg:#101012; --bg-soft:#16161A; --section:#1B1B1F; --surface:#1B1B1F; --surface-2:#26262C; --tile:#22232A;
     --ink:#F2F4F6; --ink-2:#C3C9D2; --ink-mute:#A3AAB5; --ink-3:#8B95A1;
     --line:#2B2B33; --line-strong:#3C3C46;
     --coral:#FF6B77; --coral-deep:#FF9AA3; --coral-soft:#351A1E; --coral-line:#5A2A31;
@@ -55,13 +56,15 @@
     --amber:#FABF3C; --amber-deep:#FCD34D; --amber-soft:#33260F; --amber-badge:#4A3416;
     --green:#34C98B; --green-deep:#6EE7B7; --green-soft:#12332A;
     --blue-deep:#8AB4FF; --blue-soft:#1B2A4A;
+    --sum-bg:#152740;
     --shadow-sm:0 1px 2px rgba(0,0,0,.35);
     --shadow:0 14px 30px -16px rgba(0,0,0,.75), 0 2px 6px rgba(0,0,0,.3);
   }
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
-body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--font); font-size:16px; line-height:1.55; word-break:keep-all; overflow-wrap:anywhere; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility}
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--font); font-size:16px; line-height:1.55; word-break:keep-all; overflow-wrap:anywhere; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+@media (min-width:720px){ body{padding-bottom:86px} }
 [hidden]{display:none !important}
 button, input, select, textarea{font:inherit; color:inherit}
 button{-webkit-tap-highlight-color:transparent}
@@ -71,38 +74,52 @@ h1,h2,h3,p{margin:0}
 .wrap{width:min(1120px, 100% - 32px); margin-inline:auto}
 @media (min-width:720px){ .wrap{width:min(1120px, 100% - 48px)} }
 @media (prefers-reduced-motion: reduce){ *{animation:none !important; transition:none !important; scroll-behavior:auto !important} }
-
 :focus-visible{outline:2px solid var(--coral); outline-offset:2px; border-radius:8px}
 .sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
 
-/* ---------- top bar (52px) + sticky quick tabs (44px) ---------- */
-.topbar{position:sticky; top:0; z-index:40; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(14px) saturate(1.2); -webkit-backdrop-filter:blur(14px) saturate(1.2); border-bottom:1px solid var(--line)}
-.topbar-in{display:flex; align-items:center; justify-content:space-between; gap:10px; height:52px}
-.brand{display:flex; align-items:center; gap:8px; text-decoration:none; min-width:0}
-.logo{width:28px; height:28px; flex:none; display:block}
+/* ---------- 상단 헤더 (Rentre형) · 로고 + 통합 검색 + 보관함·생일알림·공유 ---------- */
+.hdr{position:sticky; top:0; z-index:40; background:color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter:blur(14px) saturate(1.2); -webkit-backdrop-filter:blur(14px) saturate(1.2); border-bottom:1px solid var(--line)}
+.hdr-in{display:grid; grid-template-columns:auto minmax(0,1fr) auto; grid-template-areas:"brand search acts"; align-items:center; gap:20px; height:72px}
+.brand{grid-area:brand; display:flex; align-items:center; gap:8px; text-decoration:none; min-width:0}
+.logo{width:30px; height:30px; flex:none; display:block}
 .logo svg{display:block; width:100%; height:100%}
 .brand-text{display:flex; align-items:baseline; gap:6px; line-height:1}
-.brand-name{font-weight:800; font-size:18px; letter-spacing:-.03em}
+.brand-name{font-weight:800; font-size:19px; letter-spacing:-.03em}
 .brand-sub{font-size:9.5px; font-weight:700; color:var(--ink-3); letter-spacing:.1em; text-transform:uppercase}
-.qtabs{position:relative}
-.qtabs-in{position:relative; display:flex; align-items:stretch; gap:2px; height:44px}
-.qtab{flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; gap:5px; height:44px; padding:0 14px; border:0; background:transparent; color:var(--ink-3); font-size:14px; font-weight:600; letter-spacing:-.02em; cursor:pointer; white-space:nowrap; transition:color .15s}
-.qtab b{font-weight:700; font-size:13px; font-variant-numeric:tabular-nums}
-.qtab:hover{color:var(--ink-2)}
-.qtab.is-on{color:var(--ink); font-weight:800}
-.qtab.is-on b{color:var(--coral-deep)}
-.qtab:focus-visible{outline:2px solid var(--coral); outline-offset:-4px; border-radius:8px}
-.qtabs-ind{position:absolute; left:0; bottom:0; height:2.5px; width:0; border-radius:3px 3px 0 0; background:var(--ink); transition:transform .22s cubic-bezier(.2,.9,.3,1), width .22s cubic-bezier(.2,.9,.3,1); pointer-events:none}
-@media (min-width:720px){
-  .qtab{padding:0 20px; font-size:14.5px}
-  .qtabs-in{gap:4px}
+.hsearch{grid-area:search; justify-self:center; position:relative; display:flex; align-items:center; width:min(560px, 100%); min-width:0}
+.hsearch-ico{position:absolute; left:16px; top:50%; transform:translateY(-50%); width:19px; height:19px; display:grid; place-items:center; color:var(--ink-3); pointer-events:none}
+.hsearch-ico svg{width:19px; height:19px; display:block}
+.hsearch-input{width:100%; height:46px; border-radius:999px; border:1px solid var(--line); background:var(--surface); padding:0 44px 0 44px; font-size:14.5px; font-weight:600; color:var(--ink); -webkit-appearance:none; appearance:none; box-shadow:var(--shadow-sm); transition:border-color .15s, box-shadow .15s, background .15s}
+.hsearch-input::-webkit-search-cancel-button{display:none}
+.hsearch-input::placeholder{color:var(--ink-3); font-weight:500}
+.hsearch-input:focus{outline:none; border-color:var(--ink); box-shadow:0 0 0 3px color-mix(in srgb, var(--ink) 14%, transparent)}
+.hsearch-clear{position:absolute; right:9px; top:50%; transform:translateY(-50%); width:30px; height:30px; border:0; border-radius:50%; background:var(--surface-2); color:var(--ink-2); font-size:12px; font-weight:800; cursor:pointer}
+.hsearch-clear:hover{background:var(--line); color:var(--ink)}
+.hdr-acts{grid-area:acts; display:flex; align-items:center; justify-content:flex-end; gap:2px}
+.hact{position:relative; display:inline-flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; min-width:46px; min-height:48px; padding:3px 5px; border:0; border-radius:12px; background:transparent; color:var(--ink); font:inherit; cursor:pointer; transition:background .15s}
+.hact:hover{background:var(--surface-2)}
+.hact-ico{display:grid; place-items:center; width:24px; height:24px}
+.hact-ico svg{width:22px; height:22px; display:block}
+.hact-lbl{font-size:10.5px; font-weight:700; color:var(--ink-2); letter-spacing:-.02em; line-height:1.1; white-space:nowrap}
+.hact-badge{position:absolute; top:1px; right:1px; min-width:17px; height:17px; padding:0 4px; border-radius:999px; background:var(--coral); color:#fff; font-size:10px; font-weight:800; line-height:17px; text-align:center; font-variant-numeric:tabular-nums; box-shadow:0 0 0 2px var(--bg)}
+@media (max-width:719px){
+  .hdr-in{grid-template-columns:auto minmax(0,1fr); grid-template-areas:"brand acts" "search search"; height:auto; padding:5px 0 8px; gap:4px 8px}
+  .hdr{padding-top:env(safe-area-inset-top)}
+  .brand-sub{display:none}
+  .hsearch{justify-self:stretch; width:100%}
+  .hsearch-input{height:42px; font-size:14px; padding:0 40px 0 40px}
+  .hsearch-ico{left:14px}
+  .hact{min-width:42px; min-height:44px; padding:2px 4px}
+  .hact-lbl{font-size:10px}
+  .pwa-pill{height:30px; padding:0 9px; font-size:11.5px}
 }
 
-/* ---------- shared sections ---------- */
+/* ---------- 공용 섹션 ---------- */
 .card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius)}
-.sec{margin-top:26px}
-@media (min-width:720px){ .sec{margin-top:40px} }
-#heroSection,#brandsSection,#giftSection,#brandSelect,#brandCatHome,#revenuePanel{scroll-margin-top:104px}
+.sec{margin-top:28px}
+@media (min-width:720px){ .sec{margin-top:42px} }
+#heroSection,#awardsSection,#brandsSection,#giftSection,#faqSection,#brandSelect,#revenuePanel{scroll-margin-top:92px}
+@media (max-width:719px){ #heroSection,#awardsSection,#brandsSection,#giftSection,#faqSection,#brandSelect,#revenuePanel{scroll-margin-top:112px} }
 .sec-head{display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:8px 14px; margin-bottom:12px}
 .step-no{display:block; font-size:11.5px; font-weight:700; letter-spacing:.01em; color:var(--coral-deep); margin-bottom:4px}
 .sec-head h2{font-size:clamp(20px, 3.4vw, 26px); font-weight:800; letter-spacing:-.035em; line-height:1.27}
@@ -110,13 +127,6 @@ h1,h2,h3,p{margin:0}
 @media (min-width:720px){ .sec-head .sub{font-size:14px} }
 .pill-area{display:inline-flex; align-items:center; gap:5px; padding:5px 10px; border-radius:999px; background:var(--surface-2); font-size:12px; font-weight:700; color:var(--ink-2); white-space:nowrap}
 .fine{margin-top:14px; font-size:11.5px; line-height:1.65; color:var(--ink-3); font-weight:500}
-/* 모바일 첫 화면: 히어로와 같은 제목·부제를 반복하지 않도록 섹션 헤더는 데스크톱에서만 크게 보인다 */
-@media (max-width:719px){
-  #brandsSection .sec-head{display:none}
-  #brandsSection{margin-top:14px}
-}
-
-/* ---------- buttons · selects (공용) ---------- */
 .btn-primary{display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:52px; padding:0 24px; border:0; border-radius:14px; background:var(--cta); color:var(--cta-ink); font-size:16px; font-weight:800; letter-spacing:-.02em; cursor:pointer; transition:background .15s, transform .1s}
 .btn-primary:hover{background:var(--cta-hover)}
 .btn-primary:active{transform:scale(.985)}
@@ -129,49 +139,160 @@ h1,h2,h3,p{margin:0}
 .sel:focus{outline:none; box-shadow:0 0 0 2px var(--ink)}
 .sel.sel-field{height:50px; font-size:15px; font-weight:600; padding:0 36px 0 14px; border-radius:12px; width:100%}
 
-/* ---------- HERO · compact editorial ---------- */
-.hero-top{padding:12px 0 0}
-@media (min-width:720px){ .hero-top{padding:28px 0 10px} }
-.bhook{display:grid; grid-template-columns:minmax(0, 1fr) 112px; column-gap:12px; row-gap:8px; align-items:start}
-.bhook-copy{display:contents}
-.bhook-title{grid-column:1; grid-row:1; align-self:center; font-size:clamp(23px, 6.2vw, 25px); font-weight:800; letter-spacing:-.045em; line-height:1.2; color:var(--ink); margin:0}
-.bhook-title em{font-style:normal; color:var(--coral)}
-.bhook-art{grid-column:2; grid-row:1; align-self:start; width:112px; border-radius:16px; overflow:hidden; background:#FBEADF; box-shadow:0 10px 22px -14px rgba(154,52,18,.45)}
-.bhook-img{display:block; width:100%; height:auto}
-.bhook-sub{grid-column:1 / -1; grid-row:2; font-size:12.5px; font-weight:600; color:var(--ink-2); line-height:1.45; margin:0}
-.bhook-ctas{grid-column:1 / -1; grid-row:3; display:flex; gap:8px; width:100%; margin-top:2px}
-.bhook-cta{flex:1 1 0; display:inline-flex; align-items:center; justify-content:center; gap:4px; min-height:46px; padding:0 10px; border:0; border-radius:14px; background:var(--cta); color:var(--cta-ink); font-size:14px; font-weight:800; letter-spacing:-.025em; white-space:nowrap; cursor:pointer; transition:background .15s, transform .1s}
-.bhook-cta:hover{background:var(--cta-hover)}
-.bhook-cta:active{transform:scale(.985)}
-.bhook-cta2{flex:1 1 0; display:inline-flex; align-items:center; justify-content:center; gap:4px; min-height:46px; padding:0 10px; border:0; border-radius:14px; background:var(--coral-soft); color:var(--coral-deep); font-size:14px; font-weight:800; letter-spacing:-.025em; white-space:nowrap; cursor:pointer; transition:background .15s, transform .1s}
-.bhook-cta2:hover{background:var(--coral-line)}
-.bhook-cta2:active{transform:scale(.985)}
+/* ---------- 기획전 배너 캐러셀 (Rentre 홈 히어로) ---------- */
+.hero{padding-top:12px}
+@media (min-width:720px){ .hero{padding-top:22px} }
+.promo{position:relative}
+.promo-track{position:relative; display:flex; gap:10px; overflow-x:auto; scroll-snap-type:x mandatory; scroll-behavior:smooth; -webkit-overflow-scrolling:touch; scrollbar-width:none; padding:0 0 3px}
+.promo-track::-webkit-scrollbar{display:none}
+@media (min-width:720px){ .promo-track{gap:14px} }
+.promo-card{position:relative; flex:0 0 88%; min-width:0; display:flex; align-items:center; justify-content:space-between; gap:10px; height:146px; padding:15px 16px; border:0; border-radius:20px; text-align:left; font:inherit; cursor:pointer; scroll-snap-align:start; overflow:hidden; color:var(--ink); background:var(--pc-bg,var(--surface-2)); transition:transform .12s ease, box-shadow .2s ease}
+.promo-card:hover{box-shadow:0 12px 26px -18px rgba(25,31,40,.35)}
+.promo-card:active{transform:scale(.995)}
+@media (min-width:720px){ .promo-card{flex:0 0 41.5%; height:214px; padding:24px 26px; border-radius:24px; gap:16px} }
+.promo-end{--pc-bg:#FFF2EE; --pc-ink:#3B1D16; --pc-accent:#D92D3E}
+.promo-change{--pc-bg:#FFF7E6; --pc-ink:#3A2A10; --pc-accent:#B45309}
+.promo-free{--pc-bg:#EEF6FF; --pc-ink:#14305C; --pc-accent:#1B64DA}
+.promo-gift{--pc-bg:#F3F0FF; --pc-ink:#2B1E5C; --pc-accent:#6D28D9}
 @media (prefers-color-scheme: dark){
-  .bhook-art{background:#2A1D1A; box-shadow:0 12px 26px -14px rgba(0,0,0,.7)}
-  .bhook-img{filter:saturate(.95) brightness(.94)}
+  .promo-end{--pc-bg:#33201C; --pc-ink:#FFE9E4; --pc-accent:#FF8A94}
+  .promo-change{--pc-bg:#332A15; --pc-ink:#FFF0CF; --pc-accent:#FCD34D}
+  .promo-free{--pc-bg:#17263D; --pc-ink:#E3F0FF; --pc-accent:#8AB4FF}
+  .promo-gift{--pc-bg:#252043; --pc-ink:#EEE9FF; --pc-accent:#B79BFF}
 }
-@media (min-width:720px){
-  .bhook{grid-template-columns:minmax(0, 1.08fr) minmax(0, .92fr); column-gap:28px; align-items:center}
-  .bhook-copy{display:flex; flex-direction:column; align-items:flex-start; gap:14px; min-width:0}
-  .bhook-title{align-self:flex-start; font-size:clamp(34px, 3.8vw, 46px); line-height:1.16}
-  .bhook-sub{font-size:15px}
-  .bhook-ctas{width:auto; margin-top:2px; gap:8px}
-  .bhook-cta,.bhook-cta2{flex:0 0 auto; min-height:48px; padding:0 22px; font-size:15px}
-  .bhook-art{width:100%; max-width:430px; justify-self:end; border-radius:20px}
+.promo-copy{display:flex; flex-direction:column; gap:4px; min-width:0; flex:1 1 auto}
+.promo-kick{font-size:10.5px; font-weight:800; letter-spacing:-.01em; color:var(--pc-accent); line-height:1.3}
+.promo-title{font-size:15.5px; font-weight:800; letter-spacing:-.035em; line-height:1.3; color:var(--pc-ink); word-break:keep-all}
+.promo-sub{font-size:11.5px; font-weight:600; color:var(--ink-2); line-height:1.4; letter-spacing:-.015em}
+.promo-sub em{font-style:normal; color:var(--pc-accent); font-weight:800}
+@media (min-width:720px){ .promo-kick{font-size:12px} .promo-title{font-size:21px; line-height:1.28} .promo-sub{font-size:13px} }
+.promo-deco{flex:none; width:62px; height:62px; display:grid; place-items:center; color:var(--pc-accent)}
+.promo-deco svg{width:62px; height:62px; display:block}
+@media (min-width:720px){ .promo-deco{width:112px; height:112px} .promo-deco svg{width:112px; height:112px} }
+.promo-art-wrap{flex:none; width:78px; display:grid; place-items:center}
+@media (min-width:720px){ .promo-art-wrap{width:168px} }
+.promo-art{display:block; width:78px; height:auto; border-radius:12px; box-shadow:0 10px 18px -14px rgba(20,48,92,.55)}
+@media (min-width:720px){ .promo-art{width:168px; border-radius:16px} }
+.promo-arrow{position:absolute; top:44%; transform:translateY(-50%); width:38px; height:38px; border-radius:50%; border:1px solid var(--line); background:var(--surface); color:var(--ink); box-shadow:var(--shadow); display:none; place-items:center; cursor:pointer; z-index:3; font-size:20px; line-height:1; padding:0}
+@media (min-width:720px){ .promo-arrow{display:grid} }
+.promo-arrow.prev{left:-15px}
+.promo-arrow.next{right:-15px}
+.promo-arrow:disabled{opacity:.32; cursor:default}
+.promo-dots{display:flex; justify-content:center; align-items:center; gap:6px; margin-top:8px; height:12px}
+.pdot{width:6px; height:6px; padding:0; border:0; border-radius:999px; background:var(--line-strong); cursor:pointer; transition:width .2s, background .2s}
+.pdot.is-on{width:18px; background:var(--ink)}
+
+/* ---------- 바로가기 아이콘 9개 (Rentre 레일) ---------- */
+.shortcuts{display:flex; gap:8px; margin-top:12px; overflow-x:auto; scroll-snap-type:x proximity; scrollbar-width:none; -webkit-overflow-scrolling:touch; padding:2px 1px 2px}
+.shortcuts::-webkit-scrollbar{display:none}
+@media (min-width:720px){ .shortcuts{display:grid; grid-template-columns:repeat(9, minmax(0,1fr)); gap:10px; margin-top:20px; overflow:visible; padding:0} }
+.sc-item{flex:0 0 auto; display:flex; flex-direction:column; align-items:center; gap:4px; min-width:60px; padding:0; border:0; background:transparent; color:var(--ink); font:inherit; cursor:pointer; scroll-snap-align:start}
+@media (min-width:720px){ .sc-item{min-width:0} }
+.sc-tile{display:grid; place-items:center; width:60px; height:60px; border-radius:18px; background:var(--tile); transition:box-shadow .15s, transform .12s, background .15s}
+@media (min-width:720px){ .sc-tile{width:100%; max-width:84px; height:74px; border-radius:20px} }
+.sc-item:hover .sc-tile{background:color-mix(in srgb, var(--tile) 86%, var(--ink) 8%)}
+.sc-item:active .sc-tile{transform:scale(.96)}
+.sc-item.is-on .sc-tile{box-shadow:0 0 0 2px var(--coral); background:var(--surface)}
+.sc-ico{display:grid; place-items:center; width:28px; height:28px; color:var(--ico-fg)}
+.sc-ico svg{width:28px; height:28px; display:block}
+.sc-label{font-size:12px; font-weight:700; letter-spacing:-.025em; line-height:1.2; white-space:nowrap; color:var(--ink)}
+.sc-item.is-on .sc-label{font-weight:800}
+.sc-cnt{font-size:10.5px; font-weight:600; color:var(--ink-3); line-height:1.1; font-variant-numeric:tabular-nums}
+.ico-top{--ico-bg:#FFF4E6; --ico-fg:#B45309; --ico-accent:#F59E0B}
+.ico-cafe{--ico-bg:#FFE8D8; --ico-fg:#8A3B12; --ico-accent:#F04452}
+.ico-food{--ico-bg:#FEF0C7; --ico-fg:#B45309; --ico-accent:#F59E0B}
+.ico-culture{--ico-bg:#EAE7FF; --ico-fg:#5B21B6; --ico-accent:#7C3AED}
+.ico-leisure{--ico-bg:#DFF3FF; --ico-fg:#0369A1; --ico-accent:#14B8A6}
+.ico-beauty{--ico-bg:#FFE2E8; --ico-fg:#BE123C; --ico-accent:#FB7185}
+.ico-life{--ico-bg:#E0ECFF; --ico-fg:#1D4ED8; --ico-accent:#0EA5E9}
+.ico-game{--ico-bg:#F1E4FF; --ico-fg:#6D28D9; --ico-accent:#06B6D4}
+.ico-free{--ico-bg:#FFE0E4; --ico-fg:#BE123C; --ico-accent:#F04452}
+@media (prefers-color-scheme: dark){
+  .ico-top{--ico-bg:#3A2C10; --ico-fg:#FCD34D; --ico-accent:#FBBF24}
+  .ico-cafe{--ico-bg:#3B2618; --ico-fg:#FDBA74; --ico-accent:#FF8A94}
+  .ico-food{--ico-bg:#3A2C10; --ico-fg:#FCD34D; --ico-accent:#FBBF24}
+  .ico-culture{--ico-bg:#2A2350; --ico-fg:#C4B5FD; --ico-accent:#A78BFA}
+  .ico-leisure{--ico-bg:#12314A; --ico-fg:#7DD3FC; --ico-accent:#5EEAD4}
+  .ico-beauty{--ico-bg:#3C1A24; --ico-fg:#FDA4AF; --ico-accent:#FF8A94}
+  .ico-life{--ico-bg:#16294A; --ico-fg:#93C5FD; --ico-accent:#38BDF8}
+  .ico-game{--ico-bg:#2C1C4A; --ico-fg:#D8B4FE; --ico-accent:#67E8F9}
+  .ico-free{--ico-bg:#4A2329; --ico-fg:#FF9AA3; --ico-accent:#FF6B77}
 }
 
-/* ---------- 은은한 CTA(구) 호환 ---------- */
-.bhook-ctas .bhook-cta{margin-top:0}
+/* ---------- ✨ 상황별 맞춤 추천 3카드 ---------- */
+.recs{margin-top:14px}
+@media (min-width:720px){ .recs{margin-top:24px} }
+.sec-title-sm{font-size:15px; font-weight:800; letter-spacing:-.03em; line-height:1.3; margin:0 0 8px; display:flex; align-items:center; gap:5px}
+@media (min-width:720px){ .sec-title-sm{font-size:18px; margin-bottom:12px} }
+.rec-grid{display:flex; gap:10px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; padding:1px 1px 3px; -webkit-overflow-scrolling:touch}
+.rec-grid::-webkit-scrollbar{display:none}
+@media (min-width:720px){ .rec-grid{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px; overflow:visible; padding:0} }
+.rec-card{flex:0 0 84%; display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:84px; padding:12px 14px; border:0; border-radius:18px; text-align:left; font:inherit; cursor:pointer; scroll-snap-align:start; color:var(--ink); background:var(--rc-bg); transition:transform .12s, box-shadow .15s}
+.rec-card:hover{box-shadow:0 10px 22px -16px rgba(25,31,40,.3)}
+.rec-card:active{transform:scale(.985)}
+@media (min-width:720px){ .rec-card{flex:none; min-height:104px; padding:18px 20px; border-radius:20px; gap:14px} }
+.rec-blue{--rc-bg:#EEF6FF; --rc-ink:#14305C; --rc-acc:#1B64DA}
+.rec-coral{--rc-bg:#FFF2EE; --rc-ink:#4A1F16; --rc-acc:#D92D3E}
+.rec-purple{--rc-bg:#F3F0FF; --rc-ink:#2B1E5C; --rc-acc:#6D28D9}
+@media (prefers-color-scheme: dark){
+  .rec-blue{--rc-bg:#152840; --rc-ink:#DCEBFE; --rc-acc:#7FB0FF}
+  .rec-coral{--rc-bg:#33201C; --rc-ink:#FFE4DD; --rc-acc:#FF8A94}
+  .rec-purple{--rc-bg:#252043; --rc-ink:#EAE3FF; --rc-acc:#B79BFF}
+}
+.rec-copy{display:flex; flex-direction:column; gap:2px; min-width:0}
+.rec-kick{font-size:11px; font-weight:700; letter-spacing:-.01em; color:var(--rc-acc); line-height:1.3}
+.rec-title{font-size:15px; font-weight:800; letter-spacing:-.03em; line-height:1.28; color:var(--ink)}
+.rec-sub{font-size:11.5px; font-weight:600; line-height:1.35; color:var(--ink-2)}
+@media (min-width:720px){ .rec-kick{font-size:12px} .rec-title{font-size:17.5px} .rec-sub{font-size:12.5px} }
+.rec-art{flex:none; width:54px; height:54px; display:grid; place-items:center; color:var(--rc-acc)}
+.rec-art svg{width:54px; height:54px; display:block}
+@media (min-width:720px){ .rec-art{width:66px; height:66px} .rec-art svg{width:66px; height:66px} }
+
+/* ---------- 요약 배너 + 2026 생일픽 TOP ---------- */
+.summary{margin-top:18px; display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px; padding:15px 16px; border-radius:20px; background:var(--sum-bg)}
+@media (min-width:720px){ .summary{margin-top:28px; padding:20px 24px; border-radius:24px; gap:14px 26px} }
+.summary h2{flex:1 1 100%; font-size:15.5px; font-weight:800; letter-spacing:-.03em; line-height:1.3; color:var(--ink)}
+@media (min-width:720px){ .summary h2{flex:1 1 230px; font-size:19px} }
+.summary-stats{flex:1 1 100%; display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:2px}
+@media (min-width:720px){ .summary-stats{flex:1 1 auto; display:flex; gap:20px} }
+.sum-stat{display:flex; flex-direction:column-reverse; align-items:flex-start; gap:1px; min-width:0; padding:6px 4px; border:0; border-radius:10px; background:transparent; color:var(--ink); font:inherit; text-align:left; cursor:pointer}
+.sum-stat:hover{background:color-mix(in srgb, var(--sum-bg) 78%, var(--ink) 8%)}
+.sum-stat span{font-size:11px; font-weight:600; color:var(--ink-2); letter-spacing:-.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; line-height:1.3}
+.sum-stat b{font-size:15.5px; font-weight:800; letter-spacing:-.03em; line-height:1.25; white-space:nowrap; font-variant-numeric:tabular-nums}
+@media (min-width:720px){ .sum-stat span{font-size:12px} .sum-stat b{font-size:20px} }
+.summary-btn{flex:0 0 100%; display:inline-flex; align-items:center; justify-content:center; gap:4px; min-height:42px; padding:0 16px; border:0; border-radius:12px; background:var(--ink); color:var(--bg); font-size:13px; font-weight:800; letter-spacing:-.02em; cursor:pointer; white-space:nowrap; transition:opacity .15s}
+@media (min-width:720px){ .summary-btn{flex:none; min-height:44px; padding:0 20px; font-size:13.5px} }
+.summary-btn:hover{opacity:.86}
+
+.awards-rail{display:flex; gap:10px; overflow-x:auto; scroll-snap-type:x proximity; scrollbar-width:none; padding:2px 2px 6px; -webkit-overflow-scrolling:touch}
+.awards-rail::-webkit-scrollbar{display:none}
+.award-card{flex:0 0 154px; display:flex; flex-direction:column; gap:4px; min-width:0; scroll-snap-align:start}
+@media (min-width:720px){ .award-card{flex:0 0 182px; gap:5px} }
+.award-thumb{position:relative; display:grid; place-items:center; height:100px; border-radius:18px; background:var(--tile); overflow:hidden}
+@media (min-width:720px){ .award-thumb{height:116px; border-radius:20px} }
+.award-badge{position:absolute; top:8px; left:8px; padding:2px 7px; border-radius:999px; background:var(--ink); color:var(--bg); font-size:10px; font-weight:800; letter-spacing:.05em; line-height:1.5}
+.award-mark{width:54px; height:54px; border-radius:50%; display:grid; place-items:center; color:#fff; font-size:20px; font-weight:800; letter-spacing:-.02em; box-shadow:0 8px 18px -10px rgba(25,31,40,.45)}
+.award-mark.is-2{font-size:15px}
+.award-name{font-size:14px; font-weight:800; letter-spacing:-.025em; line-height:1.25; color:var(--ink); margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.award-perk{font-size:12px; font-weight:600; color:var(--ink-2); line-height:1.4; letter-spacing:-.01em; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; min-height:33.6px}
+.award-chips{display:flex; flex-wrap:wrap; gap:3px}
+.ac{font-size:10.5px; font-weight:700; padding:2px 6px; border-radius:6px; line-height:1.45; white-space:nowrap; letter-spacing:-.01em}
+.ac-free{background:var(--green-soft); color:var(--green-deep)}
+.ac-gift{background:var(--amber-soft); color:var(--amber-deep)}
+.ac-discount{background:var(--blue-soft); color:var(--blue-deep)}
+.ac-any{background:var(--surface-2); color:var(--ink-2)}
+.ac-tier{background:transparent; color:var(--ink-3); padding-left:0}
+.ac-ending,.ac-until{background:var(--amber-soft); color:var(--amber-deep)}
+.ac-change{background:var(--coral-soft); color:var(--coral-deep)}
+.award-acts{display:flex; gap:5px; margin-top:auto; padding-top:4px}
+.award-go,.award-wish{flex:1 1 0; display:inline-flex; align-items:center; justify-content:center; min-width:0; min-height:36px; padding:0 4px; border-radius:10px; font-size:11px; font-weight:800; letter-spacing:-.02em; white-space:nowrap; text-decoration:none; cursor:pointer; border:1px solid transparent; transition:background .15s, color .15s, border-color .15s}
+.award-go{background:var(--surface-2); color:var(--ink)}
+.award-go:hover{background:var(--line)}
+.award-wish{background:var(--surface); border-color:var(--line-strong); color:var(--ink-2)}
+.award-wish:hover{color:var(--coral-deep); border-color:var(--coral-line)}
+.award-wish.is-on{background:var(--coral-soft); border-color:var(--coral-line); color:var(--coral-deep)}
 
 /* ---------- BRANDS · 전국 생일 혜택 80곳 ---------- */
-.bending{display:flex; align-items:center; gap:8px; width:100%; min-height:42px; margin:0 0 10px; padding:0 10px 0 10px; border:0; border-radius:999px; background:var(--amber-soft); color:var(--ink); font:inherit; font-size:13px; font-weight:700; letter-spacing:-.02em; text-align:left; cursor:pointer; transition:filter .15s, transform .1s}
-.bending:hover{filter:brightness(.98)}
-.bending:active{transform:scale(.99)}
-.bending:focus-visible{outline:2px solid var(--coral); outline-offset:2px}
-.bending-badge{flex:none; display:inline-flex; align-items:center; gap:3px; padding:3px 8px; border-radius:999px; background:var(--amber-badge); color:var(--amber-deep); font-size:11.5px; font-weight:800; white-space:nowrap; letter-spacing:-.01em}
-.bending-txt{flex:1 1 auto; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:var(--ink); font-weight:700}
-.bending-go{flex:none; font-size:14px; font-weight:800; color:var(--amber-deep); line-height:1}
-
 .bcontrols{display:flex; flex-direction:column; gap:8px; margin-bottom:12px; min-width:0}
 .bsummary{display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px; min-width:0}
 .bsum-total{font-size:14px; font-weight:800; letter-spacing:-.02em; color:var(--ink); font-variant-numeric:tabular-nums; white-space:nowrap}
@@ -183,15 +304,6 @@ h1,h2,h3,p{margin:0}
 .bshare svg{width:14px; height:14px; display:block}
 .bshare:hover{background:var(--line); color:var(--ink)}
 .bshare:active{transform:scale(.97)}
-.bsearch{position:relative; display:flex; align-items:center; min-width:0}
-.bsearch-ico{position:absolute; left:14px; width:18px; height:18px; display:grid; place-items:center; color:var(--ink-3); pointer-events:none}
-.bsearch-ico svg{width:18px; height:18px; display:block}
-.bsearch-input{width:100%; height:46px; border-radius:12px; border:0; background:var(--surface-2); padding:0 44px 0 40px; font-size:15px; font-weight:600; color:var(--ink); -webkit-appearance:none; appearance:none; transition:box-shadow .15s, background .15s}
-.bsearch-input::-webkit-search-cancel-button{display:none}
-.bsearch-input::placeholder{color:var(--ink-3); font-weight:500}
-.bsearch-input:focus{outline:none; background:var(--surface); box-shadow:0 0 0 2px var(--ink)}
-.bsearch-clear{position:absolute; right:8px; width:30px; height:30px; border:0; border-radius:50%; background:var(--line); color:var(--ink-2); font-size:12px; font-weight:800; cursor:pointer}
-.bsearch-clear:hover{background:var(--line-strong); color:var(--ink)}
 
 .bclaimbar{display:flex; flex-direction:column; gap:6px; padding:10px 12px; border-radius:14px; background:var(--green-soft)}
 .bclaimbar-top{display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px}
@@ -210,55 +322,27 @@ h1,h2,h3,p{margin:0}
 .bcattiles{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px}
 @media (min-width:720px){ .bcattiles{grid-template-columns:repeat(4, minmax(0, 1fr)); gap:12px} }
 .bctile{display:flex; flex-direction:column; align-items:flex-start; gap:1px; width:100%; min-width:0; padding:12px 13px 12px; border:0; border-radius:18px; background:var(--surface-2); color:var(--ink); font:inherit; text-align:left; cursor:pointer; transition:transform .12s ease, box-shadow .18s ease, background .15s ease}
-@media (min-width:720px){ .bctile{padding:16px 16px 15px; border-radius:20px; gap:2px} }
+@media (min-width:720px){ .bctile{padding:15px 16px 14px; border-radius:20px; gap:2px} }
 .bctile:hover{background:color-mix(in srgb, var(--surface-2) 88%, var(--ink) 6%); box-shadow:0 10px 20px -14px rgba(25,31,40,.35); transform:translateY(-1px)}
 .bctile:active{transform:scale(.985)}
 .bctile:focus-visible{outline:2px solid var(--coral); outline-offset:2px}
-.bctile-top{display:flex; align-items:center; justify-content:space-between; gap:6px; width:100%; min-width:0; margin-bottom:6px}
-.ico-cafe{--ico-bg:#FFE8D8; --ico-fg:#8A3B12; --ico-accent:#F04452}
-.ico-food{--ico-bg:#FEF0C7; --ico-fg:#B45309; --ico-accent:#F59E0B}
-.ico-culture{--ico-bg:#EAE7FF; --ico-fg:#5B21B6; --ico-accent:#7C3AED}
-.ico-leisure{--ico-bg:#DFF3FF; --ico-fg:#0369A1; --ico-accent:#14B8A6}
-.ico-beauty{--ico-bg:#FFE2E8; --ico-fg:#BE123C; --ico-accent:#FB7185}
-.ico-life{--ico-bg:#E0ECFF; --ico-fg:#1D4ED8; --ico-accent:#0EA5E9}
-.ico-game{--ico-bg:#F1E4FF; --ico-fg:#6D28D9; --ico-accent:#06B6D4}
-.ico-free{--ico-bg:#FFE0E4; --ico-fg:#BE123C; --ico-accent:#F04452}
-@media (prefers-color-scheme: dark){
-  .ico-cafe{--ico-bg:#3B2618; --ico-fg:#FDBA74; --ico-accent:#FF8A94}
-  .ico-food{--ico-bg:#3A2C10; --ico-fg:#FCD34D; --ico-accent:#FBBF24}
-  .ico-culture{--ico-bg:#2A2350; --ico-fg:#C4B5FD; --ico-accent:#A78BFA}
-  .ico-leisure{--ico-bg:#12314A; --ico-fg:#7DD3FC; --ico-accent:#5EEAD4}
-  .ico-beauty{--ico-bg:#3C1A24; --ico-fg:#FDA4AF; --ico-accent:#FF8A94}
-  .ico-life{--ico-bg:#16294A; --ico-fg:#93C5FD; --ico-accent:#38BDF8}
-  .ico-game{--ico-bg:#2C1C4A; --ico-fg:#D8B4FE; --ico-accent:#67E8F9}
-  .ico-free{--ico-bg:#4A2329; --ico-fg:#FF9AA3; --ico-accent:#FF6B77}
-}
-.bctile-ico{width:38px; height:38px; flex:none; border-radius:12px; display:grid; place-items:center; background:var(--ico-bg); color:var(--ico-fg)}
-@media (min-width:720px){ .bctile-ico{width:40px; height:40px; border-radius:13px} }
-.bctile-ico svg{width:24px; height:24px; display:block}
-@media (min-width:720px){ .bctile-ico svg{width:25px; height:25px} }
+.bctile-top{display:flex; align-items:center; justify-content:space-between; gap:6px; width:100%; min-width:0; margin-bottom:5px}
+.bctile-ico{width:36px; height:36px; flex:none; border-radius:11px; display:grid; place-items:center; background:var(--ico-bg); color:var(--ico-fg)}
+@media (min-width:720px){ .bctile-ico{width:38px; height:38px; border-radius:12px} }
+.bctile-ico svg{width:23px; height:23px; display:block}
 .bctile-cnt{font-size:15px; font-weight:800; color:var(--ink); font-variant-numeric:tabular-nums; white-space:nowrap; letter-spacing:-.02em}
 @media (min-width:720px){ .bctile-cnt{font-size:16px} }
 .bctile-cnt small{font-size:11px; font-weight:600; color:var(--ink-3); margin-left:1px}
-.bctile-name{font-size:14.5px; font-weight:800; letter-spacing:-.025em; line-height:1.3; color:var(--ink)}
-@media (min-width:720px){ .bctile-name{font-size:16px} }
+.bctile-name{font-size:14px; font-weight:800; letter-spacing:-.025em; line-height:1.3; color:var(--ink)}
+@media (min-width:720px){ .bctile-name{font-size:15.5px} }
 .bctile-brands{font-size:11px; font-weight:500; color:var(--ink-mute); letter-spacing:-.01em; line-height:1.4; max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 @media (min-width:720px){ .bctile-brands{font-size:12px} }
 .bctile-sub{font-size:11.5px; font-weight:700; color:var(--ink-2); line-height:1.4; max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .bctile-free{background:var(--coral-soft)}
 .bctile-free:hover{background:color-mix(in srgb, var(--coral-soft) 86%, var(--coral) 14%)}
-.bctile-free .bctile-ico{background:var(--ico-bg)}
 .bctile-free .bctile-cnt{color:var(--coral)}
 .bctile-free .bctile-sub{color:var(--coral-deep); font-weight:700}
 .bcathint{margin:10px 2px 0; text-align:center; font-size:12px; font-weight:500; color:var(--ink-3); line-height:1.5}
-
-/* 보조 액션 바 (2열 슬림 플랫 필) */
-.bh-actions{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px}
-.bh-ics,.bh-send{display:inline-flex; align-items:center; justify-content:center; gap:6px; width:100%; min-height:42px; padding:0 8px; border:0; border-radius:12px; background:var(--surface-2); color:var(--ink); font-size:13px; font-weight:700; letter-spacing:-.02em; cursor:pointer; white-space:nowrap; transition:background .15s, transform .1s}
-.bh-ics svg,.bh-send svg{width:16px; height:16px; flex:none; display:block; color:var(--ink-2)}
-.bh-ics:hover,.bh-send:hover{background:var(--line)}
-.bh-ics:active,.bh-send:active{transform:scale(.985)}
-.bh-ics-note{margin:8px 2px 0; text-align:center; font-size:11px; font-weight:500; color:var(--ink-3); line-height:1.5}
 
 /* 빠른 전환 칩·필터 (목록 화면) */
 .bselect{display:flex; flex-direction:column; gap:10px; margin-bottom:12px; padding:0; border:0; background:transparent; min-width:0}
@@ -274,7 +358,7 @@ h1,h2,h3,p{margin:0}
 .bsel-dot{color:var(--ink-3); font-weight:800}
 .bsel-cnt{color:var(--coral-deep); font-variant-numeric:tabular-nums}
 .bcats{display:flex; gap:6px; overflow-x:auto; padding:2px 0; margin:0; scrollbar-width:none; -webkit-overflow-scrolling:touch; min-width:0}
-.bcats::-webkit-scrollbar,.btypes::-webkit-scrollbar,.gbudgets::-webkit-scrollbar{display:none}
+.bcats::-webkit-scrollbar,.btypes::-webkit-scrollbar,.gbudgets::-webkit-scrollbar,.gsitu-chips::-webkit-scrollbar{display:none}
 .bchip{flex:none; display:inline-flex; align-items:center; gap:5px; min-height:36px; padding:0 12px; border:0; border-radius:999px; background:var(--surface-2); color:var(--ink-2); font-size:13px; font-weight:700; letter-spacing:-.01em; cursor:pointer; white-space:nowrap; transition:background .15s, color .15s}
 .bchip:hover{background:var(--line)}
 .bchip .cnt{font-size:11px; font-weight:700; color:var(--ink-3); font-variant-numeric:tabular-nums}
@@ -333,17 +417,36 @@ h1,h2,h3,p{margin:0}
 .b-empty{margin-top:4px; text-align:center; padding:26px 18px; border-radius:16px; background:var(--surface-2); font-size:13.5px; font-weight:500; color:var(--ink-2)}
 .b-empty strong{display:block; font-size:15.5px; font-weight:800; color:var(--ink); margin-bottom:4px}
 .b-empty button{margin-top:12px}
+.g-empty{margin-top:4px; text-align:center; padding:26px 18px; border-radius:16px; background:var(--surface-2); font-size:13.5px; font-weight:500; color:var(--ink-2)}
+.g-empty strong{display:block; font-size:15.5px; font-weight:800; color:var(--ink); margin-bottom:4px}
+.g-empty div{margin-top:12px}
+
+.search-gift{margin-top:22px; padding-top:18px; border-top:1px solid var(--line)}
+.search-gift-head{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 10px}
+.search-gift-head h3{font-size:16px; font-weight:800; letter-spacing:-.03em}
+.search-gift-head h3 b{color:var(--coral-deep); font-variant-numeric:tabular-nums}
+.search-gift-go{flex:none; min-height:32px; padding:0 11px; border:0; border-radius:999px; background:var(--surface-2); color:var(--ink-2); font-size:12px; font-weight:700; cursor:pointer; white-space:nowrap}
+.search-gift-go:hover{background:var(--line); color:var(--ink)}
+.search-ggrid{padding-top:10px}
 
 .bnudge{display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; min-height:46px; margin:14px 0 0; padding:10px 14px; border:0; border-radius:14px; background:var(--coral-soft); color:var(--ink); font:inherit; font-size:13px; font-weight:700; letter-spacing:-.02em; text-align:left; line-height:1.45; cursor:pointer; transition:background .15s, transform .1s}
 .bnudge:hover{background:var(--coral-line)}
 .bnudge:active{transform:scale(.99)}
 .bnudge-go{flex:none; font-size:15px; color:var(--coral-deep); font-weight:800}
 
-/* ---------- GIFT · 29CM 감성 선물 12카드 ---------- */
+/* ---------- GIFT · 선물 12카드 (상황 칩 + 예산 탭 + ♥ 찜하기) ---------- */
 .gtoss-home{display:flex; align-items:center; justify-content:space-between; gap:10px; margin:0 0 10px; padding:11px 14px; border-radius:14px; background:var(--surface-2); color:var(--ink); font-size:13px; font-weight:700; letter-spacing:-.02em; text-decoration:none}
 .gtoss-home:hover{background:var(--line)}
 .gtoss-home b{color:var(--coral-deep)}
 .gtoss-go{flex:none; font-size:12px; font-weight:700; color:var(--coral-deep); white-space:nowrap}
+.gsitu{display:flex; align-items:center; gap:10px; margin:0 0 10px; min-width:0}
+.gsitu-label{flex:none; font-size:12.5px; font-weight:800; color:var(--ink); letter-spacing:-.02em; white-space:nowrap}
+.gsitu-chips{display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; min-width:0; padding:2px 0}
+.gsitu-chip{flex:none; display:inline-flex; align-items:center; gap:4px; min-height:36px; padding:0 13px; border:0; border-radius:999px; background:var(--surface-2); color:var(--ink-2); font-size:13px; font-weight:700; letter-spacing:-.01em; cursor:pointer; white-space:nowrap; transition:background .15s, color .15s}
+.gsitu-chip .gcnt{font-size:11px; font-weight:700; color:var(--ink-3); font-variant-numeric:tabular-nums}
+.gsitu-chip:hover{background:var(--line)}
+.gsitu-chip.is-on{background:var(--ink); color:var(--bg); font-weight:800}
+.gsitu-chip.is-on .gcnt{color:var(--bg); opacity:.7}
 .gdisclosure{display:flex; align-items:flex-start; gap:7px; margin:0 0 12px; padding:10px 12px; border-radius:12px; background:var(--amber-soft); color:var(--ink-2); font-size:12px; font-weight:500; line-height:1.55; letter-spacing:-.01em}
 .gdisclosure-ico{flex:none; line-height:1.5}
 /* 밑줄형 슬림 예산 탭 */
@@ -365,7 +468,16 @@ h1,h2,h3,p{margin:0}
 .gphoto img{display:block; width:100%; height:100%; object-fit:cover; transition:transform .3s ease}
 .gcard:hover .gphoto img{transform:scale(1.025)}
 .gphoto .gtag{position:absolute; top:8px; left:8px; z-index:1; padding:3px 8px; border-radius:8px; background:rgba(255,255,255,.88); color:#191F28; font-size:11px; font-weight:700; letter-spacing:-.01em; box-shadow:0 1px 4px rgba(25,31,40,.1); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); white-space:nowrap}
-@media (prefers-color-scheme: dark){ .gphoto .gtag{background:rgba(16,16,18,.76); color:#F2F4F6} }
+.gwish{position:absolute; right:8px; bottom:8px; z-index:2; width:38px; height:38px; padding:0; border:0; border-radius:50%; background:rgba(255,255,255,.92); color:#191F28; display:grid; place-items:center; cursor:pointer; box-shadow:0 2px 8px rgba(25,31,40,.16); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); transition:transform .12s, background .15s, color .15s}
+.gwish svg{width:19px; height:19px; display:block}
+.gwish:hover{transform:scale(1.06)}
+.gwish:active{transform:scale(.95)}
+.gwish.is-on{background:var(--coral); color:#fff}
+@media (prefers-color-scheme: dark){
+  .gphoto .gtag{background:rgba(16,16,18,.76); color:#F2F4F6}
+  .gwish{background:rgba(16,16,18,.8); color:#F2F4F6}
+  .gwish.is-on{background:var(--coral); color:#190B0D}
+}
 .gtitle{font-size:14.5px; font-weight:700; letter-spacing:-.025em; line-height:1.32; color:var(--ink); margin:0; overflow-wrap:anywhere}
 @media (min-width:480px){ .gtitle{font-size:15px} }
 .gbrands{margin:0; font-size:12px; font-weight:500; color:var(--ink-mute); line-height:1.45; letter-spacing:-.01em; overflow-wrap:anywhere}
@@ -388,7 +500,37 @@ h1,h2,h3,p{margin:0}
 .gift-card .brand-name{font-size:14px; font-weight:700; letter-spacing:-.02em; line-height:1.3}
 .gift-card .brand-cond{font-size:11.5px; color:var(--ink-mute); font-weight:500; margin-top:1px}
 
-/* ---------- .ics modal · privacy modal · share ---------- */
+/* ---------- FAQ 아코디언 ---------- */
+.faq-list{display:flex; flex-direction:column; gap:8px}
+.faq-item{border-radius:16px; background:var(--surface-2); overflow:hidden}
+.faq-item summary{display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:54px; padding:12px 16px; list-style:none; cursor:pointer; font-size:14px; font-weight:700; letter-spacing:-.02em; color:var(--ink); line-height:1.4}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary:hover{background:color-mix(in srgb, var(--surface-2) 88%, var(--ink) 6%)}
+.faq-chev{flex:none; width:20px; height:20px; display:grid; place-items:center; color:var(--ink-3); transition:transform .2s}
+.faq-chev svg{width:14px; height:14px; display:block}
+.faq-item[open] .faq-chev{transform:rotate(180deg)}
+.faq-a{padding:0 16px 15px; font-size:13px; font-weight:500; line-height:1.68; color:var(--ink-2); letter-spacing:-.01em}
+.faq-a p{margin:0}
+.faq-a b{color:var(--ink); font-weight:700}
+
+/* ---------- 하단 고정 네비 탭 ---------- */
+.bnav{position:fixed; left:0; right:0; bottom:0; z-index:45; background:color-mix(in srgb, var(--bg) 94%, transparent); backdrop-filter:blur(14px) saturate(1.2); -webkit-backdrop-filter:blur(14px) saturate(1.2); border-top:1px solid var(--line); padding-bottom:env(safe-area-inset-bottom)}
+.bnav-in{display:flex; align-items:stretch; justify-content:space-around; height:56px; max-width:1120px; margin:0 auto; padding:0 2px}
+.bn-item{position:relative; flex:1 1 0; display:inline-flex; align-items:center; justify-content:center; gap:2px; min-width:0; padding:0 2px; border:0; background:transparent; color:var(--ink-3); font:inherit; font-size:12.5px; font-weight:700; letter-spacing:-.02em; white-space:nowrap; cursor:pointer}
+.bn-item b{font-size:11.5px; font-weight:700; font-variant-numeric:tabular-nums}
+.bn-item.is-on{color:var(--ink); font-weight:800}
+.bn-item.is-on b{color:var(--coral-deep)}
+.bn-item.is-on::after{content:''; position:absolute; left:50%; bottom:0; transform:translateX(-50%); width:20px; height:2.5px; border-radius:3px 3px 0 0; background:var(--ink)}
+.bn-n{display:inline-grid; place-items:center; width:14px; height:14px; margin-left:2px; border-radius:50%; background:var(--coral); color:#fff; font-size:9px; font-weight:800; line-height:1; transform:translateY(-4px); letter-spacing:0}
+@media (min-width:720px){
+  .bnav{left:50%; right:auto; bottom:16px; transform:translateX(-50%); width:min(660px, calc(100% - 48px)); border:1px solid var(--line); border-radius:999px; box-shadow:var(--shadow); padding-bottom:0; overflow:hidden}
+  .bnav-in{height:52px}
+  .bn-item{font-size:13.5px}
+  .bn-item.is-on::after{bottom:0; width:24px}
+  body{padding-bottom:96px}
+}
+
+/* ---------- .ics modal · privacy modal · share · saved drawer ---------- */
 .ics-card{width:min(460px, 100%)}
 .ics-fields{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px}
 .ics-field{display:flex; flex-direction:column; gap:5px; font-size:12px; font-weight:700; color:var(--ink-2)}
@@ -406,6 +548,32 @@ h1,h2,h3,p{margin:0}
 .ics-copy{margin-top:6px; min-height:36px; padding:0 12px; border-radius:10px; border:0; background:var(--surface-2); color:var(--ink); font-size:12px; font-weight:700; cursor:pointer}
 .ics-fallback{margin-top:8px; font-size:10.5px; font-weight:500; line-height:1.5; color:var(--ink-3)}
 .share-text{margin-top:12px; font-family:var(--font); font-size:13px; line-height:1.55; min-height:96px}
+
+.saved-card{width:min(480px, 100%)}
+.saved-tabs{display:flex; gap:4px; margin-top:14px; padding:4px; border-radius:999px; background:var(--surface-2)}
+.saved-tab{flex:1 1 0; display:inline-flex; align-items:center; justify-content:center; gap:4px; min-width:0; min-height:38px; padding:0 4px; border:0; border-radius:999px; background:transparent; color:var(--ink-2); font:inherit; font-size:12px; font-weight:700; letter-spacing:-.02em; white-space:nowrap; cursor:pointer}
+.saved-tab b{font-size:11px; font-weight:800; color:var(--ink-3); font-variant-numeric:tabular-nums}
+.saved-tab[aria-selected="true"]{background:var(--surface); color:var(--ink); box-shadow:var(--shadow-sm)}
+.saved-tab[aria-selected="true"] b{color:var(--coral-deep)}
+.saved-panels{margin-top:12px}
+.saved-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px}
+.saved-row{display:flex; align-items:center; gap:10px; padding:10px; border-radius:14px; background:var(--surface-2); min-width:0}
+.saved-thumb{flex:none; width:54px; height:42px; border-radius:10px; object-fit:cover; background:var(--surface)}
+.saved-mark{flex:none; width:38px; height:38px; border-radius:50%; display:grid; place-items:center; color:#fff; font-size:14px; font-weight:800; letter-spacing:-.02em}
+.saved-mark.is-2{font-size:11px}
+.saved-info{flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:1px}
+.saved-info b{font-size:13.5px; font-weight:800; letter-spacing:-.02em; line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.saved-info small{font-size:11.5px; font-weight:500; color:var(--ink-2); line-height:1.4; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+.saved-acts{flex:none; display:flex; flex-direction:column; gap:4px}
+.saved-open,.saved-del{display:inline-flex; align-items:center; justify-content:center; min-height:30px; padding:0 9px; border-radius:8px; font-size:11px; font-weight:700; white-space:nowrap; text-decoration:none; cursor:pointer}
+.saved-open{background:var(--surface); color:var(--ink); border:1px solid var(--line)}
+.saved-open:hover{border-color:var(--ink-2)}
+.saved-del{background:transparent; color:var(--ink-3); border:0}
+.saved-del:hover{color:var(--coral-deep)}
+.saved-empty{padding:28px 12px; text-align:center; border-radius:14px; background:var(--surface-2); font-size:13px; font-weight:500; color:var(--ink-2); line-height:1.55}
+.saved-foot{display:flex; gap:8px; margin-top:14px}
+.saved-copy{flex:1 1 auto; display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:0 14px; border-radius:12px; border:0; background:var(--ink); color:var(--bg); font-size:13.5px; font-weight:800; letter-spacing:-.02em; cursor:pointer}
+.saved-copy:hover{opacity:.88}
 
 .modal{position:fixed; inset:0; z-index:100; display:flex; align-items:flex-end; justify-content:center}
 @media (min-width:720px){ .modal{align-items:center; padding:24px} }
@@ -435,7 +603,8 @@ h1,h2,h3,p{margin:0}
 .pp-foot{margin-top:4px; font-size:11.5px; color:var(--ink-3); font-weight:500; line-height:1.6}
 
 /* ---------- toast ---------- */
-.toast{position:fixed; left:50%; bottom:calc(22px + env(safe-area-inset-bottom)); transform:translate(-50%, 16px); z-index:120; max-width:calc(100% - 32px); padding:12px 18px; border-radius:12px; background:var(--ink); color:var(--bg); font-size:13.5px; font-weight:700; box-shadow:var(--shadow); opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; text-align:center}
+.toast{position:fixed; left:50%; bottom:calc(78px + env(safe-area-inset-bottom)); transform:translate(-50%, 16px); z-index:120; max-width:calc(100% - 32px); padding:12px 18px; border-radius:12px; background:var(--ink); color:var(--bg); font-size:13.5px; font-weight:700; box-shadow:var(--shadow); opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; text-align:center}
+@media (min-width:720px){ .toast{bottom:calc(84px + env(safe-area-inset-bottom))} }
 .toast.show{opacity:1; transform:translate(-50%, 0)}
 
 /* ---------- footer ---------- */
@@ -505,25 +674,38 @@ h1,h2,h3,p{margin:0}
 </head>
 <body>
 
-<header class="topbar">
-  <div class="wrap topbar-in">
+<header class="hdr" id="siteHeader">
+  <div class="wrap hdr-in">
     <a class="brand" href="#" id="brandHome" aria-label="생일픽 처음으로">
       <span class="logo" aria-hidden="true">
         <svg viewBox="0 0 40 40"><rect width="40" height="40" rx="13" fill="#F04452"/><rect x="9" y="22" width="22" height="9" rx="2.6" fill="#fff"/><rect x="12.5" y="16" width="15" height="7" rx="2.2" fill="#FFE0E4"/><path d="M12.5 22c1.6 0 1.6-1.6 3.2-1.6s1.6 1.6 3.2 1.6 1.6-1.6 3.2-1.6 1.6 1.6 3.2 1.6 1.6-1.6 3.2-1.6" fill="none" stroke="#F04452" stroke-width="1.3" stroke-linecap="round"/><rect x="19" y="9" width="2" height="6" rx="1" fill="#FDE68A"/><circle cx="20" cy="8" r="2" fill="#FDE68A"/><circle cx="15.5" cy="26.5" r="1.1" fill="#F04452"/><circle cx="20" cy="26.5" r="1.1" fill="#F59E0B"/><circle cx="24.5" cy="26.5" r="1.1" fill="#F04452"/></svg>
       </span>
       <span class="brand-text"><span class="brand-name">생일픽</span><span class="brand-sub">BirthdayPick</span></span>
     </a>
-    <button type="button" class="pwa-pill" id="pwaInstallBtn" hidden aria-haspopup="dialog" aria-controls="pwaGuideModal" aria-label="폰에 생일픽 앱으로 설치하기 (0원)"><span class="pwa-pill-ico" aria-hidden="true">📲</span><span class="pwa-pill-txt">앱 설치</span></button>
-  </div>
-  <nav class="qtabs" id="quickTabs" aria-label="빠른 이동">
-    <div class="wrap qtabs-in">
-      <button type="button" class="qtab is-on" data-qtab="benefits" aria-current="true">혜택 <b>80</b></button>
-      <button type="button" class="qtab" data-qtab="free">무료 <b>14</b></button>
-      <button type="button" class="qtab" data-qtab="ending">마감 <b>5</b></button>
-      <button type="button" class="qtab" data-qtab="gift">선물 <b>12</b></button>
-      <span class="qtabs-ind" id="qtabInd" aria-hidden="true"></span>
+
+    <div class="hsearch" role="search">
+      <span class="hsearch-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+      <input class="hsearch-input" id="brandSearch" type="search" inputmode="search" autocomplete="off" placeholder="혜택 브랜드 · 선물 검색" aria-label="생일 혜택과 선물 통합 검색">
+      <button type="button" class="hsearch-clear" id="brandSearchClear" hidden aria-label="검색어 지우기">✕</button>
     </div>
-  </nav>
+
+    <div class="hdr-acts">
+      <button type="button" class="hact" id="savedBtn" aria-haspopup="dialog" aria-controls="savedDrawer" aria-label="보관함 열기">
+        <span class="hact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4.5 5.6A2.1 2.1 0 0 1 6.6 3.5h10.8a2.1 2.1 0 0 1 2.1 2.1v14.6l-7.5-4.4-7.5 4.4V5.6Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M12 7.4c1-1.6 3.4-1.1 3.4 .9 0 1.6-3.4 3.5-3.4 3.5s-3.4-1.9-3.4-3.5c0-2 2.4-2.5 3.4-.9Z" fill="currentColor"/></svg></span>
+        <span class="hact-lbl">보관함</span>
+        <span class="hact-badge" id="savedBadge" hidden>0</span>
+      </button>
+      <button type="button" class="hact" id="brandIcsBtn" aria-haspopup="dialog" aria-controls="icsModal" aria-label="생일 알림 캘린더 만들기">
+        <span class="hact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5" width="17" height="15.5" rx="3" stroke="currentColor" stroke-width="1.9"/><path d="M3.5 9.5h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="14.6" r="1.6" fill="currentColor"/></svg></span>
+        <span class="hact-lbl">생일알림</span>
+      </button>
+      <button type="button" class="hact" id="brandShareHome" aria-label="생일픽 공유하기">
+        <span class="hact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="18" cy="5.5" r="2.6" stroke="currentColor" stroke-width="1.9"/><circle cx="6" cy="12" r="2.6" stroke="currentColor" stroke-width="1.9"/><circle cx="18" cy="18.5" r="2.6" stroke="currentColor" stroke-width="1.9"/><path d="M8.4 10.8l7.2-4M8.4 13.2l7.2 4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span>
+        <span class="hact-lbl">공유</span>
+      </button>
+      <button type="button" class="pwa-pill" id="pwaInstallBtn" hidden aria-haspopup="dialog" aria-controls="pwaGuideModal" aria-label="폰에 생일픽 앱으로 설치하기 (0원)"><span class="pwa-pill-ico" aria-hidden="true">📲</span><span class="pwa-pill-txt">앱 설치</span></button>
+    </div>
+  </div>
 </header>
 
 <main>
@@ -558,27 +740,108 @@ h1,h2,h3,p{margin:0}
     </section>
   </div>
 
-  <!-- Block 1 · 컴팩트 에디토리얼 히어로 -->
-  <section class="hero-top" id="heroSection" aria-labelledby="brandHookTitle">
+  <!-- 기획전 배너 캐러셀 (Rentre 홈 히어로) -->
+  <section class="hero" id="heroSection" aria-labelledby="pageTitle">
     <div class="wrap">
-      <section class="bhook" id="brandHook" aria-labelledby="brandHookTitle">
-        <div class="bhook-copy">
-          <h1 class="bhook-title" id="brandHookTitle">가입 없이 챙기는<br>생일 무료 혜택 <em>80곳</em></h1>
-          <p class="bhook-sub">카페·외식·영화·레저·쇼핑 · 2026.12 공식 기준</p>
-          <div class="bhook-ctas">
-            <button type="button" class="bhook-cta" id="brandHookCta">무료 14곳 바로 보기</button>
-            <button type="button" class="bhook-cta2" id="brandHookGiftCta">친구 선물 12선 <span aria-hidden="true">→</span></button>
-          </div>
+      <h1 class="sr-only" id="pageTitle">생일픽 — 가입 없이 보는 전국 생일 혜택 80곳과 예산별 생일 선물 12선</h1>
+      <div class="promo" id="promoCarousel" aria-roledescription="carousel" aria-label="생일픽 기획전 배너">
+        <div class="promo-track" id="promoTrack">
+          <button type="button" class="promo-card promo-end" data-promo="ending" aria-label="12월 31일 마감 · 에버랜드·서울랜드·이월드 — 마감 임박 혜택 보기">
+            <span class="promo-copy">
+              <span class="promo-kick">D-DAY · 12.31 마감</span>
+              <strong class="promo-title">🔥 12/31 마감 · 에버랜드·서울랜드·이월드</strong>
+              <span class="promo-sub">올해 안에 챙겨야 할 생일 우대 3곳 <em>확인하기 →</em></span>
+            </span>
+            <span class="promo-deco" aria-hidden="true"><svg viewBox="0 0 120 120" fill="none"><rect x="20" y="26" width="80" height="76" rx="16" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="4"/><path d="M20 48h80" stroke="currentColor" stroke-width="4"/><path d="M42 18v16M78 18v16" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><rect x="36" y="58" width="18" height="14" rx="4" fill="currentColor" fill-opacity=".45"/><rect x="62" y="58" width="22" height="14" rx="4" fill="currentColor" fill-opacity=".2"/><rect x="36" y="78" width="22" height="12" rx="4" fill="currentColor" fill-opacity=".2"/><circle cx="92" cy="24" r="12" fill="currentColor"/><path d="M92 18v7l4 3" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+          </button>
+          <button type="button" class="promo-card promo-change" data-promo="ending" aria-label="2027년 변경 · KT 1월 1일 개편 · 이케아 1월 21일 종료 — 변경 혜택 보기">
+            <span class="promo-copy">
+              <span class="promo-kick">2027 개편 미리보기</span>
+              <strong class="promo-title">⚠️ 2027 변경 · KT 1/1 개편 · 이케아 1/21 종료</strong>
+              <span class="promo-sub">바뀌기 전에 꼭 챙겨야 할 혜택 2곳 <em>확인하기 →</em></span>
+            </span>
+            <span class="promo-deco" aria-hidden="true"><svg viewBox="0 0 120 120" fill="none"><circle cx="60" cy="62" r="42" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="4"/><path d="M60 40v26l16 10" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M96 24l10-8M102 38l14-2M88 13l2-11" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="62" r="5" fill="currentColor"/></svg></span>
+          </button>
+          <button type="button" class="promo-card promo-free" data-promo="freeany" aria-label="가입 없이 바로 받는 무료 생일 혜택 14곳 — 무료 혜택 보기">
+            <span class="promo-copy">
+              <span class="promo-kick">가입 없이 바로</span>
+              <strong class="promo-title">🎁 가입 없이 바로 받는 · 무료 생일 혜택 14곳</strong>
+              <span class="promo-sub">조건 없이 무료로 받는 곳만 모았어요 <em>모아보기 →</em></span>
+            </span>
+            <span class="promo-art-wrap"><img class="promo-art" id="brandHookImg" src="hero-perks.webp" width="900" height="768" alt="생일 케이크와 아이스 아메리카노, 선물 상자, 영화 티켓 일러스트" loading="eager" decoding="async" fetchpriority="high"></span>
+          </button>
+          <button type="button" class="promo-card promo-gift" data-promo="gifts" aria-label="예산별 인기 쿠팡 생일 선물 12선 — 선물 추천 보기">
+            <span class="promo-copy">
+              <span class="promo-kick">예산별 인기</span>
+              <strong class="promo-title">🎀 예산별 인기 · 쿠팡 생일 선물 12선</strong>
+              <span class="promo-sub">1만원 이하부터 4~5만원대까지 비교해 보세요 <em>보러가기 →</em></span>
+            </span>
+            <span class="promo-deco" aria-hidden="true"><svg viewBox="0 0 120 120" fill="none"><rect x="18" y="46" width="84" height="54" rx="12" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="4"/><rect x="12" y="34" width="96" height="20" rx="8" fill="currentColor" fill-opacity=".28" stroke="currentColor" stroke-width="4"/><path d="M60 36v64" stroke="currentColor" stroke-width="6"/><path d="M60 34c-12-18-30-14-26-2 3 9 16 8 26 2Zm0 0c12-18 30-14 26-2-3 9-16 8-26 2Z" fill="currentColor" fill-opacity=".4" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></svg></span>
+          </button>
         </div>
-        <div class="bhook-art">
-          <img class="bhook-img" id="brandHookImg" src="hero-perks.webp" width="900" height="768" alt="생일 케이크와 아이스 아메리카노, 선물 상자, 영화 티켓 일러스트" loading="eager" decoding="async" fetchpriority="high">
-        </div>
-      </section>
+        <button type="button" class="promo-arrow prev" id="promoPrev" aria-label="이전 기획전 배너">‹</button>
+        <button type="button" class="promo-arrow next" id="promoNext" aria-label="다음 기획전 배너">›</button>
+        <div class="promo-dots" id="promoDots" role="tablist" aria-label="기획전 배너 위치"></div>
+      </div>
     </div>
   </section>
 
   <div class="wrap">
-    <!-- Block 2 · 전국 생일 혜택 80곳 -->
+    <!-- 바로가기 아이콘 9개 (Rentre 레일) -->
+    <nav class="shortcuts" id="shortcutRail" aria-label="카테고리 바로가기"></nav>
+
+    <!-- ✨ 상황별 맞춤 추천 3카드 -->
+    <section class="recs" id="recSection" aria-labelledby="recTitle">
+      <h2 class="sec-title-sm" id="recTitle"><span aria-hidden="true">✨</span> 상황별 맞춤 추천</h2>
+      <div class="rec-grid">
+        <button type="button" class="rec-card rec-blue" id="recFree" data-rec="freeany">
+          <span class="rec-copy">
+            <span class="rec-kick">생일 혜택</span>
+            <span class="rec-title">내 생일이 이번 달이에요</span>
+            <span class="rec-sub">무료 14곳 바로 보기 →</span>
+          </span>
+          <span class="rec-art" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M14 30h36v20a6 6 0 0 1-6 6H20a6 6 0 0 1-6-6V30Z" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="3"/><path d="M12 30c0-4 3-7 7-7h26c4 0 7 3 7 7v3H12v-3Z" fill="currentColor" fill-opacity=".3" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M14 41c4 3 8 3 12 0s8-3 12 0 8 3 12 0" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><rect x="30" y="14" width="4" height="9" rx="2" fill="currentColor"/><path d="M32 8c2.4 2 2.4 4 0 5-2.4-1-2.4-3 0-5Z" fill="currentColor"/></svg></span>
+        </button>
+        <button type="button" class="rec-card rec-coral" id="recEnding" data-rec="ending">
+          <span class="rec-copy">
+            <span class="rec-kick">마감·변경</span>
+            <span class="rec-title">올해 끝나기 전에 챙겨요</span>
+            <span class="rec-sub">마감·변경 5곳 확인 →</span>
+          </span>
+          <span class="rec-art" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M18 10h28M18 54h28" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><path d="M20 10c0 10 8 14 12 22 4-8 12-12 12-22H20ZM20 54c0-10 8-14 12-22 4 8 12 12 12 22H20Z" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M25 49c2-5 7-8 16-13" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="49" cy="18" r="8" fill="currentColor" fill-opacity=".3"/><path d="M49 14v5l3 2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+        </button>
+        <button type="button" class="rec-card rec-purple" id="recGifts" data-rec="gifts">
+          <span class="rec-copy">
+            <span class="rec-kick">선물 추천</span>
+            <span class="rec-title">친구·부모님 선물 찾아요</span>
+            <span class="rec-sub">예산별 선물 12선 →</span>
+          </span>
+          <span class="rec-art" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><rect x="10" y="26" width="44" height="28" rx="6" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="3"/><rect x="7" y="19" width="50" height="11" rx="4" fill="currentColor" fill-opacity=".32" stroke="currentColor" stroke-width="3"/><path d="M32 19v35" stroke="currentColor" stroke-width="3.6"/><path d="M32 18c-6-9-16-7-13.6-1 1.6 4.6 8.4 4 13.6 1Zm0 0c6-9 16-7 13.6-1-1.6 4.6-8.4 4-13.6 1Z" fill="currentColor" fill-opacity=".35" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 요약 배너 -->
+    <section class="summary" id="summaryBanner" aria-labelledby="summaryTitle">
+      <h2 id="summaryTitle">몰라서 놓치는 생일 혜택, 한눈에 모았어요</h2>
+      <div class="summary-stats" id="summaryStats"></div>
+      <button type="button" class="summary-btn" id="summaryGo">혜택 보기 →</button>
+    </section>
+
+    <!-- 2026 생일픽 TOP 어워드 레일 -->
+    <section class="sec awards" id="awardsSection" aria-labelledby="awardsTitle">
+      <div class="sec-head">
+        <div>
+          <span class="step-no">AWARD · 검증된 대표 브랜드</span>
+          <h2 id="awardsTitle">2026 생일픽 TOP</h2>
+          <p class="sub">조건과 혜택이 확인된 대표 브랜드 6곳을 먼저 모았어요.</p>
+        </div>
+        <span class="pill-area" id="awardsPill">TOP 6</span>
+      </div>
+      <div class="awards-rail" id="awardsRail"></div>
+    </section>
+
+    <!-- 전국 생일 혜택 80곳 -->
     <section class="sec" id="brandsSection" aria-labelledby="brandsTitle">
       <div class="sec-head">
         <div>
@@ -589,19 +852,11 @@ h1,h2,h3,p{margin:0}
         <span class="pill-area" id="brandPill">🎁 2026.12 확인</span>
       </div>
 
-      <!-- 마감 임박 슬림 알약 띠 -->
-      <button type="button" class="bending" id="brandEndingBanner" aria-label="마감 임박 5곳 — 에버랜드·KT·이케아 확인하기">
-        <span class="bending-badge"><span aria-hidden="true">🔥</span> 마감 임박 5</span>
-        <span class="bending-txt">에버랜드·KT·이케아 확인하기</span>
-        <span class="bending-go" aria-hidden="true">→</span>
-      </button>
-
       <div class="bcontrols">
         <div class="bsummary" aria-live="polite">
           <span class="bsum-total" id="brandTotal">총 0곳</span>
           <span class="bsum-date">2026.12 확인</span>
           <span class="bsum-line" id="brandSummaryLine"></span>
-          <button type="button" class="bshare" id="brandShareHome" aria-label="전국 생일 혜택 80곳 목록 공유하기"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="18" cy="5.5" r="2.6" stroke="currentColor" stroke-width="1.8"/><circle cx="6" cy="12" r="2.6" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="18.5" r="2.6" stroke="currentColor" stroke-width="1.8"/><path d="M8.4 10.8l7.2-4M8.4 13.2l7.2 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>공유</button>
         </div>
         <div class="bclaimbar" id="claimBar" hidden>
           <div class="bclaimbar-top">
@@ -613,21 +868,11 @@ h1,h2,h3,p{margin:0}
           </div>
           <div class="bclaim-progress" aria-hidden="true"><span id="claimProgress"></span></div>
         </div>
-        <div class="bsearch">
-          <span class="bsearch-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
-          <input class="bsearch-input" id="brandSearch" type="search" inputmode="search" autocomplete="off" placeholder="브랜드 · 혜택 · 멤버십 검색 (예: 스타벅스, 무료)" aria-label="생일 혜택 검색">
-          <button type="button" class="bsearch-clear" id="brandSearchClear" hidden aria-label="검색어 지우기">✕</button>
-        </div>
       </div>
 
       <div class="bcat-home" id="brandCatHome">
         <div class="bcattiles" id="brandCatTiles" role="group" aria-label="생일 혜택 카테고리 선택"></div>
         <p class="bcathint">원하는 카테고리를 누르면 해당 혜택만 펼쳐집니다.</p>
-        <div class="bh-actions">
-          <button type="button" class="bh-ics" id="brandIcsBtn"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 9.5h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg> 내 생일 캘린더 알림</button>
-          <button type="button" class="bh-send" id="brandSendFriend"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="18" cy="5.5" r="2.6" stroke="currentColor" stroke-width="1.8"/><circle cx="6" cy="12" r="2.6" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="18.5" r="2.6" stroke="currentColor" stroke-width="1.8"/><path d="M8.4 10.8l7.2-4M8.4 13.2l7.2 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg> 친구에게 공유하기</button>
-        </div>
-        <p class="bh-ics-note">🔒 생일 정보 서버 전송 0 · 기기에서 바로 저장</p>
       </div>
 
       <div class="bselect" id="brandSelect" hidden>
@@ -644,6 +889,15 @@ h1,h2,h3,p{margin:0}
       </div>
 
       <div class="brand-grid" id="brandGrid" hidden></div>
+
+      <div class="search-gift" id="searchGiftBlock" hidden>
+        <div class="search-gift-head">
+          <h3>🎁 선물 <b id="searchGiftCount">0</b>선</h3>
+          <button type="button" class="search-gift-go" id="searchGiftMore">선물 전체 보기 →</button>
+        </div>
+        <div class="ggrid search-ggrid" id="searchGiftGrid"></div>
+      </div>
+
       <div class="bmore" id="brandMore" hidden>
         <button type="button" class="btn-ghost" id="brandMoreBtn">더 보기</button>
         <button type="button" class="btn-ghost" id="brandAllBtn">전체 펼치기</button>
@@ -664,15 +918,21 @@ h1,h2,h3,p{margin:0}
     <section class="sec" id="giftSection" aria-labelledby="giftTitle" data-has-affiliate="false">
       <div class="sec-head">
         <div>
-          <span class="step-no">GIFT · 예산별 추천</span>
+          <span class="step-no">GIFT · 누구에게·얼마로</span>
           <h2 id="giftTitle">친구·부모님 생일 선물</h2>
-          <p class="sub">예산만 골라 바로 비교해 보세요.</p>
+          <p class="sub">대상과 예산을 골라 바로 비교해 보세요.</p>
         </div>
         <span class="pill-area" id="giftPill">12선</span>
       </div>
 
       <!-- 토스쇼핑 특가·선물 홈 슬림 배너 (toss_sharelink_home_url을 채우면 자동 노출) -->
       <div id="giftTossHomeWrap" hidden></div>
+
+      <!-- 누구에게? 상황 칩 -->
+      <div class="gsitu" id="giftSituations">
+        <span class="gsitu-label">누구에게?</span>
+        <div class="gsitu-chips" id="giftSituationChips" role="group" aria-label="선물 대상·상황 필터"></div>
+      </div>
 
       <!-- 예산 필터 탭 -->
       <div class="gbudgets" id="giftBudgets" role="group" aria-label="예산별 선물 필터"></div>
@@ -685,6 +945,11 @@ h1,h2,h3,p{margin:0}
 
       <!-- 사진 고지: 카드 사진은 연출 이미지(실제 상품 구성·가격은 쿠팡 판매 페이지 기준) -->
       <p class="gimgnote" id="giftImgNote">※ 카드 사진은 분위기를 담은 연출 이미지이며, 실제 상품 구성·가격은 쿠팡 판매 페이지에서 확인해 주세요.</p>
+      <div class="g-empty" id="giftEmpty" hidden>
+        <strong>조건에 맞는 선물이 없어요</strong>
+        <span>예산이나 대상을 바꿔 보세요.</span>
+        <div><button type="button" class="btn-ghost btn-sm" id="giftResetBtn">전체 보기</button></div>
+      </div>
       <!-- 기프티콘 2카드 (균형 2열) -->
       <div class="glegacy">
         <article class="gift-card">
@@ -705,9 +970,36 @@ h1,h2,h3,p{margin:0}
         </article>
       </div>
     </section>
+
+    <!-- FAQ 아코디언 -->
+    <section class="sec faq" id="faqSection" aria-labelledby="faqTitle">
+      <div class="sec-head">
+        <div>
+          <span class="step-no">FAQ · 받기 전에 확인하세요</span>
+          <h2 id="faqTitle">생일 혜택 받기 전에 많이 묻는 것</h2>
+        </div>
+      </div>
+      <div class="faq-list" id="faqList">
+        <details class="faq-item" id="faq1">
+          <summary><span class="faq-q">회원가입이나 신분증 인증을 꼭 해야 하나요?</span><span class="faq-chev" aria-hidden="true"><svg viewBox="0 0 14 9" fill="none"><path d="M1 1.5 7 7.5 13 1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+          <div class="faq-a"><p>생일픽은 <b>회원가입·로그인이 없어요.</b> 다만 혜택을 주는 브랜드마다 조건이 달라요. 앱 멤버십 가입만 하면 되는 곳(버거킹·KFC 등)이 있고, 매장에서 신분증을 보여 줘야 하는 곳(서울랜드·대구아쿠아리움 등)도 있어요. 각 카드의 <b>누구나 / 등급 필요</b> 배지와 조건 줄을 확인하세요.</p></div>
+        </details>
+        <details class="faq-item" id="faq2">
+          <summary><span class="faq-q">생일 당일 하루만 쓸 수 있나요?</span><span class="faq-chev" aria-hidden="true"><svg viewBox="0 0 14 9" fill="none"><path d="M1 1.5 7 7.5 13 1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+          <div class="faq-a"><p>브랜드마다 달라요. <b>생일 14일 전부터 생일 후 30일까지</b> 쓰는 곳(스타벅스·투썸 등), <b>생일 달 1일~말일</b> 내내 쓰는 곳(버거킹·올리브영·나이키 등), <b>생일 당일에만</b> 발급되는 곳(KFC·아리따움·파라다이스 스파 도고 등)이 있어요. 카드의 조건 줄에 발급·사용 기간을 적어 두었어요.</p></div>
+        </details>
+        <details class="faq-item" id="faq3">
+          <summary><span class="faq-q">2027년에 없어지거나 바뀌는 혜택은 뭐가 있나요?</span><span class="faq-chev" aria-hidden="true"><svg viewBox="0 0 14 9" fill="none"><path d="M1 1.5 7 7.5 13 1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+          <div class="faq-a"><p>2026년 12월 기준으로 <b>에버랜드·서울랜드·이월드</b> 생일 우대는 2026.12.31까지예요. <b>KT 멤버십</b>은 2027.1.1 개편돼 던킨·할리스·스타벅스 생일 혜택은 빠지고 롯데시네마 1+1·에버랜드 50% 등이 새로 생겨요. <b>이케아</b> 생일 케이크 쿠폰은 2027.1.21부터 종료돼요. 하단 <b>마감 5</b> 탭에서 한 번에 볼 수 있어요.</p></div>
+        </details>
+        <details class="faq-item" id="faq4">
+          <summary><span class="faq-q">선물 카드의 가격과 사진은 쿠팡과 똑같나요?</span><span class="faq-chev" aria-hidden="true"><svg viewBox="0 0 14 9" fill="none"><path d="M1 1.5 7 7.5 13 1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+          <div class="faq-a"><p>선물 카드 사진은 분위기를 담은 <b>연출 이미지</b>이고, 실제 상품 구성·가격은 <b>쿠팡 판매 페이지</b>에서 실시간으로 바뀔 수 있어요. 카드에는 고정 가격을 적지 않았으니 <b>쿠팡 보기 ↗</b>를 눌러 확인해 주세요. 이 영역의 일부 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></div>
+        </details>
+      </div>
+    </section>
   </div>
 </main>
-
 
 <footer class="foot">
   <div class="wrap foot-in">
@@ -721,6 +1013,17 @@ h1,h2,h3,p{margin:0}
   </div>
 </footer>
 
+<nav class="bnav" id="bottomNav" aria-label="하단 주요 메뉴">
+  <div class="bnav-in">
+    <button type="button" class="bn-item is-on" data-bn="home" aria-current="true">홈</button>
+    <button type="button" class="bn-item" data-bn="benefits">혜택 <b>80</b></button>
+    <button type="button" class="bn-item" data-bn="free">무료 <b>14</b></button>
+    <button type="button" class="bn-item" data-bn="ending">마감 <b>5</b><span class="bn-n" aria-label="새 소식">N</span></button>
+    <button type="button" class="bn-item" data-bn="gift">선물 <b>12</b></button>
+    <button type="button" class="bn-item" data-bn="faq">FAQ</button>
+  </div>
+</nav>
+
 <!-- privacy policy modal -->
 <div class="modal" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle" aria-describedby="privacyModalDesc" hidden>
   <div class="modal-backdrop" data-close></div>
@@ -729,7 +1032,7 @@ h1,h2,h3,p{margin:0}
     <div class="modal-head">
       <span class="modal-eyebrow">PRIVACY POLICY</span>
       <h2 id="privacyModalTitle">개인정보 처리방침</h2>
-      <p class="pp-effective" id="privacyModalDesc">생일픽(BirthdayPick) · 시행일 2026년 12월 27일</p>
+      <p class="pp-effective" id="privacyModalDesc">생일픽(BirthdayPick) · 시행일 2026년 12월 28일</p>
     </div>
     <div class="pp-body">
       <section class="pp-sec">
@@ -737,13 +1040,14 @@ h1,h2,h3,p{margin:0}
         <ul>
           <li>생일픽은 <b>회원가입·로그인이 없어요.</b> 이름·생년월일·동네·전화번호를 수집하지 않아요.</li>
           <li>가입 폼 자체가 없고, 열자마자 전국 생일 혜택 80곳을 바로 볼 수 있어요.</li>
-          <li>챙김 체크리스트는 <b>내 기기의 localStorage</b>에만 저장되고 서버로 전송되지 않아요.</li>
+          <li>챙김 체크리스트와 찜한 보관함은 <b>내 기기의 localStorage</b>에만 저장되고 서버로 전송되지 않아요.</li>
         </ul>
       </section>
       <section class="pp-sec">
         <h3><span>②</span> 내 기기에서만 처리되는 정보</h3>
         <ul>
           <li><b>챙김 체크리스트:</b> 내 기기 localStorage에만 저장 · 서버 전송 없음.</li>
+          <li><b>찜한 선물·혜택 보관함:</b> 내 기기 localStorage에만 저장 · 서버 전송 없음.</li>
           <li><b>.ics 캘린더 파일:</b> 고른 생일 월·일로 기기에서 직접 생성하고, 파일에 담긴 생일 월·일은 기기 밖으로 전송되지 않아요(서버 전송 0).</li>
           <li><b>공유 문구:</b> 기기의 공유 기능이나 클립보드로만 전달돼요.</li>
         </ul>
@@ -766,7 +1070,7 @@ h1,h2,h3,p{margin:0}
         <h3><span>⑤</span> 문의</h3>
         <ul>
           <li>문의: <a href="tel:01079296848">010-7929-6848</a> · t1111117@naver.com</li>
-          <li>저장된 챙김 표시는 브랜드 목록의 ‘전체 초기화’ 버튼이나 브라우저의 사이트 데이터 삭제로 바로 지울 수 있어요.</li>
+          <li>저장된 챙김·보관함 표시는 브랜드 목록의 ‘전체 초기화’ 버튼이나 브라우저의 사이트 데이터 삭제로 바로 지울 수 있어요.</li>
         </ul>
       </section>
       <p class="pp-foot">이 방침은 생일픽(BirthdayPick)에 적용돼요. 내용이 바뀌면 이 화면에 시행일과 함께 공지해요.</p>
@@ -856,6 +1160,32 @@ h1,h2,h3,p{margin:0}
   </div>
 </div>
 
+<!-- 보관함 바텀시트 (찜한 선물 + 찜한 혜택 + 챙긴 혜택) -->
+<div class="modal" id="savedDrawer" role="dialog" aria-modal="true" aria-labelledby="savedTitle" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-card saved-card">
+    <button type="button" class="modal-x" data-close aria-label="닫기" data-autofocus>✕</button>
+    <div class="modal-head">
+      <span class="modal-eyebrow">SAVED · 내 기기에만 저장</span>
+      <h2 id="savedTitle">보관함</h2>
+      <p class="modal-hint">찜한 선물·혜택과 챙긴 혜택을 한곳에서 봐요. 서버로 전송되지 않고 이 기기에만 저장돼요.</p>
+    </div>
+    <div class="saved-tabs" role="tablist" aria-label="보관함 탭">
+      <button type="button" class="saved-tab" role="tab" data-stab="gifts" aria-selected="true" aria-controls="savedPanelGifts">찜한 선물 <b id="savedGiftCount">0</b></button>
+      <button type="button" class="saved-tab" role="tab" data-stab="perks" aria-selected="false" aria-controls="savedPanelPerks">찜한 혜택 <b id="savedPerkCount">0</b></button>
+      <button type="button" class="saved-tab" role="tab" data-stab="claims" aria-selected="false" aria-controls="savedPanelClaims">챙긴 혜택 <b id="savedClaimCount">0/80</b></button>
+    </div>
+    <div class="saved-panels">
+      <div class="saved-panel" id="savedPanelGifts" role="tabpanel"></div>
+      <div class="saved-panel" id="savedPanelPerks" role="tabpanel" hidden></div>
+      <div class="saved-panel" id="savedPanelClaims" role="tabpanel" hidden></div>
+    </div>
+    <div class="saved-foot">
+      <button type="button" class="saved-copy" id="savedCopyBtn">내 생일 리스트 복사</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <!-- 공유 문구 복사가 막힌 화면(미니앱 등)용: 길게 눌러 복사할 수 있는 글상자 -->
@@ -872,7 +1202,6 @@ h1,h2,h3,p{margin:0}
   </div>
 </div>
 
-
 <script id="bpAffiliateConfig" type="application/json">{"ga4_measurement_id":"","toss_sharelink_home_url":"","disclosure_text":"이 영역의 일부 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.","gifts":[{"id":"g01","budget":"1~3만원대","title":"까탈릭 무드레이어 립스틱","sub":"무드포커스 · 3.5g 단품","tag":"뷰티","icon":"cream","image":"g01.webp","brands":"브랜드: 까탈릭","search_q":"까탈릭 나르시스 무드레이어 립스틱","toss_url":"","coupang_url":"https://link.coupang.com/a/jPc14sMMDY"},{"id":"g02","budget":"4~5만원대","title":"테라로사 에스프레소 원두","sub":"클래식 프로 · 홀빈 1kg","tag":"커피","icon":"coffee","image":"g02.webp","brands":"브랜드: 테라로사","search_q":"테라로사 클래식 에스프레소 프로 원두 1kg","toss_url":"","coupang_url":"https://link.coupang.com/a/jPc6tEHLki"},{"id":"g03","budget":"1만원 이하","title":"코코도르 차량용 디퓨저 3종","sub":"50ml×3 · 시그니처 선물세트","tag":"가성비","icon":"candle","image":"g03.webp","brands":"브랜드: 코코도르","search_q":"코코도르 시그니처 차량용 디퓨저 3종 선물세트","toss_url":"","coupang_url":"https://link.coupang.com/a/jPeUnw4JG0"},{"id":"g04","budget":"1~3만원대","title":"치이카와 우사기 텀블러 세트","sub":"컵·스푼·뚜껑·선물상자 구성","tag":"캐릭터","icon":"tumbler","image":"g04.webp","brands":"브랜드: 치이카와","search_q":"치이카와 우사기 텀블러 선물세트","toss_url":"","coupang_url":"https://link.coupang.com/a/jPeZmuJHDo"},{"id":"g05","budget":"1만원 이하","title":"수제 쿠키 답례 선물세트","sub":"가벼운 답례·감사 선물","tag":"답례","icon":"cookie","image":"g05.webp","brands":"구성: 개별포장 단체 간식","search_q":"수제 쿠키 답례품 선물세트 개별포장","toss_url":"","coupang_url":"https://link.coupang.com/a/jPe2s8PXRA"},{"id":"g06","budget":"1~3만원대","title":"아르비앙 배쓰밤 굿나잇 4구","sub":"거품 입욕제 · 520g","tag":"힐링","icon":"body","image":"g06.webp","brands":"브랜드: 아르비앙","search_q":"아르비앙 배쓰밤 굿나잇 4구세트","toss_url":"","coupang_url":"https://link.coupang.com/a/jPgq8TSWfA"},{"id":"g07","budget":"4~5만원대","title":"코토나 세면타월 5종 세트","sub":"200g 40수 코마사 · 트루마일드","tag":"프리미엄","icon":"towel","image":"g07.webp","brands":"브랜드: 코토나","search_q":"코토나 세면타월 5종 세트","toss_url":"","coupang_url":"https://link.coupang.com/a/jPe486QczA"},{"id":"g08","budget":"1만원 이하","title":"홈플래닛 토스트 LED 무드등","sub":"크림 옐로우 · 감성 인테리어","tag":"귀여움","icon":"moodlamp","image":"g08.webp","brands":"브랜드: 홈플래닛","search_q":"홈플래닛 토스트 LED 무드등","toss_url":"","coupang_url":"https://link.coupang.com/a/jPe7kgoY0W"},{"id":"g09","budget":"1~3만원대","title":"양키캔들 라지 + 쇼핑백","sub":"발삼 앤 시더 · 567g","tag":"향초","icon":"diffuser","image":"g09.webp","brands":"브랜드: 양키캔들","search_q":"양키캔들 시그니처 라지 캔들 쇼핑백 세트","toss_url":"","coupang_url":"https://link.coupang.com/a/jPfbmjVHLU"},{"id":"g10","budget":"1~3만원대","title":"홈플래닛 무선 목·어깨 마사지기","sub":"가벼운 무선 · 부모님 선물","tag":"효도","icon":"massage","image":"g10.webp","brands":"브랜드: 홈플래닛","search_q":"홈플래닛 무선 목 어깨 마사지기","toss_url":"","coupang_url":"https://link.coupang.com/a/jPfeMMUDKK"},{"id":"g11","budget":"1~3만원대","title":"순수식품 홍삼정진액 100스틱","sub":"에브리데이 365 · 10g×100포","tag":"건강","icon":"health","image":"g11.webp","brands":"브랜드: 순수식품","search_q":"순수식품 홍삼정진액 에브리데이 365 스틱","toss_url":"","coupang_url":"https://link.coupang.com/a/jPfgXuhJJs"},{"id":"g12","budget":"4~5만원대","title":"청과옥 혼합 과일 선물세트","sub":"쏙담세트 · 고당도 프리미엄","tag":"명품","icon":"fruit","image":"g12.webp","brands":"브랜드: 청과옥","search_q":"청과옥 고당도 혼합 과일선물세트","toss_url":"","coupang_url":"https://link.coupang.com/a/jPfkeswYIm"}],"gift_images":{"g01":"gifts/g01.webp","g02":"gifts/g02.webp","g03":"gifts/g03.webp","g04":"gifts/g04.webp","g05":"gifts/g05.webp","g06":"gifts/g06.webp","g07":"gifts/g07.webp","g08":"gifts/g08.webp","g09":"gifts/g09.webp","g10":"gifts/g10.webp","g11":"gifts/g11.webp","g12":"gifts/g12.webp"}}</script>
 <script>
 /* GA4 이벤트 훅 — ga4_measurement_id가 연결돼 window.gtag가 있을 때만 전송하고, 미연결이면 아무 것도 하지 않는다. */
@@ -881,8 +1210,30 @@ window.BPTrack = function (name, params) {
 };
 </script>
 <script>
-/* 생일 혜택 — 전국 생일 혜택 카탈로그: 카테고리 선택형 타일 그리드 → 카테고리별 목록·유형/누구나 필터·검색.
-   + 0원 유입 기능: 마감 임박 뷰(ending)·딥링크(?cat=·?q=)·원탭 공유·챙김 체크리스트·.ics 생일 알림. 외부 요청 없음. */
+/* 찜하기 보관함 공용 저장소 (localStorage · 서버 0) — bp.wish.perk.<id> / bp.wish.gift.<id> */
+window.BPWish = (function () {
+  'use strict';
+  var KP = 'bp.wish.perk.', KG = 'bp.wish.gift.';
+  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function set(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
+  return {
+    perkKey: KP, giftKey: KG,
+    perk: function (id) { return get(KP + id) === '1'; },
+    gift: function (id) { return get(KG + id) === '1'; },
+    togglePerk: function (id) { var on = !this.perk(id); set(KP + id, on ? '1' : null); return on; },
+    toggleGift: function (id) { var on = !this.gift(id); set(KG + id, on ? '1' : null); return on; },
+    remove: function (k) { set(k, null); },
+    keys: function (prefix) {
+      var out = [];
+      try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf(prefix) === 0) out.push(k.slice(prefix.length)); } } catch (e) {}
+      return out;
+    }
+  };
+})();
+</script>
+<script>
+/* 생일 혜택 — 전국 생일 혜택 카탈로그 v5 (렌트리 벤치마킹):
+   기획전 캐러셀 · 바로가기 9 · 상황별 추천 3 · 요약 배너 · 2026 생일픽 TOP · 통합 검색(혜택+선물) · 카테고리 목록·필터·챙김 체크리스트·.ics·공유·하단 네비. 외부 요청 없음. */
 (function () {
   'use strict';
   var DATA = [{"id":"starbucks","name":"스타벅스","short":"스","color":"#00704A","cat":"cafe","type":"free","tier":"tier","perk":"톨(Tall) 사이즈 제조 음료 1잔 무료 쿠폰","cond":"리워드 Green 등급 이상(1년 내 별 5개) · 생일 14일 전 발급 → 생일 후 14일까지","tip":"Welcome 등급 제외 · 스타벅스 카드 등록 필요","flag":"","url":"https://www.starbucks.co.kr/msr/msreward/level_benefit.do","kw":"스벅 별"},{"id":"twosome","name":"투썸플레이스","short":"투","color":"#A51E24","cat":"cafe","type":"free","tier":"tier","perk":"조각·떠먹는 케이크 1개 무료 쿠폰","cond":"투썸하트 RED 등급(하트 20개) · 기념일(=생일) 14일 전 발급 → 30일","tip":"기념일은 회원정보에서 변경 가능 · 연 1회 · 이미 발급된 쿠폰은 기간 고정","flag":"","url":"https://www.twosome.co.kr/mo/twMobileGrade.do","kw":"투썸 투썸하트 기념일"},{"id":"hollys","name":"할리스","short":"할","color":"#B5121B","cat":"cafe","type":"free","tier":"tier","perk":"생일 축하 미니 케이크 무료 쿠폰","cond":"멤버십 RED(크라운 48개)·DIAMOND 등급 · 생일 10일 전 발급 → 30일","tip":"휴게소·일부 특수매장 사용 제한","flag":"","url":"https://www.hollys.co.kr/membership/benefit.do","kw":"할리스커피 크라운"},{"id":"coffeebean","name":"커피빈","short":"커","color":"#3B2314","cat":"cafe","type":"free","tier":"tier","perk":"생일 무료 음료권 (1잔)","cond":"멤버스클럽 GOLD(콩 60개) 이상 · 커피빈 카드로 결제 시","tip":"커피빈 카드 결제 전용 · 발급 시점·기간은 e쿠폰 안내 확인(후기 기준 생일 7일 전·30일)","flag":"","url":"https://www.coffeebeankorea.com/card/membersclub2024.asp","kw":"커피빈 멤버스클럽 콩"},{"id":"paulbassett","name":"폴바셋","short":"폴","color":"#2B2B2B","cat":"cafe","type":"free","tier":"tier","perk":"생일 축하 무료 음료 쿠폰 (1잔)","cond":"소사이어티 골드(크라운 5개) 이상 · 생일 7일 전 발급","tip":"생일 ±7일 안에 골드가 되면 다음 날 발급 · 사용 기간은 쿠폰 확인","flag":"","url":"https://www.baristapaulbassett.co.kr/society/Rating.pb","kw":"폴 바셋 폴바셋 소사이어티"},{"id":"artisee","name":"아티제","short":"아","color":"#B08D57","cat":"cafe","type":"free","tier":"tier","perk":"음료 1잔 무료 쿠폰(Friend) · 홀케이크 쿠폰(Artisienne)","cond":"클럽아티제 Friend(최근 12개월 9,000P) 이상 · 생일 7일 전 앱 발송","tip":"가입만 한 Welcome 등급 제외 · Artisienne은 최근 12개월 4만P 이상","flag":"","url":"https://www.cafeartisee.com/","kw":"아티제 클럽아티제"},{"id":"coffeenie","name":"커피:니","short":"커","color":"#6D4C41","cat":"cafe","type":"free","tier":"tier","perk":"음료 1잔 무료 쿠폰","cond":"멤버스 Silver(제조음료 니N 20개) 이상 · 발급일부터 30일","tip":"Blue(가입) 등급 제외 · 음료 종류·사이즈는 쿠폰 확인","flag":"","url":"https://www.coffeenie.co.kr/","kw":"커피니 coffeenie 니N"},{"id":"angelinus","name":"엔제리너스","short":"엔","color":"#7A1F1F","cat":"cafe","type":"free","tier":"tier","perk":"딸기스노우(R) 1잔 무료 쿠폰","cond":"롯데잇츠 엔제리너스 GOLD 이상 · 생일 당일 발급 → 30일","tip":"생일 이후 승급 시 미지급(후기 기준)","flag":"","url":"https://www.lotteeatz.com/","kw":"엔제리너스 롯데잇츠"},{"id":"krispykreme","name":"크리스피크림 도넛","short":"크","color":"#2E8B57","cat":"cafe","type":"free","tier":"tier","perk":"오리지널 글레이즈드 1개 + 아메리카노(S) 무료 쿠폰","cond":"롯데잇츠 크리스피크림 GOLD 이상 · 생일 당일 발급 → 30일","tip":"등급 기준은 자료마다 다름 · 생일 후 승급 시 그해 미지급","flag":"","url":"https://www.lotteeatz.com/","kw":"크리스피 크리스피크림 도넛 롯데잇츠"},{"id":"dunkin","name":"던킨","short":"던","color":"#F26B21","cat":"cafe","type":"free","tier":"tier","perk":"보스턴크림 도넛 무료 쿠폰","cond":"해피포인트 FAMILY 등급 이상 · 생일 ±14일 중 쿠폰 1종 선택","tip":"해피포인트 5종(던킨·배라·파리크라상·잠바·파스쿠찌) 중 1개만 선택 · 발급 후 30일","flag":"","url":"https://www.dunkindonuts.co.kr/","kw":"던킨도너츠 해피포인트"},{"id":"baskinrobbins","name":"배스킨라빈스","short":"배","color":"#E85D8A","cat":"cafe","type":"gift","tier":"tier","perk":"싱글레귤러 1+1 쿠폰","cond":"해피포인트 FAMILY 등급 이상 · 생일 ±14일 중 쿠폰 1종 선택","tip":"5종 중 1개만 선택 · 2025년 자체 앱 등급제와 별개로 해피포인트 생일 쿠폰은 FAMILY 이상 대상","flag":"","url":"https://www.baskinrobbins.co.kr/","kw":"배라 베라 배스킨 해피포인트"},{"id":"pariscroissant","name":"파리크라상","short":"파","color":"#23356B","cat":"cafe","type":"free","tier":"tier","perk":"아메리카노 무료 쿠폰","cond":"해피포인트 FAMILY 등급 이상 · 생일 ±14일 중 쿠폰 1종 선택","tip":"5종 중 1개만 선택 · 파리바게뜨는 2026년 해피포인트 생일 쿠폰 선택 목록에 없음","flag":"","url":"https://www.pariscroissant.co.kr/","kw":"파리크라상 해피포인트"},{"id":"jamba","name":"잠바주스","short":"잠","color":"#F58220","cat":"cafe","type":"free","tier":"tier","perk":"스무디 1잔 무료 쿠폰","cond":"해피포인트 FAMILY 등급 이상 · 생일 ±14일 중 쿠폰 1종 선택","tip":"5종 중 1개만 선택 · 사이즈는 쿠폰 확인","flag":"","url":"https://www.jambajuice.co.kr/","kw":"잠바 잠바주스 해피포인트"},{"id":"pascucci","name":"파스쿠찌","short":"파","color":"#007A3D","cat":"cafe","type":"free","tier":"tier","perk":"아메리카노(R) 1잔 무료 (조각 케이크 주문 시)","cond":"해피포인트 FAMILY 등급 이상 · 생일 ±14일 중 쿠폰 1종 선택","tip":"조각 케이크 구매 조건 · 5종 중 1개만 선택","flag":"","url":"https://www.pascucci.co.kr/","kw":"파스쿠찌 해피포인트"},{"id":"kfc","name":"KFC","short":"K","color":"#C8102E","cat":"food","type":"free","tier":"any","perk":"등급별 교환권 — 일반 에그타르트 / 실버 징거 / 골드 징거타워세트 / VIP 치즈징거통다리박스","cond":"KFC 앱 회원 · 생일 당일 발급 → 30일","tip":"매장 방문 전용 · 다른 쿠폰 중복 불가 · 일부 특수매장 제외","flag":"","url":"https://www.kfckorea.com/service/membership","kw":"케이에프씨 치킨 버거"},{"id":"burgerking","name":"버거킹","short":"버","color":"#D62300","cat":"food","type":"free","tier":"any","perk":"불고기와퍼주니어 1개 무료 쿠폰","cond":"앱 멤버십 가입 후 생일 입력 · 생일 달 1일 → 말일","tip":"킹오더(앱 주문) 전용일 수 있음 · 일부 매장 제외","flag":"","url":"https://www.burgerking.co.kr/","kw":"버거킹 와퍼"},{"id":"lotteria","name":"롯데리아","short":"롯","color":"#DA291C","cat":"food","type":"free","tier":"tier","perk":"불고기버거 무료 쿠폰","cond":"롯데잇츠 GOLD 등급(6개월 3만원) 이상 · 생일 당일 발급 → 30일","tip":"매장 방문 전용(배달 불가) · 생일 후 승급 시 미지급","flag":"","url":"https://www.lotteeatz.com/","kw":"롯데리아 롯데잇츠"},{"id":"outback","name":"아웃백","short":"아","color":"#7A1F1F","cat":"food","type":"discount","tier":"any","perk":"토마호크·포터하우스 주문 시 1만원 할인","cond":"부메랑 멤버십 전 등급 · 기념일 15일 전 → 15일 후","tip":"공식 명칭은 '기념일 쿠폰' · 일행당 1매 · 다른 쿠폰 중복 불가","flag":"","url":"https://www.outback.co.kr/benefit/membershipBenefit.do?menuIdx=302","kw":"아웃백스테이크하우스 부메랑"},{"id":"vips","name":"빕스","short":"빕","color":"#9B1C2E","cat":"food","type":"discount","tier":"any","perk":"4만원 이상 주문 시 1만원 할인","cond":"CJ ONE 회원 누구나 · 생일 15일 전 발급 → 31일","tip":"테이블당 1매 · 포장·CJ PAY 결제 제외 · 통신사 상시 혜택 1회 중복 가능","flag":"","url":"https://m.cjone.com/cjmmobile/guide/guidePrsCpnInfoDetail.do?cpn_cd=CP11102019050033","kw":"빕스 CJ ONE 샐러드바"},{"id":"ashley","name":"애슐리퀸즈","short":"애","color":"#B45309","cat":"food","type":"free","tier":"tier","perk":"치즈케이크 무료 쿠폰","cond":"애슐리 멤버스 GOLD·VIP · 생일 ±15일 식사 시 앱 발급","tip":"식사 없이 케이크만 불가 · 양력 생년월일 인증","flag":"","url":"https://app.elandeats.co.kr/m/faq","kw":"애슐리 애슐리퀸즈 이랜드이츠 뷔페"},{"id":"theplace","name":"더플레이스","short":"더","color":"#5B4636","cat":"food","type":"free","tier":"any","perk":"리코타 프루타 샐러드 1개 무료","cond":"CJ ONE · 35,000원 이상 주문 · 생일 15일 전 발급 → 60일","tip":"포장·세트메뉴·CJ PAY 제외 · 테이블당 1매","flag":"","url":"https://m.cjone.com/cjmmobile/guide/guidePrsCpnInfoDetail.do?cpn_cd=CP10002022070004","kw":"더플레이스 CJ ONE"},{"id":"jeilmyeonso","name":"제일제면소","short":"제","color":"#0E7490","cat":"food","type":"discount","tier":"any","perk":"1만원 이상 구매 시 3,000원 할인","cond":"CJ ONE · 생일 15일 전 발급 → 60일","tip":"테이블당 1매 · 포장·세트·샤브 주문 제외 · 일부 특수매장 제외","flag":"","url":"https://m.cjone.com/cjmmobile/guide/guidePrsCpnInfoDetail.do?cpn_cd=CP11102011080002","kw":"제일제면소 CJ ONE 국수"},{"id":"madforgarlic","name":"매드포갈릭","short":"매","color":"#4B5563","cat":"food","type":"gift","tier":"tier","perk":"고르곤졸라 피자 이용권 + 와인 50% 할인","cond":"M CLUB 앱 회원 · 5만원 이상 주문 · 쿠폰함 확인","tip":"발급 시점·사용 기간은 앱 쿠폰함 안내(2025년 M CLUB 개편 기준)","flag":"","url":"https://www.madforgarlic.com/membership","kw":"매드포갈릭 M CLUB"},{"id":"pizzahut","name":"피자헛","short":"피","color":"#C8102E","cat":"food","type":"discount","tier":"any","perk":"생일 쿠폰 (피자 할인)","cond":"온라인 회원 · 생일 2주 전 발급 → 발급일로부터 최대 1개월","tip":"할인 금액·조건은 마이페이지 쿠폰함 확인","flag":"","url":"https://www.pizzahut.co.kr/cs/event/extra/memberBenefit","kw":"피자헛 피자"},{"id":"dominos","name":"도미노피자","short":"도","color":"#006491","cat":"food","type":"discount","tier":"any","perk":"피자(M/L) 25% 할인 쿠폰","cond":"홈페이지 회원 · '도미노 모멘트'에 생일 등록 · 기념일 하루 전~7일 이내 발급·사용","tip":"사이드·음료·추가토핑 제외 · 기념일 연 최대 3개 등록","flag":"","url":"https://web.dominos.co.kr/event/viewHtml?gubun=E0200&seq=1244","kw":"도미노 도미노모멘트 피자"},{"id":"cgv","name":"CGV","short":"C","color":"#E71A0F","cat":"culture","type":"discount","tier":"any","perk":"매점 콤보 50% 할인 (VIP 이상은 콤보 무료)","cond":"CJ ONE 회원 누구나 · 생일 15일 전 발급 → 31일","tip":"VIP(최근 1년 VIP 점수 1만점) 이상은 무료 콤보 · 스몰세트·싱글팩·일부 지점 제외","flag":"","url":"https://m.cjone.com/cjmmobile/guide/guidePrsCpnInfoDetail.do?cpn_cd=CP11112020020021","kw":"CGV 씨지브이 CJ ONE 팝콘"},{"id":"megabox","name":"메가박스","short":"M","color":"#5C2D91","cat":"culture","type":"gift","tier":"any","perk":"생일 축하 쿠폰 — 팝콘(L) 1개 무료(2026 후기 기준)","cond":"회원 누구나(등급 무관) · 생일 2주 전 발급 → 발급일부터 4주","tip":"쿠폰 내용은 앱 쿠폰함에서 최종 확인 · 휴면·발급일 이후 가입자 제외","flag":"","url":"https://www.megabox.co.kr/benefit/membership","kw":"메박 메가박스 팝콘"},{"id":"lottecinema","name":"롯데시네마","short":"롯","color":"#B01E3C","cat":"culture","type":"free","tier":"tier","perk":"스위트콤보 교환권 1매(팝콘 L + 탄산 2잔)","cond":"VIP 등급 이상(전년 티켓 결제 26만원) · 생일 달 1일 → 말일","tip":"일반 등급은 대상 아님 · 휴면 제외 · 재발행 없음","flag":"","url":"https://www.lottecinema.co.kr/","kw":"롯시 롯데시네마"},{"id":"cinecube","name":"씨네큐브 광화문","short":"씨","color":"#1E3A8A","cat":"culture","type":"free","tier":"any","perk":"영화 1편 무료 관람 쿠폰","cond":"홈페이지 회원 · 생일 달 1일 오전 6시 자동 지급 → 말일","tip":"문화의날·씨네토크 등 특별 회차 제외","flag":"","url":"https://cinecube.co.kr/support/notice/12747","kw":"씨네큐브 광화문 영화관"},{"id":"arthousemomo","name":"아트하우스 모모","short":"모","color":"#475569","cat":"culture","type":"free","tier":"any","perk":"영화 1회 무료 관람","cond":"MOMOZ 회원 · 생일 달 방문, 매표소에서 신분증 제시","tip":"일반 상영만 · 3D·기획전·특별 상영 제외","flag":"","url":"https://arthousemomo.co.kr/viewing-guide","kw":"모모 아트하우스모모 영화관"},{"id":"emu","name":"에무시네마","short":"에","color":"#6D28D9","cat":"culture","type":"free","tier":"any","perk":"영화 초대권 1매","cond":"현장 가입 멤버십 회원(가입 다음 달부터) · 생일 달","tip":"생일 달 현장 매표소에서 본인 확인 후 발권","flag":"","url":"https://www.emuartspace.com/bbs/m/mcb_data_view.php?type=mcb&ep=ep205032292582d223ceaa81&gp=all&item=md87069776609f8ed5396e2","kw":"에무 영화관"},{"id":"cineq","name":"씨네Q","short":"Q","color":"#0F766E","cat":"culture","type":"free","tier":"any","perk":"Q콤보 무료권 1회","cond":"Q.CLUB 회원 · 생일 달 영화표 구매 후 매표소·매점에서 확인","tip":"연 1회 · 발급일부터 1개월 · 쿠폰 사용 시 영화 환불 불가","flag":"","url":"https://www.cineq.co.kr/","kw":"씨네큐 씨네Q 영화관"},{"id":"kyobo","name":"교보문고","short":"교","color":"#1E3A5F","cat":"culture","type":"discount","tier":"tier","perk":"생일 축하 통합포인트 3,000원","cond":"교보북클럽 Prestige 회원(전년 순수구매 200만원·200P 이상) · 연 1회","tip":"일반 북클럽 등급은 없음 · 2026 Prestige 혜택은 2027.1.31까지","flag":"","url":"https://www.kyobobook.co.kr/cscenter/notice/1006824","kw":"교보 서점 북클럽 프레스티지"},{"id":"everland","name":"에버랜드","short":"에","color":"#16A34A","cat":"leisure","type":"discount","tier":"any","perk":"생일자 우대 종일권 (스마트예약 전용)","cond":"솜사탕 정회원 · 생일 ±7일 쿠폰 발급 → 받은 날부터 15일","tip":"12월 대인·청소년 30,000원 · 2026.12.31까지 · 생일자 본인만 · 증빙 지참 · 앱 알림 ON","flag":"until","url":"https://www.everland.com/everland/promotion/special-pack/CNT-1B0F143E-477A-4690-9F4E-E5D08E15A94B/01/03/02","kw":"에버랜드 솜사탕 놀이공원"},{"id":"lotteworld","name":"롯데월드 어드벤처","short":"롯","color":"#E11D48","cat":"leisure","type":"discount","tier":"any","perk":"이달의 생일자 1DAY 우대가","cond":"L.POINT 계정으로 생년월일 인증 후 온라인 예매 · 생일 달 본인","tip":"가격·기간은 매달 새 공지 · 신규 가입은 다음 날부터 예매","flag":"","url":"https://adventure.lotteworld.com/price/benefit","kw":"롯데월드 놀이공원"},{"id":"seoulland","name":"서울랜드","short":"서","color":"#2563EB","cat":"leisure","type":"discount","tier":"any","perk":"파크이용권 50% (동반 3인까지)","cond":"주민등록상 생일 달 · 신분증 제시 · 현장 발권","tip":"종일 26,000원 / 야간 22,500원 · 2026.12.31까지","flag":"until","url":"https://seoulland.co.kr/promotions/383","kw":"서울랜드 놀이공원"},{"id":"gyeongjuworld","name":"경주월드","short":"경","color":"#EA580C","cat":"leisure","type":"discount","tier":"any","perk":"종일권 50% (어른 27,000원)","cond":"홈페이지 가입 · 생일 당월 1회 · 현장 발권","tip":"현장 구매 시 인스타그램 팔로우 화면 필요","flag":"","url":"https://www.gjw.co.kr/Contents/contents.php?cmsNo=DA0400%2Fview%2F75","kw":"경주월드 놀이공원"},{"id":"eworld","name":"이월드","short":"이","color":"#DB2777","cat":"leisure","type":"discount","tier":"any","perk":"종일 24,500원 · 야간 17,500원 (동반 1인까지)","cond":"이달 생일자 · 신분증 등 인증 · 현장 결제","tip":"2026.12.31까지 · 대·중·소 구분 없이 성인가 기준","flag":"until","url":"https://eworld.kr/home/price/benefit/detail/7","kw":"이월드 놀이공원"},{"id":"daeguaqua","name":"대구아쿠아리움","short":"아","color":"#0891B2","cat":"leisure","type":"free","tier":"any","perk":"본인 무료 입장 + 동반 3명 30% 할인","cond":"생일 앞뒤 2일 · 매표소에서 신분증 제시","tip":"매표소에 직접 요청 · 다른 할인과 중복 불가","flag":"","url":"https://daeguaqua.com/aliveaqua/notice?page=2","kw":"대구 아쿠아리움 수족관"},{"id":"paradisespa","name":"파라다이스 스파 도고","short":"스","color":"#0D9488","cat":"leisure","type":"free","tier":"any","perk":"본인 스파 무료 입장 + 동반 1인 50% 할인","cond":"생일 당일 · 신분증 등 증빙 제시","tip":"현장 결제만 · 온천대욕장 단독권 제외 · 중복 할인 불가","flag":"","url":"https://www.paradisespa.co.kr/Guidance/Cards.do?MM=204","kw":"스파도고 온천 파라다이스"},{"id":"wellihilli","name":"웰리힐리파크","short":"웰","color":"#0284C7","cat":"leisure","type":"free","tier":"any","perk":"생일자 무료 쿠폰 (리프트권, 매표소 확인)","cond":"생일 당일 · 홈페이지에서 '생일자무료_방문당일생일' 쿠폰을 문자로 받아 신분증과 제출","tip":"주민등록상 생일 당일만 · 무료 범위는 매표소 확인(033-340-3370)","flag":"","url":"https://pm.wellihillipark.com/home/reservation/ResvCupnForm.do","kw":"웰리힐리 리조트 스키장"},{"id":"nseoultower","name":"N서울타워","short":"N","color":"#D97706","cat":"leisure","type":"gift","tier":"any","perk":"2인 전망 결제 시 타임캡슐 또는 사랑의 자물쇠 증정 (택1)","cond":"CJ ONE 회원 · 생일 15일 전 발급 → 31일","tip":"성인 2인 전망 결제 시 · 중복 할인 불가 · CJ PAY 제외","flag":"","url":"https://m.cjone.com/cjmmobile/guide/guidePrsCpnInfoDetail.do?cpn_cd=CP10002021050008","kw":"남산타워 서울타워 CJ ONE"},{"id":"oliveyoung","name":"올리브영","short":"올","color":"#65A30D","cat":"beauty","type":"discount","tier":"tier","perk":"생일 쿠폰 1장 (3만원 이상 2,000원 할인 — 최근 사례)","cond":"올리브 멤버스 PINK·GREEN·BLACK·GOLD · 생일 달 1일 자동 발급 → 말일","tip":"BABY 등급 제외 · 금액·최소 구매는 쿠폰 상세 확인 · 온·오프라인 통합 1회","flag":"","url":"https://www.oliveyoung.co.kr/store/main/getMembership.do","kw":"올영 올리브 멤버스"},{"id":"amoremall","name":"아모레몰","short":"아","color":"#E6007E","cat":"beauty","type":"discount","tier":"any","perk":"장바구니 최대 30% 할인 (최대 10만원)","cond":"회원 · 3만원 이상 · 생일 달 쿠폰존에서 받기 → 내려받은 뒤 15일","tip":"일부 브랜드·상품 제외 · 연 1회","flag":"","url":"https://www.amoremall.com/kr/ko/display/couponBenefit","kw":"아모레 퍼시픽"},{"id":"innisfree","name":"이니스프리","short":"이","color":"#00704A","cat":"beauty","type":"discount","tier":"tier","perk":"생일 쿠폰 40% 할인 (정상가 40만원 · 최대 16만원)","cond":"VIP·그린티클럽 등급 · 생일 당일 발급 → 7일","tip":"할인품목·상시비할인 제외 · 온라인·매장 중 1인 1회","flag":"","url":"https://www.innisfree.com/kr/ko/cu/greentea-club-membership-info","kw":"이니스프리 그린티클럽"},{"id":"aritaum","name":"아리따움","short":"아","color":"#D6336C","cat":"beauty","type":"discount","tier":"tier","perk":"생일 당일 1만원 쿠폰 자동 발급","cond":"스마트 클럽(스마트 클럽+) 회원 · 생일 당일","tip":"타 쿠폰과 중복 불가","flag":"","url":"https://www.aritaum.com/membership/jo/membership_jo_join_reg.do","kw":"아리따움 스마트클럽"},{"id":"chicor","name":"시코르","short":"시","color":"#111827","cat":"beauty","type":"discount","tier":"any","perk":"닷컴 전용 10% 할인 (5만원 이상, 최대 1만원)","cond":"신세계포인트 통합회원 · 생일 달 1일 발급 → 말일","tip":"닷컴 전용 · 일부 상품 제외","flag":"","url":"https://chicor.com/event/351","kw":"시코르 신세계포인트"},{"id":"musinsa","name":"무신사","short":"무","color":"#111827","cat":"beauty","type":"discount","tier":"any","perk":"10% 생일 쿠폰","cond":"회원 · 생일 3일 전 자동 발급 → 60일(후기 기준)","tip":"휴면·생일 3일 이내 신규 가입 제외 · 일부 브랜드 제외 · 2027.1.1 제도 개편에도 생일 쿠폰 유지","flag":"","url":"https://www.musinsa.com/cs/faq?ids=15","kw":"무신사스토어 패션"},{"id":"twenty9cm","name":"29CM","short":"29","color":"#1F2937","cat":"beauty","type":"discount","tier":"tier","perk":"생일 축하 쿠폰","cond":"29CM Family 등급(최근 12개월 1,000만점 이상) · 생일 달","tip":"일반 등급은 생일 쿠폰 없음 · 매월 1일 등급 쿠폰팩","flag":"","url":"https://www.29cm.co.kr/","kw":"이십구씨엠 29cm 패션"},{"id":"wconcept","name":"W컨셉","short":"W","color":"#7C3AED","cat":"beauty","type":"discount","tier":"tier","perk":"생일 축하 쿠폰","cond":"VIP·VVIP 등급 · 생일 달 1일 발급","tip":"등급별 쿠폰 조건은 마이페이지 확인","flag":"","url":"https://www.wconcept.co.kr/CustomerCenter/Faq/3","kw":"더블유컨셉 WCONCEPT 패션"},{"id":"nike","name":"나이키","short":"나","color":"#111827","cat":"beauty","type":"discount","tier":"any","perk":"온라인 10% 할인(최대 3만원) + 매장 5만원 이상 1만원 할인","cond":"나이키 멤버 · 생일 달 1일 오전 10시 이후 → 말일","tip":"전달 말일 하루 전까지 가입 · SNKRS·애플워치 제외 · 취소·반품 시 재발행 없음","flag":"","url":"https://www.nike.com/kr/membership","kw":"나이키 멤버"},{"id":"adidas","name":"아디다스","short":"아","color":"#111827","cat":"beauty","type":"discount","tier":"tier","perk":"생일 쿠폰 15% (VIP 20%)","cond":"아디클럽 SILVER·GOLD 15% / VIP 20% · 생일 약 7일 전 → 14일","tip":"마케팅 이메일 수신 동의 필수 · BRONZE 제외","flag":"","url":"https://www.adidas.co.kr/adiclub","kw":"아디클럽 아디다스"},{"id":"uniqlo","name":"유니클로","short":"유","color":"#E60012","cat":"beauty","type":"discount","tier":"any","perk":"생일 축하 쿠폰 5,000원 (5만원 이상 구매 시)","cond":"온라인스토어 회원 · 생년월일 등록 · 생일 달 1일 → 말일","tip":"온라인·매장 중 한 곳만 · 다른 쿠폰 중복 불가 · 생일 달 등록 시 당일 지급","flag":"","url":"https://www.uniqlo.com/kr/ko/membership","kw":"유니클로 의류"},{"id":"abcmart","name":"ABC마트","short":"AB","color":"#1D4ED8","cat":"beauty","type":"discount","tier":"any","perk":"생일 해당 월 10,000원 할인 쿠폰","cond":"멤버십 회원 · 생일 달","tip":"사용 조건(최소 구매금액·온라인/매장)은 쿠폰 확인","flag":"","url":"https://abcmart.a-rt.com/promotion/event/main","kw":"에이비씨마트 신발"},{"id":"ssfshop","name":"SSF샵","short":"S","color":"#334155","cat":"beauty","type":"discount","tier":"tier","perk":"생일 축하 금액권 1만~10만원 (등급별)","cond":"삼성패션 멤버십 FAMILY 이상 · 생일 달 초 발급 → 다음 달 말일","tip":"DIAMOND 10만 / PLATINUM 5만 / GOLD 3만 / SILVER 2만 / BRONZE·FAMILY 1만 · 아울렛·면세점·입점 상품 제외","flag":"","url":"https://www.ssfshop.com/public/common/information/membership/info","kw":"에스에스에프 삼성패션 빈폴"},{"id":"iparkmall","name":"아이파크몰 용산점","short":"아","color":"#0F172A","cat":"beauty","type":"free","tier":"any","perk":"조각 케이크 무료 교환권","cond":"멤버십 앱 가입(만 14세 이상, 본인 명의 휴대폰) · 생일 달 쿠폰함(F&B)에 발급","tip":"교환 매장·메뉴는 쿠폰마다 다름 · 유효기간 내 사용","flag":"","url":"https://www.iparkmall.co.kr/membership/membershipapp","kw":"아이파크몰 용산 쇼핑몰"},{"id":"doota","name":"두타몰","short":"두","color":"#475569","cat":"beauty","type":"free","tier":"any","perk":"생일 음료 이용권","cond":"멤버십 가입(만 14세 이상) · 생일 14일 전 앱 자동 발급","tip":"교환 매장·음료는 앱에서 확인 · 연 1회","flag":"","url":"https://www.doota-mall.com/member/membership.do","kw":"두타 쇼핑몰 동대문"},{"id":"ikea","name":"이케아","short":"이","color":"#0058A3","cat":"beauty","type":"free","tier":"any","perk":"매장 레스토랑 애플타르트 쿠폰","cond":"IKEA Family · 마케팅·이메일 수신 동의 · 생일 7일 전 이메일 발송","tip":"2027.1.21부터 생일 케이크 쿠폰 종료(서울신문 2026.12.22) · 매장 레스토랑 한정 · 스팸함 확인","flag":"ending","url":"https://www.ikea.com/kr/ko/customer-service/knowledge/articles/fd4b29g9-7e76-4484-b1b5-5gf4e6fcb285.html","kw":"이케아 IKEA Family 가구"},{"id":"jestina","name":"제이에스티나","short":"제","color":"#B76E79","cat":"beauty","type":"discount","tier":"tier","perk":"생일 포인트 1만~10만P (등급별)","cond":"회원 · 생일 달 1일 자동 적립 → 말일 소멸","tip":"정상상품 결제액의 50%까지 사용 · 면세점·아울렛 제외","flag":"","url":"https://www.jestina.co.kr/","kw":"제이에스티나 주얼리"},{"id":"cosrx","name":"코스알엑스","short":"코","color":"#1F2937","cat":"beauty","type":"discount","tier":"tier","perk":"생일 적립금 2,000~1만원 (등급별)","cond":"공식몰 회원 · 생일 3일 전 쿠폰함 발급 → 7일 내 주문","tip":"등급은 직전 6개월 결제액 기준 · 적립금 유효 1년","flag":"","url":"https://www.cosrx.co.kr/","kw":"코스알엑스 스킨케어"},{"id":"sabon","name":"사봉","short":"사","color":"#8B5E3C","cat":"beauty","type":"discount","tier":"any","perk":"핸드크림 10ml + 10% 할인 쿠폰","cond":"공식몰 회원 · 생년월일 등록 · 생일 달","tip":"등급 무관 · 사은품 수령 조건은 안내 확인","flag":"","url":"https://www.sabon.co.kr/","kw":"사봉 SABON"},{"id":"montbell","name":"몽벨","short":"몽","color":"#0B5394","cat":"beauty","type":"discount","tier":"tier","perk":"생일 축하 10,000 포인트","cond":"회원 · 생일 전월까지 구매 실적 1회 이상 · 생일 달 1일 적립 → 30일","tip":"미사용 시 30일 후 소멸 · SNS 가입자는 생일 확인 필요","flag":"","url":"https://www.montbell.co.kr/","kw":"몽벨 아웃도어"},{"id":"kolonmall","name":"코오롱몰","short":"코","color":"#0F766E","cat":"beauty","type":"discount","tier":"tier","perk":"생일 마일리지 5,000M (스타터 등급)","cond":"최근 1년 50만원 이상 구매 · SMS·앱 푸시 수신 동의 · 생일 달 1일 → 말일","tip":"주문금액의 20%까지 사용 · 상위 등급 금액은 앱 확인","flag":"","url":"https://www.kolonmall.com/","kw":"코오롱 OLO 클럽"},{"id":"handsome","name":"한섬","short":"한","color":"#1E293B","cat":"beauty","type":"discount","tier":"tier","perk":"생일 축하 바우처 + 생일 마일리지 (구매 실적 차등)","cond":"더한섬닷컴 THE 클럽 회원 · 생일 달 1일 오후 2시 이후 → 말일","tip":"최근 1년 온·오프라인 구매 실적이 기준 · 일부 브랜드·상품 제외","flag":"","url":"https://www.thehandsome.com/ko/CS/onlineMemberBenefit","kw":"더한섬닷컴 한섬 패션"},{"id":"kt","name":"KT 멤버십","short":"KT","color":"#C7007D","cat":"life","type":"gift","tier":"any","perk":"2027년 개편 — 전 등급 롯데시네마 1+1 · 에버랜드 50% · 배스킨라빈스 케이크 4천원 · 도미노 25% / VVIP 초이스: 롯데시네마 2매 또는 꾸까 꽃다발","cond":"KT 멤버십 고객 · 생일 달 앱 '생일 배너'에서 받기 · 생일 달 한정","tip":"2027.1.1부터 던킨·할리스·스타벅스 생일 혜택은 빠짐 · 도미노·에버랜드는 전 등급","flag":"change","url":"https://membership.kt.com/","kw":"케이티 통신사 KT멤버십"},{"id":"cjone","name":"CJ ONE","short":"CJ","color":"#E71A0F","cat":"life","type":"discount","tier":"any","perk":"생일 축하 쿠폰 10종 (CGV 매점 콤보 50% · 빕스 1만원 · 더플레이스 샐러드 · 제일제면소 3천원 · CJ더마켓·CJ온스타일 3천원 · N서울타워 증정 등)","cond":"CJ ONE 회원 누구나 · 생일 15일 전 발급 · 쿠폰별 31일 또는 60일","tip":"연 1회 · 생일을 과거 날짜로 바꾸면 사용 불가","flag":"","url":"https://www.cjone.com/cjmweb/event-coupon/coupon.do","kw":"씨제이원 CJONE 빕스 CGV"},{"id":"happypoint","name":"해피포인트","short":"해","color":"#F43F5E","cat":"life","type":"free","tier":"tier","perk":"브랜드 생일 쿠폰 1장 (5종 중 택1)","cond":"해피포인트 FAMILY 등급 이상(6개월 25만원·20회) · 생일 ±14일 중 선택","tip":"던킨·배라·파리크라상·잠바·파스쿠찌 중 1개 · 발급 후 30일 · 2026년 개편으로 브랜드 쿠폰팩 축소","flag":"","url":"https://www.happypointcard.com/","kw":"해피포인트 SPC 해피오더"},{"id":"maeil","name":"매일유업 공식몰","short":"매","color":"#0B63CE","cat":"life","type":"discount","tier":"any","perk":"생일 축하 포인트 3,000P","cond":"매일다이렉트 회원 · 생일 달 이벤트 페이지에서 '포인트 받기' → 14일 내 사용","tip":"매달 3명 제품 증정 추첨도 있음","flag":"","url":"https://direct.maeil.com/m/event/index.do?name=birthday&date=202403","kw":"매일다이렉트 매일유업 우유"},{"id":"allthatwash","name":"올댓워시","short":"올","color":"#0284C7","cat":"life","type":"free","tier":"any","perk":"프리미엄 코스 자동세차 무료 쿠폰 (정가 15,000원)","cond":"올댓워시 앱 회원(무료 가입) · 생일","tip":"지점마다 사용 기한·운영 방침 다름 · 노터치 자동세차","flag":"","url":"https://allthatwash.com/Fare","kw":"세차 올댓워시"},{"id":"chaevi","name":"채비","short":"채","color":"#10B981","cat":"life","type":"discount","tier":"any","perk":"생일 축하 충전 크레딧 자동 지급","cond":"채비 앱 회원(4.3.1 이상) · 생일","tip":"전기차 충전에 사용 · 금액·유효기간은 앱 확인","flag":"","url":"https://www.chaevi.co.kr/","kw":"채비 전기차 충전"},{"id":"imwell","name":"아임웰","short":"아","color":"#16A34A","cat":"life","type":"discount","tier":"any","perk":"생일 축하 마일리지 3,000원","cond":"아임웰 몰 회원 가입","tip":"사용 조건·유효기간은 몰 안내 확인","flag":"","url":"https://www.imwell.co.kr/","kw":"아임웰 건강식품"},{"id":"cjthemarket","name":"CJ더마켓","short":"CJ","color":"#E11D48","cat":"life","type":"discount","tier":"any","perk":"3만원 이상 구매 시 3,000원 중복 할인","cond":"CJ ONE 회원 · 생일 15일 전 발급 → 31일(상세 기준)","tip":"일부 상품 제외 · 연 1회","flag":"","url":"https://www.cjthemarket.com/","kw":"CJ제일제당 더마켓"},{"id":"cjonstyle","name":"CJ온스타일","short":"CJ","color":"#E11D48","cat":"life","type":"discount","tier":"any","perk":"5만원 이상 상품 구매 시 3,000원 할인","cond":"CJ ONE 회원 · 생일 15일 전 발급 → 31일","tip":"1개 상품 기준 · 보험·여행·렌탈·도서·백화점 등 제외","flag":"","url":"https://www.cjonstyle.com/","kw":"CJ온스타일 온스타일 홈쇼핑"},{"id":"fcOnline","name":"EA SPORTS FC 온라인","short":"EA","color":"#059669","cat":"game","type":"gift","tier":"any","perk":"TOP CLASS 7일 이용권","cond":"생일 당일 웹상점 생일 페이지 로그인 후 수령 · 넥슨 계정","tip":"게임 내 [아이템] > [보관함]으로 지급(최대 30분 지연) · 생일 특별 상품은 유료","flag":"","url":"https://shop.fconline.nexon.com/newbirthDay","kw":"피파 FC온라인 넥슨"},{"id":"genshin","name":"원신","short":"원","color":"#4F46E5","cat":"game","type":"gift","tier":"any","perk":"여행자에게 주는 케이크 (연약한 레진 1개 포함)","cond":"프로필에 생일 입력 · 생일 당일 로그인 → 우편함","tip":"당일 접속하지 않으면 받지 못함 · 생일 변경 불가 · 연 1회","flag":"","url":"https://genshin.hoyoverse.com/ko/","kw":"겐신 호요버스"},{"id":"hsr","name":"붕괴: 스타레일","short":"붕","color":"#7C3AED","cat":"game","type":"gift","tier":"any","perk":"성옥 100개 + 생일 케이크(기념품)","cond":"개척자 프로필에 생일 설정 · 생일 접속 → 우편함","tip":"생일 변경 불가 · 연 1회 · 케이크 구성은 해마다 변경","flag":"","url":"https://hsr.hoyoverse.com/ko/","kw":"스타레일 붕괴 호요버스"},{"id":"zzz","name":"젠레스 존 제로","short":"젠","color":"#111827","cat":"game","type":"gift","tier":"any","perk":"생일 꽃 선물 아이템 + 명함(Stargazy)","cond":"게임 설정에 생일 등록 · 생일 당일 로그인(서버 시간)","tip":"당일 놓치면 지급 없음 · 2월 29일생은 평년 2월 28일","flag":"","url":"https://zenless.hoyoverse.com/ko/","kw":"젠제로 ZZZ 호요버스"},{"id":"wuthering","name":"명조: 워더링 웨이브","short":"명","color":"#0EA5E9","cat":"game","type":"gift","tier":"any","perk":"생일 케이크·왕관·오르골·결정 용제 2개","cond":"게임 프로필에 생일 설정(1회) · 생일 7일 안 접속 → 우편","tip":"30일 안이면 우편 수령 · 케이크 구성은 해마다 바뀔 수 있음","flag":"","url":"https://wutheringwaves.kurogames.com/kr/","kw":"명조 워더링웨이브 쿠로게임즈"},{"id":"darkness","name":"어둠의전설","short":"어","color":"#7F1D1D","cat":"game","type":"gift","tier":"any","perk":"생일선물상자 (망토·엠블럼 등 게임 아이템)","cond":"본인인증 넥슨ID · 생일 전후 14일 쿠폰함에서 수령","tip":"넥슨ID당 연 1회 · 쿠폰 발급 후 365일 사용 · 캐릭터 간 이동 불가","flag":"","url":"https://lod.nexon.com/event/Common/EventBirthday.aspx","kw":"어둠의전설 넥슨"},{"id":"wows","name":"월드 오브 워쉽","short":"W","color":"#1D4ED8","cat":"game","type":"gift","tier":"any","perk":"프리미엄 계정 7일 + 고급 화물 2개","cond":"생년월일·이메일 인증 · 생일부터 14일 안 접속","tip":"365일에 한 번 · 최근 1년 전투 1회 이상","flag":"","url":"https://worldofwarships.asia/ko/","kw":"월오쉽 워게이밍"}];
@@ -897,6 +1248,7 @@ window.BPTrack = function (name, params) {
   ];
   // 카테고리 컬러 SVG 아이콘 (시스템 이모지 대신 인라인 벡터 — 외부 요청 0)
   var ICONS = {
+    top: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 3.8h8v3.4a4 4 0 0 1-8 0V3.8Z" fill="var(--ico-accent)" fill-opacity=".28" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 5.2H5.3a1 1 0 0 0-1 1c0 2 1.4 3.5 3.5 3.7M16 5.2h2.7a1 1 0 0 1 1 1c0 2-1.4 3.5-3.5 3.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M12 11.4v3.5M8.2 19.6h7.6M10 14.9h4l.8 4.7H9.2L10 14.9Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>',
     cafe: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.6 9.4h11.2v6a3.7 3.7 0 0 1-3.7 3.7H8.3a3.7 3.7 0 0 1-3.7-3.7v-6Z" fill="var(--ico-accent)" fill-opacity=".16" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M15.8 10.6h1.5a2.8 2.8 0 0 1 0 5.6h-1.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M7.6 6.4c.9-.9.9-1.7 0-2.5M11 6.4c.9-.9.9-1.7 0-2.5" stroke="var(--ico-accent)" stroke-width="1.8" stroke-linecap="round"/><path d="M3 21.4h14.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity=".45"/></svg>',
     food: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.4 3v5.3a2.3 2.3 0 0 0 4.6 0V3M8.7 8.6V21.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.7 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M18.4 3c-2.1 1.9-3.3 4.4-3.3 7.1 0 1.5 1.2 2.5 3.3 2.6V21.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.4 12.7c.9 0 1.6-.2 2.1-.5" stroke="var(--ico-accent)" stroke-width="1.8" stroke-linecap="round"/></svg>',
     culture: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.8 8.2A2.2 2.2 0 0 1 6 6h12a2.2 2.2 0 0 1 2.2 2.2v1.7a2.1 2.1 0 0 0 0 4.2v1.7A2.2 2.2 0 0 1 18 18H6a2.2 2.2 0 0 1-2.2-2.2v-1.7a2.1 2.1 0 0 0 0-4.2V8.2Z" fill="var(--ico-accent)" fill-opacity=".16" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14.6 6.6v1.7M14.6 10.9v2.2M14.6 15.8v1.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".55"/><path d="M7.6 9.6 11.6 12l-4 2.4V9.6Z" fill="var(--ico-accent)" stroke="var(--ico-accent)" stroke-width="1" stroke-linejoin="round"/></svg>',
@@ -923,6 +1275,24 @@ window.BPTrack = function (name, params) {
   var SHARE_FREE = SHARE_BASE + '?cat=free_any';
   var SHARE_ENDING = SHARE_BASE + '?cat=ending';
   var K_CLAIM = 'bp.claimed.';
+  var TOP_IDS = ['starbucks', 'burgerking', 'everland', 'oliveyoung', 'ikea', 'kfc'];
+  var SHORTCUTS = [
+    { id: 'top', label: 'TOP', target: 'top' },
+    { id: 'cafe', label: '카페', target: 'cafe' },
+    { id: 'food', label: '외식', target: 'food' },
+    { id: 'culture', label: '영화·서점', target: 'culture' },
+    { id: 'leisure', label: '레저', target: 'leisure' },
+    { id: 'beauty', label: '뷰티·쇼핑', target: 'beauty' },
+    { id: 'life', label: '통신·생활', target: 'life' },
+    { id: 'game', label: '게임', target: 'game' },
+    { id: 'free', label: '무료', target: 'freeany' }
+  ];
+  var SUMMARY_STATS = [
+    { key: 'cafe', label: '카페·디저트' },
+    { key: 'food', label: '외식·뷔페' },
+    { key: 'beauty', label: '뷰티·쇼핑' },
+    { key: 'freeany', label: '무료+누구나' }
+  ];
 
   function $(id) { return document.getElementById(id); }
   function esc(s) {
@@ -948,11 +1318,20 @@ window.BPTrack = function (name, params) {
   var moreEl = $('brandMore');
   var emptyEl = $('brandEmpty');
   var searchEl = $('brandSearch');
+  var shortcutEl = $('shortcutRail');
+  var awardsEl = $('awardsRail');
+  var summaryStatsEl = $('summaryStats');
 
-  // cat: null(타일 홈/검색) | 'cafe'…'game'(카테고리) | 'all'(무료 + 누구나 특수 뷰) | 'ending'(변경·마감 임박 5곳)
+  // cat: null(홈/통합 검색) | 'cafe'…'game' | 'all'(전체 80 · 무료+누구나 특수 뷰 포함) | 'ending'(마감·변경 5곳)
   var state = { cat: null, type: 'all', any: false, q: '', limit: PAGE };
   var flagCount = 0;
   for (var fi = 0; fi < DATA.length; fi++) if (DATA[fi].flag) flagCount++;
+  var giftReady = false;
+  var bnLock = null;
+  var bnNow = 'home';
+
+  function isFreeAny() { return state.cat === 'all' && state.type === 'free' && state.any; }
+  function brandById(id) { for (var i = 0; i < DATA.length; i++) if (DATA[i].id === id) return DATA[i]; return null; }
 
   // ---------- 로컬 저장(챙긴 혜택) ----------
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -983,6 +1362,7 @@ window.BPTrack = function (name, params) {
     var pr = $('claimProgress');
     if (pr) pr.style.width = n ? Math.max(4, Math.round(n / DATA.length * 100)) + '%' : '0%';
     if (window.BPBrands) window.BPBrands.claimed = n;
+    if (window.BPSaved && window.BPSaved.refreshBadge) window.BPSaved.refreshBadge();
   }
 
   // ---------- toast · dialog (본문 스크립트의 BPUI가 있으면 그대로 사용) ----------
@@ -1021,7 +1401,6 @@ window.BPTrack = function (name, params) {
           resolve(!!ok);
         } catch (e) { resolve(false); }
       }
-      // 미니앱(비 http/https) 화면은 navigator.clipboard가 막혀 있어 선택 복사로 바로 내려간다
       var isWeb = /^https?:$/.test(location.protocol);
       if (isWeb && navigator.clipboard && navigator.clipboard.writeText) {
         try {
@@ -1063,7 +1442,7 @@ window.BPTrack = function (name, params) {
   }
   function shareKey() {
     if (state.cat === 'ending') return 'ending';
-    if (state.cat === 'all') return 'free_any';
+    if (state.cat === 'all') return isFreeAny() ? 'free_any' : 'all';
     if (state.cat && CAT_MAP[state.cat]) return state.cat;
     return 'home';
   }
@@ -1073,9 +1452,11 @@ window.BPTrack = function (name, params) {
     return SHARE_BASE + '?cat=' + k;
   }
   function shareTextFor() {
+    if (state.cat === null && state.q) return '생일픽에서 “' + searchEl.value.trim() + '” 검색 결과를 찾아봤어요!';
     var k = shareKey();
     if (k === 'free_any') return '조건 없이 무료로 받는 생일 혜택 ' + specialCount() + '곳 정리!';
     if (k === 'ending') return '2027 바뀌기 전 꼭 봐야 할 생일 혜택 ' + flagCount + '곳(이케아·KT·에버랜드)';
+    if (k === 'all') return '전국 생일 혜택 80곳 전체 목록!';
     if (CAT_MAP[k]) return '생일 혜택 중 ' + CAT_MAP[k].label + ' ' + catStats(k).n + '곳만 모아봤어요!';
     return '전국 생일 혜택 80곳 카테고리별 총정리!';
   }
@@ -1165,6 +1546,76 @@ window.BPTrack = function (name, params) {
     tilesEl.innerHTML = h;
   }
 
+  function shortcutCount(s) {
+    if (s.id === 'top') return TOP_IDS.length + '곳';
+    if (s.id === 'free') return specialCount() + '곳';
+    return catStats(s.id).n + '곳';
+  }
+  function renderShortcuts() {
+    if (!shortcutEl) return;
+    var h = '';
+    for (var i = 0; i < SHORTCUTS.length; i++) {
+      var s = SHORTCUTS[i];
+      h += '<button type="button" class="sc-item" data-sc="' + s.id + '" data-sc-target="' + s.target + '" aria-pressed="false" aria-label="' + esc(s.label) + ' ' + shortcutCount(s) + ' 보기">' +
+        '<span class="sc-tile"><span class="sc-ico ico-' + s.id + '" aria-hidden="true">' + ICONS[s.id] + '</span></span>' +
+        '<span class="sc-label">' + esc(s.label) + '</span>' +
+        '<span class="sc-cnt">' + shortcutCount(s) + '</span>' +
+      '</button>';
+    }
+    shortcutEl.innerHTML = h;
+  }
+  function updateShortcutActive() {
+    if (!shortcutEl) return;
+    var active = null;
+    if (state.cat === 'ending') active = 'ending';
+    else if (isFreeAny()) active = 'free';
+    else if (state.cat && CAT_MAP[state.cat]) active = state.cat;
+    var btns = shortcutEl.querySelectorAll('.sc-item');
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute('data-sc') === active;
+      btns[i].classList.toggle('is-on', on);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+  function renderSummary() {
+    if (!summaryStatsEl) return;
+    var h = '';
+    for (var i = 0; i < SUMMARY_STATS.length; i++) {
+      var st = SUMMARY_STATS[i];
+      var n = st.key === 'freeany' ? specialCount() : catStats(st.key).n;
+      h += '<button type="button" class="sum-stat" data-scat="' + st.key + '" aria-label="' + esc(st.label) + ' ' + n + '곳 보기">' +
+        '<span>' + esc(st.label) + '</span><b>' + n + '곳</b></button>';
+    }
+    summaryStatsEl.innerHTML = h;
+  }
+  function awardChips(b) {
+    var h = '<span class="ac ac-' + b.type + '">' + esc(TYPE_LABEL[b.type]) + '</span>';
+    h += b.tier === 'any' ? '<span class="ac ac-any">누구나</span>' : '<span class="ac ac-tier">등급 필요</span>';
+    if (b.flag) h += '<span class="ac ac-' + b.flag + '">' + esc(FLAG_LABEL[b.flag]) + '</span>';
+    return h;
+  }
+  function renderAwards() {
+    if (!awardsEl) return;
+    var h = '';
+    for (var i = 0; i < TOP_IDS.length; i++) {
+      var b = brandById(TOP_IDS[i]);
+      if (!b) continue;
+      var two = (b.short || '').length > 1;
+      var on = window.BPWish ? window.BPWish.perk(b.id) : false;
+      h += '<article class="award-card" data-id="' + esc(b.id) + '" data-cat="' + esc(b.cat) + '">' +
+        '<div class="award-thumb"><span class="award-badge">TOP</span><span class="award-mark' + (two ? ' is-2' : '') + '" style="background:' + esc(b.color) + '" aria-hidden="true">' + esc(b.short) + '</span></div>' +
+        '<h3 class="award-name">' + esc(b.name) + '</h3>' +
+        '<p class="award-perk">' + esc(b.perk) + '</p>' +
+        '<div class="award-chips">' + awardChips(b) + '</div>' +
+        '<div class="award-acts">' +
+          '<a class="award-go" href="' + esc(b.url) + '" target="_blank" rel="noopener noreferrer" data-award-go="' + esc(b.id) + '" aria-label="' + esc(b.name) + ' 공식 안내 새 창으로 열기">공식 보기 ↗</a>' +
+          '<button type="button" class="award-wish' + (on ? ' is-on' : '') + '" data-wish-perk="' + esc(b.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + esc(b.name) + ' 찜하기">♥ 찜하기</button>' +
+        '</div>' +
+      '</article>';
+    }
+    awardsEl.innerHTML = h;
+  }
+
   function cardHtml(b) {
     var badges = '<span class="bb bb-' + b.type + '">' + esc(TYPE_LABEL[b.type]) + '</span>';
     badges += b.tier === 'any' ? '<span class="bb bb-any">누구나</span>' : '<span class="bb bb-tier">등급 필요</span>';
@@ -1193,9 +1644,12 @@ window.BPTrack = function (name, params) {
   }
 
   function renderControls() {
+    var allOn = state.cat === 'all' && state.type === 'all' && !state.any;
     var endingOn = state.cat === 'ending';
-    var chips = '<button type="button" class="bchip bchip-ending' + (endingOn ? ' is-on' : '') + '" data-bcat="ending" aria-pressed="' + (endingOn ? 'true' : 'false') + '">🔥 마감 임박 <span class="cnt">' + flagCount + '</span></button>';
-    chips += '<button type="button" class="bchip bchip-free' + (state.cat === 'all' ? ' is-on' : '') + '" data-bcat="freeany" aria-pressed="' + (state.cat === 'all' ? 'true' : 'false') + '"><span class="bico ico-free" aria-hidden="true">' + ICONS.free + '</span> ' + esc(SPECIAL.label) + ' <span class="cnt">' + specialCount() + '</span></button>';
+    var freeOn = isFreeAny();
+    var chips = '<button type="button" class="bchip' + (allOn ? ' is-on' : '') + '" data-bcat="all" aria-pressed="' + (allOn ? 'true' : 'false') + '">🎁 전체 <span class="cnt">' + DATA.length + '</span></button>';
+    chips += '<button type="button" class="bchip bchip-ending' + (endingOn ? ' is-on' : '') + '" data-bcat="ending" aria-pressed="' + (endingOn ? 'true' : 'false') + '">🔥 마감 임박 <span class="cnt">' + flagCount + '</span></button>';
+    chips += '<button type="button" class="bchip bchip-free' + (freeOn ? ' is-on' : '') + '" data-bcat="freeany" aria-pressed="' + (freeOn ? 'true' : 'false') + '"><span class="bico ico-free" aria-hidden="true">' + ICONS.free + '</span> ' + esc(SPECIAL.label) + ' <span class="cnt">' + specialCount() + '</span></button>';
     for (var i = 0; i < CATS.length; i++) {
       var c = CATS[i], s = catStats(c.id), on = state.cat === c.id;
       chips += '<button type="button" class="bchip' + (on ? ' is-on' : '') + '" data-bcat="' + c.id + '" aria-pressed="' + (on ? 'true' : 'false') + '"><span class="bico ico-' + c.id + '" aria-hidden="true">' + ICONS[c.id] + '</span> ' + esc(c.label) + ' <span class="cnt">' + s.n + '</span></button>';
@@ -1220,7 +1674,7 @@ window.BPTrack = function (name, params) {
   function titleHtml(listLen) {
     var cnt = ' <span class="bsel-dot">·</span> <span class="bsel-cnt">' + listLen + '곳</span>';
     if (state.cat === null) {
-      return '<span class="bsel-ico" aria-hidden="true">🔍</span> “' + esc(searchEl.value.trim()) + '” 검색 결과' + cnt;
+      return '<span class="bsel-ico" aria-hidden="true">🔍</span> “' + esc(searchEl.value.trim()) + '” 검색 결과 <span class="bsel-dot">·</span> 혜택 <span class="bsel-cnt">' + listLen + '곳</span> <span class="bsel-dot">·</span> 선물 <span class="bsel-cnt" id="selGiftCount">0</span>선';
     }
     if (state.cat === 'ending') {
       return '<span class="bsel-ico" aria-hidden="true">🔥</span> 곧 끝나는 · 2027 바뀌는 혜택' + cnt;
@@ -1240,11 +1694,25 @@ window.BPTrack = function (name, params) {
     return '<span class="bsel-ico" aria-hidden="true">' + label.slice(0, sp) + '</span> ' + esc(label.slice(sp + 1)) + cnt;
   }
 
+  function syncSearchGifts() {
+    if (window.BPGiftsAPI) window.BPGiftsAPI.searchGifts(state.cat === null ? state.q : '');
+  }
+  window.BPOnGiftReady = function () {
+    giftReady = true;
+    if (window.BPBrands && window.BPBrands.view === 'search' && window.BPGiftsAPI) {
+      window.BPGiftsAPI.searchGifts(state.q);
+      var gm = window.BPSearchGiftMatches || 0;
+      var f = $('brandEmpty');
+      if (f) f.hidden = !((window.BPBrands.filtered || 0) === 0 && gm === 0);
+    }
+  };
+
   function render() {
     var v = view();
     var list = v === 'home' ? [] : filtered();
     var shown = list.slice(0, state.limit);
     var total = DATA.length;
+    var sgb = $('searchGiftBlock');
 
     if (v === 'home') {
       catHome.hidden = false;
@@ -1254,6 +1722,7 @@ window.BPTrack = function (name, params) {
       moreEl.hidden = true;
       emptyEl.hidden = true;
       selTitle.innerHTML = '';
+      if (sgb) sgb.hidden = true;
     } else {
       catHome.hidden = true;
       selectEl.hidden = false;
@@ -1290,13 +1759,25 @@ window.BPTrack = function (name, params) {
     $('brandSearchClear').hidden = !state.q;
     grid.setAttribute('data-shown', String(shown.length));
     grid.setAttribute('data-total', String(list.length));
+
+    // 통합 검색: 선물 결과 동기화 (혜택+선물 결과 수 분리 표시)
+    if (v === 'search') syncSearchGifts();
+    else if (window.BPGiftsAPI) window.BPGiftsAPI.searchGifts('');
+    if (v === 'search') {
+      var gm = (typeof window.BPSearchGiftMatches === 'number') ? window.BPSearchGiftMatches : 0;
+      emptyEl.hidden = !(list.length === 0 && gm === 0);
+    }
+
     window.BPBrands = { total: total, shown: shown.length, filtered: list.length, view: v,
       tileCount: tilesEl ? tilesEl.querySelectorAll('.bctile').length : 0,
       flagCount: flagCount, claimed: claimCount(), tick: Date.now(),
+      search: state.q, cat: state.cat, area: v,
+      giftMatches: (typeof window.BPSearchGiftMatches === 'number') ? window.BPSearchGiftMatches : 0,
       state: { cat: state.cat, type: state.type, any: state.any, q: state.q, limit: state.limit } };
     updateClaimBar();
-    paintQuickCounts();
-    setQuick(quickFromScroll());
+    updateShortcutActive();
+    paintNavCounts();
+    setBottomNav(bnFromScroll());
   }
 
   function scrollToEl(el, instant) {
@@ -1306,17 +1787,21 @@ window.BPTrack = function (name, params) {
     val = String(val || '').trim().toLowerCase();
     if (!val) return false;
     if (val === 'ending') { state.cat = 'ending'; state.type = 'all'; state.any = false; return true; }
-    if (val === 'free_any' || val === 'freeany' || val === 'free' || val === 'all') { state.cat = 'all'; state.type = 'free'; state.any = true; return true; }
+    if (val === 'free_any' || val === 'freeany' || val === 'free') { state.cat = 'all'; state.type = 'free'; state.any = true; return true; }
+    if (val === 'all') { state.cat = 'all'; state.type = 'all'; state.any = false; return true; }
     var id = CAT_MAP[val] ? val : (CAT_ALIAS[val] && CAT_MAP[CAT_ALIAS[val]] ? CAT_ALIAS[val] : null);
     if (id) { state.cat = id; state.type = 'all'; state.any = false; return true; }
     return false;
   }
   function openCat(id, opts) {
     opts = opts || {};
+    state.q = ''; if (searchEl) searchEl.value = '';
     if (id === 'ending') {
       state.cat = 'ending'; state.type = 'all'; state.any = false;
     } else if (id === 'freeany') {
       state.cat = 'all'; state.type = 'free'; state.any = true;
+    } else if (id === 'all') {
+      state.cat = 'all'; state.type = 'all'; state.any = false;
     } else if (CAT_MAP[id]) {
       state.cat = id; state.type = 'all'; state.any = false;
     } else if (CAT_ALIAS[id] && CAT_MAP[CAT_ALIAS[id]]) {
@@ -1330,9 +1815,15 @@ window.BPTrack = function (name, params) {
     if (window.BPTrack) window.BPTrack('cat_open', { cat: id });
     if (!opts.silent) scrollToEl(selectEl, opts.instant);
   }
+  function resetState() {
+    state.cat = null; state.type = 'all'; state.any = false; state.q = '';
+    if (searchEl) searchEl.value = '';
+    state.limit = PAGE;
+  }
   function goBack() {
     if (state.cat !== null) {
-      state.cat = null; state.type = 'all'; state.any = false; state.limit = PAGE;
+      state.cat = null; state.type = 'all'; state.any = false; state.limit = PAGE; state.q = '';
+      if (searchEl) searchEl.value = '';
       render();
       syncUrl();
       scrollToEl(catHome);
@@ -1344,6 +1835,46 @@ window.BPTrack = function (name, params) {
       syncUrl();
     }
   }
+
+  // ---------- 하단 고정 네비 탭 ----------
+  function bnFromState() {
+    if (state.cat === 'ending') return 'ending';
+    if (isFreeAny()) return 'free';
+    if (state.cat !== null) return 'benefits';
+    return 'home';
+  }
+  function bnFromScroll() {
+    if (bnLock) return bnLock;
+    var f = $('faqSection'), g = $('giftSection');
+    if (f && f.getBoundingClientRect().top <= 180) return 'faq';
+    if (g && g.getBoundingClientRect().top <= 180) return 'gift';
+    return bnFromState();
+  }
+  function setBottomNav(id) {
+    if (!id) return;
+    bnNow = id;
+    var nav = $('bottomNav');
+    if (!nav) return;
+    var btns = nav.querySelectorAll('[data-bn]');
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute('data-bn') === id;
+      btns[i].classList.toggle('is-on', on);
+      if (on) btns[i].setAttribute('aria-current', 'true'); else btns[i].removeAttribute('aria-current');
+    }
+    window.BPNav = { active: bnNow };
+  }
+  function paintNavCounts() {
+    var nav = $('bottomNav');
+    if (!nav) return;
+    var set = function (k, v) { var b = nav.querySelector('[data-bn="' + k + '"] b'); if (b) b.textContent = String(v); };
+    set('benefits', DATA.length); set('free', specialCount()); set('ending', flagCount);
+  }
+  var bnRaf = 0;
+  function onPageScroll() {
+    if (bnRaf) return;
+    bnRaf = requestAnimationFrame(function () { bnRaf = 0; setBottomNav(bnFromScroll()); });
+  }
+  window.addEventListener('scroll', onPageScroll, { passive: true });
 
   // ---------- 0원 .ics 생일 알림 (서버 전송 0 · 브라우저 안에서만 생성) ----------
   var icsReady = false, lastICS = '';
@@ -1374,7 +1905,7 @@ window.BPTrack = function (name, params) {
     return '' + y + pad2(mo) + pad2(d) + 'T' + pad2(hh) + pad2(mm) + '00';
   }
   function buildICS(m, d) {
-    var refY = (m === 2 && d === 29) ? 2028 : 2027; // 2/29는 윤년 기준, 그 외는 다가오는 2027년 기준
+    var refY = (m === 2 && d === 29) ? 2028 : 2027;
     var bday = new Date(refY, m - 1, d);
     var rem = new Date(refY, m - 1, d - 14);
     var stamp = icsStampNow();
@@ -1432,7 +1963,7 @@ window.BPTrack = function (name, params) {
   }
   function fillIcsDays(sel) {
     var mo = parseInt($('icsMonth').value, 10) || 1;
-    var max = new Date(2028, mo, 0).getDate(); // 2028년(윤년) 기준 → 2월 29일도 고를 수 있음
+    var max = new Date(2028, mo, 0).getDate();
     var da = $('icsDay'), h = '';
     var cur = sel || parseInt(da.value, 10) || 1;
     for (var i = 1; i <= max; i++) h += '<option value="' + i + '">' + i + '일</option>';
@@ -1482,69 +2013,113 @@ window.BPTrack = function (name, params) {
     }
   }
 
-  // ---------- Sticky 빠른 이동 탭 (혜택 80 · 무료 14 · 마감 5 · 선물 12) ----------
-  var qtabEl = $('quickTabs');
-  var qtabInd = $('qtabInd');
-  var quickNow = 'benefits';
-  function setQuick(id) {
-    if (id !== 'benefits' && id !== 'free' && id !== 'ending' && id !== 'gift') return;
-    quickNow = id;
-    if (qtabEl) {
-      var btns = qtabEl.querySelectorAll('[data-qtab]');
-      for (var i = 0; i < btns.length; i++) {
-        var on = btns[i].getAttribute('data-qtab') === id;
-        btns[i].classList.toggle('is-on', on);
-        if (on) btns[i].setAttribute('aria-current', 'true'); else btns[i].removeAttribute('aria-current');
-        if (on && qtabInd) {
-          qtabInd.style.width = btns[i].offsetWidth + 'px';
-          qtabInd.style.transform = 'translateX(' + btns[i].offsetLeft + 'px)';
+  // ---------- 기획전 배너 캐러셀 (페이지 단위 스냅 · 화살표 · 인디케이터) ----------
+  var promo = $('promoCarousel'), pTrack = $('promoTrack'), pDots = $('promoDots'), pPrev = $('promoPrev'), pNext = $('promoNext');
+  if (promo && pTrack) {
+    var pCards = [].slice.call(pTrack.querySelectorAll('.promo-card'));
+    var pPages = 1, pStep = 1;
+    function pMax() { return Math.max(0, pTrack.scrollWidth - pTrack.clientWidth); }
+    function pActive() {
+      var st = pStep || 1;
+      return Math.max(0, Math.min(pPages - 1, Math.round(pTrack.scrollLeft / st)));
+    }
+    function pPaint() {
+      var i = pActive();
+      if (pDots) {
+        var ds = pDots.querySelectorAll('.pdot');
+        for (var k = 0; k < ds.length; k++) {
+          var on = k === i;
+          ds[k].classList.toggle('is-on', on);
+          ds[k].setAttribute('aria-selected', on ? 'true' : 'false');
         }
       }
+      if (pPrev) pPrev.disabled = i <= 0;
+      if (pNext) pNext.disabled = i >= pPages - 1;
+      window.BPPromo = { index: i, pages: pPages, count: pCards.length, scrollLeft: Math.round(pTrack.scrollLeft), step: pStep };
     }
-    window.BPQuick = { active: quickNow };
-  }
-  function paintQuickCounts() {
-    if (!qtabEl) return;
-    var m = { benefits: String(DATA.length), free: String(specialCount()), ending: String(flagCount) };
-    for (var k in m) {
-      if (!Object.prototype.hasOwnProperty.call(m, k)) continue;
-      var b = qtabEl.querySelector('[data-qtab="' + k + '"] b');
-      if (b) b.textContent = m[k];
+    function pBuild() {
+      var n = pCards.length;
+      pStep = n > 1 ? (pCards[1].offsetLeft - pCards[0].offsetLeft) : pTrack.clientWidth;
+      if (!(pStep > 0)) pStep = pTrack.clientWidth || 1;
+      var vis = Math.max(1, Math.round(pTrack.clientWidth / pStep));
+      pPages = Math.max(1, n - vis + 1);
+      if (pDots) {
+        var h = '';
+        for (var i = 0; i < pPages; i++) h += '<button type="button" class="pdot" data-pidx="' + i + '" role="tab" aria-label="기획전 배너 ' + (i + 1) + ' / ' + pPages + '"></button>';
+        pDots.innerHTML = h;
+      }
+      pPaint();
     }
-  }
-  function quickFromScroll() {
-    var g = $('giftSection');
-    if (g && g.getBoundingClientRect().top <= 140) return 'gift';
-    if (state.cat === 'ending') return 'ending';
-    if (state.cat === 'all' && state.type === 'free' && state.any) return 'free';
-    return 'benefits';
-  }
-  var qRaf = 0;
-  function onQuickScroll() {
-    if (qRaf) return;
-    qRaf = requestAnimationFrame(function () { qRaf = 0; setQuick(quickFromScroll()); });
-  }
-  window.addEventListener('scroll', onQuickScroll, { passive: true });
-  window.addEventListener('resize', function () { setQuick(quickNow); });
-  window.addEventListener('load', function () { setQuick(quickNow); });
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(function () { setQuick(quickNow); });
-  }
-  if (qtabEl) qtabEl.addEventListener('click', function (e) {
-    var btn = e.target.closest('[data-qtab]'); if (!btn) return;
-    var k = btn.getAttribute('data-qtab');
-    if (k === 'gift') { setQuick('gift'); scrollToEl($('giftSection'), false); return; }
-    if (k === 'free') { openCat('freeany'); return; }
-    if (k === 'ending') { openCat('ending'); return; }
-    if (state.cat !== null || state.q) {
-      state.cat = null; state.type = 'all'; state.any = false; state.q = ''; searchEl.value = ''; state.limit = PAGE;
-      render(); syncUrl();
+    function pGo(i) {
+      i = Math.max(0, Math.min(pPages - 1, i));
+      var target = Math.min(Math.round(i * pStep), pMax());
+      try { pTrack.scrollTo({ left: target, behavior: 'smooth' }); } catch (e) { pTrack.scrollLeft = target; }
+      window.BPPromo = { index: i, pages: pPages, count: pCards.length, scrollLeft: Math.round(pTrack.scrollLeft), step: pStep, target: target };
     }
-    setQuick('benefits');
-    scrollToEl($('brandsSection'), false);
-  });
+    if (pPrev) pPrev.addEventListener('click', function () { pGo(pActive() - 1); });
+    if (pNext) pNext.addEventListener('click', function () { pGo(pActive() + 1); });
+    if (pDots) pDots.addEventListener('click', function (e) {
+      var d = e.target.closest('[data-pidx]'); if (!d) return;
+      pGo(parseInt(d.getAttribute('data-pidx'), 10) || 0);
+    });
+    var pRaf = 0;
+    pTrack.addEventListener('scroll', function () {
+      if (pRaf) return;
+      pRaf = requestAnimationFrame(function () { pRaf = 0; pPaint(); });
+    }, { passive: true });
+    pTrack.addEventListener('click', function (e) {
+      var c = e.target.closest('.promo-card'); if (!c) return;
+      var k = c.getAttribute('data-promo');
+      if (k === 'ending') openCat('ending');
+      else if (k === 'freeany') openCat('freeany');
+      else if (k === 'gifts') { setBottomNav('gift'); scrollToEl($('giftSection'), false); }
+      if (window.BPTrack) window.BPTrack('promo_click', { promo: k });
+    });
+    window.addEventListener('resize', function () { pBuild(); });
+    window.addEventListener('load', function () { pBuild(); });
+    pBuild();
+    window.BPPromoGo = pGo;
+  }
 
   // ---------- 이벤트 ----------
+  if (shortcutEl) shortcutEl.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-sc]'); if (!b) return;
+    var k = b.getAttribute('data-sc');
+    if (k === 'top') { scrollToEl($('awardsSection'), false); return; }
+    if (k === 'free') { openCat('freeany'); return; }
+    openCat(k);
+  });
+  var recSection = $('recSection');
+  if (recSection) recSection.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-rec]'); if (!b) return;
+    var k = b.getAttribute('data-rec');
+    if (k === 'freeany') openCat('freeany');
+    else if (k === 'ending') openCat('ending');
+    else if (k === 'gifts') { setBottomNav('gift'); scrollToEl($('giftSection'), false); }
+  });
+  if (summaryStatsEl) summaryStatsEl.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-scat]'); if (!b) return;
+    var k = b.getAttribute('data-scat');
+    if (k === 'freeany') openCat('freeany'); else openCat(k);
+  });
+  var summaryGo = $('summaryGo');
+  if (summaryGo) summaryGo.addEventListener('click', function () { openCat('all'); });
+  if (awardsEl) awardsEl.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-award-go]'); if (!a) return;
+    if (window.BPTrack) window.BPTrack('award_official_click', { brand_id: a.getAttribute('data-award-go') });
+  });
+  var bottomNav = $('bottomNav');
+  if (bottomNav) bottomNav.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-bn]'); if (!b) return;
+    var k = b.getAttribute('data-bn');
+    if (k === 'home') { resetState(); render(); syncUrl(); window.scrollTo({ top: 0, behavior: 'smooth' }); setBottomNav('home'); }
+    else if (k === 'benefits') { openCat('all'); }
+    else if (k === 'free') { openCat('freeany'); }
+    else if (k === 'ending') { openCat('ending'); }
+    else if (k === 'gift') { bnLock = 'gift'; setBottomNav('gift'); scrollToEl($('giftSection'), false); setTimeout(function () { if (bnLock === 'gift') bnLock = null; }, 1000); }
+    else if (k === 'faq') { bnLock = 'faq'; setBottomNav('faq'); scrollToEl($('faqSection'), false); setTimeout(function () { if (bnLock === 'faq') bnLock = null; }, 1000); }
+  });
+
   tilesEl.addEventListener('click', function (e) {
     var t = e.target.closest('[data-bcat]'); if (!t) return;
     openCat(t.getAttribute('data-bcat'));
@@ -1561,19 +2136,24 @@ window.BPTrack = function (name, params) {
   $('brandAnyOnly').addEventListener('click', function () {
     state.any = !state.any; state.limit = PAGE; render();
   });
+
   var searchTimer = null;
   searchEl.addEventListener('input', function () {
     if (searchTimer) clearTimeout(searchTimer);
     searchTimer = setTimeout(function () {
+      var prev = state.q;
       state.q = norm(searchEl.value);
+      if (state.q) { state.cat = null; state.type = 'all'; state.any = false; }
       state.limit = PAGE;
       render();
       syncUrl();
+      if (state.q && !prev) scrollToEl(selectEl, false);
     }, 80);
   });
   $('brandSearchClear').addEventListener('click', function () {
+    var hadCat = state.cat;
     searchEl.value = ''; state.q = ''; state.limit = PAGE;
-    if (state.cat === null) { state.type = 'all'; state.any = false; }
+    if (hadCat === null) { state.type = 'all'; state.any = false; }
     render(); syncUrl(); searchEl.focus();
   });
   $('brandMoreBtn').addEventListener('click', function () { state.limit += PAGE; render(); });
@@ -1584,28 +2164,13 @@ window.BPTrack = function (name, params) {
     render(); syncUrl();
   });
 
-  // 마감 임박 띠 → ending 뷰
-  var endingBanner = $('brandEndingBanner');
-  if (endingBanner) endingBanner.addEventListener('click', function () { openCat('ending'); });
+  var hookGiftCta = $('brandGiftNudge');
+  if (hookGiftCta) hookGiftCta.addEventListener('click', function () { setBottomNav('gift'); scrollToEl($('giftSection'), false); });
 
-  // 히어로 훅 배너 CTA → 무료 + 누구나(14곳) 뷰
-  var hookCta = $('brandHookCta');
-  if (hookCta) hookCta.addEventListener('click', function () { openCat('freeany', { silent: true }); scrollToEl($('brandsSection'), false); });
-  // 히어로 보조 CTA · 생일 혜택 하단 넛지 → 예산별 선물 추천 섹션으로 부드럽게 스크롤
-  var hookGiftCta = $('brandHookGiftCta');
-  if (hookGiftCta) hookGiftCta.addEventListener('click', function () { scrollToEl($('giftSection'), false); });
-  var giftNudge = $('brandGiftNudge');
-  if (giftNudge) giftNudge.addEventListener('click', function () { scrollToEl($('giftSection'), false); });
-
-  // 공유 버튼
   var shareHome = $('brandShareHome');
   if (shareHome) shareHome.addEventListener('click', function () { doShare(shareTextFor(), shareUrlFor()); });
   var shareCat = $('brandShareCat');
   if (shareCat) shareCat.addEventListener('click', function () { doShare(shareTextFor(), shareUrlFor()); });
-  var sendFriend = $('brandSendFriend');
-  if (sendFriend) sendFriend.addEventListener('click', function () {
-    doShare('생일 선물 뭐 줄지 고민될 때 — 전국 생일 혜택 80곳 총정리해놨어! 생일 전후에 챙겨봐 🎂', SHARE_FREE);
-  });
   var claimShareBtn = $('claimShareBtn');
   if (claimShareBtn) claimShareBtn.addEventListener('click', function () {
     doShare('나 생일픽에서 생일 혜택 ' + claimCount() + '곳 챙겼어! 너도 80곳 한 번에 확인해 봐', SHARE_BASE);
@@ -1613,18 +2178,16 @@ window.BPTrack = function (name, params) {
   var claimResetBtn = $('claimResetBtn');
   if (claimResetBtn) claimResetBtn.addEventListener('click', function () {
     claimResetAll(); render(); updateClaimBar();
+    if (window.BPSaved && window.BPSaved.refresh) window.BPSaved.refresh();
     toast('챙긴 혜택을 모두 초기화했어요');
   });
 
-  // 공식 안내 클릭 추적
   grid.addEventListener('click', function (e) {
     var go = e.target.closest('.brand-go'); if (!go) return;
     var card = go.closest('.bcard');
     var nm = card ? card.querySelector('.brand-name') : null;
     if (window.BPTrack) window.BPTrack('perk_official_click', { brand_id: card ? card.getAttribute('data-id') : '', brand: nm ? nm.textContent : '' });
   });
-
-  // 챙김 토글 (카드 안 버튼)
   grid.addEventListener('click', function (e) {
     var btn = e.target.closest('[data-claim]'); if (!btn) return;
     var id = btn.getAttribute('data-claim');
@@ -1632,12 +2195,12 @@ window.BPTrack = function (name, params) {
     claimSet(id, on);
     paintClaimBtn(btn, on);
     updateClaimBar();
+    if (window.BPSaved && window.BPSaved.refresh) window.BPSaved.refresh();
     if (window.BPTrack) window.BPTrack('perk_claim', { brand_id: id, on: on ? 1 : 0 });
     toast(on ? '✅ 챙겼어요! 내가 챙긴 혜택 ' + claimCount() + ' / ' + DATA.length + '곳'
              : '챙김 표시를 해제했어요');
   });
 
-  // .ics 알림 모달
   var icsBtn = $('brandIcsBtn');
   if (icsBtn) icsBtn.addEventListener('click', function () {
     initIcsFields();
@@ -1663,17 +2226,34 @@ window.BPTrack = function (name, params) {
     var cat = qs.get('cat'), q = qs.get('q');
     var opened = false;
     if (cat && stateFromCatParam(cat)) opened = true;
-    if (q) { searchEl.value = q; state.q = norm(q); state.limit = PAGE; opened = true; }
+    if (q) { searchEl.value = q; state.cat = null; state.type = 'all'; state.any = false; state.q = norm(q); state.limit = PAGE; opened = true; }
     if (!opened) return;
     render();
     setTimeout(function () { scrollToEl(selectEl, true); }, 80);
   }
 
   renderTiles();
+  renderShortcuts();
+  renderSummary();
+  renderAwards();
   render();
   applyDeepLink();
   updateClaimBar();
-  window.BPIcs = { build: buildICS };
+
+  window.BPData = DATA;
+  window.BPShareBase = SHARE_BASE;
+  window.BPSafeCopy = safeCopy;
+  window.BPShareText = showShareText;
+  window.BPBrandsAPI = {
+    openCat: openCat,
+    goHome: function () { resetState(); render(); syncUrl(); },
+    getState: function () { return { cat: state.cat, type: state.type, any: state.any, q: state.q }; },
+    getBrand: brandById,
+    setClaim: function (id, on) { claimSet(id, on); updateClaimBar(); if (window.BPSaved && window.BPSaved.refresh) window.BPSaved.refresh(); var v = view(); if (v !== 'home') render(); },
+    refreshClaims: function () { updateClaimBar(); var v = view(); if (v !== 'home') render(); },
+    scrollToEl: scrollToEl,
+    setBottomNav: setBottomNav
+  };
 })();
 </script>
 <script>
@@ -1776,7 +2356,7 @@ window.BPTrack = function (name, params) {
 </script>
 
 <script>
-/* GIFT · 예산별 선물 추천 + 수익원 연결 현황.
+/* GIFT · 선물 12선 (상황 칩 + 예산 탭 + ♥ 찜하기 + 통합 검색 선물 결과 + 수익원 연결 현황).
    #bpAffiliateConfig(work/birthday-src/affiliate-links.json을 빌드가 주입)만 읽어서 렌더한다. 외부 요청 0. */
 (function () {
   'use strict';
@@ -1790,6 +2370,7 @@ window.BPTrack = function (name, params) {
     var s = String(u == null ? '' : u).trim();
     return /^https?:\/\//i.test(s) ? s : '';
   }
+  function norm(s) { return String(s || '').toLowerCase().replace(/\s+/g, ''); }
   function track(name, params) { if (window.BPTrack) window.BPTrack(name, params); }
 
   var cfgEl = $('bpAffiliateConfig');
@@ -1801,6 +2382,20 @@ window.BPTrack = function (name, params) {
   function giftImg(g) { var s = g && giftImgs[g.id]; return typeof s === 'string' ? s : ''; }
   // 실제 연결된 쿠팡 상품의 가격대(변동 가격은 고정 표시하지 않고 범위만 안내)로 묶은 예산 탭
   var BUDGETS = ['1만원 이하', '1~3만원대', '4~5만원대'];
+  // 렌트리 '우리 집 상황으로 고르기'처럼 대상·상황 칩 (선물별 1개 매핑 · 합계 12)
+  var SITUATIONS = ['전체', '친구·동료', '부모님·효도', '감성·인테리어', '가성비·답례'];
+  var SITUATION_MAP = {
+    g01: '친구·동료', g02: '친구·동료', g04: '친구·동료',
+    g07: '부모님·효도', g10: '부모님·효도', g11: '부모님·효도', g12: '부모님·효도',
+    g06: '감성·인테리어', g08: '감성·인테리어', g09: '감성·인테리어',
+    g03: '가성비·답례', g05: '가성비·답례'
+  };
+  function situationOf(g) { return SITUATION_MAP[g.id] || '기타'; }
+  for (var gi = 0; gi < gifts.length; gi++) {
+    var gx = gifts[gi];
+    gx._q = norm([gx.title, gx.sub, gx.brands, gx.tag, gx.budget, gx.search_q, situationOf(gx)].join(' '));
+  }
+  var HEART = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20.3s-7.6-4.4-7.6-10.2A4.4 4.4 0 0 1 12 7.5a4.4 4.4 0 0 1 7.6 2.6c0 5.8-7.6 10.2-7.6 10.2Z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
   var DEFAULT_DISCLOSURE = '이 영역의 일부 링크는 토스쇼핑 쉐어링크·쿠팡 파트너스 활동의 일환으로, 구매 시 일정액의 수수료를 제공받습니다.';
 
   function tossUrl(g) { return safeUrl(g && g.toss_url); }
@@ -1824,8 +2419,6 @@ window.BPTrack = function (name, params) {
   }
   var hasAffiliate = tossCount > 0 || coupangCount > 0 || !!tossHome;
 
-  // 공정위 대가성 문구는 지금 실제로 연결된 제휴 플랫폼만 정확히 언급하도록 동적으로 조립한다.
-  // (토스만 / 쿠팡만 / 둘 다 연결된 경우를 구분 · 연결된 링크가 없으면 문구를 숨긴다)
   function affiliateDisclosure() {
     var tossOn = tossCount > 0 || !!tossHome;
     var cpOn = coupangCount > 0;
@@ -1871,10 +2464,13 @@ window.BPTrack = function (name, params) {
     }
   }
 
-  // ---------- 예산 필터 칩 · 선물 카드 12개 ----------
+  // ---------- 상황 칩 · 예산 필터 칩 · 선물 카드 12개 ----------
   var gridEl = $('giftGrid');
   var chipsEl = $('giftBudgets');
+  var situChipsEl = $('giftSituationChips');
+  var emptyEl = $('giftEmpty');
   var curBudget = '전체';
+  var curSituation = '전체';
 
   function budgetCounts() {
     var m = { '전체': gifts.length };
@@ -1885,7 +2481,27 @@ window.BPTrack = function (name, params) {
     }
     return m;
   }
+  function situationCounts() {
+    var m = { '전체': gifts.length };
+    for (var s = 1; s < SITUATIONS.length; s++) m[SITUATIONS[s]] = 0;
+    for (var i = 0; i < gifts.length; i++) {
+      var k = situationOf(gifts[i]);
+      if (typeof m[k] === 'number') m[k]++;
+    }
+    return m;
+  }
+  function renderSituationChips() {
+    if (!situChipsEl) return;
+    var counts = situationCounts();
+    var h = '';
+    for (var i = 0; i < SITUATIONS.length; i++) {
+      var s = SITUATIONS[i], on = curSituation === s;
+      h += '<button type="button" class="gsitu-chip' + (on ? ' is-on' : '') + '" data-gsitu="' + esc(s) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(s) + ' <span class="gcnt">' + counts[s] + '</span></button>';
+    }
+    situChipsEl.innerHTML = h;
+  }
   function renderChips() {
+    if (!chipsEl) return;
     var counts = budgetCounts();
     var list = ['전체'].concat(BUDGETS);
     var h = '';
@@ -1896,11 +2512,18 @@ window.BPTrack = function (name, params) {
     chipsEl.innerHTML = h;
   }
 
+  function giftMatches(g) {
+    if (curBudget !== '전체' && String(g.budget) !== curBudget) return false;
+    if (curSituation !== '전체' && situationOf(g) !== curSituation) return false;
+    return true;
+  }
+
   function giftCard(g) {
     var tUrl = tossUrl(g), cUrl = coupangUrl(g);
     var img = giftImg(g);
     var brands = String(g.brands || '').trim();
     var alt = String(g.title || '생일 선물') + ' 연출 사진';
+    var wished = window.BPWish ? window.BPWish.gift(g.id) : false;
     var acts = '';
     if (tUrl) {
       acts += '<a class="gbtn gbtn-toss" href="' + esc(tUrl) + '" target="_blank" rel="noopener noreferrer sponsored" data-gid="' + esc(g.id) + '" data-gplatform="toss" data-gtitle="' + esc(g.title) + '">토스쇼핑 ↗</a>';
@@ -1917,10 +2540,11 @@ window.BPTrack = function (name, params) {
       var bm = brands.match(/^([^:：]{1,8})([:：])\s*(.+)$/);
       bHtml = '<p class="gbrands">' + (bm ? '<span class="gbrands-k">' + esc(bm[1]) + esc(bm[2]) + '</span> ' + esc(bm[3]) : esc(brands)) + '</p>';
     }
-    return '<article class="gcard" data-gid="' + esc(g.id) + '" data-budget="' + esc(g.budget) + '">' +
+    return '<article class="gcard" data-gid="' + esc(g.id) + '" data-budget="' + esc(g.budget) + '" data-situation="' + esc(situationOf(g)) + '">' +
       '<div class="gphoto">' +
         '<span class="gtag">' + esc(g.tag || '추천') + '</span>' +
         (img ? '<img src="' + esc(img) + '" alt="' + esc(alt) + '" width="560" height="420" loading="lazy" decoding="async">' : '') +
+        '<button type="button" class="gwish' + (wished ? ' is-on' : '') + '" data-wish-gift="' + esc(g.id) + '" aria-pressed="' + (wished ? 'true' : 'false') + '" aria-label="' + esc(g.title) + ' 찜하기">' + HEART + '</button>' +
       '</div>' +
       '<h3 class="gtitle">' + esc(g.title) + '</h3>' +
       bHtml +
@@ -1931,39 +2555,85 @@ window.BPTrack = function (name, params) {
 
   function exposeGifts(shownN) {
     window.BPGifts = {
-      total: gifts.length, shown: shownN, budget: curBudget, hasAffiliate: hasAffiliate,
+      total: gifts.length, shown: shownN, budget: curBudget, situation: curSituation, hasAffiliate: hasAffiliate,
       tossCount: tossCount, coupangCount: coupangCount, tossHome: !!tossHome, ga4: gaOk ? gaId : '',
-      budgets: BUDGETS.slice()
+      budgets: BUDGETS.slice(), situations: SITUATIONS.slice()
     };
   }
 
+  function pillText(n) {
+    if (curBudget === '전체' && curSituation === '전체') return gifts.length + '선';
+    if (curSituation === '전체') return curBudget + ' ' + n + '선';
+    if (curBudget === '전체') return curSituation + ' ' + n + '선';
+    return curSituation + ' · ' + curBudget + ' ' + n + '선';
+  }
+
   function renderGrid() {
+    if (!gridEl) return;
     var list = [], i;
-    for (i = 0; i < gifts.length; i++) {
-      if (curBudget === '전체' || String(gifts[i].budget) === curBudget) list.push(gifts[i]);
-    }
+    for (i = 0; i < gifts.length; i++) if (giftMatches(gifts[i])) list.push(gifts[i]);
     var h = '';
     for (i = 0; i < list.length; i++) h += giftCard(list[i]);
     gridEl.innerHTML = h;
+    gridEl.hidden = list.length === 0;
     gridEl.setAttribute('data-shown', String(list.length));
     gridEl.setAttribute('data-budget', curBudget);
+    gridEl.setAttribute('data-situation', curSituation);
+    if (emptyEl) emptyEl.hidden = list.length !== 0;
     var pill = $('giftPill');
-    if (pill) pill.textContent = curBudget === '전체' ? gifts.length + '선' : curBudget + ' ' + list.length + '선'; var qgb = document.querySelector('#quickTabs [data-qtab="gift"] b'); if (qgb) qgb.textContent = String(gifts.length);
+    if (pill) pill.textContent = pillText(list.length);
     exposeGifts(list.length);
   }
 
+  // ---------- 통합 검색 선물 결과 (혜택+선물 결과 수 분리 표시) ----------
+  function searchGifts(q) {
+    var block = $('searchGiftBlock'), sgrid = $('searchGiftGrid'), scnt = $('searchGiftCount'), selCnt = $('selGiftCount');
+    var qq = norm(q);
+    if (!qq) {
+      if (block) block.hidden = true;
+      if (sgrid) sgrid.innerHTML = '';
+      if (selCnt) selCnt.textContent = '0';
+      window.BPSearchGiftMatches = 0;
+      if (window.BPBrands) window.BPBrands.giftMatches = 0;
+      return 0;
+    }
+    var list = [], i;
+    for (i = 0; i < gifts.length; i++) if (gifts[i]._q.indexOf(qq) >= 0) list.push(gifts[i]);
+    if (sgrid) sgrid.innerHTML = list.map(giftCard).join('');
+    if (scnt) scnt.textContent = String(list.length);
+    if (selCnt) selCnt.textContent = String(list.length);
+    if (block) block.hidden = list.length === 0;
+    window.BPSearchGiftMatches = list.length;
+    if (window.BPBrands) {
+      window.BPBrands.giftMatches = list.length;
+      if (window.BPBrands.view === 'search') {
+        var f = $('brandEmpty');
+        if (f) f.hidden = !((window.BPBrands.filtered || 0) === 0 && list.length === 0);
+      }
+    }
+    return list.length;
+  }
+
+  function resetFilters() {
+    curBudget = '전체'; curSituation = '전체';
+    renderChips(); renderSituationChips(); renderGrid();
+  }
+
   if (gridEl && chipsEl) {
+    situChipsEl.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-gsitu]'); if (!btn) return;
+      curSituation = btn.getAttribute('data-gsitu');
+      renderSituationChips(); renderGrid();
+      track('gift_situation_filter', { situation: curSituation });
+    });
     chipsEl.addEventListener('click', function (e) {
-      var btn = e.target.closest('[data-gbudget]');
-      if (!btn) return;
+      var btn = e.target.closest('[data-gbudget]'); if (!btn) return;
       curBudget = btn.getAttribute('data-gbudget');
-      renderChips();
-      renderGrid();
+      renderChips(); renderGrid();
       track('gift_budget_filter', { budget: curBudget });
     });
     gridEl.addEventListener('click', function (e) {
-      var a = e.target.closest('a[data-gid]');
-      if (!a) return;
+      var a = e.target.closest('a[data-gid]'); if (!a) return;
       var g = findGift(a.getAttribute('data-gid'));
       track('gift_click', {
         gift_id: a.getAttribute('data-gid'),
@@ -1973,6 +2643,18 @@ window.BPTrack = function (name, params) {
       });
     });
   }
+  var sgridEl = $('searchGiftGrid');
+  if (sgridEl) sgridEl.addEventListener('click', function (e) {
+    var a = e.target.closest('a[data-gid]'); if (!a) return;
+    track('gift_click', { gift_id: a.getAttribute('data-gid'), platform: a.getAttribute('data-gplatform'), title: a.getAttribute('data-gtitle'), budget: '' });
+  });
+  var giftResetBtn = $('giftResetBtn');
+  if (giftResetBtn) giftResetBtn.addEventListener('click', resetFilters);
+  var searchGiftMore = $('searchGiftMore');
+  if (searchGiftMore) searchGiftMore.addEventListener('click', function () {
+    resetFilters();
+    if (window.BPBrandsAPI) { window.BPBrandsAPI.setBottomNav('gift'); window.BPBrandsAPI.scrollToEl($('giftSection'), false); }
+  });
 
   // ---------- 내 수익원 연결 현황 (?owner=1 패널 · affiliate-links.json 기반 동적 집계) ----------
   function setRevBadge(el, on) {
@@ -1995,8 +2677,246 @@ window.BPTrack = function (name, params) {
   }
 
   applyAffiliateState();
-  if (gridEl && chipsEl) { renderChips(); renderGrid(); }
+  if (gridEl && chipsEl) { renderSituationChips(); renderChips(); renderGrid(); }
   renderRevenue();
+
+  var navGiftB = document.querySelector('#bottomNav [data-bn="gift"] b');
+  if (navGiftB) navGiftB.textContent = String(gifts.length);
+
+  window.BPGiftsAPI = {
+    findGift: findGift,
+    giftImg: function (id) { var g = findGift(id); return g ? giftImg(g) : ''; },
+    giftCard: giftCard,
+    situationOf: situationOf,
+    searchGifts: searchGifts,
+    resetFilters: resetFilters,
+    getFilters: function () { return { budget: curBudget, situation: curSituation }; }
+  };
+  if (window.BPOnGiftReady) window.BPOnGiftReady();
+})();
+</script>
+<script>
+/* 보관함 — 찜한 선물(bp.wish.gift.*) · 찜한 혜택(bp.wish.perk.*) · 챙긴 혜택(bp.claimed.*) 바텀시트. 서버 0 · localStorage만. */
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+  var W = window.BPWish;
+  var KP = 'bp.wish.perk.', KG = 'bp.wish.gift.', KC = 'bp.claimed.';
+  function brandById(id) { return (window.BPBrandsAPI && window.BPBrandsAPI.getBrand) ? window.BPBrandsAPI.getBrand(id) : null; }
+  function giftById(id) { return (window.BPGiftsAPI && window.BPGiftsAPI.findGift) ? window.BPGiftsAPI.findGift(id) : null; }
+  function giftImg(id) { return (window.BPGiftsAPI && window.BPGiftsAPI.giftImg) ? window.BPGiftsAPI.giftImg(id) : ''; }
+  function validPerks() { return W.keys(KP).filter(function (id) { return !!brandById(id); }); }
+  function validGifts() { return W.keys(KG).filter(function (id) { return !!giftById(id); }); }
+  function validClaims() { return W.keys(KC).filter(function (id) { return !!brandById(id); }); }
+  function totalCount() { return validPerks().length + validGifts().length + validClaims().length; }
+  var drawer = $('savedDrawer');
+  var curTab = 'gifts';
+  function isDrawerOpen() { return !!(drawer && !drawer.hidden && drawer.classList.contains('open')); }
+
+  function updateBadge() {
+    var b = $('savedBadge');
+    var n = totalCount();
+    if (b) { b.textContent = String(n); b.hidden = n === 0; }
+    var btn = $('savedBtn');
+    if (btn) btn.setAttribute('aria-label', '보관함 열기 · ' + n + '개 저장됨');
+  }
+  function paintWishButtons() {
+    var i, els;
+    els = document.querySelectorAll('[data-wish-gift]');
+    for (i = 0; i < els.length; i++) {
+      var gid = els[i].getAttribute('data-wish-gift'), gon = W.gift(gid);
+      els[i].classList.toggle('is-on', gon);
+      els[i].setAttribute('aria-pressed', gon ? 'true' : 'false');
+    }
+    els = document.querySelectorAll('[data-wish-perk]');
+    for (i = 0; i < els.length; i++) {
+      var pid = els[i].getAttribute('data-wish-perk'), pon = W.perk(pid);
+      els[i].classList.toggle('is-on', pon);
+      els[i].setAttribute('aria-pressed', pon ? 'true' : 'false');
+    }
+  }
+  function markHtml(b) {
+    var two = (b.short || '').length > 1;
+    return '<span class="saved-mark' + (two ? ' is-2' : '') + '" style="background:' + esc(b.color) + '" aria-hidden="true">' + esc(b.short) + '</span>';
+  }
+  function emptyMsg(t) { return '<p class="saved-empty">' + t + '</p>'; }
+  function renderPanels() {
+    var gEl = $('savedPanelGifts'), pEl = $('savedPanelPerks'), cEl = $('savedPanelClaims');
+    if (!gEl || !pEl || !cEl) return;
+    var wg = validGifts(), wp = validPerks(), wc = validClaims();
+    var i, g, b;
+    // 찜한 선물
+    var gh = '';
+    if (!wg.length) gh = emptyMsg('찜한 선물이 없어요.<br>선물 카드 사진의 ♥ 를 눌러 담아 보세요.');
+    else {
+      gh = '<ul class="saved-list">';
+      for (i = 0; i < wg.length; i++) {
+        g = giftById(wg[i]); if (!g) continue;
+        var cUrl = String(g.coupang_url || '').trim();
+        var tUrl = String(g.toss_url || '').trim();
+        var href = /^https?:\/\//i.test(cUrl) ? cUrl : (/^https?:\/\//i.test(tUrl) ? tUrl : '');
+        gh += '<li class="saved-row" data-saved-gift="' + esc(g.id) + '">' +
+          (giftImg(g.id) ? '<img class="saved-thumb" src="' + esc(giftImg(g.id)) + '" alt="' + esc(g.title) + ' 연출 사진" width="54" height="42">' : '') +
+          '<div class="saved-info"><b>' + esc(g.title) + '</b><small>' + esc(g.budget) + ' · ' + esc(g.brands || '') + '</small></div>' +
+          '<div class="saved-acts">' + (href ? '<a class="saved-open" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer sponsored">열기 ↗</a>' : '') + '<button type="button" class="saved-del" data-del-gift="' + esc(g.id) + '">삭제</button></div>' +
+        '</li>';
+      }
+      gh += '</ul>';
+    }
+    gEl.innerHTML = gh;
+    // 찜한 혜택
+    var ph = '';
+    if (!wp.length) ph = emptyMsg('찜한 혜택이 없어요.<br>2026 생일픽 TOP 카드의 ♥ 찜하기를 눌러 담아 보세요.');
+    else {
+      ph = '<ul class="saved-list">';
+      for (i = 0; i < wp.length; i++) {
+        b = brandById(wp[i]); if (!b) continue;
+        ph += '<li class="saved-row" data-saved-perk="' + esc(b.id) + '">' + markHtml(b) +
+          '<div class="saved-info"><b>' + esc(b.name) + '</b><small>' + esc(b.perk) + '</small></div>' +
+          '<div class="saved-acts"><a class="saved-open" href="' + esc(b.url) + '" target="_blank" rel="noopener noreferrer">열기 ↗</a><button type="button" class="saved-del" data-del-perk="' + esc(b.id) + '">삭제</button></div>' +
+        '</li>';
+      }
+      ph += '</ul>';
+    }
+    pEl.innerHTML = ph;
+    // 챙긴 혜택
+    var ch = '';
+    if (!wc.length) ch = emptyMsg('아직 챙긴 혜택이 없어요.<br>혜택 카드의 ☐ 챙기기를 눌러 체크해 보세요.');
+    else {
+      ch = '<ul class="saved-list">';
+      for (i = 0; i < wc.length; i++) {
+        b = brandById(wc[i]); if (!b) continue;
+        ch += '<li class="saved-row" data-saved-claim="' + esc(b.id) + '">' + markHtml(b) +
+          '<div class="saved-info"><b>' + esc(b.name) + '</b><small>' + esc(b.perk) + '</small></div>' +
+          '<div class="saved-acts"><a class="saved-open" href="' + esc(b.url) + '" target="_blank" rel="noopener noreferrer">공식 ↗</a><button type="button" class="saved-del" data-del-claim="' + esc(b.id) + '">해제</button></div>' +
+        '</li>';
+      }
+      ch += '</ul>';
+    }
+    cEl.innerHTML = ch;
+  }
+  function setTab(tab) {
+    curTab = tab;
+    if (!drawer) return;
+    var tabs = drawer.querySelectorAll('[data-stab]');
+    for (var i = 0; i < tabs.length; i++) {
+      var on = tabs[i].getAttribute('data-stab') === tab;
+      tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+      tabs[i].classList.toggle('is-on', on);
+    }
+    var map = { gifts: 'savedPanelGifts', perks: 'savedPanelPerks', claims: 'savedPanelClaims' };
+    for (var k in map) {
+      if (!Object.prototype.hasOwnProperty.call(map, k)) continue;
+      var el = $(map[k]);
+      if (el) el.hidden = k !== tab;
+    }
+  }
+  function renderSaved() {
+    var wg = validGifts().length, wp = validPerks().length, wc = validClaims().length;
+    if ($('savedGiftCount')) $('savedGiftCount').textContent = String(wg);
+    if ($('savedPerkCount')) $('savedPerkCount').textContent = String(wp);
+    if ($('savedClaimCount')) $('savedClaimCount').textContent = wc + '/' + (window.BPData ? window.BPData.length : 80);
+    renderPanels();
+    setTab(curTab);
+    updateBadge();
+  }
+  function openDrawer() {
+    var wg = validGifts().length, wp = validPerks().length, wc = validClaims().length;
+    curTab = wg ? 'gifts' : (wp ? 'perks' : (wc ? 'claims' : 'gifts'));
+    renderSaved();
+    if (window.BPUI) window.BPUI.openModal(drawer);
+  }
+  function buildListText() {
+    var lines = ['[생일픽 보관함]'];
+    var i, g, b;
+    var wg = validGifts(), wp = validPerks(), wc = validClaims();
+    if (wg.length) {
+      lines.push('', '🎁 찜한 선물 (' + wg.length + ')');
+      for (i = 0; i < wg.length; i++) { g = giftById(wg[i]); if (g) lines.push('- ' + g.title + ' · ' + g.budget); }
+    }
+    if (wp.length) {
+      lines.push('', '♥ 찜한 혜택 (' + wp.length + ')');
+      for (i = 0; i < wp.length; i++) { b = brandById(wp[i]); if (b) lines.push('- ' + b.name + ' — ' + b.perk); }
+    }
+    if (wc.length) {
+      lines.push('', '✅ 챙길 생일 혜택 (' + wc.length + '/' + (window.BPData ? window.BPData.length : 80) + ')');
+      for (i = 0; i < wc.length; i++) { b = brandById(wc[i]); if (b) lines.push('- ' + b.name + ' — ' + b.perk); }
+    }
+    if (lines.length === 1) lines.push('', '아직 담긴 항목이 없어요.');
+    lines.push('', window.BPShareBase || 'https://kacandraon78-afk.github.io/Kim12/birthday/');
+    return lines.join('\n');
+  }
+
+  var savedBtn = $('savedBtn');
+  if (savedBtn) savedBtn.addEventListener('click', openDrawer);
+
+  if (drawer) {
+    drawer.addEventListener('click', function (e) {
+      var t = e.target; if (!t || !t.closest) return;
+      var tab = t.closest('[data-stab]');
+      if (tab) { setTab(tab.getAttribute('data-stab')); return; }
+      var dg = t.closest('[data-del-gift]');
+      if (dg) { W.remove(KG + dg.getAttribute('data-del-gift')); paintWishButtons(); renderSaved(); if (window.BPUI) window.BPUI.toast('보관함에서 선물을 삭제했어요'); return; }
+      var dp = t.closest('[data-del-perk]');
+      if (dp) { W.remove(KP + dp.getAttribute('data-del-perk')); paintWishButtons(); renderSaved(); if (window.BPUI) window.BPUI.toast('보관함에서 혜택을 삭제했어요'); return; }
+      var dc = t.closest('[data-del-claim]');
+      if (dc) {
+        W.remove(KC + dc.getAttribute('data-del-claim'));
+        if (window.BPBrandsAPI && window.BPBrandsAPI.refreshClaims) window.BPBrandsAPI.refreshClaims();
+        renderSaved();
+        if (window.BPUI) window.BPUI.toast('챙김 표시를 해제했어요');
+        return;
+      }
+      if (t.closest('#savedCopyBtn')) {
+        var text = buildListText();
+        if (window.BPSafeCopy) {
+          window.BPSafeCopy(text).then(function (ok) {
+            if (ok) { if (window.BPUI) window.BPUI.toast('내 생일 리스트를 복사했어요'); }
+            else if (window.BPShareText) window.BPShareText(text);
+          });
+        }
+      }
+    });
+  }
+
+  // 찜하기 버튼 전역 위임 (TOP 카드 · 선물 카드 · 검색 결과 선물 카드 모두)
+  document.addEventListener('click', function (e) {
+    var t = e.target; if (!t || !t.closest) return;
+    var gb = t.closest('[data-wish-gift]');
+    if (gb) {
+      var gid = gb.getAttribute('data-wish-gift');
+      var gon = W.toggleGift(gid);
+      paintWishButtons(); updateBadge();
+      if (isDrawerOpen()) renderSaved();
+      if (window.BPUI) window.BPUI.toast(gon ? '♥ 보관함에 선물을 담았어요' : '보관함에서 선물을 뺐어요');
+      if (window.BPTrack) window.BPTrack('gift_wish', { gift_id: gid, on: gon ? 1 : 0 });
+      return;
+    }
+    var pb = t.closest('[data-wish-perk]');
+    if (pb) {
+      var pid = pb.getAttribute('data-wish-perk');
+      var pon = W.togglePerk(pid);
+      paintWishButtons(); updateBadge();
+      if (isDrawerOpen()) renderSaved();
+      if (window.BPUI) window.BPUI.toast(pon ? '♥ 보관함에 혜택을 담았어요' : '보관함에서 혜택을 뺐어요');
+      if (window.BPTrack) window.BPTrack('perk_wish', { brand_id: pid, on: pon ? 1 : 0 });
+    }
+  });
+
+  paintWishButtons();
+  updateBadge();
+  window.BPSaved = {
+    refreshBadge: function () { updateBadge(); if (isDrawerOpen()) renderSaved(); },
+    refresh: function () { paintWishButtons(); updateBadge(); if (isDrawerOpen()) renderSaved(); },
+    paintWishButtons: paintWishButtons,
+    openDrawer: openDrawer,
+    total: totalCount
+  };
 })();
 </script>
 <script>
