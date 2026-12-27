@@ -143,8 +143,8 @@ h1,h2,h3,p{margin:0}
 /* ---------- shared sections ---------- */
 .card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow-sm)}
 .sec{margin-top:30px}
-#statusCard,#storesSection,#simSection,#applyCard,#giftSection,#brandsSection{scroll-margin-top:128px}
-@media (min-width:720px){ #statusCard,#storesSection,#simSection,#applyCard,#giftSection,#brandsSection{scroll-margin-top:80px} }
+#statusCard,#storesSection,#simSection,#applyCard,#giftSection,#merchantGiftSection,#revenuePanel,#brandsSection{scroll-margin-top:128px}
+@media (min-width:720px){ #statusCard,#storesSection,#simSection,#applyCard,#giftSection,#merchantGiftSection,#revenuePanel,#brandsSection{scroll-margin-top:80px} }
 .sec-head{display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:8px 14px; margin-bottom:12px}
 .step-no{display:block; font-size:11.5px; font-weight:800; letter-spacing:.12em; color:var(--coral); margin-bottom:4px}
 .sec-head h2{font-size:clamp(20px, 3.6vw, 27px); font-weight:800; letter-spacing:-.03em; line-height:1.25}
@@ -867,6 +867,103 @@ h1,h2,h3,p{margin:0}
 .pwa-guide-tip{font-size:11.5px; line-height:1.55; color:var(--ink-3); font-weight:600; text-align:center}
 .pwa-guide-tip b{color:var(--ink-2)}
 
+
+/* ---------- GIFT · 예산별 선물 추천 (제휴 링크 슬롯) ---------- */
+.gtoss-home{display:flex; align-items:center; justify-content:space-between; gap:10px; margin:0 0 10px; padding:11px 14px; border-radius:16px; background:linear-gradient(100deg, color-mix(in srgb, #3182F6 13%, var(--surface)) 0%, var(--surface) 72%); border:1.5px solid color-mix(in srgb, #3182F6 34%, var(--line-strong)); color:var(--ink); font-size:13px; font-weight:800; letter-spacing:-.02em; text-decoration:none; box-shadow:var(--shadow-sm)}
+.gtoss-home:hover{border-color:#3182F6}
+.gtoss-home b{color:#1B64DA}
+.gtoss-go{flex:none; font-size:12px; font-weight:800; color:#1B64DA; white-space:nowrap}
+@media (prefers-color-scheme: dark){ .gtoss-home b,.gtoss-go{color:#8AB4FF} }
+.gdisclosure{display:flex; align-items:flex-start; gap:7px; margin:0 0 10px; padding:10px 13px; border-radius:13px; background:var(--amber-soft); border:1px solid color-mix(in srgb, var(--amber) 48%, var(--line)); color:var(--ink); font-size:12.5px; font-weight:700; line-height:1.55; letter-spacing:-.01em}
+.gdisclosure-ico{flex:none; line-height:1.5}
+.gbudgets{display:flex; gap:7px; overflow-x:auto; -webkit-overflow-scrolling:touch; padding:2px 2px 8px; margin:0 -2px 4px; scrollbar-width:none}
+.gbudgets::-webkit-scrollbar{display:none}
+@media (min-width:720px){ .gbudgets{flex-wrap:wrap; overflow:visible; padding-bottom:4px} }
+.gchip{flex:none; display:inline-flex; align-items:center; gap:4px; min-height:44px; padding:0 14px; border-radius:999px; border:1.5px solid var(--line-strong); background:var(--surface); color:var(--ink); font-size:13px; font-weight:800; letter-spacing:-.01em; cursor:pointer; white-space:nowrap; transition:background .15s, color .15s, border-color .15s, transform .1s}
+.gchip:hover{border-color:var(--coral)}
+.gchip:active{transform:scale(.97)}
+.gchip.is-on{background:var(--ink); color:var(--bg); border-color:var(--ink)}
+.gchip .gcnt{font-variant-numeric:tabular-nums; opacity:.62; font-weight:700}
+.gchip.is-on .gcnt{opacity:.8}
+.ggrid{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px}
+@media (max-width:359px){ .ggrid{grid-template-columns:1fr} }
+@media (min-width:960px){ .ggrid{grid-template-columns:repeat(3, minmax(0, 1fr)); gap:12px} }
+.gcard{display:flex; flex-direction:column; gap:8px; padding:12px; border-radius:18px; background:var(--surface); border:1px solid var(--line); box-shadow:var(--shadow-sm); min-width:0}
+@media (min-width:480px){ .gcard{padding:14px; border-radius:20px; gap:9px} }
+.gcard-top{display:flex; align-items:flex-start; gap:9px; min-width:0}
+@media (max-width:479.98px){ .gcard-top{flex-direction:column; gap:7px} }
+.gicon{width:42px; height:42px; flex:none; border-radius:12px; display:grid; place-items:center; background:color-mix(in srgb, var(--gi) 14%, var(--surface)); border:1px solid color-mix(in srgb, var(--gi) 26%, var(--line)); color:var(--gi)}
+.gicon svg{display:block; width:23px; height:23px}
+@media (min-width:480px){ .gicon{width:48px; height:48px; border-radius:14px} .gicon svg{width:26px; height:26px} }
+.gi-cream{--gi:#BE185D} .gi-coffee{--gi:#92400E} .gi-candle{--gi:#BE123C} .gi-tumbler{--gi:#0369A1}
+.gi-cookie{--gi:#B45309} .gi-body{--gi:#4338CA} .gi-towel{--gi:#047857} .gi-moodlamp{--gi:#A16207}
+.gi-diffuser{--gi:#6D28D9} .gi-massage{--gi:#BE123C} .gi-health{--gi:#B91C1C} .gi-fruit{--gi:#15803D}
+@media (prefers-color-scheme: dark){
+  .gi-cream{--gi:#F9A8D4} .gi-coffee{--gi:#FCD34D} .gi-candle{--gi:#FDA4AF} .gi-tumbler{--gi:#7DD3FC}
+  .gi-cookie{--gi:#FCD34D} .gi-body{--gi:#A5B4FC} .gi-towel{--gi:#6EE7B7} .gi-moodlamp{--gi:#FDE68A}
+  .gi-diffuser{--gi:#C4B5FD} .gi-massage{--gi:#FDA4AF} .gi-health{--gi:#FCA5A5} .gi-fruit{--gi:#86EFAC}
+}
+.gcard-info{min-width:0; display:flex; flex-direction:column; gap:4px; align-items:flex-start}
+.gtag{align-self:flex-start; display:inline-flex; align-items:center; padding:2px 8px; border-radius:999px; background:var(--coral-soft); color:var(--coral-deep); font-size:10.5px; font-weight:800; letter-spacing:-.01em; white-space:nowrap}
+.gtitle{font-size:14px; font-weight:800; letter-spacing:-.025em; line-height:1.3; color:var(--ink); overflow-wrap:anywhere; margin:0}
+@media (min-width:480px){ .gtitle{font-size:15px} }
+.gsub{font-size:12px; font-weight:600; color:var(--ink-2); line-height:1.5}
+@media (min-width:480px){ .gsub{font-size:12.5px} }
+.gacts{display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; padding-top:4px}
+.gbtn{flex:1 1 auto; display:inline-flex; align-items:center; justify-content:center; gap:4px; min-height:44px; padding:0 8px; border-radius:12px; font-size:12px; font-weight:800; text-decoration:none; white-space:nowrap; letter-spacing:-.01em; border:1.5px solid transparent; cursor:pointer; transition:background .15s, border-color .15s, color .15s, transform .1s}
+@media (min-width:480px){ .gbtn{min-height:42px; padding:0 12px; font-size:12.5px} }
+.gbtn:active{transform:scale(.98)}
+.gbtn-toss{background:#3182F6; color:#fff; border-color:#3182F6}
+.gbtn-toss:hover{background:#1B64DA}
+.gbtn-coupang{background:#FFF0E8; color:#C2410C; border-color:#FFD3BA}
+.gbtn-coupang:hover{border-color:#EA580C}
+.gbtn-search{background:var(--surface-2); color:var(--ink); border-color:var(--line-strong)}
+.gbtn-search:hover{border-color:var(--coral); color:var(--coral-deep)}
+@media (prefers-color-scheme: dark){
+  .gbtn-toss{background:#2563EB; border-color:#2563EB}
+  .gbtn-coupang{background:#3A2418; color:#FDBA74; border-color:#5B3A26}
+}
+.glegacy{margin-top:12px}
+
+/* ---------- STEP 3 → 선물 추천 크로스셀 ---------- */
+.bhook-ctas{display:flex; flex-wrap:wrap; gap:8px; width:100%; margin-top:4px}
+.bhook-ctas .bhook-cta{margin-top:0; flex:1 1 150px; justify-content:center; padding:0 14px; font-size:13.5px}
+.bhook-cta2{display:inline-flex; align-items:center; justify-content:center; gap:6px; flex:1 1 130px; min-height:46px; padding:0 14px; border:1.5px solid color-mix(in srgb, var(--coral) 45%, var(--line-strong)); border-radius:999px; background:var(--surface); color:var(--coral-deep); font-size:13.5px; font-weight:800; letter-spacing:-.02em; cursor:pointer; white-space:nowrap; transition:border-color .15s, background .15s, transform .1s}
+.bhook-cta2:hover{border-color:var(--coral); background:var(--coral-soft)}
+.bhook-cta2:active{transform:scale(.97)}
+.bhook-cta2:focus-visible{outline:3px solid var(--amber); outline-offset:3px}
+@media (min-width:720px){
+  .bhook-ctas .bhook-cta{flex:0 0 auto; padding:0 24px; font-size:15px}
+  .bhook-cta2{flex:0 0 auto; min-height:48px; padding:0 22px; font-size:14.5px}
+}
+.bnudge{display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; min-height:48px; margin:12px 0 0; padding:10px 14px; border-radius:16px; border:1.5px solid color-mix(in srgb, var(--coral) 35%, var(--line-strong)); background:linear-gradient(100deg, color-mix(in srgb, var(--coral) 10%, var(--surface)) 0%, var(--surface) 60%, color-mix(in srgb, var(--amber) 14%, var(--surface)) 100%); color:var(--ink); font:inherit; font-size:13px; font-weight:800; letter-spacing:-.02em; text-align:left; line-height:1.45; cursor:pointer; box-shadow:var(--shadow-sm); transition:border-color .15s, transform .1s}
+.bnudge:hover{border-color:var(--coral)}
+.bnudge:active{transform:scale(.99)}
+.bnudge:focus-visible{outline:3px solid var(--coral); outline-offset:2px}
+.bnudge-go{flex:none; font-size:16px; color:var(--coral-deep); font-weight:800}
+
+/* ---------- 사장님 · 내 수익원 연결 현황 ---------- */
+.rev-card{padding:16px; border-radius:22px}
+@media (min-width:720px){ .rev-card{padding:20px 22px} }
+.rev-head{display:flex; align-items:flex-start; justify-content:space-between; gap:10px; margin-bottom:10px}
+.rev-head h2{font-size:clamp(18px, 3.2vw, 22px); font-weight:800; letter-spacing:-.03em; line-height:1.25}
+.rev-pill{flex:none; display:inline-flex; align-items:center; padding:5px 10px; border-radius:999px; background:var(--surface-2); border:1px solid var(--line); font-size:11.5px; font-weight:800; color:var(--ink-2); white-space:nowrap}
+.rev-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px}
+.rev-item{display:flex; align-items:center; gap:10px; padding:11px 12px; border-radius:15px; background:var(--surface-2); border:1px solid var(--line); min-width:0}
+.rev-ico{width:38px; height:38px; flex:none; border-radius:11px; display:grid; place-items:center; font-size:11.5px; font-weight:800; letter-spacing:-.02em}
+.rev-ico-toss{background:color-mix(in srgb, #3182F6 16%, var(--surface)); color:#1B64DA}
+.rev-ico-cp{background:color-mix(in srgb, #EA580C 16%, var(--surface)); color:#C2410C}
+.rev-ico-ga{background:color-mix(in srgb, #F59E0B 18%, var(--surface)); color:#B45309}
+@media (prefers-color-scheme: dark){ .rev-ico-toss{color:#8AB4FF} .rev-ico-cp{color:#FDBA74} .rev-ico-ga{color:#FCD34D} }
+.rev-info{flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:2px}
+.rev-info b{font-size:13.5px; font-weight:800; letter-spacing:-.02em; line-height:1.3}
+.rev-info small{font-size:11.5px; font-weight:600; color:var(--ink-2); line-height:1.4}
+.rev-meta{flex:none; display:flex; flex-direction:column; align-items:flex-end; gap:3px}
+.rev-count{font-size:11.5px; font-weight:800; color:var(--ink); font-variant-numeric:tabular-nums; white-space:nowrap}
+.rev-badge{display:inline-flex; align-items:center; padding:2px 7px; border-radius:999px; font-size:10.5px; font-weight:800; white-space:nowrap}
+.rev-badge.is-wait{background:var(--surface); color:var(--ink-2); border:1px solid var(--line-strong)}
+.rev-badge.is-on{background:var(--green-soft); color:var(--green-deep)}
+.rev-note{margin-top:10px; padding-top:9px; border-top:1px dashed var(--line); font-size:11.5px; font-weight:600; color:var(--ink-2); line-height:1.55}
 </style>
 </head>
 <body>
@@ -1023,7 +1120,10 @@ h1,h2,h3,p{margin:0}
           <span class="bhook-badge"><span aria-hidden="true">🎁</span> 2027 바뀌기 전 체크</span>
           <h3 class="bhook-title" id="brandHookTitle">놓치면 손해! 생일 무료 혜택 <em>80곳</em></h3>
           <p class="bhook-sub">커피·케이크·영화·뷔페부터 조건 없이 무료 14곳까지 한눈에</p>
-          <button type="button" class="bhook-cta" id="brandHookCta">무료 14곳 바로 보기 <span aria-hidden="true">→</span></button>
+          <div class="bhook-ctas">
+            <button type="button" class="bhook-cta" id="brandHookCta">무료 14곳 바로 보기 <span aria-hidden="true">→</span></button>
+            <button type="button" class="bhook-cta2" id="brandHookGiftCta"><span aria-hidden="true">🎁</span> 선물 추천 보기</button>
+          </div>
         </div>
         <div class="bhook-art">
           <img class="bhook-img" id="brandHookImg" src="hero-perks.webp" width="900" height="768" alt="생일 케이크와 아이스 아메리카노, 선물 상자, 영화 티켓 일러스트" loading="eager" decoding="async" fetchpriority="high">
@@ -1095,19 +1195,38 @@ h1,h2,h3,p{margin:0}
         <div><button type="button" class="btn-ghost btn-sm" id="brandResetBtn">필터 초기화</button></div>
       </div>
 
+      <button type="button" class="bnudge" id="brandGiftNudge">
+        <span class="bnudge-txt">내 생일은 무료로 챙기셨죠? 이번 달 생일인 친구·부모님 선물도 예산별로 골라 보세요 <span class="bnudge-go" aria-hidden="true">→</span></span>
+      </button>
+
       <p class="fine">※ 2026년 12월 기준 공개·공식 안내를 정리한 참고용이에요. 브랜드별 정책·기간은 상시 변동되니 받기 전 꼭 각 브랜드 공식 앱·홈페이지에서 최신 조건을 확인하세요. 생일픽은 해당 브랜드들과 제휴 관계가 없습니다.</p>
     </section>
 
-    <!-- gifticon / affiliate slots -->
-    <section class="sec" aria-labelledby="giftTitle">
+    <!-- GIFT · 예산별 선물 추천 (제휴 수익 슬롯 — affiliate-links.json 기반으로 JS가 렌더) -->
+    <section class="sec" id="giftSection" aria-labelledby="giftTitle" data-has-affiliate="false">
       <div class="sec-head">
         <div>
-          <span class="step-no">BONUS</span>
-          <h2 id="giftTitle">생일 선물, 기프티콘으로 바로 보내기</h2>
-          <p class="sub">생일인 친구에게, 부모님께 — 브랜드 공식 사이트로 연결돼요.</p>
+          <span class="step-no">GIFT · 예산별 추천</span>
+          <h2 id="giftTitle">🎁 친구·부모님 생일 선물, 예산별로 고르기</h2>
+          <p class="sub">내 생일은 무료 80곳 챙기시고, 소중한 사람 선물은 예산에 맞춰 바로 찾아보세요.</p>
         </div>
+        <span class="pill-area" id="giftPill">🎁 12가지</span>
       </div>
-      <div class="gifts">
+
+      <!-- 토스쇼핑 특가·선물 홈 슬림 배너 (toss_sharelink_home_url을 채우면 자동 노출) -->
+      <div id="giftTossHomeWrap" hidden></div>
+
+      <!-- 예산 필터 칩 -->
+      <div class="gbudgets" id="giftBudgets" role="group" aria-label="예산별 선물 필터"></div>
+
+      <!-- 공정위 대가성 문구: 실제 제휴 링크가 1개 이상 연결됐을 때만 자동 노출 (카드 리스트 바로 위) -->
+      <p class="gdisclosure" id="giftDisclosure" hidden></p>
+
+      <!-- 예산별 선물 카드 12개 -->
+      <div class="ggrid" id="giftGrid"></div>
+
+      <!-- 기프티콘 · 제휴 문의 -->
+      <div class="gifts glegacy">
         <article class="gift-card">
           <span class="bm" style="background:#00704A" aria-hidden="true">스</span>
           <div class="brand-info">
@@ -1127,10 +1246,10 @@ h1,h2,h3,p{margin:0}
         <article class="gift-card is-slot">
           <span class="ad-chip" aria-hidden="true">AD</span>
           <div class="brand-info">
-            <h3 class="brand-name">제휴 링크 자리</h3>
+            <h3 class="brand-name">제휴·배너 광고 문의</h3>
             <p class="brand-cond">기프티콘 제휴가 연결되면 이 자리에 바로 들어가요</p>
           </div>
-          <a class="brand-go" href="#applyCard" data-goto="merchant" data-target="apply">문의 →</a>
+          <a class="brand-go" href="#revenuePanel" data-goto="merchant" data-target="revenue">문의 →</a>
         </article>
       </div>
     </section>
@@ -1151,8 +1270,39 @@ h1,h2,h3,p{margin:0}
   </div>
 
   <div class="wrap">
+    <!-- 💸 내 수익원 연결 현황 (사장님 탭 전용 · affiliate-links.json 기반 동적 집계) -->
+    <section class="sec" id="revenuePanel" aria-labelledby="revenueTitle" style="margin-top:0">
+      <div class="card rev-card">
+        <div class="rev-head">
+          <div>
+            <span class="step-no">REVENUE · 내 수익원</span>
+            <h2 id="revenueTitle">💸 내 수익원 연결 현황</h2>
+          </div>
+          <span class="rev-pill">3가지 수익원</span>
+        </div>
+        <ul class="rev-list">
+          <li class="rev-item" data-rev="toss">
+            <span class="rev-ico rev-ico-toss" aria-hidden="true">토스</span>
+            <div class="rev-info"><b>토스쇼핑 쉐어링크</b><small>기본 5% · 심사 없음 · 10원 정산</small></div>
+            <div class="rev-meta"><span class="rev-count" id="revTossCount">연결 0 / 12</span><span class="rev-badge is-wait" id="revTossBadge">연결 대기</span></div>
+          </li>
+          <li class="rev-item" data-rev="coupang">
+            <span class="rev-ico rev-ico-cp" aria-hidden="true">쿠팡</span>
+            <div class="rev-info"><b>쿠팡 파트너스</b><small>기본 3% · 기프트카드 제외</small></div>
+            <div class="rev-meta"><span class="rev-count" id="revCoupangCount">연결 0 / 12</span><span class="rev-badge is-wait" id="revCoupangBadge">연결 대기</span></div>
+          </li>
+          <li class="rev-item" data-rev="ga4">
+            <span class="rev-ico rev-ico-ga" aria-hidden="true">GA4</span>
+            <div class="rev-info"><b>방문자 통계 (GA4)</b><small>무료 · 이벤트 7종 준비됨 · G- 코드 입력 시 자동 활성</small></div>
+            <div class="rev-meta"><span class="rev-count" id="revGa4Count">미연결</span><span class="rev-badge is-wait" id="revGa4Badge">연결 대기</span></div>
+          </li>
+        </ul>
+        <p class="rev-note">쉐어링크·쿠팡 링크나 GA4 측정 ID를 다하니에게 보내 주시면 바로 연결·배포됩니다.</p>
+      </div>
+    </section>
+
     <!-- gift register + auto dispatch -->
-    <section class="sec" id="giftSection" aria-labelledby="giftRegTitle">
+    <section class="sec" id="merchantGiftSection" aria-labelledby="giftRegTitle">
       <div class="sec-head">
         <div>
           <span class="step-no">STEP 1 · 10초 무료 시작</span>
@@ -1503,7 +1653,7 @@ h1,h2,h3,p{margin:0}
         <ul>
           <li><b>손님:</b> [필수] 태어난 연도·월·일, 동네 · [선택] 휴대폰 번호, 알림 받을 채널(카톡·문자)</li>
           <li><b>사장님(가맹점):</b> [필수] 매장명, 업종, 동네, 생일 혜택, 사장님 연락처 · [정산 시] 결제 금액, 수수료율, 정산 내역</li>
-          <li><b>자동 수집 없음:</b> 쿠키·광고 식별자·위치정보는 수집하지 않아요.</li>
+          <li><b>자동 수집 없음:</b> 쿠키·광고 식별자·위치정보는 수집하지 않아요. 방문 통계(GA4)는 측정 ID를 연결한 경우에만 익명 통계로 집계해요(미연결 시 수집 없음).</li>
           <li><b>저장 위치:</b> 지금은 프로토타입이라 입력한 내용이 이용자 기기(브라우저 저장소)에만 저장돼요.</li>
         </ul>
       </section>
@@ -1891,6 +2041,14 @@ var BPQR = (function () {
 })();
 
 </script>
+<!-- 수익 설정 파일(work/birthday-src/affiliate-links.json)을 빌드가 여기에 주입한다. 비어 있으면 정직한 기본 상태. -->
+<script id="bpAffiliateConfig" type="application/json">{"ga4_measurement_id":"","toss_sharelink_home_url":"","disclosure_text":"이 영역의 일부 링크는 토스쇼핑 쉐어링크·쿠팡 파트너스 활동의 일환으로, 구매 시 일정액의 수수료를 제공받습니다.","gifts":[{"id":"g01","budget":"1만원대","title":"핸드크림·립밤 기프트 세트","sub":"가벼운 직장 동료·친구 생일선물","tag":"부담 없는","icon":"cream","search_q":"핸드크림 선물세트","toss_url":"","coupang_url":""},{"id":"g02","budget":"1만원대","title":"드립백 커피·티백 선물박스","sub":"커피 좋아하는 동료·선배에게","tag":"인기","icon":"coffee","search_q":"드립백 커피 선물세트","toss_url":"","coupang_url":""},{"id":"g03","budget":"1만원대","title":"향초·디퓨저 미니 세트","sub":"방 분위기를 좋아하는 친구에게","tag":"센스","icon":"candle","search_q":"향초 디퓨저 미니 선물세트","toss_url":"","coupang_url":""},{"id":"g04","budget":"3만원대","title":"스텐 보온 텀블러·머그 세트","sub":"매일 쓰는 실용 선물로 좋아요","tag":"실용","icon":"tumbler","search_q":"스텐 텀블러 머그 선물세트","toss_url":"","coupang_url":""},{"id":"g05","budget":"3만원대","title":"수제 쿠키·디저트 답례 박스","sub":"감사·답례 선물로 무난해요","tag":"정성","icon":"cookie","search_q":"수제 쿠키 디저트 답례 선물세트","toss_url":"","coupang_url":""},{"id":"g06","budget":"3만원대","title":"입욕제·바디워시 기프트 세트","sub":"푹 쉬고 싶은 친구·동료에게","tag":"힐링","icon":"body","search_q":"입욕제 바디워시 선물세트","toss_url":"","coupang_url":""},{"id":"g07","budget":"5만원대","title":"프리미엄 타월·홈웨어 세트","sub":"집에서 쓰기 좋은 선물","tag":"고급","icon":"towel","search_q":"프리미엄 타월 홈웨어 선물세트","toss_url":"","coupang_url":""},{"id":"g08","budget":"5만원대","title":"무선 무드등·미니 가습기","sub":"인테리어·책상 위 센스 선물","tag":"센스","icon":"moodlamp","search_q":"무선 무드등 미니 가습기 선물","toss_url":"","coupang_url":""},{"id":"g09","budget":"5만원대","title":"아로마·우드 디퓨저 대형","sub":"공간을 채우는 향 선물","tag":"분위기","icon":"diffuser","search_q":"아로마 우드 디퓨저 대형 선물세트","toss_url":"","coupang_url":""},{"id":"g10","budget":"부모님·연인","title":"목·어깨 무선 마사지기","sub":"부모님·연인에게 편안한 선물","tag":"효도","icon":"massage","search_q":"목 어깨 무선 마사지기 선물","toss_url":"","coupang_url":""},{"id":"g11","budget":"부모님·연인","title":"홍삼·건강즙 선물세트","sub":"건강을 바라는 마음을 담아","tag":"건강","icon":"health","search_q":"홍삼 건강즙 선물세트","toss_url":"","coupang_url":""},{"id":"g12","budget":"부모님·연인","title":"과일·견과 프리미엄 선물박스","sub":"부모님·거래처에 정갈한 선물","tag":"프리미엄","icon":"fruit","search_q":"과일 견과 프리미엄 선물박스","toss_url":"","coupang_url":""}]}</script>
+<script>
+/* GA4 이벤트 훅 — ga4_measurement_id가 연결돼 window.gtag가 있을 때만 전송하고, 미연결이면 아무 것도 하지 않는다. */
+window.BPTrack = function (name, params) {
+  try { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); } catch (e) {}
+};
+</script>
 <script>
 /* STEP 3 — 전국 생일 혜택 카탈로그: 카테고리 선택형 타일 그리드 → 카테고리별 목록·유형/누구나 필터·검색.
    + 0원 유입 기능: 마감 임박 뷰(ending)·딥링크(?cat=·?q=)·원탭 공유·챙김 체크리스트·.ics 생일 알림. 외부 요청 없음. */
@@ -2059,6 +2217,7 @@ var BPQR = (function () {
   }
   function doShare(text, url) {
     var link = url || SHARE_BASE;
+    if (window.BPTrack) window.BPTrack('share_click', { key: shareKey(), url: link });
     if (navigator.share) {
       try {
         navigator.share({ title: '생일픽 · 전국 생일 혜택 80곳 총정리', text: text, url: link }).then(function () {
@@ -2325,6 +2484,7 @@ var BPQR = (function () {
     state.limit = PAGE;
     render();
     syncUrl();
+    if (window.BPTrack) window.BPTrack('cat_open', { cat: id });
     if (!opts.silent) scrollToEl(selectEl, opts.instant);
   }
   function goBack() {
@@ -2472,6 +2632,7 @@ var BPQR = (function () {
       a.href = url; a.download = fname; a.rel = 'noopener';
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 5000);
+      if (window.BPTrack) window.BPTrack('ics_save', { method: 'download', month: m, day: d });
       toast('캘린더 파일(.ics)을 만들었어요 · 캘린더 앱에서 열면 매년 반복돼요');
     } catch (e) {
       toast('이 화면은 파일 저장을 막을 수 있어요 — ICS 내용 복사를 눌러 주세요');
@@ -2525,6 +2686,11 @@ var BPQR = (function () {
   // 히어로 훅 배너 CTA → 무료 + 누구나(14곳) 뷰
   var hookCta = $('brandHookCta');
   if (hookCta) hookCta.addEventListener('click', function () { openCat('freeany'); });
+  // 히어로 보조 CTA · STEP 3 하단 넛지 → 예산별 선물 추천 섹션으로 부드럽게 스크롤
+  var hookGiftCta = $('brandHookGiftCta');
+  if (hookGiftCta) hookGiftCta.addEventListener('click', function () { scrollToEl($('giftSection'), false); });
+  var giftNudge = $('brandGiftNudge');
+  if (giftNudge) giftNudge.addEventListener('click', function () { scrollToEl($('giftSection'), false); });
 
   // 공유 버튼
   var shareHome = $('brandShareHome');
@@ -2545,6 +2711,14 @@ var BPQR = (function () {
     toast('챙긴 혜택을 모두 초기화했어요');
   });
 
+  // 공식 안내 클릭 추적
+  grid.addEventListener('click', function (e) {
+    var go = e.target.closest('.brand-go'); if (!go) return;
+    var card = go.closest('.bcard');
+    var nm = card ? card.querySelector('.brand-name') : null;
+    if (window.BPTrack) window.BPTrack('perk_official_click', { brand_id: card ? card.getAttribute('data-id') : '', brand: nm ? nm.textContent : '' });
+  });
+
   // 챙김 토글 (카드 안 버튼)
   grid.addEventListener('click', function (e) {
     var btn = e.target.closest('[data-claim]'); if (!btn) return;
@@ -2553,6 +2727,7 @@ var BPQR = (function () {
     claimSet(id, on);
     paintClaimBtn(btn, on);
     updateClaimBar();
+    if (window.BPTrack) window.BPTrack('perk_claim', { brand_id: id, on: on ? 1 : 0 });
     toast(on ? '✅ 챙겼어요! 내가 챙긴 혜택 ' + claimCount() + ' / ' + DATA.length + '곳'
              : '챙김 표시를 해제했어요');
   });
@@ -2571,6 +2746,7 @@ var BPQR = (function () {
   if (icsCopyBtn) icsCopyBtn.addEventListener('click', function () {
     var txt = lastICS || ($('icsText') ? $('icsText').value : '');
     safeCopy(txt).then(function (ok) {
+      if (ok && window.BPTrack) window.BPTrack('ics_save', { method: 'copy' });
       toast(ok ? 'ICS 내용을 복사했어요. 캘린더 앱에 붙여넣어 보세요' : '복사가 안 되면 미리보기 내용을 길게 눌러 복사해 주세요');
     });
   });
@@ -3110,7 +3286,8 @@ var BPQR = (function () {
 
   function focusMerchantTarget(target) {
     setTimeout(function () {
-      var el = target === 'apply' ? $('applyCard') : (target === 'gift' ? $('giftSection') : (target === 'dispatch' ? $('dispatchPanel') : $('simSection')));
+      var MAP = { apply: 'applyCard', gift: 'merchantGiftSection', dispatch: 'dispatchPanel', sim: 'simSection', revenue: 'revenuePanel' };
+      var el = $(MAP[target] || 'simSection');
       if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, 80);
   }
@@ -4167,6 +4344,23 @@ var BPQR = (function () {
     setTimeout(function () { openCoupon(sid); flashStore(sid); }, 240);
   }
 
+  // ---------- 예산별 선물 추천 딥링크 (?cat=gifts · #giftSection) ----------
+  function applyGiftDeepLink() {
+    var isGift = false;
+    try {
+      var qs = new URLSearchParams(window.location.search);
+      var cat = (qs.get('cat') || '').trim().toLowerCase();
+      if (cat === 'gifts' || cat === 'gift') isGift = true;
+    } catch (e) {}
+    if ((window.location.hash || '').trim().toLowerCase() === '#giftsection') isGift = true;
+    if (!isGift) return;
+    switchTab('customer');
+    setTimeout(function () {
+      var g = $('giftSection');
+      if (g && g.scrollIntoView) g.scrollIntoView({ behavior: 'auto', block: 'start' });
+    }, 240);
+  }
+
   // ---------- init ----------
   (function init() {
     // exposed for tests/debug
@@ -4178,9 +4372,221 @@ var BPQR = (function () {
     renderMerchant();
     renderCustomer();
     if (savedTab === 'merchant') switchTab('merchant');
+    applyGiftDeepLink();
     setTimeout(checkVerify, 120);
     setTimeout(checkGiftLink, 170);
   })();
+})();
+</script>
+<script>
+/* GIFT · 예산별 선물 추천 + 사장님 수익원 연결 현황.
+   #bpAffiliateConfig(work/birthday-src/affiliate-links.json을 빌드가 주입)만 읽어서 렌더한다. 외부 요청 0. */
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+  function safeUrl(u) {
+    var s = String(u == null ? '' : u).trim();
+    return /^https?:\/\//i.test(s) ? s : '';
+  }
+  function track(name, params) { if (window.BPTrack) window.BPTrack(name, params); }
+
+  var cfgEl = $('bpAffiliateConfig');
+  var cfg = {};
+  try { cfg = JSON.parse((cfgEl && cfgEl.textContent) || '{}') || {}; } catch (e) { cfg = {}; }
+  var gifts = Array.isArray(cfg.gifts) ? cfg.gifts : [];
+  var BUDGETS = ['1만원대', '3만원대', '5만원대', '부모님·연인'];
+  var DEFAULT_DISCLOSURE = '이 영역의 일부 링크는 토스쇼핑 쉐어링크·쿠팡 파트너스 활동의 일환으로, 구매 시 일정액의 수수료를 제공받습니다.';
+
+  // 파스텔 둥근사각 위에 올리는 커스텀 인라인 SVG 12종 (외부 이미지 0)
+  var GICONS = {
+    cream: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="2.8" width="6" height="3" rx="1" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="1.7"/><path d="M8 5.8h8v2.2c1 .5 1.6 1.5 1.6 2.8v7.6a2.2 2.2 0 0 1-2.2 2.2H8.6a2.2 2.2 0 0 1-2.2-2.2v-7.6c0-1.3.6-2.3 1.6-2.8V5.8Z" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.2 14.6h7.6M10.2 17.4h3.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".55"/></svg>',
+    coffee: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.8 9.2h12v5.6a4.6 4.6 0 0 1-4.6 4.6H9.4a4.6 4.6 0 0 1-4.6-4.6V9.2Z" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M16.8 10.6h1.4a2.7 2.7 0 0 1 0 5.4h-1.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M7.4 6.6c0-1.1 1.3-1.4 1.3-2.6M11.2 6.6c0-1.1 1.3-1.4 1.3-2.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M3.4 21.2h14.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity=".5"/></svg>',
+    candle: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="6.4" y="10.2" width="11.2" height="10.2" rx="2.4" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="1.7"/><path d="M12 10V7.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M12 7.4c1.5-1 1.9-2.4 0-4-1.9 1.6-1.5 3 0 4Z" fill="currentColor" fill-opacity=".3" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9.2 14.2h5.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".55"/></svg>',
+    tumbler: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.6 7.2h8.8l-1 11.6a2 2 0 0 1-2 1.8h-2.8a2 2 0 0 1-2-1.8l-1-11.6Z" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><rect x="6.8" y="4" width="10.4" height="3.2" rx="1.3" stroke="currentColor" stroke-width="1.7"/><path d="M13.8 4V1.8h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.8 13.4h4.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".55"/></svg>',
+    cookie: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.2 12.4a8.2 8.2 0 1 1-8.6-8.6c.2 1.6 1.5 2.8 3.1 2.6.2 1.5 1.4 2.6 2.9 2.6.2 1.2 1.2 2.2 2.6 2.3v1.1Z" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="9" cy="10" r="1.15" fill="currentColor"/><circle cx="12.8" cy="14.8" r="1.15" fill="currentColor"/><circle cx="7.7" cy="15" r="1" fill="currentColor" opacity=".65"/></svg>',
+    body: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="7.4" y="8.4" width="9.2" height="12.2" rx="2.4" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="1.7"/><path d="M10.2 8.2V6.2h3.6v2" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 6V4.2h4.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.4 13h3.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".55"/></svg>',
+    towel: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4.2" y="9.2" width="15.6" height="4.5" rx="2" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="1.7"/><rect x="4.2" y="13.7" width="15.6" height="4.5" rx="2" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="1.7"/><path d="M8 11.4h7.2M8 15.9h7.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".55"/><path d="M19.8 5.6v12.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+    moodlamp: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 15.2a5.6 5.6 0 0 1 10 0c.4.7-.1 1.6-.9 1.6H7.9c-.8 0-1.3-.9-.9-1.6Z" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><rect x="9.2" y="16.8" width="5.6" height="3.2" rx="1.4" stroke="currentColor" stroke-width="1.7"/><path d="M12 3v2.4M5.6 6.2l1.7 1.7M18.4 6.2l-1.7 1.7M3.2 12.2h2.1M18.7 12.2h2.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+    diffuser: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9.2 12.2h5.6c.9 0 1.5.6 1.7 1.4l.9 4.5a2 2 0 0 1-2 2.4H7.6a2 2 0 0 1-2-2.4l.9-4.5c.2-.8.8-1.4 1.7-1.4h1Z" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10.4 12V8.6M13.6 12V8.6M12 12V8.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M9.2 5.4 12 2l2.8 3.4L12 7.6 9.2 5.4Z" fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',
+    massage: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="8.2" cy="8.2" r="4.4" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="1.7"/><path d="M11.4 11.4 18.8 18.8a1.9 1.9 0 0 0 2.7-2.7l-7.4-7.4" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M15.4 4.4c1.4.6 2.6 1.8 3.2 3.2M19.2 2.4c1 .8 1.8 1.8 2.2 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".6"/></svg>',
+    health: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="7.6" y="8.2" width="8.8" height="12.4" rx="2.2" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="1.7"/><rect x="8.8" y="4.6" width="6.4" height="3.6" rx="1.4" stroke="currentColor" stroke-width="1.7"/><path d="M12 11.6v5.4M9.3 14.3h5.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    fruit: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 7.4c-1.4-1.6-3.6-1.6-5.2-.2-1.9 1.8-1.7 5.4.1 8.1 1.3 2 2.9 3.6 4.3 4.2.5.2 1.1.2 1.6 0 1.4-.6 3-2.2 4.3-4.2 1.8-2.7 2-6.3.1-8.1-1.6-1.4-3.8-1.4-5.2.2Z" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 7.2V4.8c1.6.2 2.8-.4 3.4-2-1.7-.1-3 .6-3.4 2.4Z" fill="currentColor" fill-opacity=".25" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9.4 11.4c.3-.8 1-1.3 1.8-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".55"/></svg>'
+  };
+
+  function tossUrl(g) { return safeUrl(g && g.toss_url); }
+  function coupangUrl(g) { return safeUrl(g && g.coupang_url); }
+  function searchUrl(g) {
+    var q = String((g && (g.search_q || g.title)) || '').trim();
+    return 'https://www.coupang.com/np/search?q=' + encodeURIComponent(q);
+  }
+  function findGift(id) {
+    for (var i = 0; i < gifts.length; i++) if (gifts[i].id === id) return gifts[i];
+    return null;
+  }
+
+  var tossHome = safeUrl(cfg.toss_sharelink_home_url);
+  var gaId = String(cfg.ga4_measurement_id || '').trim();
+  var gaOk = /^G-[A-Za-z0-9]{4,}$/.test(gaId);
+  var tossCount = 0, coupangCount = 0;
+  for (var ci = 0; ci < gifts.length; ci++) {
+    if (tossUrl(gifts[ci])) tossCount++;
+    if (coupangUrl(gifts[ci])) coupangCount++;
+  }
+  var hasAffiliate = tossCount > 0 || coupangCount > 0 || !!tossHome;
+
+  // ---------- 공정위 대가성 문구 · 토스 홈 배너 (실제 제휴 링크가 있을 때만) ----------
+  function applyAffiliateState() {
+    var sec = $('giftSection');
+    if (sec) sec.setAttribute('data-has-affiliate', hasAffiliate ? 'true' : 'false');
+    var disc = $('giftDisclosure');
+    if (disc) {
+      if (hasAffiliate) {
+        disc.innerHTML = '<span class="gdisclosure-ico" aria-hidden="true">ℹ️</span><span>' + esc(cfg.disclosure_text || DEFAULT_DISCLOSURE) + '</span>';
+        disc.hidden = false;
+        disc.setAttribute('data-has-affiliate', 'true');
+      } else {
+        disc.hidden = true;
+        disc.textContent = '';
+        disc.removeAttribute('data-has-affiliate');
+      }
+    }
+    var wrap = $('giftTossHomeWrap');
+    if (wrap) {
+      if (tossHome) {
+        wrap.innerHTML = '<a class="gtoss-home" id="giftTossHome" href="' + esc(tossHome) + '" target="_blank" rel="noopener noreferrer sponsored" data-gplatform="toss_home">' +
+          '<span>🛍️ <b>토스쇼핑 특가·선물 홈</b></span><span class="gtoss-go">바로가기 ↗</span></a>';
+        wrap.hidden = false;
+      } else {
+        wrap.innerHTML = '';
+        wrap.hidden = true;
+      }
+    }
+  }
+
+  // ---------- 예산 필터 칩 · 선물 카드 12개 ----------
+  var gridEl = $('giftGrid');
+  var chipsEl = $('giftBudgets');
+  var curBudget = '전체';
+
+  function budgetCounts() {
+    var m = { '전체': gifts.length };
+    for (var b = 0; b < BUDGETS.length; b++) m[BUDGETS[b]] = 0;
+    for (var i = 0; i < gifts.length; i++) {
+      var k = String(gifts[i].budget || '');
+      if (typeof m[k] === 'number') m[k]++;
+    }
+    return m;
+  }
+  function renderChips() {
+    var counts = budgetCounts();
+    var list = ['전체'].concat(BUDGETS);
+    var h = '';
+    for (var i = 0; i < list.length; i++) {
+      var b = list[i], on = curBudget === b;
+      h += '<button type="button" class="gchip' + (on ? ' is-on' : '') + '" data-gbudget="' + esc(b) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(b) + ' <span class="gcnt">(' + counts[b] + ')</span></button>';
+    }
+    chipsEl.innerHTML = h;
+  }
+
+  function giftCard(g) {
+    var tUrl = tossUrl(g), cUrl = coupangUrl(g);
+    var icon = GICONS[g.icon] || GICONS.cream;
+    var acts = '';
+    if (tUrl) {
+      acts += '<a class="gbtn gbtn-toss" href="' + esc(tUrl) + '" target="_blank" rel="noopener noreferrer sponsored" data-gid="' + esc(g.id) + '" data-gplatform="toss" data-gtitle="' + esc(g.title) + '">토스쇼핑 ↗</a>';
+    }
+    if (cUrl) {
+      acts += '<a class="gbtn gbtn-coupang" href="' + esc(cUrl) + '" target="_blank" rel="noopener noreferrer sponsored" data-gid="' + esc(g.id) + '" data-gplatform="coupang" data-gtitle="' + esc(g.title) + '">쿠팡 보기 ↗</a>';
+    } else {
+      // 제휴 링크가 아직 없을 때: 실제로 동작하는 쿠팡 일반 검색 (제휴 아님 → sponsored 미표시)
+      acts += '<a class="gbtn gbtn-search" href="' + esc(searchUrl(g)) + '" target="_blank" rel="noopener noreferrer" data-gid="' + esc(g.id) + '" data-gplatform="coupang_search" data-gtitle="' + esc(g.title) + '">쿠팡에서 찾기 ↗</a>';
+    }
+    return '<article class="gcard" data-gid="' + esc(g.id) + '" data-budget="' + esc(g.budget) + '">' +
+      '<div class="gcard-top">' +
+        '<span class="gicon gi-' + esc(g.icon) + '" aria-hidden="true">' + icon + '</span>' +
+        '<div class="gcard-info">' +
+          '<span class="gtag">' + esc(g.tag || '추천') + '</span>' +
+          '<h3 class="gtitle">' + esc(g.title) + '</h3>' +
+        '</div>' +
+      '</div>' +
+      '<p class="gsub">' + esc(g.sub || '') + '</p>' +
+      '<div class="gacts">' + acts + '</div>' +
+    '</article>';
+  }
+
+  function exposeGifts(shownN) {
+    window.BPGifts = {
+      total: gifts.length, shown: shownN, budget: curBudget, hasAffiliate: hasAffiliate,
+      tossCount: tossCount, coupangCount: coupangCount, tossHome: !!tossHome, ga4: gaOk ? gaId : '',
+      budgets: BUDGETS.slice()
+    };
+  }
+
+  function renderGrid() {
+    var list = [], i;
+    for (i = 0; i < gifts.length; i++) {
+      if (curBudget === '전체' || String(gifts[i].budget) === curBudget) list.push(gifts[i]);
+    }
+    var h = '';
+    for (i = 0; i < list.length; i++) h += giftCard(list[i]);
+    gridEl.innerHTML = h;
+    gridEl.setAttribute('data-shown', String(list.length));
+    gridEl.setAttribute('data-budget', curBudget);
+    var pill = $('giftPill');
+    if (pill) pill.textContent = curBudget === '전체' ? '🎁 ' + gifts.length + '가지' : '🎁 ' + curBudget + ' ' + list.length + '가지';
+    exposeGifts(list.length);
+  }
+
+  if (gridEl && chipsEl) {
+    chipsEl.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-gbudget]');
+      if (!btn) return;
+      curBudget = btn.getAttribute('data-gbudget');
+      renderChips();
+      renderGrid();
+      track('gift_budget_filter', { budget: curBudget });
+    });
+    gridEl.addEventListener('click', function (e) {
+      var a = e.target.closest('a[data-gid]');
+      if (!a) return;
+      var g = findGift(a.getAttribute('data-gid'));
+      track('gift_click', {
+        gift_id: a.getAttribute('data-gid'),
+        platform: a.getAttribute('data-gplatform'),
+        title: a.getAttribute('data-gtitle'),
+        budget: g ? g.budget : ''
+      });
+    });
+  }
+
+  // ---------- 사장님 탭: 내 수익원 연결 현황 (손님 화면에선 숨겨진 탭 안) ----------
+  function setRevBadge(el, on) {
+    if (!el) return;
+    el.textContent = on ? '연결됨' : '연결 대기';
+    el.classList.toggle('is-on', !!on);
+    el.classList.toggle('is-wait', !on);
+  }
+  function renderRevenue() {
+    var total = gifts.length;
+    var tossOn = tossCount > 0 || !!tossHome;
+    var cpOn = coupangCount > 0;
+    var tc = $('revTossCount'); if (tc) tc.textContent = '연결 ' + tossCount + ' / ' + total;
+    setRevBadge($('revTossBadge'), tossOn);
+    var cc = $('revCoupangCount'); if (cc) cc.textContent = '연결 ' + coupangCount + ' / ' + total;
+    setRevBadge($('revCoupangBadge'), cpOn);
+    var gc = $('revGa4Count'); if (gc) gc.textContent = gaOk ? gaId : '미연결';
+    setRevBadge($('revGa4Badge'), gaOk);
+    window.BPRevenue = { tossCount: tossCount, coupangCount: coupangCount, tossHome: !!tossHome, ga4: gaOk ? gaId : '', total: total };
+  }
+
+  applyAffiliateState();
+  if (gridEl && chipsEl) { renderChips(); renderGrid(); }
+  renderRevenue();
 })();
 </script>
 <script>
