@@ -449,6 +449,7 @@ h1,h2,h3,p{margin:0}
 .ics-copy{margin-top:6px; min-height:36px; padding:0 12px; border-radius:10px; border:1.5px solid var(--line-strong); background:var(--surface); color:var(--ink); font-size:12px; font-weight:800; cursor:pointer}
 .ics-copy:hover{border-color:var(--green); color:var(--green-deep)}
 .ics-fallback{margin-top:8px; font-size:10.5px; font-weight:600; line-height:1.5; color:var(--ink-3)}
+.share-text{margin-top:12px; font-family:var(--font); font-size:13px; line-height:1.55; min-height:96px}
 
 /* ---------- merchant ---------- */
 .mhero{padding-top:26px}
@@ -1556,6 +1557,20 @@ h1,h2,h3,p{margin:0}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<!-- 공유 문구 복사가 막힌 화면(미니앱 등)용: 길게 눌러 복사할 수 있는 글상자 -->
+<div class="modal" id="shareTextModal" role="dialog" aria-modal="true" aria-labelledby="shareTextTitle" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-card ics-card">
+    <button type="button" class="modal-x" data-close aria-label="닫기" data-autofocus>✕</button>
+    <div class="modal-head">
+      <span class="modal-eyebrow">공유 문구</span>
+      <h2 id="shareTextTitle">아래 문구를 길게 눌러 복사해 보내세요</h2>
+      <p class="modal-hint">복사 버튼이 막히는 화면이에요. 문구를 길게 눌러 전체 선택 → 복사한 뒤 카톡·단톡방에 붙여 넣어 주세요.</p>
+    </div>
+    <textarea class="ics-text share-text" id="shareTextArea" readonly rows="4" aria-label="공유할 문구와 링크"></textarea>
+  </div>
+</div>
+
 <script>
 /* 생일픽 — 자체 내장 QR 인코더 (byte 모드, ECC M, 버전 1~10). 외부 라이브러리 없음. */
 var BPQR = (function () {
@@ -1923,16 +1938,28 @@ var BPQR = (function () {
           resolve(!!ok);
         } catch (e) { resolve(false); }
       }
-      if (navigator.clipboard && navigator.clipboard.writeText) {
+      // 미니앱(비 http/https) 화면은 navigator.clipboard가 막혀 있어 선택 복사로 바로 내려간다
+      var isWeb = /^https?:$/.test(location.protocol);
+      if (isWeb && navigator.clipboard && navigator.clipboard.writeText) {
         try {
           navigator.clipboard.writeText(text).then(function () { resolve(true); }, fallback);
-        } catch (e) { fallback(); }
-      } else fallback();
+          return;
+        } catch (e) {}
+      }
+      fallback();
     });
+  }
+  function showShareText(full) {
+    var ta = $('shareTextArea');
+    if (!ta) { toast('공유 문구: ' + full); return; }
+    ta.value = full;
+    openDialog($('shareTextModal'));
+    setTimeout(function () { try { ta.focus(); ta.select(); } catch (e) {} }, 120);
   }
   function copyShare(full) {
     safeCopy(full).then(function (ok) {
-      toast(ok ? '링크를 복사했어요! 단톡방·친구에게 붙여 넣어 보세요' : '링크 복사가 안 되는 화면이에요. 주소창의 주소를 복사해 보내 주세요');
+      if (ok) toast('링크를 복사했어요! 단톡방·친구에게 붙여 넣어 보세요');
+      else showShareText(full);
     });
   }
   function doShare(text, url) {
