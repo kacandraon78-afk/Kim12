@@ -254,16 +254,84 @@ h1,h2,h3,p{margin:0}
 .empty p{font-size:13.5px; color:var(--ink-2); font-weight:600; margin-top:4px}
 .empty-actions{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:14px}
 
-/* ---------- brands (static) ---------- */
+/* ---------- brands (STEP 3 · 전국 생일 혜택) ---------- */
 .brand-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 310px), 1fr)); gap:10px}
-.bcard{display:flex; align-items:center; gap:11px; padding:13px 14px; border-radius:18px; background:var(--surface); border:1px solid var(--line); box-shadow:var(--shadow-sm)}
-.bm{width:40px; height:40px; flex:none; border-radius:50%; display:grid; place-items:center; color:#fff; font-size:15px; font-weight:800; letter-spacing:-.02em}
+.bcard{display:flex; flex-direction:column; gap:8px; padding:14px; border-radius:18px; background:var(--surface); border:1px solid var(--line); box-shadow:var(--shadow-sm); min-width:0}
+.bm{width:40px; height:40px; flex:none; border-radius:50%; display:grid; place-items:center; color:#fff; font-size:15px; font-weight:800; letter-spacing:-.02em; line-height:1}
+.bm.bm-2{font-size:12px; letter-spacing:-.03em}
 .brand-info{flex:1; min-width:0}
 .brand-name{font-size:14.5px; font-weight:800; letter-spacing:-.01em}
 .brand-perk{font-size:13px; font-weight:600; line-height:1.42; margin-top:1px}
 .brand-cond{font-size:11.5px; color:var(--ink-3); font-weight:600; margin-top:2px}
 .brand-go{flex:none; display:inline-flex; align-items:center; min-height:38px; padding:0 10px; border-radius:10px; background:var(--coral-soft); color:var(--coral-deep); font-size:11.5px; font-weight:800; text-decoration:none; white-space:nowrap}
 .brand-go:hover{background:var(--cta); color:#fff}
+/* STEP 3 컨트롤 */
+.bcontrols{position:relative; padding:16px; border-radius:22px; margin-bottom:12px; display:flex; flex-direction:column; gap:11px; min-width:0}
+@media (min-width:720px){ .bcontrols{padding:18px 20px} }
+.bsummary{display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px; min-width:0}
+.bsum-total{font-size:17px; font-weight:800; letter-spacing:-.02em; color:var(--ink); font-variant-numeric:tabular-nums}
+.bsum-dot{color:var(--ink-3); font-weight:800}
+.bsum-date{font-size:12.5px; font-weight:800; color:var(--coral-deep); background:var(--coral-soft); padding:2px 8px; border-radius:999px; white-space:nowrap}
+.bsum-line{flex:1 1 100%; font-size:12.5px; font-weight:600; color:var(--ink-2); line-height:1.55}
+.bsum-line b{color:var(--ink); font-weight:800}
+.bsearch{position:relative; display:flex; align-items:center; min-width:0}
+.bsearch-ico{position:absolute; left:14px; font-size:14px; pointer-events:none; opacity:.75}
+.bsearch-input{width:100%; height:48px; border-radius:14px; border:1.5px solid var(--line-strong); background:var(--surface); padding:0 44px 0 38px; font-size:15px; font-weight:600; color:var(--ink); -webkit-appearance:none; appearance:none}
+.bsearch-input::-webkit-search-cancel-button{display:none}
+.bsearch-input::placeholder{color:var(--ink-3); font-weight:500}
+.bsearch-input:focus{outline:none; border-color:var(--coral); box-shadow:0 0 0 4px var(--coral-soft)}
+.bsearch-clear{position:absolute; right:8px; width:34px; height:34px; border:0; border-radius:50%; background:var(--surface-2); color:var(--ink-2); font-size:13px; font-weight:800; cursor:pointer}
+.bsearch-clear:hover{background:var(--coral-soft); color:var(--coral-deep)}
+.bcats{display:flex; gap:6px; overflow-x:auto; padding:2px 4px 4px; margin:0 -4px; scrollbar-width:none; -webkit-overflow-scrolling:touch; min-width:0}
+.bcats::-webkit-scrollbar{display:none}
+.bchip{flex:none; display:inline-flex; align-items:center; gap:5px; min-height:40px; padding:0 13px; border-radius:999px; border:1.5px solid var(--line-strong); background:var(--surface); color:var(--ink); font-size:13px; font-weight:700; cursor:pointer; white-space:nowrap; transition:background .15s, color .15s, border-color .15s}
+.bchip:hover{border-color:var(--coral)}
+.bchip .cnt{font-size:11px; font-weight:800; color:var(--ink-3); font-variant-numeric:tabular-nums}
+.bchip.is-on{background:var(--ink); color:var(--bg); border-color:var(--ink)}
+.bchip.is-on .cnt{color:color-mix(in srgb, var(--bg) 70%, transparent)}
+.bfilters{display:flex; flex-wrap:wrap; align-items:center; gap:6px}
+.btypes{display:flex; flex-wrap:wrap; gap:6px}
+.bchip-type{padding:0 12px; min-height:36px; font-size:12.5px}
+.bchip-any{min-height:36px; font-size:12.5px; background:var(--surface-2); padding:0 12px}
+.bchip-any .bchk{display:inline-grid; place-items:center; width:16px; height:16px; border-radius:5px; border:1.5px solid var(--line-strong); font-size:10px; color:transparent; background:var(--surface); flex:none}
+.bchip-any.is-on{background:var(--green-soft); border-color:var(--green); color:var(--green-deep)}
+.bchip-any.is-on .bchk{background:var(--green); border-color:var(--green); color:#fff}
+.btip{display:flex; gap:6px; align-items:flex-start; font-size:12px; font-weight:600; color:var(--ink-2); line-height:1.5; padding:9px 11px; border-radius:12px; background:var(--surface-2); border:1px dashed var(--line-strong)}
+.btip b{color:var(--ink); font-weight:800}
+/* STEP 3 카드 */
+.bcard-top{display:flex; align-items:flex-start; gap:11px; min-width:0}
+.bcard .bm{width:42px; height:42px; font-size:16px}
+.bcard .bm.bm-2{font-size:12.5px}
+.brand-name-row{display:flex; flex-wrap:wrap; align-items:center; gap:5px 6px}
+.bcard .brand-name{font-size:15.5px; font-weight:800; letter-spacing:-.02em; line-height:1.25}
+.btag{font-size:10.5px; font-weight:800; color:var(--ink-2); background:var(--surface-2); border:1px solid var(--line); padding:2px 7px; border-radius:999px; white-space:nowrap}
+.bbadges{display:flex; flex-wrap:wrap; gap:4px; margin-top:6px}
+.bb{font-size:10.5px; font-weight:800; padding:2px 7px; border-radius:999px; white-space:nowrap; letter-spacing:-.01em; border:1px solid transparent}
+.bb-free{background:var(--green-soft); color:var(--green-deep)}
+.bb-gift{background:var(--amber-soft); color:var(--amber-deep)}
+.bb-discount{background:color-mix(in srgb, #2563EB 13%, var(--surface)); color:#1D4ED8}
+.bb-any{background:color-mix(in srgb, #14B8A6 13%, var(--surface)); color:#0F766E}
+.bb-tier{background:var(--surface-2); color:var(--ink-2); border-color:var(--line)}
+.bb-ending,.bb-until{background:color-mix(in srgb, #EA580C 15%, var(--surface)); color:#C2410C}
+.bb-change{background:var(--coral-soft); color:var(--coral-deep)}
+@media (prefers-color-scheme: dark){
+  .bb-discount{background:#1B2A4A; color:#93C5FD}
+  .bb-any{background:#123330; color:#5EEAD4}
+  .bb-ending,.bb-until{background:#3A2210; color:#FDBA74}
+}
+.bcard .brand-perk{font-size:14px; font-weight:800; line-height:1.45; color:var(--ink); letter-spacing:-.01em; margin-top:0}
+.bcard .brand-cond{font-size:12.5px; color:var(--ink-2); font-weight:600; line-height:1.5; margin-top:0}
+.brand-tip{font-size:11.5px; color:var(--ink-3); font-weight:600; line-height:1.5; padding-top:7px; border-top:1px dashed var(--line)}
+.brand-tip b{color:var(--ink-2); font-weight:800}
+.bcard-foot{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:auto; padding-top:2px}
+.bcheck{font-size:10.5px; font-weight:700; color:var(--ink-3); white-space:nowrap}
+.bcard .brand-go{min-height:38px; padding:0 12px; font-size:12px}
+.bmore{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:14px}
+.bmore .btn-ghost{min-height:46px; padding:0 18px; font-size:13.5px}
+.bmore .btn-ghost b{font-weight:800; color:var(--coral-deep)}
+.b-empty{margin-top:4px; text-align:center; padding:26px 18px; border-radius:20px; border:1.5px dashed var(--line-strong); background:var(--surface-2); font-size:13.5px; font-weight:600; color:var(--ink-2)}
+.b-empty strong{display:block; font-size:15.5px; font-weight:800; color:var(--ink); margin-bottom:4px}
+.b-empty button{margin-top:12px}
 .gifts{display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap:10px}
 .gift-card{display:flex; align-items:center; gap:11px; padding:13px 14px; border-radius:18px; background:var(--surface); border:1px solid var(--line)}
 .gift-card.is-slot{border-style:dashed; border-color:var(--line-strong); background:var(--surface-2)}
@@ -759,105 +827,44 @@ h1,h2,h3,p{margin:0}
       <div class="sec-head">
         <div>
           <span class="step-no">STEP 3 · 전국 어디서나</span>
-          <h2 id="brandsTitle">전국 프랜차이즈 생일 혜택</h2>
-          <p class="sub">동네 매장이 아직 없어도, 브랜드 생일 혜택부터 챙겨보세요.</p>
+          <h2 id="brandsTitle">전국 생일 혜택 · 선물 총정리</h2>
+          <p class="sub">동네 매장이 아직 없어도, 전국 브랜드의 생일 혜택부터 챙겨보세요.</p>
         </div>
-        <span class="pill-area">🎁 생일픽 정리</span>
+        <span class="pill-area" id="brandPill">🎁 2026.12 확인</span>
       </div>
 
-      <div class="brand-grid">
-        <article class="bcard">
-          <span class="bm" style="background:#00704A" aria-hidden="true">스</span>
-          <div class="brand-info">
-            <h3 class="brand-name">스타벅스</h3>
-            <p class="brand-perk">톨 사이즈 음료 1잔 무료 쿠폰</p>
-            <p class="brand-cond">그린 등급 이상 · 생일 전후 14일</p>
-          </div>
-          <a class="brand-go" href="https://www.starbucks.co.kr" target="_blank" rel="noopener noreferrer">공식 앱 ↗</a>
-        </article>
-        <article class="bcard">
-          <span class="bm" style="background:#E85D8A" aria-hidden="true">배</span>
-          <div class="brand-info">
-            <h3 class="brand-name">배스킨라빈스</h3>
-            <p class="brand-perk">싱글레귤러 1+1 쿠폰</p>
-            <p class="brand-cond">해피포인트 등급 조건 · 생일 달 1일~다음 달 15일</p>
-          </div>
-          <a class="brand-go" href="https://www.baskinrobbins.co.kr" target="_blank" rel="noopener noreferrer">공식 앱 ↗</a>
-        </article>
-        <article class="bcard">
-          <span class="bm" style="background:#F26B21" aria-hidden="true">던</span>
-          <div class="brand-info">
-            <h3 class="brand-name">던킨</h3>
-            <p class="brand-perk">도넛 1개 + 아메리카노 1잔 무료</p>
-            <p class="brand-cond">해피포인트 패밀리 등급 이상 · 생일 전후 14일</p>
-          </div>
-          <a class="brand-go" href="https://www.dunkindonuts.co.kr" target="_blank" rel="noopener noreferrer">공식 앱 ↗</a>
-        </article>
-        <article class="bcard">
-          <span class="bm" style="background:#1D3F8F" aria-hidden="true">파</span>
-          <div class="brand-info">
-            <h3 class="brand-name">파리바게뜨</h3>
-            <p class="brand-perk">2,000원 할인 쿠폰</p>
-            <p class="brand-cond">해피포인트 등급 조건 · 생일 전후 14일</p>
-          </div>
-          <a class="brand-go" href="https://www.paris.co.kr" target="_blank" rel="noopener noreferrer">공식 앱 ↗</a>
-        </article>
-        <article class="bcard">
-          <span class="bm" style="background:#E71A0F" aria-hidden="true">C</span>
-          <div class="brand-info">
-            <h3 class="brand-name">CGV</h3>
-            <p class="brand-perk">매점 콤보 50% 할인 · VIP 이상 생일 콤보 무료</p>
-            <p class="brand-cond">CJ ONE 회원 · 발급 후 2개월</p>
-          </div>
-          <a class="brand-go" href="https://www.cgv.co.kr" target="_blank" rel="noopener noreferrer">공식 앱 ↗</a>
-        </article>
-        <article class="bcard">
-          <span class="bm" style="background:#5C2D91" aria-hidden="true">M</span>
-          <div class="brand-info">
-            <h3 class="brand-name">메가박스</h3>
-            <p class="brand-perk">회원 생일 쿠폰 제공</p>
-            <p class="brand-cond">혜택 내용·조건은 공식 앱에서 확인</p>
-          </div>
-          <a class="brand-go" href="https://www.megabox.co.kr" target="_blank" rel="noopener noreferrer">공식 앱 ↗</a>
-        </article>
-        <article class="bcard">
-          <span class="bm" style="background:#9B1C2E" aria-hidden="true">빕</span>
-          <div class="brand-info">
-            <h3 class="brand-name">빕스</h3>
-            <p class="brand-perk">4만원 이상 주문 시 1만원 할인</p>
-            <p class="brand-cond">CJ ONE 생일 쿠폰 · 생일 15일 전 발급</p>
-          </div>
-          <a class="brand-go" href="https://www.ivips.co.kr" target="_blank" rel="noopener noreferrer">공식 앱 ↗</a>
-        </article>
-        <article class="bcard">
-          <span class="bm" style="background:#A51E24" aria-hidden="true">투</span>
-          <div class="brand-info">
-            <h3 class="brand-name">투썸플레이스</h3>
-            <p class="brand-perk">기념일 조각 케이크 무료 쿠폰</p>
-            <p class="brand-cond">RED 등급 이상 (하트 20개) · 생일 전 14일</p>
-          </div>
-          <a class="brand-go" href="https://www.twosome.co.kr" target="_blank" rel="noopener noreferrer">공식 앱 ↗</a>
-        </article>
-        <article class="bcard">
-          <span class="bm" style="background:#B5121B" aria-hidden="true">할</span>
-          <div class="brand-info">
-            <h3 class="brand-name">할리스</h3>
-            <p class="brand-perk">미니 라운드 케이크 쿠폰</p>
-            <p class="brand-cond">레드 등급 이상 · 등급 조건은 앱에서 확인</p>
-          </div>
-          <a class="brand-go" href="https://www.hollys.co.kr" target="_blank" rel="noopener noreferrer">공식 앱 ↗</a>
-        </article>
-        <article class="bcard">
-          <span class="bm" style="background:#7A1F1F" aria-hidden="true">아</span>
-          <div class="brand-info">
-            <h3 class="brand-name">아웃백</h3>
-            <p class="brand-perk">생일 등록 시 디저트·사이드 혜택</p>
-            <p class="brand-cond">지점·시즌별 상이 · 앱에서 확인</p>
-          </div>
-          <a class="brand-go" href="https://www.outback.co.kr" target="_blank" rel="noopener noreferrer">공식 앱 ↗</a>
-        </article>
+      <div class="bcontrols card">
+        <div class="bsummary" aria-live="polite">
+          <span class="bsum-total" id="brandTotal">총 0곳</span>
+          <span class="bsum-dot" aria-hidden="true">·</span>
+          <span class="bsum-date">2026.12 확인</span>
+          <span class="bsum-line" id="brandSummaryLine"></span>
+        </div>
+        <div class="bsearch">
+          <span class="bsearch-ico" aria-hidden="true">🔍</span>
+          <input class="bsearch-input" id="brandSearch" type="search" inputmode="search" autocomplete="off" placeholder="브랜드 · 혜택 · 멤버십 검색 (예: 스타벅스, 무료, CJ ONE)" aria-label="생일 혜택 검색">
+          <button type="button" class="bsearch-clear" id="brandSearchClear" hidden aria-label="검색어 지우기">✕</button>
+        </div>
+        <div class="bcats" id="brandCats" role="group" aria-label="혜택 카테고리"></div>
+        <div class="bfilters">
+          <div class="btypes" id="brandTypes" role="group" aria-label="혜택 유형"></div>
+          <button type="button" class="bchip bchip-any" id="brandAnyOnly" aria-pressed="false"><span class="bchk" aria-hidden="true">✓</span>누구나(가입·신분증)만</button>
+        </div>
+        <p class="btip"><span aria-hidden="true">💡</span><span>처음이라면 <b>무료만</b> + <b>누구나</b>를 함께 켜고, 무료로 바로 받을 수 있는 것부터 챙겨보세요. 등급·실적이 필요한 혜택은 조건을 먼저 확인하세요.</span></p>
       </div>
-      <p class="fine">※ 브랜드 생일 혜택은 2025년에 공개된 정리 정보를 바탕으로 모은 참고용이에요. 등급·기간·혜택은 언제든 바뀔 수 있으니 꼭 각 브랜드 공식 앱에서 최신 조건을 확인한 뒤 받아가세요. 생일픽은 해당 브랜드들과 제휴 관계가 아닙니다.</p>
+
+      <div class="brand-grid" id="brandGrid"></div>
+      <div class="bmore" id="brandMore" hidden>
+        <button type="button" class="btn-ghost" id="brandMoreBtn">더 보기</button>
+        <button type="button" class="btn-ghost" id="brandAllBtn">전체 펼치기</button>
+      </div>
+      <div class="b-empty" id="brandEmpty" hidden>
+        <strong>조건에 맞는 혜택이 없어요</strong>
+        검색어를 지우거나 다른 카테고리·필터를 골라보세요.
+        <div><button type="button" class="btn-ghost btn-sm" id="brandResetBtn">필터 초기화</button></div>
+      </div>
+
+      <p class="fine">※ 2026년 12월 기준 공개·공식 안내를 정리한 참고용이에요. 브랜드별 정책·기간은 상시 변동되니 받기 전 꼭 각 브랜드 공식 앱·홈페이지에서 최신 조건을 확인하세요. 생일픽은 해당 브랜드들과 제휴 관계가 없습니다.</p>
     </section>
 
     <!-- gifticon / affiliate slots -->
@@ -1605,6 +1612,187 @@ var BPQR = (function () {
   return { encode: encode, svg: svg };
 })();
 
+</script>
+<script>
+/* STEP 3 — 전국 생일 혜택 카탈로그: 검색·카테고리·유형·누구나 필터·더 보기. 외부 요청 없음. */
+(function () {
+  'use strict';
+  var DATA = [{"id":"starbucks","name":"스타벅스","short":"스","color":"#00704A","cat":"cafe","type":"free","tier":"tier","perk":"톨(Tall) 사이즈 제조 음료 1잔 무료 쿠폰","cond":"리워드 Green 등급 이상(1년 내 별 5개) · 생일 14일 전 발급 → 생일 후 14일까지","tip":"Welcome 등급 제외 · 스타벅스 카드 등록 필요","flag":"","url":"https://www.starbucks.co.kr/msr/msreward/level_benefit.do","kw":"스벅 별"},{"id":"twosome","name":"투썸플레이스","short":"투","color":"#A51E24","cat":"cafe","type":"free","tier":"tier","perk":"조각·떠먹는 케이크 1개 무료 쿠폰","cond":"투썸하트 RED 등급(하트 20개) · 기념일(=생일) 14일 전 발급 → 30일","tip":"기념일은 회원정보에서 변경 가능 · 연 1회 · 이미 발급된 쿠폰은 기간 고정","flag":"","url":"https://www.twosome.co.kr/mo/twMobileGrade.do","kw":"투썸 투썸하트 기념일"},{"id":"hollys","name":"할리스","short":"할","color":"#B5121B","cat":"cafe","type":"free","tier":"tier","perk":"생일 축하 미니 케이크 무료 쿠폰","cond":"멤버십 RED(크라운 48개)·DIAMOND 등급 · 생일 10일 전 발급 → 30일","tip":"휴게소·일부 특수매장 사용 제한","flag":"","url":"https://www.hollys.co.kr/membership/benefit.do","kw":"할리스커피 크라운"},{"id":"coffeebean","name":"커피빈","short":"커","color":"#3B2314","cat":"cafe","type":"free","tier":"tier","perk":"생일 무료 음료권 (1잔)","cond":"멤버스클럽 GOLD(콩 60개) 이상 · 커피빈 카드로 결제 시","tip":"커피빈 카드 결제 전용 · 발급 시점·기간은 e쿠폰 안내 확인(후기 기준 생일 7일 전·30일)","flag":"","url":"https://www.coffeebeankorea.com/card/membersclub2024.asp","kw":"커피빈 멤버스클럽 콩"},{"id":"paulbassett","name":"폴바셋","short":"폴","color":"#2B2B2B","cat":"cafe","type":"free","tier":"tier","perk":"생일 축하 무료 음료 쿠폰 (1잔)","cond":"소사이어티 골드(크라운 5개) 이상 · 생일 7일 전 발급","tip":"생일 ±7일 안에 골드가 되면 다음 날 발급 · 사용 기간은 쿠폰 확인","flag":"","url":"https://www.baristapaulbassett.co.kr/society/Rating.pb","kw":"폴 바셋 폴바셋 소사이어티"},{"id":"artisee","name":"아티제","short":"아","color":"#B08D57","cat":"cafe","type":"free","tier":"tier","perk":"음료 1잔 무료 쿠폰(Friend) · 홀케이크 쿠폰(Artisienne)","cond":"클럽아티제 Friend(최근 12개월 9,000P) 이상 · 생일 7일 전 앱 발송","tip":"가입만 한 Welcome 등급 제외 · Artisienne은 최근 12개월 4만P 이상","flag":"","url":"https://www.cafeartisee.com/","kw":"아티제 클럽아티제"},{"id":"coffeenie","name":"커피:니","short":"커","color":"#6D4C41","cat":"cafe","type":"free","tier":"tier","perk":"음료 1잔 무료 쿠폰","cond":"멤버스 Silver(제조음료 니N 20개) 이상 · 발급일부터 30일","tip":"Blue(가입) 등급 제외 · 음료 종류·사이즈는 쿠폰 확인","flag":"","url":"https://www.coffeenie.co.kr/","kw":"커피니 coffeenie 니N"},{"id":"angelinus","name":"엔제리너스","short":"엔","color":"#7A1F1F","cat":"cafe","type":"free","tier":"tier","perk":"딸기스노우(R) 1잔 무료 쿠폰","cond":"롯데잇츠 엔제리너스 GOLD 이상 · 생일 당일 발급 → 30일","tip":"생일 이후 승급 시 미지급(후기 기준)","flag":"","url":"https://www.lotteeatz.com/","kw":"엔제리너스 롯데잇츠"},{"id":"krispykreme","name":"크리스피크림 도넛","short":"크","color":"#2E8B57","cat":"cafe","type":"free","tier":"tier","perk":"오리지널 글레이즈드 1개 + 아메리카노(S) 무료 쿠폰","cond":"롯데잇츠 크리스피크림 GOLD 이상 · 생일 당일 발급 → 30일","tip":"등급 기준은 자료마다 다름 · 생일 후 승급 시 그해 미지급","flag":"","url":"https://www.lotteeatz.com/","kw":"크리스피 크리스피크림 도넛 롯데잇츠"},{"id":"dunkin","name":"던킨","short":"던","color":"#F26B21","cat":"cafe","type":"free","tier":"tier","perk":"보스턴크림 도넛 무료 쿠폰","cond":"해피포인트 FAMILY 등급 이상 · 생일 ±14일 중 쿠폰 1종 선택","tip":"해피포인트 5종(던킨·배라·파리크라상·잠바·파스쿠찌) 중 1개만 선택 · 발급 후 30일","flag":"","url":"https://www.dunkindonuts.co.kr/","kw":"던킨도너츠 해피포인트"},{"id":"baskinrobbins","name":"배스킨라빈스","short":"배","color":"#E85D8A","cat":"cafe","type":"gift","tier":"tier","perk":"싱글레귤러 1+1 쿠폰","cond":"해피포인트 FAMILY 등급 이상 · 생일 ±14일 중 쿠폰 1종 선택","tip":"5종 중 1개만 선택 · 2025년 자체 앱 등급제와 별개로 해피포인트 생일 쿠폰은 FAMILY 이상 대상","flag":"","url":"https://www.baskinrobbins.co.kr/","kw":"배라 베라 배스킨 해피포인트"},{"id":"pariscroissant","name":"파리크라상","short":"파","color":"#23356B","cat":"cafe","type":"free","tier":"tier","perk":"아메리카노 무료 쿠폰","cond":"해피포인트 FAMILY 등급 이상 · 생일 ±14일 중 쿠폰 1종 선택","tip":"5종 중 1개만 선택 · 파리바게뜨는 2026년 해피포인트 생일 쿠폰 선택 목록에 없음","flag":"","url":"https://www.pariscroissant.co.kr/","kw":"파리크라상 해피포인트"},{"id":"jamba","name":"잠바주스","short":"잠","color":"#F58220","cat":"cafe","type":"free","tier":"tier","perk":"스무디 1잔 무료 쿠폰","cond":"해피포인트 FAMILY 등급 이상 · 생일 ±14일 중 쿠폰 1종 선택","tip":"5종 중 1개만 선택 · 사이즈는 쿠폰 확인","flag":"","url":"https://www.jambajuice.co.kr/","kw":"잠바 잠바주스 해피포인트"},{"id":"pascucci","name":"파스쿠찌","short":"파","color":"#007A3D","cat":"cafe","type":"free","tier":"tier","perk":"아메리카노(R) 1잔 무료 (조각 케이크 주문 시)","cond":"해피포인트 FAMILY 등급 이상 · 생일 ±14일 중 쿠폰 1종 선택","tip":"조각 케이크 구매 조건 · 5종 중 1개만 선택","flag":"","url":"https://www.pascucci.co.kr/","kw":"파스쿠찌 해피포인트"},{"id":"kfc","name":"KFC","short":"K","color":"#C8102E","cat":"food","type":"free","tier":"any","perk":"등급별 교환권 — 일반 에그타르트 / 실버 징거 / 골드 징거타워세트 / VIP 치즈징거통다리박스","cond":"KFC 앱 회원 · 생일 당일 발급 → 30일","tip":"매장 방문 전용 · 다른 쿠폰 중복 불가 · 일부 특수매장 제외","flag":"","url":"https://www.kfckorea.com/service/membership","kw":"케이에프씨 치킨 버거"},{"id":"burgerking","name":"버거킹","short":"버","color":"#D62300","cat":"food","type":"free","tier":"any","perk":"불고기와퍼주니어 1개 무료 쿠폰","cond":"앱 멤버십 가입 후 생일 입력 · 생일 달 1일 → 말일","tip":"킹오더(앱 주문) 전용일 수 있음 · 일부 매장 제외","flag":"","url":"https://www.burgerking.co.kr/","kw":"버거킹 와퍼"},{"id":"lotteria","name":"롯데리아","short":"롯","color":"#DA291C","cat":"food","type":"free","tier":"tier","perk":"불고기버거 무료 쿠폰","cond":"롯데잇츠 GOLD 등급(6개월 3만원) 이상 · 생일 당일 발급 → 30일","tip":"매장 방문 전용(배달 불가) · 생일 후 승급 시 미지급","flag":"","url":"https://www.lotteeatz.com/","kw":"롯데리아 롯데잇츠"},{"id":"outback","name":"아웃백","short":"아","color":"#7A1F1F","cat":"food","type":"discount","tier":"any","perk":"토마호크·포터하우스 주문 시 1만원 할인","cond":"부메랑 멤버십 전 등급 · 기념일 15일 전 → 15일 후","tip":"공식 명칭은 '기념일 쿠폰' · 일행당 1매 · 다른 쿠폰 중복 불가","flag":"","url":"https://www.outback.co.kr/benefit/membershipBenefit.do?menuIdx=302","kw":"아웃백스테이크하우스 부메랑"},{"id":"vips","name":"빕스","short":"빕","color":"#9B1C2E","cat":"food","type":"discount","tier":"any","perk":"4만원 이상 주문 시 1만원 할인","cond":"CJ ONE 회원 누구나 · 생일 15일 전 발급 → 31일","tip":"테이블당 1매 · 포장·CJ PAY 결제 제외 · 통신사 상시 혜택 1회 중복 가능","flag":"","url":"https://m.cjone.com/cjmmobile/guide/guidePrsCpnInfoDetail.do?cpn_cd=CP11102019050033","kw":"빕스 CJ ONE 샐러드바"},{"id":"ashley","name":"애슐리퀸즈","short":"애","color":"#B45309","cat":"food","type":"free","tier":"tier","perk":"치즈케이크 무료 쿠폰","cond":"애슐리 멤버스 GOLD·VIP · 생일 ±15일 식사 시 앱 발급","tip":"식사 없이 케이크만 불가 · 양력 생년월일 인증","flag":"","url":"https://app.elandeats.co.kr/m/faq","kw":"애슐리 애슐리퀸즈 이랜드이츠 뷔페"},{"id":"theplace","name":"더플레이스","short":"더","color":"#5B4636","cat":"food","type":"free","tier":"any","perk":"리코타 프루타 샐러드 1개 무료","cond":"CJ ONE · 35,000원 이상 주문 · 생일 15일 전 발급 → 60일","tip":"포장·세트메뉴·CJ PAY 제외 · 테이블당 1매","flag":"","url":"https://m.cjone.com/cjmmobile/guide/guidePrsCpnInfoDetail.do?cpn_cd=CP10002022070004","kw":"더플레이스 CJ ONE"},{"id":"jeilmyeonso","name":"제일제면소","short":"제","color":"#0E7490","cat":"food","type":"discount","tier":"any","perk":"1만원 이상 구매 시 3,000원 할인","cond":"CJ ONE · 생일 15일 전 발급 → 60일","tip":"테이블당 1매 · 포장·세트·샤브 주문 제외 · 일부 특수매장 제외","flag":"","url":"https://m.cjone.com/cjmmobile/guide/guidePrsCpnInfoDetail.do?cpn_cd=CP11102011080002","kw":"제일제면소 CJ ONE 국수"},{"id":"madforgarlic","name":"매드포갈릭","short":"매","color":"#4B5563","cat":"food","type":"gift","tier":"tier","perk":"고르곤졸라 피자 이용권 + 와인 50% 할인","cond":"M CLUB 앱 회원 · 5만원 이상 주문 · 쿠폰함 확인","tip":"발급 시점·사용 기간은 앱 쿠폰함 안내(2025년 M CLUB 개편 기준)","flag":"","url":"https://www.madforgarlic.com/membership","kw":"매드포갈릭 M CLUB"},{"id":"pizzahut","name":"피자헛","short":"피","color":"#C8102E","cat":"food","type":"discount","tier":"any","perk":"생일 쿠폰 (피자 할인)","cond":"온라인 회원 · 생일 2주 전 발급 → 발급일로부터 최대 1개월","tip":"할인 금액·조건은 마이페이지 쿠폰함 확인","flag":"","url":"https://www.pizzahut.co.kr/cs/event/extra/memberBenefit","kw":"피자헛 피자"},{"id":"dominos","name":"도미노피자","short":"도","color":"#006491","cat":"food","type":"discount","tier":"any","perk":"피자(M/L) 25% 할인 쿠폰","cond":"홈페이지 회원 · '도미노 모멘트'에 생일 등록 · 기념일 하루 전~7일 이내 발급·사용","tip":"사이드·음료·추가토핑 제외 · 기념일 연 최대 3개 등록","flag":"","url":"https://web.dominos.co.kr/event/viewHtml?gubun=E0200&seq=1244","kw":"도미노 도미노모멘트 피자"},{"id":"cgv","name":"CGV","short":"C","color":"#E71A0F","cat":"culture","type":"discount","tier":"any","perk":"매점 콤보 50% 할인 (VIP 이상은 콤보 무료)","cond":"CJ ONE 회원 누구나 · 생일 15일 전 발급 → 31일","tip":"VIP(최근 1년 VIP 점수 1만점) 이상은 무료 콤보 · 스몰세트·싱글팩·일부 지점 제외","flag":"","url":"https://m.cjone.com/cjmmobile/guide/guidePrsCpnInfoDetail.do?cpn_cd=CP11112020020021","kw":"CGV 씨지브이 CJ ONE 팝콘"},{"id":"megabox","name":"메가박스","short":"M","color":"#5C2D91","cat":"culture","type":"gift","tier":"any","perk":"생일 축하 쿠폰 — 팝콘(L) 1개 무료(2026 후기 기준)","cond":"회원 누구나(등급 무관) · 생일 2주 전 발급 → 발급일부터 4주","tip":"쿠폰 내용은 앱 쿠폰함에서 최종 확인 · 휴면·발급일 이후 가입자 제외","flag":"","url":"https://www.megabox.co.kr/benefit/membership","kw":"메박 메가박스 팝콘"},{"id":"lottecinema","name":"롯데시네마","short":"롯","color":"#B01E3C","cat":"culture","type":"free","tier":"tier","perk":"스위트콤보 교환권 1매(팝콘 L + 탄산 2잔)","cond":"VIP 등급 이상(전년 티켓 결제 26만원) · 생일 달 1일 → 말일","tip":"일반 등급은 대상 아님 · 휴면 제외 · 재발행 없음","flag":"","url":"https://www.lottecinema.co.kr/","kw":"롯시 롯데시네마"},{"id":"cinecube","name":"씨네큐브 광화문","short":"씨","color":"#1E3A8A","cat":"culture","type":"free","tier":"any","perk":"영화 1편 무료 관람 쿠폰","cond":"홈페이지 회원 · 생일 달 1일 오전 6시 자동 지급 → 말일","tip":"문화의날·씨네토크 등 특별 회차 제외","flag":"","url":"https://cinecube.co.kr/support/notice/12747","kw":"씨네큐브 광화문 영화관"},{"id":"arthousemomo","name":"아트하우스 모모","short":"모","color":"#475569","cat":"culture","type":"free","tier":"any","perk":"영화 1회 무료 관람","cond":"MOMOZ 회원 · 생일 달 방문, 매표소에서 신분증 제시","tip":"일반 상영만 · 3D·기획전·특별 상영 제외","flag":"","url":"https://arthousemomo.co.kr/viewing-guide","kw":"모모 아트하우스모모 영화관"},{"id":"emu","name":"에무시네마","short":"에","color":"#6D28D9","cat":"culture","type":"free","tier":"any","perk":"영화 초대권 1매","cond":"현장 가입 멤버십 회원(가입 다음 달부터) · 생일 달","tip":"생일 달 현장 매표소에서 본인 확인 후 발권","flag":"","url":"https://www.emuartspace.com/bbs/m/mcb_data_view.php?type=mcb&ep=ep205032292582d223ceaa81&gp=all&item=md87069776609f8ed5396e2","kw":"에무 영화관"},{"id":"cineq","name":"씨네Q","short":"Q","color":"#0F766E","cat":"culture","type":"free","tier":"any","perk":"Q콤보 무료권 1회","cond":"Q.CLUB 회원 · 생일 달 영화표 구매 후 매표소·매점에서 확인","tip":"연 1회 · 발급일부터 1개월 · 쿠폰 사용 시 영화 환불 불가","flag":"","url":"https://www.cineq.co.kr/","kw":"씨네큐 씨네Q 영화관"},{"id":"kyobo","name":"교보문고","short":"교","color":"#1E3A5F","cat":"culture","type":"discount","tier":"tier","perk":"생일 축하 통합포인트 3,000원","cond":"교보북클럽 Prestige 회원(전년 순수구매 200만원·200P 이상) · 연 1회","tip":"일반 북클럽 등급은 없음 · 2026 Prestige 혜택은 2027.1.31까지","flag":"","url":"https://www.kyobobook.co.kr/cscenter/notice/1006824","kw":"교보 서점 북클럽 프레스티지"},{"id":"everland","name":"에버랜드","short":"에","color":"#16A34A","cat":"leisure","type":"discount","tier":"any","perk":"생일자 우대 종일권 (스마트예약 전용)","cond":"솜사탕 정회원 · 생일 ±7일 쿠폰 발급 → 받은 날부터 15일","tip":"12월 대인·청소년 30,000원 · 2026.12.31까지 · 생일자 본인만 · 증빙 지참 · 앱 알림 ON","flag":"until","url":"https://www.everland.com/everland/promotion/special-pack/CNT-1B0F143E-477A-4690-9F4E-E5D08E15A94B/01/03/02","kw":"에버랜드 솜사탕 놀이공원"},{"id":"lotteworld","name":"롯데월드 어드벤처","short":"롯","color":"#E11D48","cat":"leisure","type":"discount","tier":"any","perk":"이달의 생일자 1DAY 우대가","cond":"L.POINT 계정으로 생년월일 인증 후 온라인 예매 · 생일 달 본인","tip":"가격·기간은 매달 새 공지 · 신규 가입은 다음 날부터 예매","flag":"","url":"https://adventure.lotteworld.com/price/benefit","kw":"롯데월드 놀이공원"},{"id":"seoulland","name":"서울랜드","short":"서","color":"#2563EB","cat":"leisure","type":"discount","tier":"any","perk":"파크이용권 50% (동반 3인까지)","cond":"주민등록상 생일 달 · 신분증 제시 · 현장 발권","tip":"종일 26,000원 / 야간 22,500원 · 2026.12.31까지","flag":"until","url":"https://seoulland.co.kr/promotions/383","kw":"서울랜드 놀이공원"},{"id":"gyeongjuworld","name":"경주월드","short":"경","color":"#EA580C","cat":"leisure","type":"discount","tier":"any","perk":"종일권 50% (어른 27,000원)","cond":"홈페이지 가입 · 생일 당월 1회 · 현장 발권","tip":"현장 구매 시 인스타그램 팔로우 화면 필요","flag":"","url":"https://www.gjw.co.kr/Contents/contents.php?cmsNo=DA0400%2Fview%2F75","kw":"경주월드 놀이공원"},{"id":"eworld","name":"이월드","short":"이","color":"#DB2777","cat":"leisure","type":"discount","tier":"any","perk":"종일 24,500원 · 야간 17,500원 (동반 1인까지)","cond":"이달 생일자 · 신분증 등 인증 · 현장 결제","tip":"2026.12.31까지 · 대·중·소 구분 없이 성인가 기준","flag":"until","url":"https://eworld.kr/home/price/benefit/detail/7","kw":"이월드 놀이공원"},{"id":"daeguaqua","name":"대구아쿠아리움","short":"아","color":"#0891B2","cat":"leisure","type":"free","tier":"any","perk":"본인 무료 입장 + 동반 3명 30% 할인","cond":"생일 앞뒤 2일 · 매표소에서 신분증 제시","tip":"매표소에 직접 요청 · 다른 할인과 중복 불가","flag":"","url":"https://daeguaqua.com/aliveaqua/notice?page=2","kw":"대구 아쿠아리움 수족관"},{"id":"paradisespa","name":"파라다이스 스파 도고","short":"스","color":"#0D9488","cat":"leisure","type":"free","tier":"any","perk":"본인 스파 무료 입장 + 동반 1인 50% 할인","cond":"생일 당일 · 신분증 등 증빙 제시","tip":"현장 결제만 · 온천대욕장 단독권 제외 · 중복 할인 불가","flag":"","url":"https://www.paradisespa.co.kr/Guidance/Cards.do?MM=204","kw":"스파도고 온천 파라다이스"},{"id":"wellihilli","name":"웰리힐리파크","short":"웰","color":"#0284C7","cat":"leisure","type":"free","tier":"any","perk":"생일자 무료 쿠폰 (리프트권, 매표소 확인)","cond":"생일 당일 · 홈페이지에서 '생일자무료_방문당일생일' 쿠폰을 문자로 받아 신분증과 제출","tip":"주민등록상 생일 당일만 · 무료 범위는 매표소 확인(033-340-3370)","flag":"","url":"https://pm.wellihillipark.com/home/reservation/ResvCupnForm.do","kw":"웰리힐리 리조트 스키장"},{"id":"nseoultower","name":"N서울타워","short":"N","color":"#D97706","cat":"leisure","type":"gift","tier":"any","perk":"2인 전망 결제 시 타임캡슐 또는 사랑의 자물쇠 증정 (택1)","cond":"CJ ONE 회원 · 생일 15일 전 발급 → 31일","tip":"성인 2인 전망 결제 시 · 중복 할인 불가 · CJ PAY 제외","flag":"","url":"https://m.cjone.com/cjmmobile/guide/guidePrsCpnInfoDetail.do?cpn_cd=CP10002021050008","kw":"남산타워 서울타워 CJ ONE"},{"id":"oliveyoung","name":"올리브영","short":"올","color":"#65A30D","cat":"beauty","type":"discount","tier":"tier","perk":"생일 쿠폰 1장 (3만원 이상 2,000원 할인 — 최근 사례)","cond":"올리브 멤버스 PINK·GREEN·BLACK·GOLD · 생일 달 1일 자동 발급 → 말일","tip":"BABY 등급 제외 · 금액·최소 구매는 쿠폰 상세 확인 · 온·오프라인 통합 1회","flag":"","url":"https://www.oliveyoung.co.kr/store/main/getMembership.do","kw":"올영 올리브 멤버스"},{"id":"amoremall","name":"아모레몰","short":"아","color":"#E6007E","cat":"beauty","type":"discount","tier":"any","perk":"장바구니 최대 30% 할인 (최대 10만원)","cond":"회원 · 3만원 이상 · 생일 달 쿠폰존에서 받기 → 내려받은 뒤 15일","tip":"일부 브랜드·상품 제외 · 연 1회","flag":"","url":"https://www.amoremall.com/kr/ko/display/couponBenefit","kw":"아모레 퍼시픽"},{"id":"innisfree","name":"이니스프리","short":"이","color":"#00704A","cat":"beauty","type":"discount","tier":"tier","perk":"생일 쿠폰 40% 할인 (정상가 40만원 · 최대 16만원)","cond":"VIP·그린티클럽 등급 · 생일 당일 발급 → 7일","tip":"할인품목·상시비할인 제외 · 온라인·매장 중 1인 1회","flag":"","url":"https://www.innisfree.com/kr/ko/cu/greentea-club-membership-info","kw":"이니스프리 그린티클럽"},{"id":"aritaum","name":"아리따움","short":"아","color":"#D6336C","cat":"beauty","type":"discount","tier":"tier","perk":"생일 당일 1만원 쿠폰 자동 발급","cond":"스마트 클럽(스마트 클럽+) 회원 · 생일 당일","tip":"타 쿠폰과 중복 불가","flag":"","url":"https://www.aritaum.com/membership/jo/membership_jo_join_reg.do","kw":"아리따움 스마트클럽"},{"id":"chicor","name":"시코르","short":"시","color":"#111827","cat":"beauty","type":"discount","tier":"any","perk":"닷컴 전용 10% 할인 (5만원 이상, 최대 1만원)","cond":"신세계포인트 통합회원 · 생일 달 1일 발급 → 말일","tip":"닷컴 전용 · 일부 상품 제외","flag":"","url":"https://chicor.com/event/351","kw":"시코르 신세계포인트"},{"id":"musinsa","name":"무신사","short":"무","color":"#111827","cat":"beauty","type":"discount","tier":"any","perk":"10% 생일 쿠폰","cond":"회원 · 생일 3일 전 자동 발급 → 60일(후기 기준)","tip":"휴면·생일 3일 이내 신규 가입 제외 · 일부 브랜드 제외 · 2027.1.1 제도 개편에도 생일 쿠폰 유지","flag":"","url":"https://www.musinsa.com/cs/faq?ids=15","kw":"무신사스토어 패션"},{"id":"twenty9cm","name":"29CM","short":"29","color":"#1F2937","cat":"beauty","type":"discount","tier":"tier","perk":"생일 축하 쿠폰","cond":"29CM Family 등급(최근 12개월 1,000만점 이상) · 생일 달","tip":"일반 등급은 생일 쿠폰 없음 · 매월 1일 등급 쿠폰팩","flag":"","url":"https://www.29cm.co.kr/","kw":"이십구씨엠 29cm 패션"},{"id":"wconcept","name":"W컨셉","short":"W","color":"#7C3AED","cat":"beauty","type":"discount","tier":"tier","perk":"생일 축하 쿠폰","cond":"VIP·VVIP 등급 · 생일 달 1일 발급","tip":"등급별 쿠폰 조건은 마이페이지 확인","flag":"","url":"https://www.wconcept.co.kr/CustomerCenter/Faq/3","kw":"더블유컨셉 WCONCEPT 패션"},{"id":"nike","name":"나이키","short":"나","color":"#111827","cat":"beauty","type":"discount","tier":"any","perk":"온라인 10% 할인(최대 3만원) + 매장 5만원 이상 1만원 할인","cond":"나이키 멤버 · 생일 달 1일 오전 10시 이후 → 말일","tip":"전달 말일 하루 전까지 가입 · SNKRS·애플워치 제외 · 취소·반품 시 재발행 없음","flag":"","url":"https://www.nike.com/kr/membership","kw":"나이키 멤버"},{"id":"adidas","name":"아디다스","short":"아","color":"#111827","cat":"beauty","type":"discount","tier":"tier","perk":"생일 쿠폰 15% (VIP 20%)","cond":"아디클럽 SILVER·GOLD 15% / VIP 20% · 생일 약 7일 전 → 14일","tip":"마케팅 이메일 수신 동의 필수 · BRONZE 제외","flag":"","url":"https://www.adidas.co.kr/adiclub","kw":"아디클럽 아디다스"},{"id":"uniqlo","name":"유니클로","short":"유","color":"#E60012","cat":"beauty","type":"discount","tier":"any","perk":"생일 축하 쿠폰 5,000원 (5만원 이상 구매 시)","cond":"온라인스토어 회원 · 생년월일 등록 · 생일 달 1일 → 말일","tip":"온라인·매장 중 한 곳만 · 다른 쿠폰 중복 불가 · 생일 달 등록 시 당일 지급","flag":"","url":"https://www.uniqlo.com/kr/ko/membership","kw":"유니클로 의류"},{"id":"abcmart","name":"ABC마트","short":"AB","color":"#1D4ED8","cat":"beauty","type":"discount","tier":"any","perk":"생일 해당 월 10,000원 할인 쿠폰","cond":"멤버십 회원 · 생일 달","tip":"사용 조건(최소 구매금액·온라인/매장)은 쿠폰 확인","flag":"","url":"https://abcmart.a-rt.com/promotion/event/main","kw":"에이비씨마트 신발"},{"id":"ssfshop","name":"SSF샵","short":"S","color":"#334155","cat":"beauty","type":"discount","tier":"tier","perk":"생일 축하 금액권 1만~10만원 (등급별)","cond":"삼성패션 멤버십 FAMILY 이상 · 생일 달 초 발급 → 다음 달 말일","tip":"DIAMOND 10만 / PLATINUM 5만 / GOLD 3만 / SILVER 2만 / BRONZE·FAMILY 1만 · 아울렛·면세점·입점 상품 제외","flag":"","url":"https://www.ssfshop.com/public/common/information/membership/info","kw":"에스에스에프 삼성패션 빈폴"},{"id":"iparkmall","name":"아이파크몰 용산점","short":"아","color":"#0F172A","cat":"beauty","type":"free","tier":"any","perk":"조각 케이크 무료 교환권","cond":"멤버십 앱 가입(만 14세 이상, 본인 명의 휴대폰) · 생일 달 쿠폰함(F&B)에 발급","tip":"교환 매장·메뉴는 쿠폰마다 다름 · 유효기간 내 사용","flag":"","url":"https://www.iparkmall.co.kr/membership/membershipapp","kw":"아이파크몰 용산 쇼핑몰"},{"id":"doota","name":"두타몰","short":"두","color":"#475569","cat":"beauty","type":"free","tier":"any","perk":"생일 음료 이용권","cond":"멤버십 가입(만 14세 이상) · 생일 14일 전 앱 자동 발급","tip":"교환 매장·음료는 앱에서 확인 · 연 1회","flag":"","url":"https://www.doota-mall.com/member/membership.do","kw":"두타 쇼핑몰 동대문"},{"id":"ikea","name":"이케아","short":"이","color":"#0058A3","cat":"beauty","type":"free","tier":"any","perk":"매장 레스토랑 애플타르트 쿠폰","cond":"IKEA Family · 마케팅·이메일 수신 동의 · 생일 7일 전 이메일 발송","tip":"2027.1.21부터 생일 케이크 쿠폰 종료(서울신문 2026.12.22) · 매장 레스토랑 한정 · 스팸함 확인","flag":"ending","url":"https://www.ikea.com/kr/ko/customer-service/knowledge/articles/fd4b29g9-7e76-4484-b1b5-5gf4e6fcb285.html","kw":"이케아 IKEA Family 가구"},{"id":"jestina","name":"제이에스티나","short":"제","color":"#B76E79","cat":"beauty","type":"discount","tier":"tier","perk":"생일 포인트 1만~10만P (등급별)","cond":"회원 · 생일 달 1일 자동 적립 → 말일 소멸","tip":"정상상품 결제액의 50%까지 사용 · 면세점·아울렛 제외","flag":"","url":"https://www.jestina.co.kr/","kw":"제이에스티나 주얼리"},{"id":"cosrx","name":"코스알엑스","short":"코","color":"#1F2937","cat":"beauty","type":"discount","tier":"tier","perk":"생일 적립금 2,000~1만원 (등급별)","cond":"공식몰 회원 · 생일 3일 전 쿠폰함 발급 → 7일 내 주문","tip":"등급은 직전 6개월 결제액 기준 · 적립금 유효 1년","flag":"","url":"https://www.cosrx.co.kr/","kw":"코스알엑스 스킨케어"},{"id":"sabon","name":"사봉","short":"사","color":"#8B5E3C","cat":"beauty","type":"discount","tier":"any","perk":"핸드크림 10ml + 10% 할인 쿠폰","cond":"공식몰 회원 · 생년월일 등록 · 생일 달","tip":"등급 무관 · 사은품 수령 조건은 안내 확인","flag":"","url":"https://www.sabon.co.kr/","kw":"사봉 SABON"},{"id":"montbell","name":"몽벨","short":"몽","color":"#0B5394","cat":"beauty","type":"discount","tier":"tier","perk":"생일 축하 10,000 포인트","cond":"회원 · 생일 전월까지 구매 실적 1회 이상 · 생일 달 1일 적립 → 30일","tip":"미사용 시 30일 후 소멸 · SNS 가입자는 생일 확인 필요","flag":"","url":"https://www.montbell.co.kr/","kw":"몽벨 아웃도어"},{"id":"kolonmall","name":"코오롱몰","short":"코","color":"#0F766E","cat":"beauty","type":"discount","tier":"tier","perk":"생일 마일리지 5,000M (스타터 등급)","cond":"최근 1년 50만원 이상 구매 · SMS·앱 푸시 수신 동의 · 생일 달 1일 → 말일","tip":"주문금액의 20%까지 사용 · 상위 등급 금액은 앱 확인","flag":"","url":"https://www.kolonmall.com/","kw":"코오롱 OLO 클럽"},{"id":"handsome","name":"한섬","short":"한","color":"#1E293B","cat":"beauty","type":"discount","tier":"tier","perk":"생일 축하 바우처 + 생일 마일리지 (구매 실적 차등)","cond":"더한섬닷컴 THE 클럽 회원 · 생일 달 1일 오후 2시 이후 → 말일","tip":"최근 1년 온·오프라인 구매 실적이 기준 · 일부 브랜드·상품 제외","flag":"","url":"https://www.thehandsome.com/ko/CS/onlineMemberBenefit","kw":"더한섬닷컴 한섬 패션"},{"id":"kt","name":"KT 멤버십","short":"KT","color":"#C7007D","cat":"life","type":"gift","tier":"any","perk":"2027년 개편 — 전 등급 롯데시네마 1+1 · 에버랜드 50% · 배스킨라빈스 케이크 4천원 · 도미노 25% / VVIP 초이스: 롯데시네마 2매 또는 꾸까 꽃다발","cond":"KT 멤버십 고객 · 생일 달 앱 '생일 배너'에서 받기 · 생일 달 한정","tip":"2027.1.1부터 던킨·할리스·스타벅스 생일 혜택은 빠짐 · 도미노·에버랜드는 전 등급","flag":"change","url":"https://membership.kt.com/","kw":"케이티 통신사 KT멤버십"},{"id":"cjone","name":"CJ ONE","short":"CJ","color":"#E71A0F","cat":"life","type":"discount","tier":"any","perk":"생일 축하 쿠폰 10종 (CGV 매점 콤보 50% · 빕스 1만원 · 더플레이스 샐러드 · 제일제면소 3천원 · CJ더마켓·CJ온스타일 3천원 · N서울타워 증정 등)","cond":"CJ ONE 회원 누구나 · 생일 15일 전 발급 · 쿠폰별 31일 또는 60일","tip":"연 1회 · 생일을 과거 날짜로 바꾸면 사용 불가","flag":"","url":"https://www.cjone.com/cjmweb/event-coupon/coupon.do","kw":"씨제이원 CJONE 빕스 CGV"},{"id":"happypoint","name":"해피포인트","short":"해","color":"#F43F5E","cat":"life","type":"free","tier":"tier","perk":"브랜드 생일 쿠폰 1장 (5종 중 택1)","cond":"해피포인트 FAMILY 등급 이상(6개월 25만원·20회) · 생일 ±14일 중 선택","tip":"던킨·배라·파리크라상·잠바·파스쿠찌 중 1개 · 발급 후 30일 · 2026년 개편으로 브랜드 쿠폰팩 축소","flag":"","url":"https://www.happypointcard.com/","kw":"해피포인트 SPC 해피오더"},{"id":"maeil","name":"매일유업 공식몰","short":"매","color":"#0B63CE","cat":"life","type":"discount","tier":"any","perk":"생일 축하 포인트 3,000P","cond":"매일다이렉트 회원 · 생일 달 이벤트 페이지에서 '포인트 받기' → 14일 내 사용","tip":"매달 3명 제품 증정 추첨도 있음","flag":"","url":"https://direct.maeil.com/m/event/index.do?name=birthday&date=202403","kw":"매일다이렉트 매일유업 우유"},{"id":"allthatwash","name":"올댓워시","short":"올","color":"#0284C7","cat":"life","type":"free","tier":"any","perk":"프리미엄 코스 자동세차 무료 쿠폰 (정가 15,000원)","cond":"올댓워시 앱 회원(무료 가입) · 생일","tip":"지점마다 사용 기한·운영 방침 다름 · 노터치 자동세차","flag":"","url":"https://allthatwash.com/Fare","kw":"세차 올댓워시"},{"id":"chaevi","name":"채비","short":"채","color":"#10B981","cat":"life","type":"discount","tier":"any","perk":"생일 축하 충전 크레딧 자동 지급","cond":"채비 앱 회원(4.3.1 이상) · 생일","tip":"전기차 충전에 사용 · 금액·유효기간은 앱 확인","flag":"","url":"https://www.chaevi.co.kr/","kw":"채비 전기차 충전"},{"id":"imwell","name":"아임웰","short":"아","color":"#16A34A","cat":"life","type":"discount","tier":"any","perk":"생일 축하 마일리지 3,000원","cond":"아임웰 몰 회원 가입","tip":"사용 조건·유효기간은 몰 안내 확인","flag":"","url":"https://www.imwell.co.kr/","kw":"아임웰 건강식품"},{"id":"cjthemarket","name":"CJ더마켓","short":"CJ","color":"#E11D48","cat":"life","type":"discount","tier":"any","perk":"3만원 이상 구매 시 3,000원 중복 할인","cond":"CJ ONE 회원 · 생일 15일 전 발급 → 31일(상세 기준)","tip":"일부 상품 제외 · 연 1회","flag":"","url":"https://www.cjthemarket.com/","kw":"CJ제일제당 더마켓"},{"id":"cjonstyle","name":"CJ온스타일","short":"CJ","color":"#E11D48","cat":"life","type":"discount","tier":"any","perk":"5만원 이상 상품 구매 시 3,000원 할인","cond":"CJ ONE 회원 · 생일 15일 전 발급 → 31일","tip":"1개 상품 기준 · 보험·여행·렌탈·도서·백화점 등 제외","flag":"","url":"https://www.cjonstyle.com/","kw":"CJ온스타일 온스타일 홈쇼핑"},{"id":"fcOnline","name":"EA SPORTS FC 온라인","short":"EA","color":"#059669","cat":"game","type":"gift","tier":"any","perk":"TOP CLASS 7일 이용권","cond":"생일 당일 웹상점 생일 페이지 로그인 후 수령 · 넥슨 계정","tip":"게임 내 [아이템] > [보관함]으로 지급(최대 30분 지연) · 생일 특별 상품은 유료","flag":"","url":"https://shop.fconline.nexon.com/newbirthDay","kw":"피파 FC온라인 넥슨"},{"id":"genshin","name":"원신","short":"원","color":"#4F46E5","cat":"game","type":"gift","tier":"any","perk":"여행자에게 주는 케이크 (연약한 레진 1개 포함)","cond":"프로필에 생일 입력 · 생일 당일 로그인 → 우편함","tip":"당일 접속하지 않으면 받지 못함 · 생일 변경 불가 · 연 1회","flag":"","url":"https://genshin.hoyoverse.com/ko/","kw":"겐신 호요버스"},{"id":"hsr","name":"붕괴: 스타레일","short":"붕","color":"#7C3AED","cat":"game","type":"gift","tier":"any","perk":"성옥 100개 + 생일 케이크(기념품)","cond":"개척자 프로필에 생일 설정 · 생일 접속 → 우편함","tip":"생일 변경 불가 · 연 1회 · 케이크 구성은 해마다 변경","flag":"","url":"https://hsr.hoyoverse.com/ko/","kw":"스타레일 붕괴 호요버스"},{"id":"zzz","name":"젠레스 존 제로","short":"젠","color":"#111827","cat":"game","type":"gift","tier":"any","perk":"생일 꽃 선물 아이템 + 명함(Stargazy)","cond":"게임 설정에 생일 등록 · 생일 당일 로그인(서버 시간)","tip":"당일 놓치면 지급 없음 · 2월 29일생은 평년 2월 28일","flag":"","url":"https://zenless.hoyoverse.com/ko/","kw":"젠제로 ZZZ 호요버스"},{"id":"wuthering","name":"명조: 워더링 웨이브","short":"명","color":"#0EA5E9","cat":"game","type":"gift","tier":"any","perk":"생일 케이크·왕관·오르골·결정 용제 2개","cond":"게임 프로필에 생일 설정(1회) · 생일 7일 안 접속 → 우편","tip":"30일 안이면 우편 수령 · 케이크 구성은 해마다 바뀔 수 있음","flag":"","url":"https://wutheringwaves.kurogames.com/kr/","kw":"명조 워더링웨이브 쿠로게임즈"},{"id":"darkness","name":"어둠의전설","short":"어","color":"#7F1D1D","cat":"game","type":"gift","tier":"any","perk":"생일선물상자 (망토·엠블럼 등 게임 아이템)","cond":"본인인증 넥슨ID · 생일 전후 14일 쿠폰함에서 수령","tip":"넥슨ID당 연 1회 · 쿠폰 발급 후 365일 사용 · 캐릭터 간 이동 불가","flag":"","url":"https://lod.nexon.com/event/Common/EventBirthday.aspx","kw":"어둠의전설 넥슨"},{"id":"wows","name":"월드 오브 워쉽","short":"W","color":"#1D4ED8","cat":"game","type":"gift","tier":"any","perk":"프리미엄 계정 7일 + 고급 화물 2개","cond":"생년월일·이메일 인증 · 생일부터 14일 안 접속","tip":"365일에 한 번 · 최근 1년 전투 1회 이상","flag":"","url":"https://worldofwarships.asia/ko/","kw":"월오쉽 워게이밍"}];
+  var CATS = [
+    { id: 'all', label: '전체' },
+    { id: 'cafe', label: '카페·디저트' },
+    { id: 'food', label: '외식·뷔페' },
+    { id: 'culture', label: '영화·서점' },
+    { id: 'leisure', label: '테마파크·레저' },
+    { id: 'beauty', label: '뷰티·패션·쇼핑' },
+    { id: 'life', label: '통신·포인트·생활' },
+    { id: 'game', label: '게임·온라인' }
+  ];
+  var CAT_LABEL = {};
+  for (var ci = 0; ci < CATS.length; ci++) CAT_LABEL[CATS[ci].id] = CATS[ci].label;
+  var TYPE_LABEL = { free: '무료', gift: '1+1·증정', discount: '할인·포인트' };
+  var TYPES = [
+    { id: 'all', label: '전체' },
+    { id: 'free', label: '무료만' },
+    { id: 'gift', label: '1+1·증정' },
+    { id: 'discount', label: '할인·포인트' }
+  ];
+  var FLAG_LABEL = { ending: '종료 예정', change: '2027 변경', until: '2026.12.31까지' };
+  var PAGE = 18;
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+  function norm(s) { return String(s || '').toLowerCase().replace(/\s+/g, ''); }
+
+  for (var di = 0; di < DATA.length; di++) {
+    var item = DATA[di];
+    item._catLabel = CAT_LABEL[item.cat] || '';
+    item._q = norm([item.name, item.perk, item.cond, item.tip, item.kw, item._catLabel, TYPE_LABEL[item.type],
+      item.tier === 'any' ? '누구나' : '등급 필요', FLAG_LABEL[item.flag] || ''].join(' '));
+  }
+
+  var grid = $('brandGrid');
+  if (!grid) return;
+
+  var state = { cat: 'all', type: 'all', any: false, q: '', limit: PAGE };
+
+  function matches(b, skipCat, skipType, skipAny) {
+    if (!skipCat && state.cat !== 'all' && b.cat !== state.cat) return false;
+    if (!skipType && state.type !== 'all' && b.type !== state.type) return false;
+    if (!skipAny && state.any && b.tier !== 'any') return false;
+    if (state.q && b._q.indexOf(state.q) < 0) return false;
+    return true;
+  }
+  function filtered() {
+    var out = [];
+    for (var i = 0; i < DATA.length; i++) if (matches(DATA[i])) out.push(DATA[i]);
+    return out;
+  }
+  function catCount(id) {
+    var n = 0;
+    for (var i = 0; i < DATA.length; i++) {
+      var b = DATA[i];
+      if ((id === 'all' || b.cat === id) && matches(b, true, false, false)) n++;
+    }
+    return n;
+  }
+  function typeCount(id) {
+    var n = 0;
+    for (var i = 0; i < DATA.length; i++) {
+      var b = DATA[i];
+      if ((id === 'all' || b.type === id) && matches(b, false, true, false)) n++;
+    }
+    return n;
+  }
+
+  function cardHtml(b) {
+    var badges = '<span class="bb bb-' + b.type + '">' + esc(TYPE_LABEL[b.type]) + '</span>';
+    badges += b.tier === 'any' ? '<span class="bb bb-any">누구나</span>' : '<span class="bb bb-tier">등급 필요</span>';
+    if (b.flag) badges += '<span class="bb bb-' + b.flag + '">' + esc(FLAG_LABEL[b.flag]) + '</span>';
+    var two = (b.short || '').length > 1;
+    return '<article class="bcard" data-id="' + esc(b.id) + '" data-cat="' + esc(b.cat) + '" data-type="' + esc(b.type) + '" data-tier="' + esc(b.tier) + '">' +
+      '<div class="bcard-top">' +
+        '<span class="bm' + (two ? ' bm-2' : '') + '" style="background:' + esc(b.color) + '" aria-hidden="true">' + esc(b.short) + '</span>' +
+        '<div class="brand-info">' +
+          '<div class="brand-name-row"><h3 class="brand-name">' + esc(b.name) + '</h3><span class="btag">' + esc(b._catLabel) + '</span></div>' +
+          '<div class="bbadges">' + badges + '</div>' +
+        '</div>' +
+      '</div>' +
+      '<p class="brand-perk">' + esc(b.perk) + '</p>' +
+      '<p class="brand-cond">' + esc(b.cond) + '</p>' +
+      (b.tip ? '<p class="brand-tip"><b>주의</b> · ' + esc(b.tip) + '</p>' : '') +
+      '<div class="bcard-foot">' +
+        '<span class="bcheck">2026.12 확인</span>' +
+        '<a class="brand-go" href="' + esc(b.url) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(b.name) + ' 공식 안내 새 창으로 열기">공식 안내 ↗</a>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function renderChips() {
+    var cats = '';
+    for (var i = 0; i < CATS.length; i++) {
+      var c = CATS[i];
+      cats += '<button type="button" class="bchip' + (state.cat === c.id ? ' is-on' : '') + '" data-bcat="' + c.id + '" aria-pressed="' + (state.cat === c.id ? 'true' : 'false') + '">' + esc(c.label) + ' <span class="cnt">' + catCount(c.id) + '</span></button>';
+    }
+    $('brandCats').innerHTML = cats;
+    var types = '';
+    for (var j = 0; j < TYPES.length; j++) {
+      var t = TYPES[j];
+      types += '<button type="button" class="bchip bchip-type' + (state.type === t.id ? ' is-on' : '') + '" data-btype="' + t.id + '" aria-pressed="' + (state.type === t.id ? 'true' : 'false') + '">' + esc(t.label) + ' <span class="cnt">' + typeCount(t.id) + '</span></button>';
+    }
+    $('brandTypes').innerHTML = types;
+    var anyBtn = $('brandAnyOnly');
+    anyBtn.classList.toggle('is-on', state.any);
+    anyBtn.setAttribute('aria-pressed', state.any ? 'true' : 'false');
+  }
+
+  function render() {
+    renderChips();
+    var list = filtered();
+    var shown = list.slice(0, state.limit);
+    grid.innerHTML = shown.map(cardHtml).join('');
+    var rest = list.length - shown.length;
+    if (rest > 0) {
+      $('brandMore').hidden = false;
+      $('brandMoreBtn').innerHTML = '더 보기 <b>(' + rest + '곳 남음)</b>';
+    } else {
+      $('brandMore').hidden = true;
+    }
+    $('brandEmpty').hidden = list.length !== 0;
+    var total = DATA.length;
+    $('brandTotal').textContent = '총 ' + total + '곳';
+    var cFree = 0, cGift = 0, cDisc = 0, cAny = 0;
+    for (var i = 0; i < total; i++) {
+      if (DATA[i].type === 'free') cFree++;
+      else if (DATA[i].type === 'gift') cGift++;
+      else cDisc++;
+      if (DATA[i].tier === 'any') cAny++;
+    }
+    $('brandSummaryLine').innerHTML = '<b>무료 ' + cFree + '</b> · <b>1+1/증정 ' + cGift + '</b> · <b>할인/포인트 ' + cDisc + '</b> · <b>누구나 가능 ' + cAny + '</b>곳' +
+      (list.length !== total ? ' — 지금 조건에 맞는 혜택 <b>' + list.length + '곳</b>' : '');
+    $('brandPill').textContent = '🎁 ' + total + '곳 · 2026.12 확인';
+    $('brandSearchClear').hidden = !state.q;
+    grid.setAttribute('data-shown', String(shown.length));
+    grid.setAttribute('data-total', String(list.length));
+    window.BPBrands = { total: total, shown: shown.length, filtered: list.length,
+      state: { cat: state.cat, type: state.type, any: state.any, q: state.q, limit: state.limit } };
+  }
+
+  $('brandCats').addEventListener('click', function (e) {
+    var t = e.target.closest('[data-bcat]'); if (!t) return;
+    state.cat = t.getAttribute('data-bcat'); state.limit = PAGE; render();
+  });
+  $('brandTypes').addEventListener('click', function (e) {
+    var t = e.target.closest('[data-btype]'); if (!t) return;
+    state.type = t.getAttribute('data-btype'); state.limit = PAGE; render();
+  });
+  $('brandAnyOnly').addEventListener('click', function () {
+    state.any = !state.any; state.limit = PAGE; render();
+  });
+  var searchTimer = null;
+  var searchEl = $('brandSearch');
+  searchEl.addEventListener('input', function () {
+    if (searchTimer) clearTimeout(searchTimer);
+    searchTimer = setTimeout(function () {
+      state.q = norm(searchEl.value); state.limit = PAGE; render();
+    }, 80);
+  });
+  $('brandSearchClear').addEventListener('click', function () {
+    searchEl.value = ''; state.q = ''; state.limit = PAGE; render(); searchEl.focus();
+  });
+  $('brandMoreBtn').addEventListener('click', function () { state.limit += PAGE; render(); });
+  $('brandAllBtn').addEventListener('click', function () { state.limit = Math.max(state.limit, filtered().length); render(); });
+  $('brandResetBtn').addEventListener('click', function () {
+    state.cat = 'all'; state.type = 'all'; state.any = false; state.q = ''; state.limit = PAGE;
+    searchEl.value = ''; render();
+  });
+
+  render();
+})();
 </script>
 <script>
 (function () {
