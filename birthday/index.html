@@ -888,27 +888,24 @@ h1,h2,h3,p{margin:0}
 .ggrid{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px}
 @media (max-width:359px){ .ggrid{grid-template-columns:1fr} }
 @media (min-width:960px){ .ggrid{grid-template-columns:repeat(3, minmax(0, 1fr)); gap:12px} }
-.gcard{display:flex; flex-direction:column; gap:8px; padding:12px; border-radius:18px; background:var(--surface); border:1px solid var(--line); box-shadow:var(--shadow-sm); min-width:0}
-@media (min-width:480px){ .gcard{padding:14px; border-radius:20px; gap:9px} }
-.gcard-top{display:flex; align-items:flex-start; gap:9px; min-width:0}
-@media (max-width:479.98px){ .gcard-top{flex-direction:column; gap:7px} }
-.gicon{width:42px; height:42px; flex:none; border-radius:12px; display:grid; place-items:center; background:color-mix(in srgb, var(--gi) 14%, var(--surface)); border:1px solid color-mix(in srgb, var(--gi) 26%, var(--line)); color:var(--gi)}
-.gicon svg{display:block; width:23px; height:23px}
-@media (min-width:480px){ .gicon{width:48px; height:48px; border-radius:14px} .gicon svg{width:26px; height:26px} }
-.gi-cream{--gi:#BE185D} .gi-coffee{--gi:#92400E} .gi-candle{--gi:#BE123C} .gi-tumbler{--gi:#0369A1}
-.gi-cookie{--gi:#B45309} .gi-body{--gi:#4338CA} .gi-towel{--gi:#047857} .gi-moodlamp{--gi:#A16207}
-.gi-diffuser{--gi:#6D28D9} .gi-massage{--gi:#BE123C} .gi-health{--gi:#B91C1C} .gi-fruit{--gi:#15803D}
-@media (prefers-color-scheme: dark){
-  .gi-cream{--gi:#F9A8D4} .gi-coffee{--gi:#FCD34D} .gi-candle{--gi:#FDA4AF} .gi-tumbler{--gi:#7DD3FC}
-  .gi-cookie{--gi:#FCD34D} .gi-body{--gi:#A5B4FC} .gi-towel{--gi:#6EE7B7} .gi-moodlamp{--gi:#FDE68A}
-  .gi-diffuser{--gi:#C4B5FD} .gi-massage{--gi:#FDA4AF} .gi-health{--gi:#FCA5A5} .gi-fruit{--gi:#86EFAC}
-}
-.gcard-info{min-width:0; display:flex; flex-direction:column; gap:4px; align-items:flex-start}
+.gcard{display:flex; flex-direction:column; gap:7px; padding:10px 10px 11px; border-radius:18px; background:var(--surface); border:1px solid var(--line); box-shadow:var(--shadow-sm); min-width:0; overflow:hidden}
+@media (min-width:480px){ .gcard{padding:12px 12px 13px; border-radius:20px; gap:8px} }
+/* 선물 제품 사진 썸네일: 카드 상단 꽉 차는 4:3 라운드 · aspect-ratio 고정으로 CLS 0 */
+.gphoto{position:relative; margin:-10px -10px 3px; aspect-ratio:4 / 3; overflow:hidden; border-radius:17px 17px 0 0; background:linear-gradient(135deg,#F7EFE6 0%,#EFE2D3 100%)}
+@media (min-width:480px){ .gphoto{margin:-12px -12px 4px; border-radius:19px 19px 0 0} }
+.gphoto img{display:block; width:100%; height:100%; object-fit:cover}
 .gtag{align-self:flex-start; display:inline-flex; align-items:center; padding:2px 8px; border-radius:999px; background:var(--coral-soft); color:var(--coral-deep); font-size:10.5px; font-weight:800; letter-spacing:-.01em; white-space:nowrap}
+.gphoto .gtag{position:absolute; top:7px; left:7px; z-index:1; padding:3px 9px; background:rgba(255,255,255,.9); color:#9F1239; font-size:11px; box-shadow:0 2px 8px rgba(60,30,10,.14); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px)}
+@media (min-width:480px){ .gphoto .gtag{top:9px; left:9px; font-size:11.5px} }
 .gtitle{font-size:14px; font-weight:800; letter-spacing:-.025em; line-height:1.3; color:var(--ink); overflow-wrap:anywhere; margin:0}
 @media (min-width:480px){ .gtitle{font-size:15px} }
-.gsub{font-size:12px; font-weight:600; color:var(--ink-2); line-height:1.5}
+/* 대표 인기 브랜드 예시 한 줄 (사진은 연출 이미지 — 특정 브랜드 제품 사진 아님) */
+.gbrands{margin:0; font-size:11px; font-weight:700; color:var(--ink-2); line-height:1.45; letter-spacing:-.01em; overflow-wrap:anywhere}
+@media (min-width:480px){ .gbrands{font-size:12px} }
+.gbrands-k{color:var(--coral-deep); font-weight:800}
+.gsub{font-size:11.5px; font-weight:600; color:var(--ink-2); line-height:1.45; margin:0}
 @media (min-width:480px){ .gsub{font-size:12.5px} }
+.gimgnote{margin:10px 2px 0; font-size:11.5px; font-weight:600; color:var(--ink-2); line-height:1.55; letter-spacing:-.01em}
 .gacts{display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; padding-top:4px}
 .gbtn{flex:1 1 auto; display:inline-flex; align-items:center; justify-content:center; gap:4px; min-height:44px; padding:0 8px; border-radius:12px; font-size:12px; font-weight:800; text-decoration:none; white-space:nowrap; letter-spacing:-.01em; border:1.5px solid transparent; cursor:pointer; transition:background .15s, border-color .15s, color .15s, transform .1s}
 @media (min-width:480px){ .gbtn{min-height:42px; padding:0 12px; font-size:12.5px} }
@@ -1224,6 +1221,9 @@ h1,h2,h3,p{margin:0}
 
       <!-- 예산별 선물 카드 12개 -->
       <div class="ggrid" id="giftGrid"></div>
+
+      <!-- 사진·브랜드 표기 고지: 사진은 연출 이미지(특정 브랜드 제품 사진·제휴 아님) -->
+      <p class="gimgnote" id="giftImgNote">※ 선물 사진은 분위기를 담은 연출 이미지이고, 브랜드 이름은 같은 종류의 인기 브랜드 예시예요. 사진 속 제품이 해당 브랜드 제품이거나 공식 제휴를 뜻하지 않아요.</p>
 
       <!-- 기프티콘 · 제휴 문의 -->
       <div class="gifts glegacy">
@@ -2042,7 +2042,7 @@ var BPQR = (function () {
 
 </script>
 <!-- 수익 설정 파일(work/birthday-src/affiliate-links.json)을 빌드가 여기에 주입한다. 비어 있으면 정직한 기본 상태. -->
-<script id="bpAffiliateConfig" type="application/json">{"ga4_measurement_id":"","toss_sharelink_home_url":"","disclosure_text":"이 영역의 일부 링크는 토스쇼핑 쉐어링크·쿠팡 파트너스 활동의 일환으로, 구매 시 일정액의 수수료를 제공받습니다.","gifts":[{"id":"g01","budget":"1만원대","title":"핸드크림·립밤 기프트 세트","sub":"가벼운 직장 동료·친구 생일선물","tag":"부담 없는","icon":"cream","search_q":"핸드크림 선물세트","toss_url":"","coupang_url":""},{"id":"g02","budget":"1만원대","title":"드립백 커피·티백 선물박스","sub":"커피 좋아하는 동료·선배에게","tag":"인기","icon":"coffee","search_q":"드립백 커피 선물세트","toss_url":"","coupang_url":""},{"id":"g03","budget":"1만원대","title":"향초·디퓨저 미니 세트","sub":"방 분위기를 좋아하는 친구에게","tag":"센스","icon":"candle","search_q":"향초 디퓨저 미니 선물세트","toss_url":"","coupang_url":""},{"id":"g04","budget":"3만원대","title":"스텐 보온 텀블러·머그 세트","sub":"매일 쓰는 실용 선물로 좋아요","tag":"실용","icon":"tumbler","search_q":"스텐 텀블러 머그 선물세트","toss_url":"","coupang_url":""},{"id":"g05","budget":"3만원대","title":"수제 쿠키·디저트 답례 박스","sub":"감사·답례 선물로 무난해요","tag":"정성","icon":"cookie","search_q":"수제 쿠키 디저트 답례 선물세트","toss_url":"","coupang_url":""},{"id":"g06","budget":"3만원대","title":"입욕제·바디워시 기프트 세트","sub":"푹 쉬고 싶은 친구·동료에게","tag":"힐링","icon":"body","search_q":"입욕제 바디워시 선물세트","toss_url":"","coupang_url":""},{"id":"g07","budget":"5만원대","title":"프리미엄 타월·홈웨어 세트","sub":"집에서 쓰기 좋은 선물","tag":"고급","icon":"towel","search_q":"프리미엄 타월 홈웨어 선물세트","toss_url":"","coupang_url":""},{"id":"g08","budget":"5만원대","title":"무선 무드등·미니 가습기","sub":"인테리어·책상 위 센스 선물","tag":"센스","icon":"moodlamp","search_q":"무선 무드등 미니 가습기 선물","toss_url":"","coupang_url":""},{"id":"g09","budget":"5만원대","title":"아로마·우드 디퓨저 대형","sub":"공간을 채우는 향 선물","tag":"분위기","icon":"diffuser","search_q":"아로마 우드 디퓨저 대형 선물세트","toss_url":"","coupang_url":""},{"id":"g10","budget":"부모님·연인","title":"목·어깨 무선 마사지기","sub":"부모님·연인에게 편안한 선물","tag":"효도","icon":"massage","search_q":"목 어깨 무선 마사지기 선물","toss_url":"","coupang_url":""},{"id":"g11","budget":"부모님·연인","title":"홍삼·건강즙 선물세트","sub":"건강을 바라는 마음을 담아","tag":"건강","icon":"health","search_q":"홍삼 건강즙 선물세트","toss_url":"","coupang_url":""},{"id":"g12","budget":"부모님·연인","title":"과일·견과 프리미엄 선물박스","sub":"부모님·거래처에 정갈한 선물","tag":"프리미엄","icon":"fruit","search_q":"과일 견과 프리미엄 선물박스","toss_url":"","coupang_url":""}]}</script>
+<script id="bpAffiliateConfig" type="application/json">{"ga4_measurement_id":"","toss_sharelink_home_url":"","disclosure_text":"이 영역의 일부 링크는 토스쇼핑 쉐어링크·쿠팡 파트너스 활동의 일환으로, 구매 시 일정액의 수수료를 제공받습니다.","gifts":[{"id":"g01","budget":"1만원대","title":"핸드크림·립밤 기프트 세트","sub":"가벼운 직장 동료·친구 생일선물","tag":"부담 없는","icon":"cream","image":"g01.webp","brands":"록시땅 · 버츠비 · 카밀 등","search_q":"핸드크림 선물세트","toss_url":"","coupang_url":""},{"id":"g02","budget":"1만원대","title":"드립백 커피·티백 선물박스","sub":"커피 좋아하는 동료·선배에게","tag":"인기","icon":"coffee","image":"g02.webp","brands":"스타벅스 · 카누 · 폴바셋 등","search_q":"드립백 커피 선물세트","toss_url":"","coupang_url":""},{"id":"g03","budget":"1만원대","title":"향초·디퓨저 미니 세트","sub":"방 분위기를 좋아하는 친구에게","tag":"센스","icon":"candle","image":"g03.webp","brands":"양키캔들 · 코코도르 · 헤트라스 등","search_q":"향초 디퓨저 미니 선물세트","toss_url":"","coupang_url":""},{"id":"g04","budget":"3만원대","title":"스텐 보온 텀블러·머그 세트","sub":"매일 쓰는 실용 선물로 좋아요","tag":"실용","icon":"tumbler","image":"g04.webp","brands":"스탠리 · 락앤락 · 스타벅스 등","search_q":"스텐 텀블러 머그 선물세트","toss_url":"","coupang_url":""},{"id":"g05","budget":"3만원대","title":"수제 쿠키·디저트 답례 박스","sub":"감사·답례 선물로 무난해요","tag":"정성","icon":"cookie","image":"g05.webp","brands":"파리바게뜨 · 뚜레쥬르 · 성심당 등","search_q":"수제 쿠키 디저트 답례 선물세트","toss_url":"","coupang_url":""},{"id":"g06","budget":"3만원대","title":"입욕제·바디워시 기프트 세트","sub":"푹 쉬고 싶은 친구·동료에게","tag":"힐링","icon":"body","image":"g06.webp","brands":"러쉬 · 더바디샵 · 이솝 등","search_q":"입욕제 바디워시 선물세트","toss_url":"","coupang_url":""},{"id":"g07","budget":"5만원대","title":"프리미엄 타월·홈웨어 세트","sub":"집에서 쓰기 좋은 선물","tag":"고급","icon":"towel","image":"g07.webp","brands":"송월타월 · 태극타월 · 자주 등","search_q":"프리미엄 타월 홈웨어 선물세트","toss_url":"","coupang_url":""},{"id":"g08","budget":"5만원대","title":"무선 무드등·미니 가습기","sub":"인테리어·책상 위 센스 선물","tag":"센스","icon":"moodlamp","image":"g08.webp","brands":"루미르 · 오아 · 무아스 등","search_q":"무선 무드등 미니 가습기 선물","toss_url":"","coupang_url":""},{"id":"g09","budget":"5만원대","title":"아로마·우드 디퓨저 대형","sub":"공간을 채우는 향 선물","tag":"분위기","icon":"diffuser","image":"g09.webp","brands":"코코도르 · 헤트라스 · 우드윅 등","search_q":"아로마 우드 디퓨저 대형 선물세트","toss_url":"","coupang_url":""},{"id":"g10","budget":"부모님·연인","title":"목·어깨 무선 마사지기","sub":"부모님·연인에게 편안한 선물","tag":"효도","icon":"massage","image":"g10.webp","brands":"제스파 · 클럭 · 풀리오 등","search_q":"목 어깨 무선 마사지기 선물","toss_url":"","coupang_url":""},{"id":"g11","budget":"부모님·연인","title":"홍삼·건강즙 선물세트","sub":"건강을 바라는 마음을 담아","tag":"건강","icon":"health","image":"g11.webp","brands":"정관장 · 종근당건강 · 정원삼 등","search_q":"홍삼 건강즙 선물세트","toss_url":"","coupang_url":""},{"id":"g12","budget":"부모님·연인","title":"과일·견과 프리미엄 선물박스","sub":"부모님·거래처에 정갈한 선물","tag":"프리미엄","icon":"fruit","image":"g12.webp","brands":"현대백화점 · 올가 · 넛츠앤베리스 등","search_q":"과일 견과 프리미엄 선물박스","toss_url":"","coupang_url":""}],"gift_images":{"g01":"gifts/g01.webp","g02":"gifts/g02.webp","g03":"gifts/g03.webp","g04":"gifts/g04.webp","g05":"gifts/g05.webp","g06":"gifts/g06.webp","g07":"gifts/g07.webp","g08":"gifts/g08.webp","g09":"gifts/g09.webp","g10":"gifts/g10.webp","g11":"gifts/g11.webp","g12":"gifts/g12.webp"}}</script>
 <script>
 /* GA4 이벤트 훅 — ga4_measurement_id가 연결돼 window.gtag가 있을 때만 전송하고, 미연결이면 아무 것도 하지 않는다. */
 window.BPTrack = function (name, params) {
@@ -4399,24 +4399,11 @@ window.BPTrack = function (name, params) {
   var cfg = {};
   try { cfg = JSON.parse((cfgEl && cfgEl.textContent) || '{}') || {}; } catch (e) { cfg = {}; }
   var gifts = Array.isArray(cfg.gifts) ? cfg.gifts : [];
+  // 선물 사진: 웹 빌드는 상대경로(gifts/g01.webp), 미니앱 빌드는 압축 WebP data URI를 빌드가 주입한다.
+  var giftImgs = (cfg && cfg.gift_images && typeof cfg.gift_images === 'object') ? cfg.gift_images : {};
+  function giftImg(g) { var s = g && giftImgs[g.id]; return typeof s === 'string' ? s : ''; }
   var BUDGETS = ['1만원대', '3만원대', '5만원대', '부모님·연인'];
   var DEFAULT_DISCLOSURE = '이 영역의 일부 링크는 토스쇼핑 쉐어링크·쿠팡 파트너스 활동의 일환으로, 구매 시 일정액의 수수료를 제공받습니다.';
-
-  // 파스텔 둥근사각 위에 올리는 커스텀 인라인 SVG 12종 (외부 이미지 0)
-  var GICONS = {
-    cream: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="2.8" width="6" height="3" rx="1" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="1.7"/><path d="M8 5.8h8v2.2c1 .5 1.6 1.5 1.6 2.8v7.6a2.2 2.2 0 0 1-2.2 2.2H8.6a2.2 2.2 0 0 1-2.2-2.2v-7.6c0-1.3.6-2.3 1.6-2.8V5.8Z" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.2 14.6h7.6M10.2 17.4h3.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".55"/></svg>',
-    coffee: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.8 9.2h12v5.6a4.6 4.6 0 0 1-4.6 4.6H9.4a4.6 4.6 0 0 1-4.6-4.6V9.2Z" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M16.8 10.6h1.4a2.7 2.7 0 0 1 0 5.4h-1.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M7.4 6.6c0-1.1 1.3-1.4 1.3-2.6M11.2 6.6c0-1.1 1.3-1.4 1.3-2.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M3.4 21.2h14.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity=".5"/></svg>',
-    candle: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="6.4" y="10.2" width="11.2" height="10.2" rx="2.4" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="1.7"/><path d="M12 10V7.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M12 7.4c1.5-1 1.9-2.4 0-4-1.9 1.6-1.5 3 0 4Z" fill="currentColor" fill-opacity=".3" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9.2 14.2h5.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".55"/></svg>',
-    tumbler: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.6 7.2h8.8l-1 11.6a2 2 0 0 1-2 1.8h-2.8a2 2 0 0 1-2-1.8l-1-11.6Z" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><rect x="6.8" y="4" width="10.4" height="3.2" rx="1.3" stroke="currentColor" stroke-width="1.7"/><path d="M13.8 4V1.8h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.8 13.4h4.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".55"/></svg>',
-    cookie: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.2 12.4a8.2 8.2 0 1 1-8.6-8.6c.2 1.6 1.5 2.8 3.1 2.6.2 1.5 1.4 2.6 2.9 2.6.2 1.2 1.2 2.2 2.6 2.3v1.1Z" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="9" cy="10" r="1.15" fill="currentColor"/><circle cx="12.8" cy="14.8" r="1.15" fill="currentColor"/><circle cx="7.7" cy="15" r="1" fill="currentColor" opacity=".65"/></svg>',
-    body: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="7.4" y="8.4" width="9.2" height="12.2" rx="2.4" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="1.7"/><path d="M10.2 8.2V6.2h3.6v2" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 6V4.2h4.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.4 13h3.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".55"/></svg>',
-    towel: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4.2" y="9.2" width="15.6" height="4.5" rx="2" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="1.7"/><rect x="4.2" y="13.7" width="15.6" height="4.5" rx="2" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="1.7"/><path d="M8 11.4h7.2M8 15.9h7.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".55"/><path d="M19.8 5.6v12.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
-    moodlamp: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 15.2a5.6 5.6 0 0 1 10 0c.4.7-.1 1.6-.9 1.6H7.9c-.8 0-1.3-.9-.9-1.6Z" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><rect x="9.2" y="16.8" width="5.6" height="3.2" rx="1.4" stroke="currentColor" stroke-width="1.7"/><path d="M12 3v2.4M5.6 6.2l1.7 1.7M18.4 6.2l-1.7 1.7M3.2 12.2h2.1M18.7 12.2h2.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
-    diffuser: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9.2 12.2h5.6c.9 0 1.5.6 1.7 1.4l.9 4.5a2 2 0 0 1-2 2.4H7.6a2 2 0 0 1-2-2.4l.9-4.5c.2-.8.8-1.4 1.7-1.4h1Z" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10.4 12V8.6M13.6 12V8.6M12 12V8.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M9.2 5.4 12 2l2.8 3.4L12 7.6 9.2 5.4Z" fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',
-    massage: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="8.2" cy="8.2" r="4.4" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="1.7"/><path d="M11.4 11.4 18.8 18.8a1.9 1.9 0 0 0 2.7-2.7l-7.4-7.4" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M15.4 4.4c1.4.6 2.6 1.8 3.2 3.2M19.2 2.4c1 .8 1.8 1.8 2.2 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".6"/></svg>',
-    health: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="7.6" y="8.2" width="8.8" height="12.4" rx="2.2" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="1.7"/><rect x="8.8" y="4.6" width="6.4" height="3.6" rx="1.4" stroke="currentColor" stroke-width="1.7"/><path d="M12 11.6v5.4M9.3 14.3h5.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
-    fruit: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 7.4c-1.4-1.6-3.6-1.6-5.2-.2-1.9 1.8-1.7 5.4.1 8.1 1.3 2 2.9 3.6 4.3 4.2.5.2 1.1.2 1.6 0 1.4-.6 3-2.2 4.3-4.2 1.8-2.7 2-6.3.1-8.1-1.6-1.4-3.8-1.4-5.2.2Z" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 7.2V4.8c1.6.2 2.8-.4 3.4-2-1.7-.1-3 .6-3.4 2.4Z" fill="currentColor" fill-opacity=".25" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9.4 11.4c.3-.8 1-1.3 1.8-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".55"/></svg>'
-  };
 
   function tossUrl(g) { return safeUrl(g && g.toss_url); }
   function coupangUrl(g) { return safeUrl(g && g.coupang_url); }
@@ -4495,7 +4482,9 @@ window.BPTrack = function (name, params) {
 
   function giftCard(g) {
     var tUrl = tossUrl(g), cUrl = coupangUrl(g);
-    var icon = GICONS[g.icon] || GICONS.cream;
+    var img = giftImg(g);
+    var brands = String(g.brands || '').trim();
+    var alt = String(g.title || '생일 선물') + ' 연출 사진';
     var acts = '';
     if (tUrl) {
       acts += '<a class="gbtn gbtn-toss" href="' + esc(tUrl) + '" target="_blank" rel="noopener noreferrer sponsored" data-gid="' + esc(g.id) + '" data-gplatform="toss" data-gtitle="' + esc(g.title) + '">토스쇼핑 ↗</a>';
@@ -4507,13 +4496,12 @@ window.BPTrack = function (name, params) {
       acts += '<a class="gbtn gbtn-search" href="' + esc(searchUrl(g)) + '" target="_blank" rel="noopener noreferrer" data-gid="' + esc(g.id) + '" data-gplatform="coupang_search" data-gtitle="' + esc(g.title) + '">쿠팡에서 찾기 ↗</a>';
     }
     return '<article class="gcard" data-gid="' + esc(g.id) + '" data-budget="' + esc(g.budget) + '">' +
-      '<div class="gcard-top">' +
-        '<span class="gicon gi-' + esc(g.icon) + '" aria-hidden="true">' + icon + '</span>' +
-        '<div class="gcard-info">' +
-          '<span class="gtag">' + esc(g.tag || '추천') + '</span>' +
-          '<h3 class="gtitle">' + esc(g.title) + '</h3>' +
-        '</div>' +
+      '<div class="gphoto">' +
+        '<span class="gtag">' + esc(g.tag || '추천') + '</span>' +
+        (img ? '<img src="' + esc(img) + '" alt="' + esc(alt) + '" width="560" height="420" loading="lazy" decoding="async">' : '') +
       '</div>' +
+      '<h3 class="gtitle">' + esc(g.title) + '</h3>' +
+      (brands ? '<p class="gbrands"><span class="gbrands-k">인기 브랜드 예:</span> ' + esc(brands) + '</p>' : '') +
       '<p class="gsub">' + esc(g.sub || '') + '</p>' +
       '<div class="gacts">' + acts + '</div>' +
     '</article>';
