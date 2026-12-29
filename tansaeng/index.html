@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-wide data-mode="creator">
+<html lang="ko" data-wide data-mode="creator" data-seg="me">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -53,6 +53,7 @@
   }
 }
 *{box-sizing:border-box}
+[hidden]{display:none !important}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.5;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -193,8 +194,8 @@ html[data-mode="recipient"] .tabs,html[data-mode="gift"] .tabs{display:none}
 .msg-preset{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:13.5px;font-weight:600;color:var(--ink-2);transition:background .15s,color .15s,border-color .15s}
 .msg-preset[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--bg);font-weight:700}
 .msg-input-wrap{position:relative;display:block}
-#inMsg{width:100%;height:52px;border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:0 58px 0 14px;font-size:15px;font-weight:600}
-#inMsg:focus{border-color:var(--accent);outline:none}
+#inMsg,#petMsg{width:100%;height:52px;border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:0 58px 0 14px;font-size:15px;font-weight:600}
+#inMsg:focus,#petMsg:focus{border-color:var(--accent);outline:none}
 .msg-count{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:12px;font-weight:600;color:var(--ink-3);pointer-events:none}
 
 /* 공유 */
@@ -365,6 +366,86 @@ html[data-mode="recipient"] .tabs,html[data-mode="gift"] .tabs{display:none}
 #shareTextValue{width:100%;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);padding:10px 12px;font-family:var(--mono);font-size:13px;line-height:1.5;resize:none}
 .modal-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .modal-acts .btn{min-height:48px;font-size:15px;border-radius:14px}
+/* ===== 만들기 세그먼트 (🧑 나 | 🐶 우리 아이) ===== */
+.creator-view{display:flex;flex-direction:column;min-width:0}
+.seg{display:inline-flex;align-self:flex-start;max-width:100%;gap:2px;padding:4px;margin:0 0 18px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line)}
+.seg-btn{min-height:44px;padding:0 16px;border-radius:999px;border:0;background:none;font-size:14px;font-weight:700;color:var(--ink-2);letter-spacing:-.01em;white-space:nowrap;transition:background .15s,color .15s,box-shadow .15s}
+.seg-btn[aria-pressed="true"]{background:var(--surface);color:var(--ink);font-weight:800;box-shadow:0 1px 4px rgba(25,31,40,.14)}
+@media (prefers-color-scheme: dark){ .seg-btn[aria-pressed="true"]{background:#2B3644;color:#F2F4F6} }
+#creatorPet{display:none}
+html[data-seg="pet"] #creatorPet{display:grid}
+html[data-seg="pet"] #creatorPerson{display:none}
+
+/* ===== 🐶 우리 아이 — 입력 ===== */
+.chip-row{display:flex;flex-wrap:wrap;gap:8px}
+.pchip{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);font-size:14px;font-weight:700;color:var(--ink-2);letter-spacing:-.01em;transition:background .15s,border-color .15s,color .15s}
+.pchip:hover{border-color:var(--line-strong)}
+.pchip:active{transform:scale(.97)}
+.pchip[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--bg);font-weight:800}
+.toggle-row{position:relative;display:flex;align-items:center;gap:10px;min-height:52px;padding:0 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2);cursor:pointer}
+.toggle-row input{position:absolute;opacity:0;width:1px;height:1px}
+.toggle-txt{flex:1 1 auto;display:flex;flex-direction:column;min-width:0;font-size:14.5px;font-weight:800;letter-spacing:-.01em;line-height:1.3}
+.toggle-txt em{font-style:normal;font-size:12px;font-weight:600;color:var(--ink-3)}
+.toggle-pill{position:relative;flex:0 0 46px;width:46px;height:28px;border-radius:999px;background:var(--line-strong);transition:background .15s}
+.toggle-pill::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.22);transition:transform .15s}
+.toggle-row input:checked ~ .toggle-pill{background:var(--accent-deep)}
+.toggle-row input:checked ~ .toggle-pill::after{transform:translateX(18px)}
+.toggle-row:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+#petAdoptRow{margin-top:8px}
+
+/* 사진 올리기 카드 */
+.photo-card{display:flex;flex-direction:column;gap:10px;border:1px solid var(--line);border-radius:22px;padding:16px 14px 14px;background:var(--surface-3);min-width:0}
+.photo-card .sec-h2{margin:0 0 2px;font-size:17px}
+.photo-card .sec-sub{margin:0;font-size:12.5px}
+.photo-drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:104px;padding:14px;border-radius:18px;border:1.5px dashed var(--line-strong);background:var(--surface);text-align:center;cursor:pointer;transition:border-color .15s,background .15s}
+.photo-drop:hover{border-color:var(--ink-3)}
+.photo-drop-ico{font-size:26px;line-height:1.1}
+.photo-drop-t{font-size:14.5px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.photo-drop-s{font-size:12px;font-weight:600;color:var(--ink-3)}
+#petPhotoInput:focus-visible + .photo-drop{outline:2px solid var(--accent);outline-offset:2px}
+.photo-preview{display:flex;flex-direction:column;gap:8px}
+.photo-preview img{width:100%;max-height:260px;object-fit:cover;border-radius:16px;display:block;background:var(--surface-2)}
+.photo-del{min-height:44px;font-size:14px;border-radius:12px}
+
+/* 우리 아이 리포트 카드 */
+.petcard{padding-top:18px}
+.pet-media{position:relative;display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:16/11;max-height:300px;margin:0 0 14px;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(160deg,var(--tint) 0%,#FFFFFF 100%)}
+@media (prefers-color-scheme: dark){ .pet-media{background:linear-gradient(160deg,var(--dtint) 0%,var(--surface) 78%)} }
+.pet-media img{width:100%;height:100%;object-fit:cover;display:block}
+.pet-media svg{width:62%;max-width:190px;height:auto;display:block;filter:drop-shadow(0 10px 16px rgba(25,31,40,.10))}
+.pet-media-tag{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.86);color:#4E5968;font-size:11.5px;font-weight:800;letter-spacing:-.01em;backdrop-filter:blur(4px)}
+@media (prefers-color-scheme: dark){ .pet-media-tag{background:rgba(23,30,38,.82);color:#D1D6DB} }
+.petcard .rc-title{font-size:22px}
+.petcard .rc-meta{margin-top:4px;font-size:13.5px}
+.petcard .rc-meta strong{color:var(--ink);font-weight:800}
+.rc-meta--adopt{color:var(--accent) !important;font-weight:800 !important}
+.rc-meta--days{font-weight:800 !important;color:var(--ink) !important}
+.petcard .rc-lbl{letter-spacing:.02em}
+
+/* 간식·선물 위시 */
+.pwish-list{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.pwish{display:inline-flex;align-items:center;gap:5px;min-height:44px;max-width:100%;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);font-size:14px;font-weight:700;color:var(--ink-2);letter-spacing:-.01em;text-align:left;line-height:1.3;transition:border-color .15s,background .15s,color .15s}
+.pwish:hover{border-color:var(--line-strong)}
+.pwish:active{transform:scale(.97)}
+.pwish[aria-pressed="true"]{border-color:var(--accent);background:var(--surface-2);color:var(--ink);font-weight:800}
+.pwish-num{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;border-radius:999px;background:var(--accent-deep);color:#fff;font-size:11px;font-weight:800;line-height:1}
+.pwish-custom{display:flex;align-items:stretch;gap:8px}
+.pwish-custom .msg-input-wrap{flex:1 1 auto;min-width:0}
+.pwish-custom .tin{padding-right:60px}
+.pwish-add{flex:0 0 auto;min-height:52px;padding:0 16px;border-radius:14px;font-size:14.5px}
+.pwish-custom-note{margin:0 0 8px;font-size:12px;font-weight:600;color:var(--ink-3);line-height:1.5}
+.pet-aff{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+.pet-aff a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:46px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:14px;font-weight:700;text-decoration:none;color:var(--ink)}
+.rwish-list{display:flex;flex-wrap:wrap;gap:8px}
+.rwish{display:inline-flex;align-items:center;gap:6px;min-height:44px;max-width:100%;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);font-size:14px;font-weight:700;color:var(--ink);letter-spacing:-.01em;line-height:1.3}
+
+/* 반려동물 선물 배지 */
+.igift-badge.is-pet{background:#FFF1E6;color:#B8471F;border:1px solid #F7CDB5}
+@media (prefers-color-scheme: dark){ .igift-badge.is-pet{background:#33221A;color:#FFB48F;border-color:#4A3124} }
+.gflag--pet{background:#FFF1E6;color:#B8471F;border-color:#F7CDB5}
+@media (prefers-color-scheme: dark){ .gflag--pet{background:#33221A;color:#FFB48F;border-color:#4A3124} }
+.rhero-badge.is-pet{font-size:44px}
+
 @media (prefers-reduced-motion: reduce){
   *{animation-duration:.01ms !important;transition-duration:.01ms !important}
 }
@@ -389,7 +470,12 @@ html[data-mode="recipient"] .tabs,html[data-mode="gift"] .tabs{display:none}
 
 <main id="main" class="wrap">
   <!-- ===== 만들기 모드 ===== -->
-  <div id="viewCreator" class="layout">
+  <div id="viewCreator" class="creator-view">
+    <div class="seg" id="creatorSeg" role="group" aria-label="누구의 탄생픽을 만들지 선택">
+      <button type="button" class="seg-btn" id="segMe" data-seg="me" aria-pressed="true">🧑 나</button>
+      <button type="button" class="seg-btn" id="segPet" data-seg="pet" aria-pressed="false">🐶 우리 아이</button>
+    </div>
+    <div class="layout" id="creatorPerson">
     <div class="col-left">
       <section class="hero" aria-labelledby="heroTitle">
         <h1 id="heroTitle">생일을 입력해 보세요</h1>
@@ -455,6 +541,133 @@ html[data-mode="recipient"] .tabs,html[data-mode="gift"] .tabs{display:none}
         <p class="share-url" id="shareUrlText" aria-label="내 탄생픽 링크"></p>
       </section>
     </div>
+    </div>
+
+    <!-- ===== 🐶 우리 아이 만들기 ===== -->
+    <div class="layout" id="creatorPet">
+      <div class="col-left">
+        <section class="hero" aria-labelledby="petHeroTitle">
+          <h1 id="petHeroTitle">우리 아이 생일을 입력해 보세요</h1>
+          <p class="hero-sub">귀여운 탄생 카드 만들고, 간식·축하 받아 보세요 🐾</p>
+          <p class="hero-note">사진과 생일을 넣으면 우리 아이만의 탄생 카드가 만들어져요.</p>
+          <form class="form" id="petForm" autocomplete="off" novalidate>
+            <fieldset class="field">
+              <legend class="lbl">우리 아이는</legend>
+              <div class="chip-row" id="petSpChips" role="group" aria-label="반려동물 종류">
+                <button type="button" class="pchip" data-sp="dog" aria-pressed="true">강아지 🐶</button>
+                <button type="button" class="pchip" data-sp="cat" aria-pressed="false">고양이 🐱</button>
+                <button type="button" class="pchip" data-sp="other" aria-pressed="false">기타 🐾</button>
+              </div>
+            </fieldset>
+            <fieldset class="field" id="petSizeField">
+              <legend class="lbl">크기 <em>사람 나이 환산에 쓰여요</em></legend>
+              <div class="chip-row" id="petSzChips" role="group" aria-label="강아지 크기">
+                <button type="button" class="pchip" data-sz="s" aria-pressed="true">소형(~10kg)</button>
+                <button type="button" class="pchip" data-sz="m" aria-pressed="false">중형(10~25kg)</button>
+                <button type="button" class="pchip" data-sz="l" aria-pressed="false">대형(25kg+)</button>
+              </div>
+            </fieldset>
+            <label class="field">
+              <span class="lbl">이름 <em>최대 10자</em></span>
+              <input class="tin" id="petName" type="text" maxlength="10" placeholder="예: 뽀삐" enterkeyhint="done">
+            </label>
+            <label class="field">
+              <span class="lbl">품종·특징 <em>선택 · 최대 12자</em></span>
+              <input class="tin" id="petBreed" type="text" maxlength="12" placeholder="예: 말티푸" enterkeyhint="done">
+            </label>
+            <fieldset class="field">
+              <legend class="lbl">생일</legend>
+              <div class="dob">
+                <span class="sel"><select id="petY" aria-label="태어난 해"></select></span>
+                <span class="sel"><select id="petM" aria-label="태어난 달"></select></span>
+                <span class="sel"><select id="petD" aria-label="태어난 날"></select></span>
+              </div>
+            </fieldset>
+            <div class="field">
+              <label class="toggle-row" for="petAdoptToggle">
+                <input type="checkbox" id="petAdoptToggle">
+                <span class="toggle-txt"><strong>입양일 / 가족 된 날</strong><em>선택 — 켜면 함께한 날을 세어 드려요</em></span>
+                <span class="toggle-pill" aria-hidden="true"></span>
+              </label>
+              <div class="dob" id="petAdoptRow" hidden>
+                <span class="sel"><select id="petAY" aria-label="입양한 해"></select></span>
+                <span class="sel"><select id="petAM" aria-label="입양한 달"></select></span>
+                <span class="sel"><select id="petAD" aria-label="입양한 날"></select></span>
+              </div>
+            </div>
+          </form>
+          <div class="examples" role="group" aria-label="예시로 채우기" style="margin-top:12px">
+            <span class="ex-lbl">예시</span>
+            <button type="button" class="ex" data-ex="ppoppi">뽀삐 (소형견·2023.05.10)</button>
+            <button type="button" class="ex" data-ex="nabi">나비 (고양이·2022.09.18)</button>
+            <button type="button" class="ex" data-ex="mungchi">뭉치 (대형견·2021.03.22)</button>
+          </div>
+        </section>
+        <section class="photo-card" aria-labelledby="petPhotoLbl">
+          <div>
+            <h2 class="sec-h2" id="petPhotoLbl">우리 아이 사진</h2>
+            <p class="sec-sub">사진을 올리면 탄생 카드와 스토리 카드(PNG)에 예쁘게 들어가요.</p>
+          </div>
+          <input type="file" id="petPhotoInput" accept="image/*" class="sr-only">
+          <label for="petPhotoInput" class="photo-drop" id="petPhotoDrop">
+            <span class="photo-drop-ico" aria-hidden="true">📷</span>
+            <span class="photo-drop-t">우리 아이 사진 올리기</span>
+            <span class="photo-drop-s">JPG · PNG · HEIC 등 이미지 파일</span>
+          </label>
+          <div class="photo-preview" id="petPhotoPreview" hidden>
+            <img id="petPhotoImg" alt="우리 아이 사진 미리보기">
+            <button type="button" class="btn btn-soft photo-del" id="petPhotoClear">사진 지우기</button>
+          </div>
+          <p class="photo-note">※ 사진은 이 기기에서만 스토리 카드(PNG)에 합성돼요(서버 업로드 0). 공유 링크에는 귀여운 캐릭터가 보여요.</p>
+        </section>
+        <section class="report" id="reportPet" aria-live="polite" aria-label="우리 아이 탄생 리포트"></section>
+      </div>
+
+      <div class="col-right">
+        <section class="gifts" id="petGiftsSection" aria-labelledby="petGiftsTitle">
+          <div class="sec-head">
+            <h2 class="sec-h2" id="petGiftsTitle">받고 싶은 간식·선물 고르기</h2>
+            <p class="sec-sub">마음에 드는 간식을 최대 3개까지 담아 보세요. <strong id="petPickCount">0/3 선택</strong></p>
+          </div>
+          <p class="pick-warn" id="petPickWarn" role="status" aria-live="polite"></p>
+          <div class="pwish-list" id="petWishList" role="group" aria-label="받고 싶은 간식·선물"></div>
+          <div class="pwish-custom">
+            <label class="msg-input-wrap">
+              <span class="sr-only">직접 적는 간식·선물</span>
+              <input class="tin" id="petWishCustom" type="text" maxlength="20" placeholder="직접 적기 (예: 고구마 말랭이)" autocomplete="off" enterkeyhint="done">
+              <span class="msg-count" id="petWishCount" aria-hidden="true">0/20</span>
+            </label>
+            <button type="button" class="btn btn-soft pwish-add" id="petWishAdd">추가</button>
+          </div>
+          <p class="pwish-custom-note">직접 적은 간식은 1개까지 추가할 수 있어요.</p>
+          <p class="disclosure" id="petGiftNote">※ 간식·선물은 이름만 담긴 위시 목록이에요. 지금은 쇼핑 링크 없이 직접 준비해 주세요.</p>
+          <div class="pet-aff" id="petAffBox" hidden></div>
+        </section>
+
+        <section class="msgbox" aria-labelledby="petMsgTitle">
+          <h2 class="sec-h2" id="petMsgTitle">한 줄 메시지</h2>
+          <p class="sec-sub">우리 아이에게 함께 전할 한마디를 골라 보세요. (최대 40자)</p>
+          <div class="msg-presets" id="petMsgPresets"></div>
+          <label class="msg-input-wrap">
+            <span class="sr-only">한 줄 메시지 직접 입력</span>
+            <input id="petMsg" type="text" maxlength="40" placeholder="직접 적어도 좋아요 (최대 40자)" enterkeyhint="done">
+            <span class="msg-count" id="petMsgCount" aria-hidden="true">0/40</span>
+          </label>
+        </section>
+
+        <section class="share" aria-labelledby="petShareTitle">
+          <h2 class="sec-h2" id="petShareTitle">공유하기</h2>
+          <p class="sec-sub">링크 하나로 주변 분들이 우리 아이 생일과 바라는 간식을 볼 수 있어요.</p>
+          <button type="button" class="btn btn-primary" id="btnPetShare">우리 아이 탄생픽 링크 공유</button>
+          <div class="share-sub">
+            <button type="button" class="btn btn-soft" id="btnPetStory">스토리 카드 이미지 저장 (PNG)</button>
+            <button type="button" class="btn btn-soft" id="btnPetPreview">받는 사람 화면 미리보기</button>
+            <button type="button" class="btn btn-soft" id="btnPetIcs">📅 우리 아이 생일 알림(.ics)</button>
+          </div>
+          <p class="share-url" id="petShareUrl" aria-label="우리 아이 탄생픽 링크"></p>
+        </section>
+      </div>
+    </div>
   </div>
 
   <!-- ===== 받는 사람 모드 ===== -->
@@ -476,7 +689,7 @@ html[data-mode="recipient"] .tabs,html[data-mode="gift"] .tabs{display:none}
         <p class="rgift-empty" id="rgiftEmpty" hidden></p>
       </section>
       <section class="gs-card" id="giftSend" aria-labelledby="gsTitle">
-        <h2 class="sec-h2" id="gsTitle">🎁 <span id="gsRecipientName">소중한 분</span> 선물함에 선물·축하 카드 넣기</h2>
+        <h2 class="sec-h2" id="gsTitle">🎁 <span id="gsRecipientName">소중한 분</span><span id="gsTitleTail"> 선물함에 선물·축하 카드 넣기</span></h2>
         <p class="sec-sub" id="gsExplain">링크를 <span id="gsRecipientInline">소중한 분</span>께 카톡으로 보내 주시면, 눌러서 열 때 선물함에 리본 상자로 도착해요.</p>
         <div class="field">
           <span class="lbl" id="gsGiftLbl">선물 선택</span>
@@ -627,6 +840,65 @@ var ORDER = ['g02','g06','g09','g11','g12','g03','g04','g05','g07','g08','g10','
 var GIFTS_SORTED = GIFTS.slice().sort(function(a,b){ return ORDER.indexOf(a.id) - ORDER.indexOf(b.id); });
 var MINI = !!CFG.isMini;
 var FF = '"Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif';
+/* 반려동물 위시 제휴 링크(빌드 주입) — 빈 배열이면 관련 UI를 그리지 않는다. */
+var PET_AFF = [];
+window.TP_PET_AFF = PET_AFF;
+
+/* ================= 반려동물(우리 아이) 데이터 ================= */
+var PET_SPECIES = {
+  dog: { label:'강아지', emoji:'🐶', wish:['수제 간식 세트','강아지 생일 케이크','동결건조 트릿','덴탈껌 세트','노즈워크 장난감','폭신 방석·담요'] },
+  cat: { label:'고양이', emoji:'🐱', wish:['츄르·스틱 간식','고양이 생일 케이크','동결건조 트릿','캣닙 인형·장난감','스크래처 하우스','숨숨집·담요'] },
+  other: { label:'기타', emoji:'🐾', wish:['맞춤 간식 세트','생일 기념 토퍼','부드러운 해먹·집','놀이 장난감','건강 영양제','포근한 담요'] }
+};
+var PET_SIZES = { s:'소형(~10kg)', m:'중형(10~25kg)', l:'대형(25kg+)' };
+var PET_SIZE_SHORT = { s:'소형견', m:'중형견', l:'대형견' };
+var PET_TINTS = {
+  dog:   { tint:'#FFE7DA', tint2:'#FFF7F1', accent:'#B8471F', accentD:'#FF9C73', dtint:'#2C1B14' },
+  cat:   { tint:'#E1F3EB', tint2:'#F6FCF9', accent:'#177E63', accentD:'#63D5B2', dtint:'#132720' },
+  other: { tint:'#FFF1D6', tint2:'#FFFAF0', accent:'#8F5907', accentD:'#F0BA5A', dtint:'#2A2010' }
+};
+var PET_SVG = {
+  dog: '<svg viewBox="0 0 240 240" role="img" aria-label="강아지 캐릭터" xmlns="http://www.w3.org/2000/svg">' +
+    '<ellipse cx="50" cy="94" rx="30" ry="46" transform="rotate(-18 50 94)" fill="#D99A6C"/>' +
+    '<ellipse cx="190" cy="94" rx="30" ry="46" transform="rotate(18 190 94)" fill="#D99A6C"/>' +
+    '<circle cx="120" cy="128" r="80" fill="#FFF7EE"/>' +
+    '<ellipse cx="66" cy="114" rx="20" ry="26" fill="#F3C79E" opacity=".7"/>' +
+    '<ellipse cx="174" cy="114" rx="20" ry="26" fill="#F3C79E" opacity=".7"/>' +
+    '<circle cx="88" cy="118" r="10" fill="#3B2A22"/><circle cx="92" cy="114" r="3.2" fill="#fff"/>' +
+    '<circle cx="152" cy="118" r="10" fill="#3B2A22"/><circle cx="156" cy="114" r="3.2" fill="#fff"/>' +
+    '<ellipse cx="120" cy="146" rx="15" ry="11" fill="#3B2A22"/>' +
+    '<path d="M120 157v10" stroke="#3B2A22" stroke-width="5" stroke-linecap="round" fill="none"/>' +
+    '<path d="M120 167c-6 10-18 10-24 2M120 167c6 10 18 10 24 2" stroke="#3B2A22" stroke-width="5" stroke-linecap="round" fill="none"/>' +
+    '<path d="M111 180c4 12 14 12 18 0z" fill="#F58A8A"/>' +
+    '<ellipse cx="62" cy="146" rx="12" ry="8" fill="#F7A8A0" opacity=".55"/>' +
+    '<ellipse cx="178" cy="146" rx="12" ry="8" fill="#F7A8A0" opacity=".55"/>' +
+  '</svg>',
+  cat: '<svg viewBox="0 0 240 240" role="img" aria-label="고양이 캐릭터" xmlns="http://www.w3.org/2000/svg">' +
+    '<path d="M58 96 L70 34 L112 66 Z" fill="#BFE3D3"/>' +
+    '<path d="M182 96 L170 34 L128 66 Z" fill="#BFE3D3"/>' +
+    '<path d="M70 78 L76 48 L98 66 Z" fill="#F7B7B0"/>' +
+    '<path d="M170 78 L164 48 L142 66 Z" fill="#F7B7B0"/>' +
+    '<circle cx="120" cy="132" r="80" fill="#E9F6EF"/>' +
+    '<circle cx="88" cy="124" r="10" fill="#28453B"/><circle cx="92" cy="120" r="3.2" fill="#fff"/>' +
+    '<circle cx="152" cy="124" r="10" fill="#28453B"/><circle cx="156" cy="120" r="3.2" fill="#fff"/>' +
+    '<path d="M112 146h16l-8 9z" fill="#EF8B8B"/>' +
+    '<path d="M120 155v8M120 163c-5 8-16 8-21 1M120 163c5 8 16 8 21 1" stroke="#28453B" stroke-width="5" stroke-linecap="round" fill="none"/>' +
+    '<path d="M62 142h28M62 156h26M178 142h-28M178 156h-26" stroke="#8FC9B4" stroke-width="4" stroke-linecap="round"/>' +
+    '<ellipse cx="64" cy="150" rx="11" ry="7" fill="#F7A8A0" opacity=".5"/>' +
+    '<ellipse cx="176" cy="150" rx="11" ry="7" fill="#F7A8A0" opacity=".5"/>' +
+  '</svg>',
+  other: '<svg viewBox="0 0 240 240" role="img" aria-label="발바닥 캐릭터" xmlns="http://www.w3.org/2000/svg">' +
+    '<ellipse cx="120" cy="158" rx="52" ry="44" fill="#F6C27A"/>' +
+    '<ellipse cx="66" cy="112" rx="22" ry="28" transform="rotate(-20 66 112)" fill="#F6C27A"/>' +
+    '<ellipse cx="102" cy="76" rx="22" ry="30" transform="rotate(-6 102 76)" fill="#F6C27A"/>' +
+    '<ellipse cx="146" cy="76" rx="22" ry="30" transform="rotate(6 146 76)" fill="#F6C27A"/>' +
+    '<ellipse cx="180" cy="112" rx="22" ry="28" transform="rotate(20 180 112)" fill="#F6C27A"/>' +
+    '<circle cx="106" cy="150" r="6" fill="#6B4A22"/><circle cx="134" cy="150" r="6" fill="#6B4A22"/>' +
+    '<path d="M110 166c4 6 16 6 20 0" stroke="#6B4A22" stroke-width="4" stroke-linecap="round" fill="none"/>' +
+    '<ellipse cx="88" cy="168" rx="9" ry="6" fill="#F09A8D" opacity=".55"/>' +
+    '<ellipse cx="152" cy="168" rx="9" ry="6" fill="#F09A8D" opacity=".55"/>' +
+  '</svg>'
+};
 
 /* ================= 유틸 ================= */
 function $(id){ return document.getElementById(id); }
@@ -683,9 +955,41 @@ function calc(y, m, d, today){
   return { age: age, days: days, dday: dday, isToday: isToday, next: { y: nd.getUTCFullYear(), m: nd.getUTCMonth() + 1, d: nd.getUTCDate() } };
 }
 
+/* ================= 반려동물 나이 계산 (참고용 표준 근사) ================= */
+function petAgeInfo(y, m, d, sp, sz, today){
+  var t = today || nowKST();
+  var c = calc(y, m, d, t);
+  var months = Math.max(0, (t.y - y) * 12 + (t.m - m) - (t.d < d ? 1 : 0));
+  var bornFuture = c.days < 0;
+  var years = c.age;
+  var under1 = months < 12;
+  var ageText = under1 ? ('생후 ' + months + '개월') : ('만 ' + years + '세');
+  var human = null;
+  if (!bornFuture && (sp === 'dog' || sp === 'cat')) {
+    if (under1) human = Math.max(1, Math.round(months / 12 * 15));
+    else if (years <= 1) human = 15;
+    else if (years === 2) human = 24;
+    else if (sp === 'cat') human = 24 + (years - 2) * 4;
+    else { var rate = (sz === 'l') ? 6 : (sz === 'm' ? 5 : 4); human = 24 + (years - 2) * rate; }
+  }
+  return { c: c, months: months, years: years, under1: under1, ageText: ageText, human: human, bornFuture: bornFuture };
+}
+function petAdoptionInfo(st, today){
+  if (!st.useAdopt || !st.ay || !st.am || !st.ad) return null;
+  if (!validDate(st.ay, st.am, st.ad)) return null;
+  var t = today || nowKST();
+  if (Date.UTC(st.ay, st.am - 1, st.ad) < Date.UTC(st.py, st.pm - 1, st.pd)) return null;
+  var days = Math.round((Date.UTC(t.y, t.m - 1, t.d) - Date.UTC(st.ay, st.am - 1, st.ad)) / 86400000);
+  if (days < 0) return null;
+  return { days: days };
+}
+function petTitleOf(st){ return ((st.pn || '').trim() || '우리 아이') + '의 탄생픽'; }
+
 /* ================= 상태 ================= */
-var state = { mode: 'creator', y: 1978, m: 12, d: 24, n: '태훈', g: [], msg: '' };
-var ui = { budget: 'all', toastTimer: 0, warnTimer: 0, gsK: null, gsUrl: '', gsPayload: null, gift: null, giftRevealed: false, giftPreview: false, giftExisted: false, giftSaved: false, modalGiftId: '' };
+var state = { mode: 'creator', seg: 'me', pet: false, y: 1978, m: 12, d: 24, n: '태훈', g: [], msg: '',
+  sp: 'dog', sz: 's', pn: '뽀삐', br: '', py: 2023, pm: 5, pd: 10, useAdopt: false, ay: 2023, am: 5, ad: 10, pw: [], pmsg: '' };
+var ui = { budget: 'all', toastTimer: 0, warnTimer: 0, gsK: null, gsUrl: '', gsPayload: null, gift: null, giftRevealed: false, giftPreview: false, giftExisted: false, giftSaved: false, modalGiftId: '',
+  petPhoto: null, petPhotoSeq: 0, petWarnTimer: 0 };
 
 function parseQuery(){
   var sp = new URLSearchParams(location.search);
@@ -702,7 +1006,81 @@ function parseQuery(){
   });
   return { y: y, m: m, d: d, n: n, g: g, msg: msg };
 }
+function petSpecies(sp){ return PET_SPECIES[sp] ? sp : 'other'; }
+function petWishPresets(sp){ return PET_SPECIES[petSpecies(sp)].wish; }
+function petWishLabel(sp, tok){
+  tok = String(tok || '');
+  if (tok.charAt(0) === 'p') {
+    var i = parseInt(tok.slice(1), 10);
+    var arr = petWishPresets(sp);
+    return (i >= 0 && i < arr.length) ? arr[i] : '';
+  }
+  if (tok.charAt(0) === 'c') return clampStr(tok.slice(1).trim(), 20);
+  return '';
+}
+function petWishLabels(sp, pw){
+  var out = [];
+  (pw || []).forEach(function(tok){ var l = petWishLabel(sp, tok); if (l) out.push(l); });
+  return out.slice(0, 3);
+}
+function parsePetWish(sp, raw){
+  var out = [], seen = {}, customUsed = false;
+  String(raw || '').split(',').forEach(function(tok){
+    tok = tok.trim();
+    if (!tok) return;
+    var label = '', key = '';
+    if (/^p[0-5]$/.test(tok)) { label = petWishLabel(sp, tok); key = tok; }
+    else if (tok.charAt(0) === 'c') {
+      if (customUsed) return;
+      label = clampStr(tok.slice(1).replace(/[,|]/g, ' ').trim(), 20);
+      if (!label) return;
+      key = 'c' + label; customUsed = true;
+    } else return;
+    if (!label || seen[key]) return;
+    if (out.length >= 3) return;
+    seen[key] = 1; out.push(key);
+  });
+  return out;
+}
+function parsePetQuery(){
+  var sp = null;
+  try { sp = new URLSearchParams(location.search); } catch (e) { return null; }
+  if (!sp || sp.get('pet') !== '1') return null;
+  var y = parseInt(sp.get('y'), 10), m = parseInt(sp.get('m'), 10), d = parseInt(sp.get('d'), 10);
+  if (!validDate(y, m, d)) return null;
+  var spc = petSpecies(sp.get('sp') || 'other');
+  var sz = PET_SIZES[sp.get('sz')] ? sp.get('sz') : 's';
+  var pn = clampStr((sp.get('n') || '').trim(), 10) || '우리 아이';
+  var br = clampStr((sp.get('br') || '').trim(), 12);
+  var ay = parseInt(sp.get('ay'), 10), am = parseInt(sp.get('am'), 10), ad = parseInt(sp.get('ad'), 10);
+  var useAdopt = false;
+  if (Number.isInteger(ay) && Number.isInteger(am) && Number.isInteger(ad) && validDate(ay, am, ad)) {
+    if (Date.UTC(ay, am - 1, ad) >= Date.UTC(y, m - 1, d)) useAdopt = true;
+  }
+  if (!useAdopt) { ay = y; am = m; ad = d; }
+  var pw = parsePetWish(spc, sp.get('pw') || '');
+  var msg = clampStr((sp.get('msg') || '').trim(), 40);
+  return { sp: spc, sz: sz, pn: pn, br: br, py: y, pm: m, pd: d, useAdopt: useAdopt, ay: ay, am: am, ad: ad, pw: pw, pmsg: msg };
+}
 function baseUrl(){ return location.href.split('#')[0].split('?')[0]; }
+function buildPetUrl(st){
+  var p = new URLSearchParams();
+  p.set('pet', '1');
+  var spc = petSpecies(st.sp);
+  p.set('sp', spc);
+  if (spc === 'dog') p.set('sz', st.sz || 's');
+  if (st.pn) p.set('n', clampStr(String(st.pn).trim(), 10));
+  if (st.br) p.set('br', clampStr(String(st.br).trim(), 12));
+  p.set('y', st.py); p.set('m', st.pm); p.set('d', st.pd);
+  if (st.useAdopt && st.ay && st.am && st.ad) { p.set('ay', st.ay); p.set('am', st.am); p.set('ad', st.ad); }
+  if (st.pw && st.pw.length) p.set('pw', st.pw.slice(0, 3).join(','));
+  if (st.pmsg) p.set('msg', clampStr(String(st.pmsg).trim(), 40));
+  return baseUrl() + '?' + p.toString();
+}
+function petShareText(st){
+  var nm = (st.pn || '').trim() || '우리 아이';
+  return nm + '의 탄생픽이 도착했어요! 귀여운 카드 보고 축하·간식 남겨 주세요 🐾';
+}
 function buildUrl(st){
   var p = new URLSearchParams();
   p.set('y', st.y); p.set('m', st.m); p.set('d', st.d);
@@ -727,6 +1105,16 @@ function applyTint(m){
   r.setProperty('--accent-dark', mo.accentD || mo.accent);
   r.setProperty('--accent-deep', mo.accent);
   r.setProperty('--dtint', mo.dtint);
+}
+function applyPetTint(sp){
+  var t = PET_TINTS[petSpecies(sp)] || PET_TINTS.other;
+  var r = document.documentElement.style;
+  r.setProperty('--tint', t.tint);
+  r.setProperty('--tint2', t.tint2);
+  r.setProperty('--accent-light', t.accent);
+  r.setProperty('--accent-dark', t.accentD || t.accent);
+  r.setProperty('--accent-deep', t.accent);
+  r.setProperty('--dtint', t.dtint);
 }
 function reportHTML(st, recipient){
   var c = calc(st.y, st.m, st.d);
@@ -758,12 +1146,64 @@ function reportHTML(st, recipient){
     (c.isToday ? '<div class="confetti" aria-hidden="true"></div>' : '') +
   '</article>';
 }
-function spawnConfetti(root){
+/* ================= 우리 아이 탄생 리포트 ================= */
+function petCardHTML(st, recipient){
+  var sp = petSpecies(st.sp);
+  var info = PET_SPECIES[sp];
+  var a = petAgeInfo(st.py, st.pm, st.pd, sp, st.sz);
+  var c = a.c;
+  var mo = MONTHS[st.pm - 1];
+  var ad = petAdoptionInfo(st);
+  var name = (st.pn || '').trim() || '우리 아이';
+  var dr = (st.br || '').trim();
+  var media;
+  if (!recipient && ui.petPhoto && ui.petPhoto.dataUrl) {
+    media = '<img src="' + esc(ui.petPhoto.dataUrl) + '" alt="' + esc(name) + ' 사진 미리보기">';
+  } else {
+    media = PET_SVG[sp];
+  }
+  var mediaTag = (!recipient && ui.petPhoto && ui.petPhoto.dataUrl) ? '<span class="pet-media-tag">📷 내 사진 · 이 기기에서만</span>' : ('<span class="pet-media-tag">' + info.emoji + ' ' + esc(info.label) + ' 캐릭터</span>');
+  var badge = c.isToday ? 'HAPPY BIRTHDAY 🎉' : ('D-' + c.dday);
+  var nextTxt = c.isToday ? '오늘 생일' : ('다음 생일 ' + c.next.y + '.' + pad2(c.next.m) + '.' + pad2(c.next.d));
+  var line1;
+  if (a.bornFuture) {
+    line1 = '태어난 지 아직 0일';
+  } else if (a.human != null) {
+    line1 = a.ageText + ' · 사람 나이 약 ' + a.human + '살 (참고용) · 태어난 지 ' + fmt(c.days) + '일';
+  } else {
+    line1 = a.ageText + ' · 태어난 지 ' + fmt(c.days) + '일';
+  }
+  var line2 = '';
+  if (ad) line2 = '<p class="rc-meta rc-meta--adopt">가족 된 지 D+' + fmt(ad.days) + '일 · 함께한 지 ' + fmt(ad.days) + '일</p>';
+  var sizeTxt = (sp === 'dog') ? (PET_SIZE_SHORT[st.sz] || '소형견') : (sp === 'cat' ? '고양이' : '기타 동물');
+  var breedSub = dr ? (dr + ' · ' + sizeTxt) : (sizeTxt + ' · 품종 미입력');
+  var shortStone = mo.stone.split('·')[0].trim();
+  var line = name + ', ' + st.pm + '월의 탄생석 ' + shortStone + '처럼 ' + (sp === 'cat' ? '부드럽고 ' : '') + '건강하게 오래오래 함께하자 🐾';
+  return '<article class="rcard petcard" data-sp="' + sp + '" data-month="' + st.pm + '">' +
+    '<div class="pet-media" id="petMedia" data-photo="' + ((!recipient && ui.petPhoto && ui.petPhoto.dataUrl) ? '1' : '0') + '">' + media + mediaTag + '</div>' +
+    '<div class="rc-head">' +
+      '<h2 class="rc-title">' + esc(name + '의 탄생픽') + '</h2>' +
+      '<span class="rc-dday' + (c.isToday ? ' is-today' : '') + '">' + esc(badge) + '</span>' +
+    '</div>' +
+    '<p class="rc-date">' + st.py + '년 ' + st.pm + '월 ' + st.pd + '일</p>' +
+    '<p class="rc-meta">' + esc(line1) + '</p>' +
+    line2 +
+    '<div class="rc-grid">' +
+      '<div class="rc-cell"><span class="rc-lbl">종류·품종</span><strong>' + esc(info.label + (dr ? (' · ' + dr) : '')) + '</strong><span class="rc-sub">' + esc(breedSub) + '</span></div>' +
+      '<div class="rc-cell"><span class="rc-lbl">탄생석</span><strong>' + esc(mo.stone) + '</strong><span class="rc-sub">' + st.pm + '월 · ' + esc(mo.stoneMean) + '</span></div>' +
+      '<div class="rc-cell"><span class="rc-lbl">탄생화</span><strong>' + esc(mo.flower) + '</strong><span class="rc-sub">' + st.pm + '월 · ' + esc(mo.flowerMean) + '</span></div>' +
+      '<div class="rc-cell"><span class="rc-lbl">다음 생일</span><strong>' + esc(nextTxt) + '</strong><span class="rc-sub">' + (c.isToday ? 'HAPPY BIRTHDAY 🎉' : ('D-' + c.dday)) + '</span></div>' +
+    '</div>' +
+    '<p class="rc-line">' + esc(line) + '</p>' +
+    (c.isToday ? '<div class="confetti" aria-hidden="true"></div>' : '') +
+  '</article>';
+}
+function spawnConfetti(root, accent){
   var layer = root.querySelector('.confetti');
   if (!layer) return;
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var mo = MONTHS[state.m - 1] || MONTHS[11];
-  var colors = ['#F04452', '#FFB020', '#3182F6', '#00A66A', mo.accent, '#E85D9C', '#8B5CF6'];
+  var colors = ['#F04452', '#FFB020', '#3182F6', '#00A66A', accent || mo.accent, '#E85D9C', '#8B5CF6'];
   var html = '';
   for (var i = 0; i < 26; i++) {
     var left = Math.round(Math.random() * 100);
@@ -880,6 +1320,7 @@ function syncMsgUI(){
 
 /* ================= 받는 사람 모드 ================= */
 function renderRecipient(){
+  if (state.pet) { renderPetRecipient(); return; }
   var st = state;
   var c = calc(st.y, st.m, st.d);
   var nm = nameWithNim(st.n);
@@ -900,9 +1341,11 @@ function renderRecipient(){
     q.hidden = true;
     q.innerHTML = '';
   }
+  $('rBadge').classList.remove('is-pet');
   $('reportRecipient').innerHTML = reportHTML(st, true);
   if (c.isToday) spawnConfetti($('reportRecipient'));
   $('rgiftHead').textContent = nm + '이 받고 싶은 선물';
+  $('btnMakeMine').textContent = '✨ 나도 내 탄생픽 만들기';
   $('disclosureRecipient').textContent = DISCLOSURE;
   $('btnIcsRecipient').textContent = '📅 ' + nm + ' 생일 알림 저장(.ics)';
   var goods = st.g.map(function(id){ return GIFT_BY_ID[id]; }).filter(Boolean);
@@ -929,16 +1372,75 @@ function renderRecipient(){
   }
   syncGiftSend();
 }
+function petAgeLine(st){
+  var a = petAgeInfo(st.py, st.pm, st.pd, petSpecies(st.sp), st.sz);
+  if (a.bornFuture) return '생일이 아직 오지 않았어요';
+  if (a.human != null) return a.ageText + ' · 사람 나이 약 ' + a.human + '살 (참고용)';
+  return a.ageText + ' · 태어난 지 ' + fmt(a.c.days) + '일';
+}
+function renderPetRecipient(){
+  var st = state;
+  var sp = petSpecies(st.sp);
+  var info = PET_SPECIES[sp];
+  var a = petAgeInfo(st.py, st.pm, st.pd, sp, st.sz);
+  var c = a.c;
+  var nm = (st.pn || '').trim() || '우리 아이';
+  var badge = $('rBadge');
+  badge.textContent = info.emoji;
+  badge.classList.add('is-pet');
+  if (c.isToday) {
+    $('rTitle').textContent = '🎉 오늘은 ' + nm + '의 생일이에요!';
+    $('rSub').textContent = st.py + '년 ' + st.pm + '월 ' + st.pd + '일 · ' + petAgeLine(st) + ' · 지금 축하 한마디를 전해 보세요.';
+  } else {
+    $('rTitle').textContent = '🐾 ' + nm + '의 생일이 D-' + c.dday + ' 남았어요!';
+    $('rSub').textContent = st.pm + '월 ' + st.pd + '일 (' + c.next.y + '년) · ' + petAgeLine(st);
+  }
+  var q = $('rQuote');
+  if (st.pmsg) {
+    q.hidden = false;
+    q.innerHTML = '<p>“' + esc(st.pmsg) + '”</p><cite>— ' + esc(nm) + ' 🐾</cite>';
+  } else {
+    q.hidden = true;
+    q.innerHTML = '';
+  }
+  $('reportRecipient').innerHTML = petCardHTML(st, true);
+  if (c.isToday) spawnConfetti($('reportRecipient'), (PET_TINTS[sp] || PET_TINTS.other).accent);
+  $('rgiftHead').textContent = nm + '이 바라는 간식·선물';
+  $('disclosureRecipient').textContent = '※ ' + nm + '이(가) 바라는 간식·선물 목록이에요. 쇼핑 링크는 들어 있지 않아요.';
+  $('btnIcsRecipient').textContent = '📅 ' + nm + ' 생일 알림 저장(.ics)';
+  $('btnMakeMine').textContent = '✨ 나도 우리 아이 탄생픽 만들기';
+  var wishes = petWishLabels(sp, st.pw);
+  var listEl = $('rgiftList');
+  var emptyEl = $('rgiftEmpty');
+  if (!wishes.length) {
+    listEl.innerHTML = '';
+    emptyEl.hidden = false;
+    emptyEl.textContent = nm + '이 바라는 간식이 아직 없어요. 생일 축하 한마디라도 전해 보세요.';
+  } else {
+    emptyEl.hidden = true;
+    emptyEl.textContent = '';
+    listEl.innerHTML = '<div class="rwish-list">' + wishes.map(function(w){
+      return '<span class="rwish">' + info.emoji + ' ' + esc(w) + '</span>';
+    }).join('') + '</div>';
+  }
+  syncGiftSend();
+}
 
 /* ================= 공유 링크 · 모드 전환 ================= */
-function updateShareUrl(){ $('shareUrlText').textContent = buildUrl(state); }
+function updateShareUrl(){
+  $('shareUrlText').textContent = buildUrl(state);
+  if ($('petShareUrl')) $('petShareUrl').textContent = buildPetUrl(state);
+}
 function renderAll(){
   $('reportCreator').innerHTML = reportHTML(state, false);
   if (calc(state.y, state.m, state.d).isToday) spawnConfetti($('reportCreator'));
+  renderPetAll();
   renderRecipient();
   $('disclosureTop').textContent = DISCLOSURE;
   updateShareUrl();
   document.documentElement.setAttribute('data-mode', state.mode);
+  document.documentElement.setAttribute('data-seg', state.seg === 'pet' ? 'pet' : 'me');
+  syncSeg();
   syncTabs();
   if (state.mode === 'inbox') renderInbox();
   if (state.mode === 'gift') renderGiftView();
@@ -949,15 +1451,18 @@ function setMode(mode, pushUrl){
   document.documentElement.setAttribute('data-mode', mode);
   if (pushUrl) {
     try {
-      if (mode === 'recipient') history.replaceState(null, '', buildUrl(state));
+      if (mode === 'recipient') history.replaceState(null, '', state.pet ? buildPetUrl(state) : buildUrl(state));
       else history.pushState(null, '', baseUrl());
     } catch (e) {}
   }
   renderAll();
 }
-function goCreator(){
+function goCreator(seg){
   state.mode = 'creator';
+  if (seg === 'pet' || seg === 'me') state.seg = seg;
+  state.pet = false;
   try { history.pushState(null, '', baseUrl()); } catch (e) {}
+  if (state.seg === 'pet') applyPetTint(state.sp); else applyTint(state.m);
   renderAll();
   window.scrollTo(0, 0);
 }
@@ -968,8 +1473,10 @@ function goInbox(replace){
   window.scrollTo(0, 0);
 }
 function previewRecipient(){
+  var isPet = state.seg === 'pet';
   state.mode = 'recipient';
-  try { history.replaceState(null, '', buildUrl(state)); } catch (e) {}
+  state.pet = isPet;
+  try { history.replaceState(null, '', isPet ? buildPetUrl(state) : buildUrl(state)); } catch (e) {}
   resetGiftSend();
   renderAll();
   window.scrollTo(0, 0);
@@ -1009,11 +1516,12 @@ function openShareModal(text){
 }
 function closeShareModal(){ $('shareTextModal').hidden = true; }
 async function onShare(){
-  var url = buildUrl(state);
-  var text = shareText(state);
+  var pet = state.seg === 'pet';
+  var url = pet ? buildPetUrl(state) : buildUrl(state);
+  var text = pet ? petShareText(state) : shareText(state);
   if (navigator.share && typeof navigator.share === 'function') {
     try {
-      await navigator.share({ title: '탄생픽', text: text, url: url });
+      await navigator.share({ title: pet ? '탄생픽 — 우리 아이 생일' : '탄생픽', text: text, url: url });
       toast('공유 창을 열었어요');
       return;
     } catch (err) {
@@ -1021,7 +1529,7 @@ async function onShare(){
     }
   }
   var ok = await safeCopy(url);
-  if (ok) { toast('공유 링크를 복사했어요. 친구에게 붙여넣어 보내 보세요.'); return; }
+  if (ok) { toast(pet ? '우리 아이 탄생픽 링크를 복사했어요. 카톡으로 보내 보세요.' : '공유 링크를 복사했어요. 친구에게 붙여넣어 보내 보세요.'); return; }
   openShareModal(url);
   toast('링크를 직접 복사해 주세요');
 }
@@ -1063,7 +1571,8 @@ function recordOf(g){
   return {
     id: String(g.id), f: String(g.f || ''), t: String(g.t || ''),
     k: String(g.k || ''), ct: String(g.ct || ''), m: String(g.m || ''),
-    ts: Number(g.ts) || Date.now(), opened: !!g.opened, sample: !!g.sample
+    ts: Number(g.ts) || Date.now(), opened: !!g.opened, sample: !!g.sample,
+    pet: g.pet ? 1 : 0, sp: g.pet ? (PET_SPECIES[g.sp] ? String(g.sp) : 'other') : ''
   };
 }
 var TPInbox = {
@@ -1154,10 +1663,18 @@ function sanitizeGift(raw){
     m: clampStr(String(raw.m == null ? '' : raw.m).trim(), 80),
     ts: (isFinite(ts) && ts > 0) ? Math.floor(ts) : Date.now(),
     opened: !!raw.opened,
-    sample: !!raw.sample
+    sample: !!raw.sample,
+    pet: raw.pet ? 1 : 0,
+    sp: raw.pet ? (PET_SPECIES[raw.sp] ? String(raw.sp) : 'other') : ''
   };
 }
 function giftInfo(g){
+  if (g && g.pet) {
+    var psp = PET_SPECIES[g.sp] ? g.sp : 'other';
+    var pico = PET_SPECIES[psp].emoji;
+    if (g.ct) return { kind: 'custom', pet: 1, sp: psp, title: g.ct, sub: '우리 아이 간식·축하 선물', icon: pico, tag: '🐾 우리 아이' };
+    return { kind: 'heart', pet: 1, sp: psp, title: '마음만 보낸 선물', icon: pico, sub: '우리 아이에게 보내는 마음' };
+  }
   var k = (g && g.k) ? GIFT_BY_ID[g.k] : null;
   if (k) return { kind: 'gift', title: k.title, sub: k.sub, tag: k.tag, budget: k.budget, image: k.image, url: k.coupang_url };
   if (g && g.ct) return { kind: 'custom', title: g.ct, icon: '🎁' };
@@ -1179,15 +1696,23 @@ function wrappedHTML(g, opts){
   var flags = '';
   if (opts.preview) flags += '<span class="gflag">미리보기</span>';
   if (g.sample) flags += '<span class="gflag">예시</span>';
+  if (g.pet) flags += '<span class="gflag gflag--pet">🐾 우리 아이</span>';
+  var wrapTitle = g.pet
+    ? (esc(from) + '님이 보낸 ' + esc(g.t || '우리 아이') + ' 생일 선물이 도착했어요!')
+    : (esc(from) + '님이 보낸 생일 선물이 도착했어요!');
+  var wrapTo = '';
+  if (g.t) wrapTo = g.pet
+    ? '<p class="gwrap-to">' + esc(g.t) + ' 선물함에 리본 상자로 도착했어요.</p>'
+    : '<p class="gwrap-to">' + esc(g.t) + '님 선물함에 리본 상자로 도착했어요.</p>';
   return '<div class="gwrap" id="giftWrap" data-wrapped="1">' +
     flags +
     '<div class="gbox" id="gbox">' +
       '<span class="gbox-bow" aria-hidden="true">🎀</span>' +
-      '<span class="gbox-box" aria-hidden="true">🎁</span>' +
+      '<span class="gbox-box" aria-hidden="true">' + (g.pet ? PET_SPECIES[PET_SPECIES[g.sp] ? g.sp : 'other'].emoji : '🎁') + '</span>' +
       '<div class="confetti" aria-hidden="true"></div>' +
     '</div>' +
-    '<h2 class="gwrap-title" id="' + titleId + '">' + esc(from) + '님이 보낸 생일 선물이 도착했어요!</h2>' +
-    (g.t ? '<p class="gwrap-to">' + esc(g.t) + '님 선물함에 리본 상자로 도착했어요.</p>' : '') +
+    '<h2 class="gwrap-title" id="' + titleId + '">' + wrapTitle + '</h2>' +
+    wrapTo +
     (opts.existed ? '<p class="gwrap-note">이미 선물함에 있어요. 리본을 다시 풀어 볼 수 있어요.</p>' : '') +
     '<p class="gwrap-hint">리본을 풀면 안에 담긴 선물과 메시지가 열려요.</p>' +
     '<button type="button" class="btn btn-primary gwrap-btn" data-unbox="' + esc(g.id) + '">🎀 리본 풀고 열어보기</button>' +
@@ -1203,7 +1728,7 @@ function openedHTML(g, opts){
     : '<div class="gopen-media gopen-icon" aria-hidden="true">' + info.icon + '</div>';
   var sub = info.kind === 'gift'
     ? '<p class="gopen-sub">' + esc(info.tag) + ' · ' + esc(info.budget) + '</p>'
-    : '<p class="gopen-sub">' + (info.kind === 'custom' ? '직접 적어 보낸 선물' : '마음만 담아 보낸 선물') + '</p>';
+    : '<p class="gopen-sub">' + (info.pet ? ('🐾 ' + esc(info.sub || '우리 아이에게 보내는 선물')) : (info.kind === 'custom' ? '직접 적어 보낸 선물' : '마음만 담아 보낸 선물')) + '</p>';
   var msg = g.m ? ('<blockquote class="gopen-msg"><p>“' + esc(g.m) + '”</p><cite>— ' + esc(from) + '</cite></blockquote>') : '';
   var status = '';
   if (opts.status === 'preview') status = '<p class="gopen-saved is-preview">미리보기예요 — 실제로는 선물함에 저장되지 않아요.</p>';
@@ -1223,7 +1748,7 @@ function openedHTML(g, opts){
     : '';
   return '<div class="gopen" id="giftOpen">' +
     media +
-    '<p class="gopen-badge">' + (opts.preview ? '미리보기 — 이렇게 열려요' : '🎉 선물이 열렸어요') + '</p>' +
+    '<p class="gopen-badge">' + (opts.preview ? '미리보기 — 이렇게 열려요' : (info.pet ? '🐾 선물이 열렸어요' : '🎉 선물이 열렸어요')) + '</p>' +
     '<h2 class="gopen-title" id="' + titleId + '">' + esc(info.title) + '</h2>' +
     sub +
     msg +
@@ -1239,6 +1764,18 @@ function syncTabs(){
   var t = $('tabCreate'), i = $('tabInbox');
   if (t) t.setAttribute('aria-pressed', state.mode === 'creator' ? 'true' : 'false');
   if (i) i.setAttribute('aria-pressed', state.mode === 'inbox' ? 'true' : 'false');
+}
+function syncSeg(){
+  var a = $('segMe'), b = $('segPet');
+  if (a) a.setAttribute('aria-pressed', state.seg === 'pet' ? 'false' : 'true');
+  if (b) b.setAttribute('aria-pressed', state.seg === 'pet' ? 'true' : 'false');
+}
+function setSeg(seg){
+  state.seg = (seg === 'pet') ? 'pet' : 'me';
+  if (state.seg === 'pet') applyPetTint(state.sp); else applyTint(state.m);
+  document.documentElement.setAttribute('data-seg', state.seg);
+  syncSeg();
+  renderAll();
 }
 function syncInboxBadge(){
   var n = TPInbox.unreadCount();
@@ -1273,13 +1810,29 @@ function applyRoute(){
     enterGift(decodeGiftParam(sp.get('gift')), sp.get('preview') === '1');
     return;
   }
+  var pq = parsePetQuery();
+  if (pq) {
+    state.mode = 'recipient';
+    state.pet = true;
+    state.sp = pq.sp; state.sz = pq.sz; state.pn = pq.pn; state.br = pq.br;
+    state.py = pq.py; state.pm = pq.pm; state.pd = pq.pd;
+    state.useAdopt = pq.useAdopt; state.ay = pq.ay; state.am = pq.am; state.ad = pq.ad;
+    state.pw = pq.pw.slice(); state.pmsg = pq.pmsg;
+    fillPetForm(); applyPetTint(state.sp);
+    renderPetPresets(); syncPetMsgUI(); syncPetWishUI(); syncPetPhotoUI();
+    resetGiftSend();
+    return;
+  }
   var q = parseQuery();
   if (q) {
-    state = { mode: 'recipient', y: q.y, m: q.m, d: q.d, n: q.n, g: q.g, msg: q.msg };
+    state.mode = 'recipient';
+    state.pet = false;
+    state.y = q.y; state.m = q.m; state.d = q.d; state.n = q.n; state.g = q.g; state.msg = q.msg;
     fillForm(); applyTint(state.m); syncMsgUI();
     resetGiftSend();
     return;
   }
+  state.pet = false;
   var hash = String(location.hash || '').replace(/^#/, '');
   if (hash === 'inbox') { state.mode = 'inbox'; return; }
   state.mode = 'creator';
@@ -1328,6 +1881,7 @@ function inboxCardHTML(g){
     : '<span aria-hidden="true">' + info.icon + '</span>';
   var badges = '';
   if (!g.opened) badges += '<span class="igift-badge is-new">미개봉</span>';
+  if (g.pet) badges += '<span class="igift-badge is-pet">🐾 우리 아이</span>';
   if (g.sample) badges += '<span class="igift-badge is-sample">예시</span>';
   return '<li class="igift" data-id="' + esc(g.id) + '">' +
     '<div class="igift-main">' +
@@ -1418,7 +1972,10 @@ function openSampleGift(){
 
 /* ================= 받는 사람 모드 — 선물함에 선물 넣기 ================= */
 var GS_PRESETS = ['생일 진짜 축하해! 🎉', '올해도 좋은 일만 가득!', '맛있게 써 줘 🎁'];
-function gsDefaultK(){ return (state.g && state.g.length) ? state.g[0] : 'custom'; }
+function gsDefaultK(){
+  if (state.pet) return petWishLabels(state.sp, state.pw).length ? 'w0' : 'custom';
+  return (state.g && state.g.length) ? state.g[0] : 'custom';
+}
 function renderGiftSendPresets(){
   $('gsPresets').innerHTML = GS_PRESETS.map(function(p){
     return '<button type="button" class="msg-preset" data-gsmsg="' + esc(p) + '" aria-pressed="false">' + esc(p) + '</button>';
@@ -1426,10 +1983,14 @@ function renderGiftSendPresets(){
 }
 function syncGsChips(){
   var chips = [];
-  (state.g || []).forEach(function(id){
-    var g = GIFT_BY_ID[id];
-    if (g) chips.push({ k: id, label: g.title });
-  });
+  if (state.pet) {
+    petWishLabels(state.sp, state.pw).forEach(function(label, i){ chips.push({ k: 'w' + i, label: label }); });
+  } else {
+    (state.g || []).forEach(function(id){
+      var g = GIFT_BY_ID[id];
+      if (g) chips.push({ k: id, label: g.title });
+    });
+  }
   chips.push({ k: 'custom', label: '직접 적기 / 마음만' });
   var valid = false;
   for (var i = 0; i < chips.length; i++) if (chips[i].k === ui.gsK) valid = true;
@@ -1440,9 +2001,18 @@ function syncGsChips(){
   $('gsCustomWrap').hidden = !(ui.gsK === 'custom');
 }
 function syncGiftSend(){
-  var nm = nameWithNim(state.n);
+  var pet = !!state.pet;
+  var nm = pet ? ((state.pn || '').trim() || '우리 아이') : nameWithNim(state.n);
   if ($('gsRecipientName')) $('gsRecipientName').textContent = nm;
-  if ($('gsRecipientInline')) $('gsRecipientInline').textContent = nm;
+  if ($('gsTitleTail')) $('gsTitleTail').textContent = pet ? ' 선물함에 간식·축하 카드 넣기' : ' 선물함에 선물·축하 카드 넣기';
+  var ex = $('gsExplain');
+  if (ex) {
+    if (pet) ex.textContent = '링크를 ' + nm + '의 보호자·주변분께 카톡으로 보내 주시면, 눌러서 열 때 선물함에 리본 상자로 도착해요.';
+    else ex.innerHTML = '링크를 <span id="gsRecipientInline">' + esc(nm) + '</span>께 카톡으로 보내 주시면, 눌러서 열 때 선물함에 리본 상자로 도착해요.';
+  }
+  if ($('gsGiftLbl')) $('gsGiftLbl').textContent = pet ? '간식·선물 선택' : '선물 선택';
+  if ($('gsCustom')) $('gsCustom').placeholder = pet ? '예: 닭가슴살 육포 (비우면 마음만)' : '예: 커피 기프티콘 (비우면 마음만)';
+  if ($('gsMake')) $('gsMake').textContent = pet ? '🐾 간식·축하 카드 링크 만들어 보내기' : '🎁 선물함 링크 만들어 보내기';
   syncGsChips();
   var cur = $('gsMsg') ? $('gsMsg').value : '';
   var ps = document.querySelectorAll('#gsPresets .msg-preset');
@@ -1482,18 +2052,29 @@ function onGsInput(){
 }
 function gsBuildPayload(){
   var k = '';
-  if (ui.gsK && ui.gsK !== 'custom' && GIFT_BY_ID[ui.gsK]) k = ui.gsK;
-  var ct = k ? '' : clampStr(($('gsCustom').value || '').trim(), 20);
+  var ct = '';
+  var pet = !!state.pet;
+  if (pet) {
+    var labels = petWishLabels(state.sp, state.pw);
+    var wi = (ui.gsK && /^w\d$/.test(ui.gsK)) ? parseInt(ui.gsK.slice(1), 10) : -1;
+    if (wi >= 0 && wi < labels.length) ct = clampStr(labels[wi], 20);
+    else ct = clampStr(($('gsCustom').value || '').trim(), 20);
+  } else {
+    if (ui.gsK && ui.gsK !== 'custom' && GIFT_BY_ID[ui.gsK]) k = ui.gsK;
+    ct = k ? '' : clampStr(($('gsCustom').value || '').trim(), 20);
+  }
   var rnd = Math.random().toString(36).slice(2, 6);
-  return {
+  var payload = {
     id: 'g' + Date.now().toString(36) + rnd,
     f: clampStr(($('gsFrom').value || '').trim(), 10),
-    t: clampStr(state.n || '', 10),
+    t: clampStr(pet ? (state.pn || '우리 아이') : (state.n || ''), 10),
     k: k,
     ct: ct,
     m: clampStr(($('gsMsg').value || '').trim(), 80),
     ts: Date.now()
   };
+  if (pet) { payload.pet = 1; payload.sp = petSpecies(state.sp); }
+  return payload;
 }
 async function onGsMake(){
   var payload = gsBuildPayload();
@@ -1503,7 +2084,9 @@ async function onGsMake(){
   $('gsUrl').textContent = url;
   $('gsResult').hidden = false;
   if (gsHasLongDigits()) showGsWarn();
-  var text = (payload.f ? payload.f + '님이' : '친구가') + ' 보낸 생일 선물이 도착했어요! 🎁 링크를 누르면 선물함에서 리본 상자를 열어 볼 수 있어요.';
+  var text = payload.pet
+    ? ((payload.f ? payload.f + '님이' : '친구가') + ' 보낸 ' + (payload.t || '우리 아이') + ' 생일 간식·축하 선물이 도착했어요! 🐾 링크를 누르면 선물함에서 리본 상자를 열어 볼 수 있어요.')
+    : ((payload.f ? payload.f + '님이' : '친구가') + ' 보낸 생일 선물이 도착했어요! 🎁 링크를 누르면 선물함에서 리본 상자를 열어 볼 수 있어요.');
   if (navigator.share && typeof navigator.share === 'function') {
     try {
       await navigator.share({ title: '탄생픽 — 생일 선물이 도착했어요', text: text, url: url });
@@ -1578,6 +2161,44 @@ function downloadIcs(kind){
     a.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(txt);
     a.download = name; document.body.appendChild(a); a.click(); a.remove();
     toast('생일 캘린더 파일(.ics)을 저장했어요');
+  }
+}
+function petIcsText(st){
+  var c = petAgeInfo(st.py, st.pm, st.pd, petSpecies(st.sp), st.sz).c;
+  var nx = c.next;
+  var dt = nx.y + pad2(nx.m) + pad2(nx.d);
+  var e = new Date(Date.UTC(nx.y, nx.m - 1, nx.d) + 86400000);
+  var dtEnd = e.getUTCFullYear() + pad2(e.getUTCMonth() + 1) + pad2(e.getUTCDate());
+  var stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
+  var nm = (st.pn || '').trim() || '우리 아이';
+  var desc = icsEscape(petShareText(st) + ' ' + buildPetUrl(st));
+  return [
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//TansaengPick//PET//KO', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+    'BEGIN:VEVENT',
+    'UID:tansaeng-pet-' + st.py + pad2(st.pm) + pad2(st.pd) + '@tansaengpick',
+    'DTSTAMP:' + stamp,
+    'DTSTART;VALUE=DATE:' + dt,
+    'DTEND;VALUE=DATE:' + dtEnd,
+    'RRULE:FREQ=YEARLY',
+    'SUMMARY:' + icsEscape('🐾 ' + nm + ' 생일'),
+    'DESCRIPTION:' + desc,
+    'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsEscape('일주일 뒤 ' + nm + ' 생일이에요.'), 'TRIGGER:-P7D', 'END:VALARM',
+    'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsEscape('오늘이 ' + nm + ' 생일이에요.'), 'TRIGGER:-PT0H', 'END:VALARM',
+    'END:VEVENT', 'END:VCALENDAR', ''
+  ].join('\r\n');
+}
+function downloadPetIcs(){
+  var st = state;
+  var txt = petIcsText(st);
+  var name = 'tansaeng-pet-birthday-' + st.py + pad2(st.pm) + pad2(st.pd) + '.ics';
+  try {
+    downloadBlob(name, new Blob([txt], { type: 'text/calendar;charset=utf-8' }));
+    toast('우리 아이 생일 캘린더 파일(.ics)을 저장했어요');
+  } catch (e) {
+    var a = document.createElement('a');
+    a.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(txt);
+    a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    toast('우리 아이 생일 캘린더 파일(.ics)을 저장했어요');
   }
 }
 
@@ -1787,6 +2408,491 @@ function applyExample(btn){
   onFormChange();
 }
 
+/* ================= 🐶 우리 아이 만들기 ================= */
+var PET_EXAMPLES = {
+  ppoppi: { sp: 'dog', sz: 's', pn: '뽀삐', br: '말티푸', py: 2023, pm: 5, pd: 10 },
+  nabi:   { sp: 'cat', sz: 's', pn: '나비', br: '코리안 숏헤어', py: 2022, pm: 9, pd: 18 },
+  mungchi:{ sp: 'dog', sz: 'l', pn: '뭉치', br: '골든 리트리버', py: 2021, pm: 3, pd: 22 }
+};
+function populatePetSelects(){
+  var maxY = maxBirthYear();
+  var ys = '';
+  for (var y = maxY; y >= 2000; y--) ys += '<option value="' + y + '">' + y + '년</option>';
+  $('petY').innerHTML = ys;
+  $('petAY').innerHTML = ys;
+  var ms = '';
+  for (var m = 1; m <= 12; m++) ms += '<option value="' + m + '">' + m + '월</option>';
+  $('petM').innerHTML = ms;
+  $('petAM').innerHTML = ms;
+  rebuildPetDays('b', state.py, state.pm, state.pd);
+  rebuildPetDays('a', state.ay, state.am, state.ad);
+}
+function rebuildPetDays(which, y, m, keepD){
+  var max = daysInMonth(y, m);
+  var d = Math.min(keepD || 1, max);
+  var html = '';
+  for (var i = 1; i <= max; i++) html += '<option value="' + i + '">' + i + '일</option>';
+  var sel = which === 'a' ? $('petAD') : $('petD');
+  sel.innerHTML = html;
+  sel.value = String(d);
+}
+function fillPetForm(){
+  if (!$('petName')) return;
+  $('petName').value = state.pn || '';
+  $('petBreed').value = state.br || '';
+  $('petY').value = String(state.py);
+  $('petM').value = String(state.pm);
+  rebuildPetDays('b', state.py, state.pm, state.pd);
+  $('petD').value = String(state.pd);
+  $('petAdoptToggle').checked = !!state.useAdopt;
+  $('petAdoptRow').hidden = !state.useAdopt;
+  $('petAY').value = String(state.ay);
+  $('petAM').value = String(state.am);
+  rebuildPetDays('a', state.ay, state.am, state.ad);
+  $('petAD').value = String(state.ad);
+  $('petMsg').value = state.pmsg || '';
+}
+function syncPetFormUI(){
+  var sp = petSpecies(state.sp);
+  var nodes = document.querySelectorAll('#petSpChips .pchip');
+  for (var i = 0; i < nodes.length; i++) nodes[i].setAttribute('aria-pressed', nodes[i].getAttribute('data-sp') === sp ? 'true' : 'false');
+  var szNodes = document.querySelectorAll('#petSzChips .pchip');
+  for (var j = 0; j < szNodes.length; j++) szNodes[j].setAttribute('aria-pressed', szNodes[j].getAttribute('data-sz') === state.sz ? 'true' : 'false');
+  $('petSizeField').hidden = sp !== 'dog';
+  $('petAdoptRow').hidden = !state.useAdopt;
+}
+function updatePetShareUrl(){
+  var el = $('petShareUrl');
+  if (el) el.textContent = buildPetUrl(state);
+}
+function petMsgPresets(name){
+  var nm = (name || '').trim() || '우리 아이';
+  return [nm + ' 생일 축하해 줘요 🐾', '간식 하나면 하루가 행복해요', '오래오래 건강하게 같이 살자!'];
+}
+function renderPetPresets(){
+  var host = $('petMsgPresets');
+  if (!host) return;
+  var ps = petMsgPresets(state.pn);
+  host.innerHTML = ps.map(function(p){
+    return '<button type="button" class="msg-preset" data-pmsg="' + esc(p) + '" aria-pressed="' + (state.pmsg === p ? 'true' : 'false') + '">' + esc(p) + '</button>';
+  }).join('');
+}
+function syncPetMsgUI(){
+  if (!$('petMsg')) return;
+  if ($('petMsg').value !== (state.pmsg || '')) $('petMsg').value = state.pmsg || '';
+  $('petMsgCount').textContent = Array.from(state.pmsg || '').length + '/40';
+  var ps = document.querySelectorAll('#petMsgPresets .msg-preset');
+  for (var i = 0; i < ps.length; i++) ps[i].setAttribute('aria-pressed', ps[i].getAttribute('data-pmsg') === state.pmsg ? 'true' : 'false');
+}
+function syncPetWishUI(){
+  var host = $('petWishList');
+  if (!host) return;
+  var sp = petSpecies(state.sp);
+  var presets = petWishPresets(sp);
+  var sel = (state.pw || []).slice(0, 3);
+  var html = presets.map(function(label, i){
+    var tok = 'p' + i;
+    var idx = sel.indexOf(tok);
+    return '<button type="button" class="pwish" data-pwtok="' + esc(tok) + '" aria-pressed="' + (idx >= 0 ? 'true' : 'false') + '" aria-label="' + esc(label + (idx >= 0 ? ' — 선택됨, 누르면 빼기' : ' 담기')) + '">' +
+      (idx >= 0 ? '<span class="pwish-num" aria-hidden="true">' + (idx + 1) + '</span>' : '') + esc(label) + '</button>';
+  }).join('');
+  sel.forEach(function(tok){
+    if (tok.charAt(0) === 'c') {
+      var idx2 = sel.indexOf(tok);
+      var lbl = tok.slice(1);
+      html += '<button type="button" class="pwish" data-pwtok="' + esc(tok) + '" aria-pressed="true" aria-label="' + esc(lbl + ' — 직접 적음, 누르면 빼기') + '">' +
+        '<span class="pwish-num" aria-hidden="true">' + (idx2 + 1) + '</span>' + esc(lbl) + '</button>';
+    }
+  });
+  host.innerHTML = html;
+  var pc = $('petPickCount');
+  if (pc) {
+    pc.textContent = sel.length + '/3 선택';
+    pc.classList.toggle('is-full', sel.length >= 3);
+  }
+}
+function petWarn(msg){
+  var el = $('petPickWarn');
+  if (!el) return;
+  el.textContent = msg || '';
+  if (msg) {
+    var pc = $('petPickCount');
+    if (pc) { pc.classList.remove('is-shake'); void pc.offsetWidth; pc.classList.add('is-shake'); }
+    clearTimeout(ui.petWarnTimer);
+    ui.petWarnTimer = setTimeout(function(){ el.textContent = ''; }, 3600);
+  }
+}
+function togglePetWish(tok){
+  var label = petWishLabel(state.sp, tok);
+  if (!label) return;
+  var i = state.pw.indexOf(tok);
+  if (i >= 0) { state.pw.splice(i, 1); petWarn(''); }
+  else if (state.pw.length >= 3) { petWarn('간식·선물은 최대 3개까지 고를 수 있어요. 하나를 빼고 다시 골라 주세요.'); return; }
+  else { state.pw.push(tok); petWarn(''); }
+  syncPetWishUI();
+  updatePetShareUrl();
+}
+function addPetCustomWish(){
+  var inp = $('petWishCustom');
+  if (!inp) return;
+  var raw = clampStr((inp.value || '').trim().replace(/[,|]/g, ' '), 20).trim();
+  if (!raw) { petWarn('받고 싶은 간식을 먼저 적어 주세요.'); try { inp.focus(); } catch (e) {} return; }
+  var tok = 'c' + raw;
+  var oldIdx = -1;
+  for (var i = 0; i < state.pw.length; i++) if (state.pw[i].charAt(0) === 'c') oldIdx = i;
+  if (oldIdx >= 0) {
+    if (state.pw[oldIdx] === tok) {
+      state.pw.splice(oldIdx, 1); petWarn('');
+      inp.value = ''; $('petWishCount').textContent = '0/20';
+      syncPetWishUI(); updatePetShareUrl(); return;
+    }
+    state.pw.splice(oldIdx, 1);
+  }
+  if (state.pw.length >= 3) { petWarn('간식·선물은 최대 3개까지 고를 수 있어요. 하나를 빼고 다시 적어 주세요.'); return; }
+  state.pw.push(tok);
+  inp.value = '';
+  $('petWishCount').textContent = '0/20';
+  petWarn('');
+  syncPetWishUI();
+  updatePetShareUrl();
+}
+function syncPetPhotoUI(){
+  var wrap = $('petPhotoPreview'), img = $('petPhotoImg'), drop = $('petPhotoDrop');
+  if (!wrap) return;
+  if (ui.petPhoto && ui.petPhoto.dataUrl) {
+    wrap.hidden = false;
+    if (img.getAttribute('src') !== ui.petPhoto.dataUrl) img.src = ui.petPhoto.dataUrl;
+    if (drop) drop.hidden = true;
+  } else {
+    wrap.hidden = true;
+    if (drop) drop.hidden = false;
+    if (img) img.removeAttribute('src');
+  }
+}
+function clearPetPhoto(){
+  ui.petPhoto = null;
+  ui.petPhotoSeq++;
+  var inp = $('petPhotoInput');
+  if (inp) { try { inp.value = ''; } catch (e) {} }
+  syncPetPhotoUI();
+  renderPetAll();
+  toast('사진을 지웠어요 — 캐릭터로 다시 보여요');
+}
+function handlePetPhoto(file){
+  if (!file) return;
+  if (!/^image\//i.test(file.type || '')) { toast('이미지 파일만 올릴 수 있어요'); return; }
+  if (file.size > 25 * 1024 * 1024) { toast('25MB 이하 사진으로 올려 주세요'); return; }
+  var seq = ++ui.petPhotoSeq;
+  var reader = new FileReader();
+  reader.onerror = function(){ if (seq === ui.petPhotoSeq) toast('사진을 읽지 못했어요. 다른 사진으로 다시 해 보세요.'); };
+  reader.onload = function(){
+    var img = new Image();
+    img.onload = function(){
+      if (seq !== ui.petPhotoSeq) return;
+      try {
+        var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+        if (!w || !h) throw new Error('bad size');
+        var maxSide = 1080;
+        var sc = Math.min(1, maxSide / Math.max(w, h));
+        var cw = Math.max(1, Math.round(w * sc)), ch = Math.max(1, Math.round(h * sc));
+        var cv = document.createElement('canvas'); cv.width = cw; cv.height = ch;
+        var cx = cv.getContext('2d');
+        if (!cx) throw new Error('no canvas');
+        cx.fillStyle = '#FFFFFF'; cx.fillRect(0, 0, cw, ch);
+        cx.drawImage(img, 0, 0, cw, ch);
+        var dataUrl = cv.toDataURL('image/jpeg', 0.92);
+        var out = new Image();
+        out.onload = function(){
+          if (seq !== ui.petPhotoSeq) return;
+          ui.petPhoto = { dataUrl: dataUrl, img: out, w: cw, h: ch };
+          syncPetPhotoUI();
+          renderPetAll();
+          toast('사진을 넣었어요 — 스토리 카드(PNG)에 합성돼요');
+        };
+        out.onerror = function(){
+          if (seq !== ui.petPhotoSeq) return;
+          ui.petPhoto = { dataUrl: dataUrl, img: img, w: cw, h: ch };
+          syncPetPhotoUI();
+          renderPetAll();
+        };
+        out.src = dataUrl;
+      } catch (err) {
+        toast('사진을 처리하지 못했어요. 다른 사진으로 다시 해 보세요.');
+      }
+    };
+    img.onerror = function(){ if (seq === ui.petPhotoSeq) toast('이미지 파일이 아니거나 손상됐어요. 다른 사진으로 다시 해 보세요.'); };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+function applyPetExample(key){
+  var ex = PET_EXAMPLES[key];
+  if (!ex) return;
+  state.sp = ex.sp; state.sz = ex.sz; state.pn = ex.pn; state.br = ex.br;
+  state.py = ex.py; state.pm = ex.pm; state.pd = ex.pd;
+  state.useAdopt = false; state.ay = ex.py; state.am = ex.pm; state.ad = ex.pd;
+  state.pw = []; state.pmsg = '';
+  applyPetTint(state.sp);
+  fillPetForm();
+  var inp = $('petWishCustom');
+  if (inp) { inp.value = ''; $('petWishCount').textContent = '0/20'; }
+  petWarn('');
+  renderPetAll();
+}
+function onPetFormChange(){
+  var y = parseInt($('petY').value, 10), m = parseInt($('petM').value, 10), d = parseInt($('petD').value, 10);
+  if (!validDate(y, m, d)) return;
+  state.py = y; state.pm = m; state.pd = d;
+  state.pn = clampStr(($('petName').value || '').trim(), 10);
+  state.br = clampStr(($('petBreed').value || '').trim(), 12);
+  renderPetAll();
+}
+function onPetNameInput(){
+  var oldAuto = petMsgPresets(state.pn)[0];
+  state.pn = clampStr(($('petName').value || '').trim(), 10);
+  var newAuto = petMsgPresets(state.pn)[0];
+  if (state.pmsg === oldAuto) state.pmsg = newAuto;
+  renderPetAll();
+}
+function onPetBreedInput(){
+  state.br = clampStr(($('petBreed').value || '').trim(), 12);
+  renderPetAll();
+}
+function onPetSpPick(sp){
+  sp = petSpecies(sp);
+  if (state.sp !== sp) {
+    state.sp = sp;
+    state.pw = [];
+    petWarn('');
+  }
+  applyPetTint(state.sp);
+  renderPetAll();
+}
+function onPetAdoptToggle(){
+  var on = !!$('petAdoptToggle').checked;
+  state.useAdopt = on;
+  if (on) {
+    var beforeBirth = Date.UTC(state.ay, state.am - 1, state.ad) < Date.UTC(state.py, state.pm - 1, state.pd);
+    if (!validDate(state.ay, state.am, state.ad) || beforeBirth) {
+      state.ay = state.py; state.am = state.pm; state.ad = state.pd;
+    }
+  }
+  $('petAdoptRow').hidden = !on;
+  $('petAY').value = String(state.ay);
+  $('petAM').value = String(state.am);
+  rebuildPetDays('a', state.ay, state.am, state.ad);
+  $('petAD').value = String(state.ad);
+  renderPetAll();
+}
+function onPetAdoptChange(){
+  var y = parseInt($('petAY').value, 10), m = parseInt($('petAM').value, 10), d = parseInt($('petAD').value, 10);
+  if (!validDate(y, m, d)) return;
+  state.ay = y; state.am = m; state.ad = d;
+  renderPetAll();
+}
+function renderPetAff(){
+  var box = $('petAffBox');
+  if (!box) return;
+  var arr = (PET_AFF && PET_AFF.length) ? PET_AFF.filter(function(g){ return !g.sp || g.sp === 'all' || g.sp === state.sp; }) : [];
+  if (!arr.length) { box.hidden = true; box.innerHTML = ''; return; }
+  box.hidden = false;
+  box.innerHTML = '<p class="disclosure">※ 쿠팡 파트너스 활동의 일환으로 수수료를 받을 수 있어요.</p>' + arr.map(function(g){
+    return '<a href="' + esc(g.url) + '" target="_blank" rel="noopener noreferrer sponsored">' + esc(g.title) + ' <span aria-hidden="true">↗</span></a>';
+  }).join('');
+}
+function renderPetAll(){
+  if (!$('reportPet')) return;
+  var sp = petSpecies(state.sp);
+  var a = petAgeInfo(state.py, state.pm, state.pd, sp, state.sz);
+  $('reportPet').innerHTML = petCardHTML(state, false);
+  if (a.c.isToday) spawnConfetti($('reportPet'), (PET_TINTS[sp] || PET_TINTS.other).accent);
+  syncPetFormUI();
+  renderPetPresets();
+  syncPetWishUI();
+  syncPetMsgUI();
+  syncPetPhotoUI();
+  updatePetShareUrl();
+  renderPetAff();
+}
+
+/* ================= 우리 아이 스토리 카드 PNG (1080×1350) ================= */
+function drawPetCharOnCanvas(x, sp, cx, cy, r){
+  var s = r / 100;
+  x.save();
+  x.translate(cx, cy); x.scale(s, s); x.translate(-120, -128);
+  function ell(px, py, rx, ry, rot, fill){
+    x.save(); x.translate(px, py); if (rot) x.rotate(rot * Math.PI / 180);
+    x.beginPath(); x.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2); x.fillStyle = fill; x.fill(); x.restore();
+  }
+  function circ(px, py, rr, fill){ x.beginPath(); x.arc(px, py, rr, 0, Math.PI * 2); x.fillStyle = fill; x.fill(); }
+  function tri(pts, fill){ x.beginPath(); x.moveTo(pts[0][0], pts[0][1]); for (var i = 1; i < pts.length; i++) x.lineTo(pts[i][0], pts[i][1]); x.closePath(); x.fillStyle = fill; x.fill(); }
+  function line(pts, w, color){ x.beginPath(); x.moveTo(pts[0][0], pts[0][1]); for (var i = 1; i < pts.length; i++) x.lineTo(pts[i][0], pts[i][1]); x.strokeStyle = color; x.lineWidth = w; x.lineCap = 'round'; x.lineJoin = 'round'; x.stroke(); }
+  function quad(x0, y0, qx, qy, x1, y1, w, color){ x.beginPath(); x.moveTo(x0, y0); x.quadraticCurveTo(qx, qy, x1, y1); x.strokeStyle = color; x.lineWidth = w; x.lineCap = 'round'; x.stroke(); }
+  if (sp === 'dog') {
+    ell(50, 94, 30, 46, -18, '#D99A6C');
+    ell(190, 94, 30, 46, 18, '#D99A6C');
+    circ(120, 128, 80, '#FFF7EE');
+    ell(66, 114, 20, 26, 0, 'rgba(243,199,158,.7)');
+    ell(174, 114, 20, 26, 0, 'rgba(243,199,158,.7)');
+    circ(88, 118, 10, '#3B2A22'); circ(92, 114, 3.2, '#FFFFFF');
+    circ(152, 118, 10, '#3B2A22'); circ(156, 114, 3.2, '#FFFFFF');
+    ell(120, 146, 15, 11, 0, '#3B2A22');
+    line([[120, 157], [120, 167]], 5, '#3B2A22');
+    quad(120, 167, 114, 177, 96, 169, 5, '#3B2A22');
+    quad(120, 167, 126, 177, 144, 169, 5, '#3B2A22');
+    x.beginPath(); x.moveTo(111, 180); x.quadraticCurveTo(120, 192, 129, 180); x.closePath(); x.fillStyle = '#F58A8A'; x.fill();
+    ell(62, 146, 12, 8, 0, 'rgba(247,168,160,.55)');
+    ell(178, 146, 12, 8, 0, 'rgba(247,168,160,.55)');
+  } else if (sp === 'cat') {
+    tri([[58, 96], [70, 34], [112, 66]], '#BFE3D3');
+    tri([[182, 96], [170, 34], [128, 66]], '#BFE3D3');
+    tri([[70, 78], [76, 48], [98, 66]], '#F7B7B0');
+    tri([[170, 78], [164, 48], [142, 66]], '#F7B7B0');
+    circ(120, 132, 80, '#E9F6EF');
+    circ(88, 124, 10, '#28453B'); circ(92, 120, 3.2, '#FFFFFF');
+    circ(152, 124, 10, '#28453B'); circ(156, 120, 3.2, '#FFFFFF');
+    tri([[112, 146], [128, 146], [120, 155]], '#EF8B8B');
+    line([[120, 155], [120, 163]], 5, '#28453B');
+    quad(120, 163, 114, 171, 99, 164, 5, '#28453B');
+    quad(120, 163, 126, 171, 141, 164, 5, '#28453B');
+    line([[62, 142], [90, 142]], 4, '#8FC9B4'); line([[62, 156], [88, 156]], 4, '#8FC9B4');
+    line([[178, 142], [150, 142]], 4, '#8FC9B4'); line([[178, 156], [152, 156]], 4, '#8FC9B4');
+    ell(64, 150, 11, 7, 0, 'rgba(247,168,160,.5)');
+    ell(176, 150, 11, 7, 0, 'rgba(247,168,160,.5)');
+  } else {
+    ell(120, 158, 52, 44, 0, '#F6C27A');
+    ell(66, 112, 22, 28, -20, '#F6C27A');
+    ell(102, 76, 22, 30, -6, '#F6C27A');
+    ell(146, 76, 22, 30, 6, '#F6C27A');
+    ell(180, 112, 22, 28, 20, '#F6C27A');
+    circ(106, 150, 6, '#6B4A22'); circ(134, 150, 6, '#6B4A22');
+    quad(110, 166, 120, 174, 130, 166, 4, '#6B4A22');
+    ell(88, 168, 9, 6, 0, 'rgba(240,154,141,.55)');
+    ell(152, 168, 9, 6, 0, 'rgba(240,154,141,.55)');
+  }
+  x.restore();
+}
+async function buildPetStoryCanvas(st){
+  var W = 1080, H = 1350;
+  var sp = petSpecies(st.sp);
+  var info = PET_SPECIES[sp];
+  var T = PET_TINTS[sp] || PET_TINTS.other;
+  var a = petAgeInfo(st.py, st.pm, st.pd, sp, st.sz);
+  var c = a.c;
+  var mo = MONTHS[st.pm - 1];
+  var ad = petAdoptionInfo(st);
+  var name = (st.pn || '').trim() || '우리 아이';
+  var dr = (st.br || '').trim();
+  try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch (e) {}
+  var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  var x = cv.getContext('2d');
+  if (!x) throw new Error('canvas unavailable');
+  var INK = '#191F28', INK2 = '#4E5968', INK3 = '#8B95A1', ACC = T.accent;
+
+  var g = x.createLinearGradient(0, 0, W, H);
+  g.addColorStop(0, T.tint); g.addColorStop(0.5, '#FFFFFF'); g.addColorStop(1, T.tint2);
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.save();
+  x.globalAlpha = 0.5; x.fillStyle = '#FFFFFF'; x.beginPath(); x.arc(980, 80, 220, 0, Math.PI * 2); x.fill();
+  x.globalAlpha = 0.3; x.fillStyle = T.tint; x.beginPath(); x.arc(40, 1300, 220, 0, Math.PI * 2); x.fill();
+  x.restore();
+
+  x.textBaseline = 'alphabetic'; x.textAlign = 'left';
+  x.fillStyle = ACC; x.font = '800 42px ' + FF; x.fillText('탄생픽', 72, 112);
+  x.fillStyle = INK3; x.font = '700 22px ' + FF; x.fillText('WITH MY PET', 218, 110);
+
+  var dstr = c.isToday ? 'HAPPY BIRTHDAY' : ('D-' + c.dday);
+  x.font = '800 30px ' + FF;
+  var dw = x.measureText(dstr).width + 56;
+  roundRect(x, W - 72 - dw, 68, dw, 62, 31); x.fillStyle = ACC; x.fill();
+  x.fillStyle = '#FFFFFF'; x.textAlign = 'center'; x.fillText(dstr, W - 72 - dw / 2, 111); x.textAlign = 'left';
+
+  var px0 = 72, py0 = 160, pw = W - 144, ph = 468, pr = 44;
+  x.save();
+  roundRect(x, px0, py0, pw, ph, pr); x.clip();
+  if (ui.petPhoto && ui.petPhoto.img && ui.petPhoto.img.naturalWidth) {
+    var im = ui.petPhoto.img;
+    var iw = im.naturalWidth, ih = im.naturalHeight;
+    var sc = Math.max(pw / iw, ph / ih);
+    var sw = pw / sc, sh = ph / sc;
+    var sx = (iw - sw) / 2, sy = (ih - sh) * 0.35;
+    x.fillStyle = '#FFFFFF'; x.fillRect(px0, py0, pw, ph);
+    x.drawImage(im, sx, sy, sw, sh, px0, py0, pw, ph);
+  } else {
+    var pg = x.createLinearGradient(px0, py0, px0 + pw, py0 + ph);
+    pg.addColorStop(0, T.tint); pg.addColorStop(1, '#FFFFFF');
+    x.fillStyle = pg; x.fillRect(px0, py0, pw, ph);
+    x.save(); x.globalAlpha = 0.5; x.fillStyle = '#FFFFFF';
+    x.beginPath(); x.arc(px0 + pw / 2, py0 + ph / 2, 210, 0, Math.PI * 2); x.fill(); x.restore();
+    drawPetCharOnCanvas(x, sp, px0 + pw / 2, py0 + ph / 2 + 4, 185);
+  }
+  x.restore();
+  roundRect(x, px0, py0, pw, ph, pr); x.strokeStyle = 'rgba(255,255,255,.95)'; x.lineWidth = 8; x.stroke();
+
+  x.fillStyle = INK; fitSize(x, name + '의 탄생픽', 800, 76, W - 144, 46); x.fillText(name + '의 탄생픽', 72, 722);
+  x.fillStyle = INK2; x.font = '700 34px ' + FF;
+  x.fillText(st.py + '년 ' + st.pm + '월 ' + st.pd + '일 · ' + a.ageText, 72, 782);
+  var m2 = a.bornFuture ? '생일이 아직 오지 않았어요' : ((a.human != null ? ('사람 나이 약 ' + a.human + '살 (참고용) · ') : '') + '태어난 지 ' + fmt(c.days) + '일');
+  x.fillStyle = INK3; x.font = '600 30px ' + FF; x.fillText(m2, 72, 828);
+  if (ad) { x.fillStyle = ACC; x.font = '800 30px ' + FF; x.fillText('가족 된 지 D+' + fmt(ad.days) + '일 · 함께한 지 ' + fmt(ad.days) + '일', 72, 870); }
+
+  var cells = [
+    ['종류·품종', info.label + (dr ? (' · ' + dr) : ''), (sp === 'dog' ? (PET_SIZE_SHORT[st.sz] || '소형견') : info.label)],
+    ['탄생석', mo.stone, st.pm + '월 · ' + mo.stoneMean],
+    ['탄생화', mo.flower, st.pm + '월 · ' + mo.flowerMean],
+    ['다음 생일', c.isToday ? '오늘 생일' : (c.next.y + '.' + pad2(c.next.m) + '.' + pad2(c.next.d)), c.isToday ? 'HAPPY BIRTHDAY' : ('D-' + c.dday)]
+  ];
+  var cy0 = 900, ch = 190, gap = 12;
+  var cw = (W - 144 - gap * 3) / 4;
+  for (var i = 0; i < 4; i++) {
+    var bx = 72 + i * (cw + gap);
+    roundRect(x, bx, cy0, cw, ch, 24); x.fillStyle = T.tint; x.fill();
+    x.fillStyle = ACC; x.font = '800 23px ' + FF; x.fillText(cells[i][0], bx + 20, cy0 + 40);
+    x.fillStyle = INK; fitSize(x, cells[i][1], 800, 30, cw - 40, 20); x.fillText(cells[i][1], bx + 20, cy0 + 88);
+    x.fillStyle = INK2; x.font = '600 21px ' + FF;
+    var sl = wrapLines(x, cells[i][2], cw - 40, 2);
+    for (var k = 0; k < sl.length; k++) x.fillText(sl[k], bx + 20, cy0 + 124 + k * 27);
+  }
+
+  var y0 = 1136;
+  if (st.pmsg) {
+    x.fillStyle = INK; x.font = '700 32px ' + FF;
+    var ml = wrapLines(x, '“' + st.pmsg + '”', W - 144, 2);
+    for (var m1 = 0; m1 < ml.length; m1++) x.fillText(ml[m1], 72, y0 + m1 * 40);
+    y0 += ml.length * 40 + 8;
+  }
+  var wishes = petWishLabels(sp, st.pw);
+  if (wishes.length) {
+    x.fillStyle = INK2; x.font = '600 26px ' + FF;
+    var wl = wrapLines(x, '받고 싶은 간식·선물 — ' + wishes.join(' · '), W - 144, 2);
+    for (var w1 = 0; w1 < wl.length; w1++) x.fillText(wl[w1], 72, y0 + w1 * 34);
+  }
+
+  x.fillStyle = INK3; x.font = '600 24px ' + FF; x.textAlign = 'center';
+  x.fillText('우리 아이 생일도 탄생픽으로 — 귀여운 카드 보고 축하·간식 남겨 주세요', W / 2, 1316);
+  x.textAlign = 'left';
+  return cv;
+}
+async function savePetStoryPNG(){
+  try {
+    var cv = await buildPetStoryCanvas(state);
+    var name = 'tansaeng-pet-' + state.py + pad2(state.pm) + pad2(state.pd) + '.png';
+    try {
+      var blob = await canvasToBlob(cv);
+      downloadBlob(name, blob);
+    } catch (e1) {
+      var a = document.createElement('a');
+      a.href = cv.toDataURL('image/png'); a.download = name;
+      document.body.appendChild(a); a.click(); a.remove();
+    }
+    toast('우리 아이 스토리 카드(PNG)를 저장했어요');
+    return true;
+  } catch (err) {
+    toast('이미지를 만들지 못했어요. 다시 한 번 눌러 주세요.');
+    return false;
+  }
+}
+
 /* ================= 이벤트 ================= */
 function bind(){
   $('birthForm').addEventListener('submit', function(e){ e.preventDefault(); });
@@ -1830,8 +2936,75 @@ function bind(){
   $('btnPreview').addEventListener('click', previewRecipient);
   $('btnIcsMe').addEventListener('click', function(){ downloadIcs('me'); });
   $('btnIcsRecipient').addEventListener('click', function(){ downloadIcs('recipient'); });
-  $('btnMakeMine').addEventListener('click', goCreator);
+  $('btnMakeMine').addEventListener('click', function(){ goCreator(state.pet ? 'pet' : 'me'); });
   $('brandHome').addEventListener('click', function(){ if (state.mode !== 'creator') goCreator(); else window.scrollTo(0, 0); });
+
+  /* --- 만들기 세그먼트 · 우리 아이 --- */
+  $('creatorSeg').addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('.seg-btn') : null;
+    if (!b) return;
+    setSeg(b.getAttribute('data-seg'));
+  });
+  $('petForm').addEventListener('submit', function(e){ e.preventDefault(); });
+  $('petSpChips').addEventListener('click', function(e){
+    var c = e.target.closest ? e.target.closest('.pchip') : null;
+    if (!c) return;
+    onPetSpPick(c.getAttribute('data-sp'));
+  });
+  $('petSzChips').addEventListener('click', function(e){
+    var c = e.target.closest ? e.target.closest('.pchip') : null;
+    if (!c) return;
+    state.sz = c.getAttribute('data-sz');
+    renderPetAll();
+  });
+  $('petName').addEventListener('input', onPetNameInput);
+  $('petBreed').addEventListener('input', onPetBreedInput);
+  $('petY').addEventListener('change', function(){ rebuildPetDays('b', parseInt($('petY').value, 10), parseInt($('petM').value, 10), parseInt($('petD').value, 10)); onPetFormChange(); });
+  $('petM').addEventListener('change', function(){ rebuildPetDays('b', parseInt($('petY').value, 10), parseInt($('petM').value, 10), parseInt($('petD').value, 10)); onPetFormChange(); });
+  $('petD').addEventListener('change', onPetFormChange);
+  $('petAdoptToggle').addEventListener('change', onPetAdoptToggle);
+  $('petAY').addEventListener('change', function(){ rebuildPetDays('a', parseInt($('petAY').value, 10), parseInt($('petAM').value, 10), parseInt($('petAD').value, 10)); onPetAdoptChange(); });
+  $('petAM').addEventListener('change', function(){ rebuildPetDays('a', parseInt($('petAY').value, 10), parseInt($('petAM').value, 10), parseInt($('petAD').value, 10)); onPetAdoptChange(); });
+  $('petAD').addEventListener('change', onPetAdoptChange);
+  var petExBtns = document.querySelectorAll('.ex[data-ex]');
+  for (var pe = 0; pe < petExBtns.length; pe++) petExBtns[pe].addEventListener('click', function(e){ applyPetExample(e.currentTarget.getAttribute('data-ex')); });
+  $('petPhotoInput').addEventListener('change', function(e){
+    var f = e.target.files && e.target.files[0];
+    if (f) handlePetPhoto(f);
+  });
+  $('petPhotoClear').addEventListener('click', clearPetPhoto);
+  $('petWishList').addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('.pwish') : null;
+    if (!b) return;
+    togglePetWish(b.getAttribute('data-pwtok'));
+  });
+  $('petWishAdd').addEventListener('click', addPetCustomWish);
+  $('petWishCustom').addEventListener('input', function(){
+    var v = clampStr($('petWishCustom').value, 20);
+    if ($('petWishCustom').value !== v) $('petWishCustom').value = v;
+    $('petWishCount').textContent = Array.from(v).length + '/20';
+  });
+  $('petWishCustom').addEventListener('keydown', function(e){
+    if (e.key === 'Enter') { e.preventDefault(); addPetCustomWish(); }
+  });
+  $('petMsgPresets').addEventListener('click', function(e){
+    var p = e.target.closest ? e.target.closest('.msg-preset') : null;
+    if (!p) return;
+    var v = p.getAttribute('data-pmsg');
+    state.pmsg = (state.pmsg === v) ? '' : v;
+    syncPetMsgUI(); updatePetShareUrl();
+  });
+  $('petMsg').addEventListener('input', function(){
+    state.pmsg = clampStr($('petMsg').value, 40);
+    $('petMsgCount').textContent = Array.from(state.pmsg).length + '/40';
+    var ps = document.querySelectorAll('#petMsgPresets .msg-preset');
+    for (var j = 0; j < ps.length; j++) ps[j].setAttribute('aria-pressed', ps[j].getAttribute('data-pmsg') === state.pmsg ? 'true' : 'false');
+    updatePetShareUrl();
+  });
+  $('btnPetShare').addEventListener('click', onShare);
+  $('btnPetStory').addEventListener('click', function(){ savePetStoryPNG(); });
+  $('btnPetPreview').addEventListener('click', previewRecipient);
+  $('btnPetIcs').addEventListener('click', downloadPetIcs);
 
   /* --- 상단 탭 · 내 선물함 --- */
   $('tabCreate').addEventListener('click', function(){ if (state.mode !== 'creator') goCreator(); else window.scrollTo(0, 0); });
@@ -1864,7 +3037,7 @@ function bind(){
       return;
     }
     if (t.closest && t.closest('[data-goinbox]')) { goInbox(true); return; }
-    if (t.closest && t.closest('[data-gomake]')) { goCreator(); return; }
+    if (t.closest && t.closest('[data-gomake]')) { goCreator(ui.gift && ui.gift.pet ? 'pet' : 'me'); return; }
   });
 
   $('giftModalBody').addEventListener('click', function(e){
@@ -1931,12 +3104,15 @@ function init(){
   fillForm();
   renderPresets();
   renderTabs();
+  populatePetSelects();
+  fillPetForm();
   renderGiftSendPresets();
   applyTint(state.m);
   renderGifts();
   syncMsgUI();
   bind();
   applyRoute();
+  if (state.mode === 'recipient' && state.pet) applyPetTint(state.sp);
   renderAll();
   syncTabs();
   syncInboxBadge();
@@ -1961,7 +3137,18 @@ window.TP = {
   decodeGiftParam: decodeGiftParam,
   sanitizeGift: sanitizeGift,
   getGiftUi: function(){ return JSON.parse(JSON.stringify({ gift: ui.gift, revealed: ui.giftRevealed, preview: ui.giftPreview, existed: ui.giftExisted, saved: ui.giftSaved })); },
-  storyDataUrl: async function(){ var cv = await buildStoryCanvas(state); return cv.toDataURL('image/png'); }
+  storyDataUrl: async function(){ var cv = await buildStoryCanvas(state); return cv.toDataURL('image/png'); },
+  petAge: petAgeInfo,
+  petBuildUrl: buildPetUrl,
+  petShareText: petShareText,
+  petIcsText: petIcsText,
+  petWishLabels: petWishLabels,
+  petMsgPresets: petMsgPresets,
+  petSpecies: PET_SPECIES,
+  petTints: PET_TINTS,
+  setSeg: setSeg,
+  getPetUi: function(){ return JSON.parse(JSON.stringify({ hasPhoto: !!(ui.petPhoto && ui.petPhoto.dataUrl), photoW: ui.petPhoto ? ui.petPhoto.w : 0, photoH: ui.petPhoto ? ui.petPhoto.h : 0, photoLen: ui.petPhoto && ui.petPhoto.dataUrl ? ui.petPhoto.dataUrl.length : 0 })); },
+  petStoryDataUrl: async function(){ var cv = await buildPetStoryCanvas(state); return cv.toDataURL('image/png'); }
 };
 })();
 </script>

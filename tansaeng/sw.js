@@ -4,7 +4,7 @@
  * - 아이콘·선물 사진·매니페스트는 캐시 우선 + 뒤에서 갱신
  * - 다른 출처(폰트 CDN, 쿠팡 링크) 요청은 건드리지 않는다.
  */
-const CACHE = 'tansaengpick-shell-v2';
+const CACHE = 'tansaengpick-shell-v3';
 const SCOPE = '/Kim12/tansaeng/';
 const SHELL = [
   './',
