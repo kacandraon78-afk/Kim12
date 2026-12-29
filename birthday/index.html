@@ -166,13 +166,13 @@ h1,h2,h3,p{margin:0}
 .promo-sub{font-size:11.5px; font-weight:600; color:var(--ink-2); line-height:1.4; letter-spacing:-.015em}
 .promo-sub em{font-style:normal; color:var(--pc-accent); font-weight:800}
 @media (min-width:720px){ .promo-kick{font-size:12px} .promo-title{font-size:21px; line-height:1.28} .promo-sub{font-size:13px} }
-.promo-deco{flex:none; width:62px; height:62px; display:grid; place-items:center; color:var(--pc-accent)}
-.promo-deco svg{width:62px; height:62px; display:block}
-@media (min-width:720px){ .promo-deco{width:112px; height:112px} .promo-deco svg{width:112px; height:112px} }
-/* 배너 1·2 우측 업체 로고 클러스터 (원형 로고 + 흰 링 + 은은한 그림자) */
+/* 배너 1·2·4 우측 업체 로고·선물 사진 클러스터 (원형 로고 + 흰 링 + 은은한 그림자) */
 .promo-logos{position:relative; flex:none; width:84px; height:78px}
 .plogo{position:absolute; width:42px; height:42px; border-radius:50%; overflow:hidden; background:var(--surface); border:2.5px solid var(--surface); box-shadow:0 5px 12px -4px rgba(25,31,40,.32), 0 1px 3px rgba(25,31,40,.12)}
 .plogo img{display:block; width:100%; height:100%; border-radius:50%; object-fit:cover}
+/* 선물 사진 썸네일은 둥근 사각 (같은 링·그림자·삼각 배치) */
+.promo-logos.is-photo .plogo{border-radius:14px}
+.promo-logos.is-photo .plogo img{border-radius:0; object-position:center}
 .promo-logos.l3 .plogo:nth-child(1){left:21px; top:0; z-index:2}
 .promo-logos.l3 .plogo:nth-child(2){left:0; top:36px; z-index:1}
 .promo-logos.l3 .plogo:nth-child(3){left:42px; top:36px; z-index:3}
@@ -188,6 +188,7 @@ h1,h2,h3,p{margin:0}
   .promo-logos.l2 .plogo{width:60px; height:60px}
   .promo-logos.l2 .plogo:nth-child(1){left:4px; top:3px}
   .promo-logos.l2 .plogo:nth-child(2){left:46px; top:40px}
+  .promo-logos.is-photo .plogo{border-radius:17px}
 }
 @media (prefers-color-scheme: dark){
   .plogo{border-color:rgba(255,255,255,.16); box-shadow:0 6px 14px -4px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.06)}
@@ -267,9 +268,22 @@ h1,h2,h3,p{margin:0}
 .rec-title{font-size:15px; font-weight:800; letter-spacing:-.03em; line-height:1.28; color:var(--ink)}
 .rec-sub{font-size:11.5px; font-weight:600; line-height:1.35; color:var(--ink-2)}
 @media (min-width:720px){ .rec-kick{font-size:12px} .rec-title{font-size:17.5px} .rec-sub{font-size:12.5px} }
-.rec-art{flex:none; width:54px; height:54px; display:grid; place-items:center; color:var(--rc-acc)}
-.rec-art svg{width:54px; height:54px; display:block}
-@media (min-width:720px){ .rec-art{width:66px; height:66px} .rec-art svg{width:66px; height:66px} }
+/* 추천 카드 우측 실물 로고·선물 사진 클러스터 — 배너 .promo-logos 삼각 배치의 축소판 */
+.rec-logos{position:relative; flex:none; width:64px; height:58px}
+.rec-logos .plogo{width:32px; height:32px; border-width:2px}
+.rec-logos.l3 .plogo:nth-child(1){left:16px; top:0; z-index:2}
+.rec-logos.l3 .plogo:nth-child(2){left:0; top:26px; z-index:1}
+.rec-logos.l3 .plogo:nth-child(3){left:32px; top:26px; z-index:3}
+.rec-logos.is-photo .plogo{border-radius:11px}
+.rec-logos.is-photo .plogo img{border-radius:0}
+@media (min-width:720px){
+  .rec-logos{width:88px; height:80px}
+  .rec-logos.l3 .plogo{width:44px; height:44px; border-width:2.5px}
+  .rec-logos.l3 .plogo:nth-child(1){left:22px; top:0}
+  .rec-logos.l3 .plogo:nth-child(2){left:0; top:36px}
+  .rec-logos.l3 .plogo:nth-child(3){left:44px; top:36px}
+  .rec-logos.is-photo .plogo{border-radius:13px}
+}
 
 /* ---------- 요약 배너 + 2026 생일픽 TOP ---------- */
 .summary{margin-top:18px; display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px; padding:15px 16px; border-radius:20px; background:var(--sum-bg)}
@@ -804,7 +818,7 @@ h1,h2,h3,p{margin:0}
               <strong class="promo-title">🎀 예산별 인기 · 쿠팡 생일 선물 12선</strong>
               <span class="promo-sub">1만원 이하부터 4~5만원대까지 비교해 보세요 <em>보러가기 →</em></span>
             </span>
-            <span class="promo-deco" aria-hidden="true"><svg viewBox="0 0 120 120" fill="none"><rect x="18" y="46" width="84" height="54" rx="12" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="4"/><rect x="12" y="34" width="96" height="20" rx="8" fill="currentColor" fill-opacity=".28" stroke="currentColor" stroke-width="4"/><path d="M60 36v64" stroke="currentColor" stroke-width="6"/><path d="M60 34c-12-18-30-14-26-2 3 9 16 8 26 2Zm0 0c12-18 30-14 26-2-3 9-16 8-26 2Z" fill="currentColor" fill-opacity=".4" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></svg></span>
+            <span class="promo-logos l3 is-photo" aria-hidden="true"><span class="plogo"><img src="gifts/g01.webp" alt="" width="48" height="48" loading="eager" decoding="async" onerror="this.parentNode.style.display='none'"></span><span class="plogo"><img src="gifts/g05.webp" alt="" width="48" height="48" loading="eager" decoding="async" onerror="this.parentNode.style.display='none'"></span><span class="plogo"><img src="gifts/g12.webp" alt="" width="48" height="48" loading="eager" decoding="async" onerror="this.parentNode.style.display='none'"></span></span>
           </button>
         </div>
         <button type="button" class="promo-arrow prev" id="promoPrev" aria-label="이전 기획전 배너">‹</button>
@@ -828,7 +842,7 @@ h1,h2,h3,p{margin:0}
             <span class="rec-title">내 생일이 이번 달이에요</span>
             <span class="rec-sub">무료 14곳 바로 보기 →</span>
           </span>
-          <span class="rec-art" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M14 30h36v20a6 6 0 0 1-6 6H20a6 6 0 0 1-6-6V30Z" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="3"/><path d="M12 30c0-4 3-7 7-7h26c4 0 7 3 7 7v3H12v-3Z" fill="currentColor" fill-opacity=".3" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M14 41c4 3 8 3 12 0s8-3 12 0 8 3 12 0" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><rect x="30" y="14" width="4" height="9" rx="2" fill="currentColor"/><path d="M32 8c2.4 2 2.4 4 0 5-2.4-1-2.4-3 0-5Z" fill="currentColor"/></svg></span>
+          <span class="rec-logos l3" aria-hidden="true"><span class="plogo"><img src="logos/kfc.webp" alt="" width="32" height="32" loading="eager" decoding="async" onerror="this.parentNode.style.display='none'"></span><span class="plogo"><img src="logos/burgerking.webp" alt="" width="32" height="32" loading="eager" decoding="async" onerror="this.parentNode.style.display='none'"></span><span class="plogo"><img src="logos/iparkmall.webp" alt="" width="32" height="32" loading="eager" decoding="async" onerror="this.parentNode.style.display='none'"></span></span>
         </button>
         <button type="button" class="rec-card rec-coral" id="recEnding" data-rec="ending">
           <span class="rec-copy">
@@ -836,7 +850,7 @@ h1,h2,h3,p{margin:0}
             <span class="rec-title">올해 끝나기 전에 챙겨요</span>
             <span class="rec-sub">마감·변경 6곳 확인 →</span>
           </span>
-          <span class="rec-art" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M18 10h28M18 54h28" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><path d="M20 10c0 10 8 14 12 22 4-8 12-12 12-22H20ZM20 54c0-10 8-14 12-22 4 8 12 12 12 22H20Z" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M25 49c2-5 7-8 16-13" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="49" cy="18" r="8" fill="currentColor" fill-opacity=".3"/><path d="M49 14v5l3 2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+          <span class="rec-logos l3" aria-hidden="true"><span class="plogo"><img src="logos/everland.webp" alt="" width="32" height="32" loading="eager" decoding="async" onerror="this.parentNode.style.display='none'"></span><span class="plogo"><img src="logos/kt.webp" alt="" width="32" height="32" loading="eager" decoding="async" onerror="this.parentNode.style.display='none'"></span><span class="plogo"><img src="logos/ikea.webp" alt="" width="32" height="32" loading="eager" decoding="async" onerror="this.parentNode.style.display='none'"></span></span>
         </button>
         <button type="button" class="rec-card rec-purple" id="recGifts" data-rec="gifts">
           <span class="rec-copy">
@@ -844,7 +858,7 @@ h1,h2,h3,p{margin:0}
             <span class="rec-title">친구·부모님 선물 찾아요</span>
             <span class="rec-sub">예산별 선물 12선 →</span>
           </span>
-          <span class="rec-art" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><rect x="10" y="26" width="44" height="28" rx="6" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="3"/><rect x="7" y="19" width="50" height="11" rx="4" fill="currentColor" fill-opacity=".32" stroke="currentColor" stroke-width="3"/><path d="M32 19v35" stroke="currentColor" stroke-width="3.6"/><path d="M32 18c-6-9-16-7-13.6-1 1.6 4.6 8.4 4 13.6 1Zm0 0c6-9 16-7 13.6-1-1.6 4.6-8.4 4-13.6 1Z" fill="currentColor" fill-opacity=".35" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg></span>
+          <span class="rec-logos l3 is-photo" aria-hidden="true"><span class="plogo"><img src="gifts/g06.webp" alt="" width="32" height="32" loading="eager" decoding="async" onerror="this.parentNode.style.display='none'"></span><span class="plogo"><img src="gifts/g09.webp" alt="" width="32" height="32" loading="eager" decoding="async" onerror="this.parentNode.style.display='none'"></span><span class="plogo"><img src="gifts/g02.webp" alt="" width="32" height="32" loading="eager" decoding="async" onerror="this.parentNode.style.display='none'"></span></span>
         </button>
       </div>
     </section>
