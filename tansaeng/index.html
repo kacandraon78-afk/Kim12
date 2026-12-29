@@ -760,7 +760,7 @@ html[data-seg="pet"] #creatorPerson{display:none}
   <p class="foot-brand">더블더블 · 탄생픽 TANSAENGPICK</p>
   <p class="foot-line">생일 혜택이 궁금하다면 <a href="../birthday/" target="_blank" rel="noopener">생일픽 — 전국 무료 생일 혜택 81곳 <span aria-hidden="true">↗</span></a></p>
   <p class="foot-note">이 페이지는 링크에 담긴 생일·선물 선택만 화면에 표시하며, 입력 정보를 서버에 저장·전송하지 않습니다.</p>
-  <p class="foot-note">월별 탄생석·탄생화·별자리·띠는 널리 쓰이는 표준 목록을 따랐으며, 나라와 출처에 따라 조금 다를 수 있어요. 선물 링크는 쿠팡 파트너스 활동의 일환으로 수수료를 받을 수 있어요.</p>
+  <p class="foot-note">월별 탄생석·탄생화·별자리·띠는 널리 쓰이는 표준 목록을 따랐으며, 나라와 출처에 따라 조금 다를 수 있어요. 사람 모드의 상품 선물 링크는 쿠팡 파트너스 활동의 일환으로 수수료를 받을 수 있어요.</p>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -984,6 +984,13 @@ function petAdoptionInfo(st, today){
   return { days: days };
 }
 function petTitleOf(st){ return ((st.pn || '').trim() || '우리 아이') + '의 탄생픽'; }
+function withIga(name){
+  var s = String(name || '');
+  var ch = s.charAt(s.length - 1);
+  var code = ch ? ch.charCodeAt(0) : 0;
+  var hasBatchim = (code >= 0xAC00 && code <= 0xD7A3) && (((code - 0xAC00) % 28) !== 0);
+  return s + (hasBatchim ? '이' : '가');
+}
 
 /* ================= 상태 ================= */
 var state = { mode: 'creator', seg: 'me', pet: false, y: 1978, m: 12, d: 24, n: '태훈', g: [], msg: '',
@@ -1405,8 +1412,9 @@ function renderPetRecipient(){
   }
   $('reportRecipient').innerHTML = petCardHTML(st, true);
   if (c.isToday) spawnConfetti($('reportRecipient'), (PET_TINTS[sp] || PET_TINTS.other).accent);
-  $('rgiftHead').textContent = nm + '이 바라는 간식·선물';
-  $('disclosureRecipient').textContent = '※ ' + nm + '이(가) 바라는 간식·선물 목록이에요. 쇼핑 링크는 들어 있지 않아요.';
+  var nmIga = withIga(nm);
+  $('rgiftHead').textContent = nmIga + ' 바라는 간식·선물';
+  $('disclosureRecipient').textContent = '※ ' + nmIga + ' 바라는 간식·선물 목록이에요. 쇼핑 링크는 들어 있지 않아요.';
   $('btnIcsRecipient').textContent = '📅 ' + nm + ' 생일 알림 저장(.ics)';
   $('btnMakeMine').textContent = '✨ 나도 우리 아이 탄생픽 만들기';
   var wishes = petWishLabels(sp, st.pw);
@@ -1415,7 +1423,7 @@ function renderPetRecipient(){
   if (!wishes.length) {
     listEl.innerHTML = '';
     emptyEl.hidden = false;
-    emptyEl.textContent = nm + '이 바라는 간식이 아직 없어요. 생일 축하 한마디라도 전해 보세요.';
+    emptyEl.textContent = nmIga + ' 바라는 간식이 아직 없어요. 생일 축하 한마디라도 전해 보세요.';
   } else {
     emptyEl.hidden = true;
     emptyEl.textContent = '';
