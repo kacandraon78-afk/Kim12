@@ -1,0 +1,39 @@
+{
+  "id": "/Kim12/tansaeng/",
+  "name": "탄생픽 — 생일을 입력해 보세요",
+  "short_name": "탄생픽",
+  "description": "생년월일과 받고 싶은 선물 1~3개를 담아 친구에게 공유하는 생일 위시카드. 생일을 입력해 보세요 — 주위에서 선물을 줄 수도 있어요.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/Kim12/tansaeng/",
+  "scope": "/Kim12/tansaeng/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
