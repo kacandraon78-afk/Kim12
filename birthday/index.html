@@ -2037,11 +2037,43 @@ window.BPWish = (function () {
     }
   }
 
-  // ---------- 기획전 배너 캐러셀 (페이지 단위 스냅 · 화살표 · 인디케이터) ----------
+  // ---------- 기획전 배너 캐러셀 (페이지 단위 스냅 · 화살표 · 인디케이터 · 3초 자동 슬라이드) ----------
   var promo = $('promoCarousel'), pTrack = $('promoTrack'), pDots = $('promoDots'), pPrev = $('promoPrev'), pNext = $('promoNext');
   if (promo && pTrack) {
     var pCards = [].slice.call(pTrack.querySelectorAll('.promo-card'));
     var pPages = 1, pStep = 1;
+    // 3초 자동 슬라이드: 마지막 배너 다음에는 0번으로 루프.
+    // 호버·누르는 중·키보드 포커스·탭 숨김·모션 줄이기(reduced-motion) 동안에는 멈춘다.
+    var P_AUTO_MS = 3000;
+    var pAutoTimer = 0, pHover = false, pDown = false, pKeyFocus = false, pLastTouch = 0, pAnimUntil = 0;
+    var pReduced = false;
+    try { pReduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) {}
+    function pAutoCan() {
+      return !pReduced && pPages > 1 && !pHover && !pDown && !pKeyFocus && !document.hidden;
+    }
+    function pAutoPaint() {
+      window.BPPromoAuto = {
+        interval: P_AUTO_MS,
+        enabled: !pReduced && pPages > 1,
+        paused: !pAutoCan(),
+        hover: pHover, down: pDown, keyFocus: pKeyFocus, reduced: pReduced,
+        hidden: !!document.hidden, timer: !!pAutoTimer, pages: pPages
+      };
+    }
+    function pAutoStop() {
+      if (pAutoTimer) { clearTimeout(pAutoTimer); pAutoTimer = 0; }
+      pAutoPaint();
+    }
+    function pAutoSchedule() {
+      if (pAutoTimer) { clearTimeout(pAutoTimer); pAutoTimer = 0; }
+      if (!pAutoCan()) { pAutoPaint(); return; }
+      pAutoTimer = setTimeout(function () {
+        pAutoTimer = 0;
+        if (!pAutoCan()) { pAutoPaint(); return; }
+        pGo((pActive() + 1) % pPages);   // 마지막 배너 다음은 0번으로
+      }, P_AUTO_MS);
+      pAutoPaint();
+    }
     function pMax() { return Math.max(0, pTrack.scrollWidth - pTrack.clientWidth); }
     function pActive() {
       var st = pStep || 1;
@@ -2073,12 +2105,16 @@ window.BPWish = (function () {
         pDots.innerHTML = h;
       }
       pPaint();
+      // 페이지가 1개뿐이면 자동 슬라이드를 끄고, 2개 이상이면 3초 타이머를 새로 시작한다.
+      if (pPages > 1) pAutoSchedule(); else pAutoStop();
     }
     function pGo(i) {
       i = Math.max(0, Math.min(pPages - 1, i));
       var target = Math.min(Math.round(i * pStep), pMax());
+      pAnimUntil = Date.now() + 1200;   // 버튼·자동 이동이 만든 scroll 이벤트는 사용자 스크롤로 치지 않는다
       try { pTrack.scrollTo({ left: target, behavior: 'smooth' }); } catch (e) { pTrack.scrollLeft = target; }
       window.BPPromo = { index: i, pages: pPages, count: pCards.length, scrollLeft: Math.round(pTrack.scrollLeft), step: pStep, target: target };
+      pAutoSchedule();   // 손으로 넘긴 직후 바로 튀지 않게 3초를 다시 센다
     }
     if (pPrev) pPrev.addEventListener('click', function () { pGo(pActive() - 1); });
     if (pNext) pNext.addEventListener('click', function () { pGo(pActive() + 1); });
@@ -2086,11 +2122,69 @@ window.BPWish = (function () {
       var d = e.target.closest('[data-pidx]'); if (!d) return;
       pGo(parseInt(d.getAttribute('data-pidx'), 10) || 0);
     });
+    // 마우스 호버: 들어가면 멈추고 나가면 다시 3초부터
+    promo.addEventListener('mouseenter', function () {
+      if (Date.now() - pLastTouch < 900) return;   // 터치 탭 뒤 따라오는 합성 mouseenter는 무시
+      pHover = true; pAutoStop();
+    });
+    promo.addEventListener('mouseleave', function () {
+      if (!pHover) return;
+      pHover = false; pAutoSchedule();
+    });
+    // 누르는 동안(스와이프 포함) 멈추고 손을 떼면 다시 3초부터
+    promo.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse') pLastTouch = Date.now();
+      pDown = true; pAutoStop();
+    });
+    function pRelease() {
+      if (!pDown) return;
+      pDown = false; pAutoSchedule();
+    }
+    promo.addEventListener('pointerup', function (e) {
+      if (e.pointerType !== 'mouse') pLastTouch = Date.now();
+      pRelease();
+    });
+    promo.addEventListener('pointercancel', function (e) {
+      if (e.pointerType !== 'mouse') pLastTouch = Date.now();
+      pRelease();
+    });
+    promo.addEventListener('touchstart', function () { pLastTouch = Date.now(); pDown = true; pAutoStop(); }, { passive: true });
+    promo.addEventListener('touchend', function () { pLastTouch = Date.now(); pRelease(); }, { passive: true });
+    promo.addEventListener('touchcancel', function () { pLastTouch = Date.now(); pRelease(); }, { passive: true });
+    // 키보드 포커스(:focus-visible) 동안 멈춤 — 클릭·탭으로 생긴 포커스는 멈추지 않아 수동 전환 뒤 자동 슬라이드가 이어진다
+    promo.addEventListener('focusin', function (e) {
+      var el = e.target, kb = true;
+      try { kb = !!(el && el.matches && el.matches(':focus-visible')); } catch (err) { kb = true; }
+      if (kb) { pKeyFocus = true; pAutoStop(); }
+    });
+    promo.addEventListener('focusout', function (e) {
+      if (promo.contains(e.relatedTarget)) return;
+      if (!pKeyFocus) return;
+      pKeyFocus = false; pAutoSchedule();
+    });
+    // 탭이 안 보이는 동안 정지, 돌아오면 재시작
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) pAutoStop(); else pAutoSchedule();
+    });
+    // 시스템의 '움직임 줄이기' 설정이 바뀌면 바로 반영
+    try {
+      var pMotionMQ = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+      if (pMotionMQ && pMotionMQ.addEventListener) pMotionMQ.addEventListener('change', function (e) {
+        pReduced = !!e.matches;
+        if (pReduced) pAutoStop(); else pAutoSchedule();
+      });
+    } catch (e) {}
     var pRaf = 0;
     pTrack.addEventListener('scroll', function () {
       if (pRaf) return;
-      pRaf = requestAnimationFrame(function () { pRaf = 0; pPaint(); });
+      pRaf = requestAnimationFrame(function () {
+        pRaf = 0;
+        pPaint();
+        // 사용자가 직접 스와이프·휠로 움직였다면 멈춰 선 뒤 3초부터 다시 센다
+        if (!pDown && Date.now() > pAnimUntil) pAutoSchedule();
+      });
     }, { passive: true });
+    pTrack.addEventListener('wheel', function () { pAutoSchedule(); }, { passive: true });
     pTrack.addEventListener('click', function (e) {
       var c = e.target.closest('.promo-card'); if (!c) return;
       var k = c.getAttribute('data-promo');
