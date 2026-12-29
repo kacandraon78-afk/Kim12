@@ -303,12 +303,16 @@ h1,h2,h3,p{margin:0}
 
 .awards-rail{display:flex; gap:10px; overflow-x:auto; scroll-snap-type:x proximity; scrollbar-width:none; padding:2px 2px 4px; -webkit-overflow-scrolling:touch}
 .awards-rail::-webkit-scrollbar{display:none}
-.award-card{flex:0 0 154px; display:flex; flex-direction:column; gap:4px; min-width:0; scroll-snap-align:start}
+.award-card{flex:0 0 154px; display:flex; flex-direction:column; gap:4px; min-width:0; scroll-snap-align:start; text-decoration:none; color:inherit; cursor:pointer; border-radius:20px; -webkit-tap-highlight-color:transparent; transition:transform .12s ease}
 @media (min-width:720px){ .award-card{flex:0 0 176px; gap:5px} }
-.award-thumb{position:relative; display:grid; place-items:center; height:100px; border-radius:18px; background:var(--tile); overflow:hidden}
+.award-card:hover .award-thumb{background:color-mix(in srgb, var(--tile) 88%, var(--ink) 10%); box-shadow:inset 0 0 0 1px var(--line-strong)}
+.award-card:hover .award-mark{transform:scale(1.05)}
+.award-card:active{transform:scale(.985)}
+.award-card:focus-visible{outline:2px solid var(--coral); outline-offset:3px}
+.award-thumb{position:relative; display:grid; place-items:center; height:100px; border-radius:18px; background:var(--tile); overflow:hidden; transition:background .15s, box-shadow .15s}
 @media (min-width:720px){ .award-thumb{height:110px; border-radius:20px} }
 .award-badge{position:absolute; top:8px; left:8px; padding:2px 7px; border-radius:999px; background:var(--ink); color:var(--bg); font-size:10px; font-weight:800; letter-spacing:.05em; line-height:1.5}
-.award-mark{width:54px; height:54px; border-radius:50%; display:grid; place-items:center; color:#fff; font-size:20px; font-weight:800; letter-spacing:-.02em; box-shadow:0 8px 18px -10px rgba(25,31,40,.45)}
+.award-mark{width:54px; height:54px; border-radius:50%; display:grid; place-items:center; color:#fff; font-size:20px; font-weight:800; letter-spacing:-.02em; box-shadow:0 8px 18px -10px rgba(25,31,40,.45); transition:transform .16s ease}
 .award-mark.is-2{font-size:15px}
 .award-name{font-size:14px; font-weight:800; letter-spacing:-.025em; line-height:1.25; color:var(--ink); margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .award-perk{font-size:12px; font-weight:600; color:var(--ink-2); line-height:1.4; letter-spacing:-.01em; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; min-height:33.6px}
@@ -321,13 +325,6 @@ h1,h2,h3,p{margin:0}
 .ac-tier{background:transparent; color:var(--ink-3); padding-left:0}
 .ac-ending,.ac-until{background:var(--amber-soft); color:var(--amber-deep)}
 .ac-change{background:var(--coral-soft); color:var(--coral-deep)}
-.award-acts{display:flex; gap:5px; margin-top:auto; padding-top:4px}
-.award-go,.award-wish{flex:1 1 0; display:inline-flex; align-items:center; justify-content:center; min-width:0; min-height:36px; padding:0 4px; border-radius:10px; font-size:11px; font-weight:800; letter-spacing:-.02em; white-space:nowrap; text-decoration:none; cursor:pointer; border:1px solid transparent; transition:background .15s, color .15s, border-color .15s}
-.award-go{background:var(--surface-2); color:var(--ink)}
-.award-go:hover{background:var(--line)}
-.award-wish{background:var(--surface); border-color:var(--line-strong); color:var(--ink-2)}
-.award-wish:hover{color:var(--coral-deep); border-color:var(--coral-line)}
-.award-wish.is-on{background:var(--coral-soft); border-color:var(--coral-line); color:var(--coral-deep)}
 
 /* ---------- BRANDS · 전국 생일 혜택 81곳 ---------- */
 #brandsSection .sec-head{flex-wrap:nowrap; align-items:center; gap:6px 10px; margin-bottom:10px}
@@ -1672,17 +1669,12 @@ window.BPWish = (function () {
     for (var i = 0; i < TOP_IDS.length; i++) {
       var b = brandById(TOP_IDS[i]);
       if (!b) continue;
-      var on = window.BPWish ? window.BPWish.perk(b.id) : false;
-      h += '<article class="award-card" data-id="' + esc(b.id) + '" data-cat="' + esc(b.cat) + '">' +
+      h += '<a class="award-card" href="' + esc(b.url) + '" target="_blank" rel="noopener noreferrer" data-id="' + esc(b.id) + '" data-cat="' + esc(b.cat) + '" data-award-go="' + esc(b.id) + '" aria-label="' + esc(b.name) + ' — ' + esc(b.perk) + ' (공식 안내 새 창으로 열기)">' +
         '<div class="award-thumb"><span class="award-badge">TOP</span>' + brandMarkHtml(b, 'award-mark', { loading: 'eager', size: 54 }) + '</div>' +
         '<h3 class="award-name">' + esc(b.name) + '</h3>' +
         '<p class="award-perk">' + esc(b.perk) + '</p>' +
         '<div class="award-chips">' + awardChips(b) + '</div>' +
-        '<div class="award-acts">' +
-          '<a class="award-go" href="' + esc(b.url) + '" target="_blank" rel="noopener noreferrer" data-award-go="' + esc(b.id) + '" aria-label="' + esc(b.name) + ' 공식 안내 새 창으로 열기">공식 보기 ↗</a>' +
-          '<button type="button" class="award-wish' + (on ? ' is-on' : '') + '" data-wish-perk="' + esc(b.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + esc(b.name) + ' 찜하기">♥ 찜하기</button>' +
-        '</div>' +
-      '</article>';
+      '</a>';
     }
     awardsEl.innerHTML = h;
   }
@@ -2937,7 +2929,7 @@ window.BPWish = (function () {
     gEl.innerHTML = gh;
     // 찜한 혜택
     var ph = '';
-    if (!wp.length) ph = emptyMsg('찜한 혜택이 없어요.<br>2026 생일픽 TOP 카드의 ♥ 찜하기를 눌러 담아 보세요.');
+    if (!wp.length) ph = emptyMsg('찜한 혜택이 없어요.');
     else {
       ph = '<ul class="saved-list">';
       for (i = 0; i < wp.length; i++) {
@@ -3050,7 +3042,7 @@ window.BPWish = (function () {
     });
   }
 
-  // 찜하기 버튼 전역 위임 (TOP 카드 · 선물 카드 · 검색 결과 선물 카드 모두)
+  // 찜하기 버튼 전역 위임 (선물 카드 · 검색 결과 선물 카드 — data-wish-perk 위임은 기존 저장분 호환용으로 유지)
   document.addEventListener('click', function (e) {
     var t = e.target; if (!t || !t.closest) return;
     var gb = t.closest('[data-wish-gift]');
