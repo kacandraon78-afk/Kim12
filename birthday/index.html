@@ -170,9 +170,9 @@ h1,h2,h3,p{margin:0}
 .promo-logos{position:relative; flex:none; width:84px; height:78px}
 .plogo{position:absolute; width:42px; height:42px; border-radius:50%; overflow:hidden; background:var(--surface); border:2.5px solid var(--surface); box-shadow:0 5px 12px -4px rgba(25,31,40,.32), 0 1px 3px rgba(25,31,40,.12)}
 .plogo img{display:block; width:100%; height:100%; border-radius:50%; object-fit:cover}
-/* 선물 사진 썸네일은 둥근 사각 (같은 링·그림자·삼각 배치) */
-.promo-logos.is-photo .plogo{border-radius:14px}
-.promo-logos.is-photo .plogo img{border-radius:0; object-position:center}
+/* 선물 사진 썸네일은 둥근 사각 (같은 링·그림자·삼각 배치) — 실제 상품 사진 4:3을 잘리지 않게 contain */
+.promo-logos.is-photo .plogo{border-radius:14px; background:#F8F9FA}
+.promo-logos.is-photo .plogo img{border-radius:0; object-position:center; object-fit:contain; background:#F8F9FA}
 .promo-logos.l3 .plogo:nth-child(1){left:21px; top:0; z-index:2}
 .promo-logos.l3 .plogo:nth-child(2){left:0; top:36px; z-index:1}
 .promo-logos.l3 .plogo:nth-child(3){left:42px; top:36px; z-index:3}
@@ -274,8 +274,8 @@ h1,h2,h3,p{margin:0}
 .rec-logos.l3 .plogo:nth-child(1){left:16px; top:0; z-index:2}
 .rec-logos.l3 .plogo:nth-child(2){left:0; top:26px; z-index:1}
 .rec-logos.l3 .plogo:nth-child(3){left:32px; top:26px; z-index:3}
-.rec-logos.is-photo .plogo{border-radius:11px}
-.rec-logos.is-photo .plogo img{border-radius:0}
+.rec-logos.is-photo .plogo{border-radius:11px; background:#F8F9FA}
+.rec-logos.is-photo .plogo img{border-radius:0; object-fit:contain; background:#F8F9FA}
 @media (min-width:720px){
   .rec-logos{width:88px; height:80px}
   .rec-logos.l3 .plogo{width:44px; height:44px; border-width:2.5px}
@@ -510,15 +510,23 @@ h1,h2,h3,p{margin:0}
 @media (max-width:359px){ .ggrid{grid-template-columns:1fr} }
 @media (min-width:760px){ .ggrid{grid-template-columns:repeat(3, minmax(0, 1fr)); gap:28px 18px} }
 @media (min-width:1080px){ .ggrid{grid-template-columns:repeat(4, minmax(0, 1fr)); gap:30px 20px} }
-.gcard{display:flex; flex-direction:column; gap:5px; padding:0; border:0; border-radius:0; background:transparent; box-shadow:none; min-width:0}
-.gphoto{position:relative; margin:0 0 4px; aspect-ratio:4 / 3; overflow:hidden; border-radius:16px; background:var(--surface-2)}
+.gcard{position:relative; display:flex; flex-direction:column; gap:5px; padding:0; border:0; border-radius:0; background:transparent; box-shadow:none; min-width:0}
+.gphoto-wrap{position:relative; display:block}
+.glink{display:flex; flex-direction:column; gap:5px; text-decoration:none; color:inherit; -webkit-tap-highlight-color:transparent; cursor:pointer}
+.glink:focus-visible{outline:none}
+.gphoto{position:relative; display:block; margin:0 0 4px; aspect-ratio:4 / 3; overflow:hidden; border-radius:16px; background:#F8F9FA}
 .gphoto img{display:block; width:100%; height:100%; object-fit:cover; transition:transform .3s ease}
-.gcard:hover .gphoto img{transform:scale(1.025)}
+.glink:hover .gphoto img{transform:scale(1.03)}
+.glink:active .gphoto img{transform:scale(1.01)}
+.glink:focus-visible .gphoto{box-shadow:0 0 0 2px var(--bg), 0 0 0 4px var(--coral)}
+.glink:focus-visible .gtitle{text-decoration:underline; text-underline-offset:2px}
 .gphoto .gtag{position:absolute; top:8px; left:8px; z-index:1; padding:3px 8px; border-radius:8px; background:rgba(255,255,255,.88); color:#191F28; font-size:11px; font-weight:700; letter-spacing:-.01em; box-shadow:0 1px 4px rgba(25,31,40,.1); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); white-space:nowrap}
-.gwish{position:absolute; right:8px; bottom:8px; z-index:2; width:38px; height:38px; padding:0; border:0; border-radius:50%; background:rgba(255,255,255,.92); color:#191F28; display:grid; place-items:center; cursor:pointer; box-shadow:0 2px 8px rgba(25,31,40,.16); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); transition:transform .12s, background .15s, color .15s}
+.gwish-ovl{position:absolute; left:0; right:0; top:0; aspect-ratio:4 / 3; z-index:2; pointer-events:none}
+.gwish{position:absolute; right:8px; bottom:8px; z-index:2; width:38px; height:38px; padding:0; border:0; border-radius:50%; background:rgba(255,255,255,.92); color:#191F28; display:grid; place-items:center; cursor:pointer; pointer-events:auto; box-shadow:0 2px 8px rgba(25,31,40,.16); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); transition:transform .12s, background .15s, color .15s}
 .gwish svg{width:19px; height:19px; display:block}
 .gwish:hover{transform:scale(1.06)}
 .gwish:active{transform:scale(.95)}
+.gwish:focus-visible{outline:2px solid var(--coral); outline-offset:2px}
 .gwish.is-on{background:var(--coral); color:#fff}
 @media (prefers-color-scheme: dark){
   .gphoto .gtag{background:rgba(16,16,18,.76); color:#F2F4F6}
@@ -531,15 +539,6 @@ h1,h2,h3,p{margin:0}
 .gbrands-k{color:var(--ink-2); font-weight:600}
 .gsub{font-size:12px; font-weight:500; color:var(--ink-mute); line-height:1.45; margin:0}
 .gimgnote{margin:12px 2px 0; font-size:11.5px; font-weight:500; color:var(--ink-mute); line-height:1.55; letter-spacing:-.01em}
-.gacts{display:flex; flex-wrap:wrap; gap:6px; margin-top:6px}
-.gbtn{flex:1 1 auto; display:inline-flex; align-items:center; justify-content:center; gap:4px; min-height:40px; padding:0 10px; border-radius:10px; font-size:12.5px; font-weight:700; text-decoration:none; white-space:nowrap; letter-spacing:-.01em; border:1px solid transparent; cursor:pointer; transition:background .15s, border-color .15s, color .15s, transform .1s}
-.gbtn:active{transform:scale(.98)}
-.gbtn-toss{background:var(--cta); color:var(--cta-ink); border-color:transparent}
-.gbtn-toss:hover{background:var(--cta-hover)}
-.gbtn-coupang{background:var(--surface); color:var(--ink); border-color:var(--line-strong)}
-.gbtn-coupang:hover{border-color:var(--ink-2)}
-.gbtn-search{background:var(--surface-2); color:var(--ink); border-color:transparent}
-.gbtn-search:hover{background:var(--line)}
 .glegacy{display:grid; grid-template-columns:1fr; gap:8px; margin-top:16px}
 @media (min-width:560px){ .glegacy{grid-template-columns:1fr 1fr} }
 .gift-card{display:flex; align-items:center; gap:10px; padding:12px 14px; border-radius:14px; background:var(--surface); border:1px solid var(--line); min-width:0}
@@ -992,8 +991,8 @@ h1,h2,h3,p{margin:0}
       <!-- 예산별 선물 카드 12개 -->
       <div class="ggrid" id="giftGrid"></div>
 
-      <!-- 사진 고지: 카드 사진은 연출 이미지(실제 상품 구성·가격은 쿠팡 판매 페이지 기준) -->
-      <p class="gimgnote" id="giftImgNote">※ 카드 사진은 분위기를 담은 연출 이미지이며, 실제 상품 구성·가격은 쿠팡 판매 페이지에서 확인해 주세요.</p>
+      <!-- 사진 고지: 카드 사진은 쿠팡 판매 페이지 기준 실제 상품 대표 사진 -->
+      <p class="gimgnote" id="giftImgNote">※ 상품 이미지는 쿠팡 판매 페이지 기준 대표 사진이며, 실제 구성·가격은 쿠팡에서 확인해 주세요.</p>
       <div class="g-empty" id="giftEmpty" hidden>
         <strong>조건에 맞는 선물이 없어요</strong>
         <span>예산이나 대상을 바꿔 보세요.</span>
@@ -1043,7 +1042,7 @@ h1,h2,h3,p{margin:0}
         </details>
         <details class="faq-item" id="faq4">
           <summary><span class="faq-q">선물 카드의 가격과 사진은 쿠팡과 똑같나요?</span><span class="faq-chev" aria-hidden="true"><svg viewBox="0 0 14 9" fill="none"><path d="M1 1.5 7 7.5 13 1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
-          <div class="faq-a"><p>선물 카드 사진은 분위기를 담은 <b>연출 이미지</b>이고, 실제 상품 구성·가격은 <b>쿠팡 판매 페이지</b>에서 실시간으로 바뀔 수 있어요. 카드에는 고정 가격을 적지 않았으니 <b>쿠팡 보기 ↗</b>를 눌러 확인해 주세요. 이 영역의 일부 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></div>
+          <div class="faq-a"><p>선물 카드 사진은 <b>쿠팡 판매 페이지 기준 실제 상품 대표 사진</b>이고, 실제 상품 구성·가격은 <b>쿠팡 판매 페이지</b>에서 실시간으로 바뀔 수 있어요. 카드에는 고정 가격을 적지 않았으니 <b>사진을 눌러</b> 확인해 주세요. 이 영역의 일부 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></div>
         </details>
       </div>
     </section>
@@ -2679,18 +2678,16 @@ window.BPWish = (function () {
     var tUrl = tossUrl(g), cUrl = coupangUrl(g);
     var img = giftImg(g);
     var brands = String(g.brands || '').trim();
-    var alt = String(g.title || '생일 선물') + ' 연출 사진';
+    var alt = String(g.title || '생일 선물') + ' 제품 사진';
     var wished = window.BPWish ? window.BPWish.gift(g.id) : false;
-    var acts = '';
-    if (tUrl) {
-      acts += '<a class="gbtn gbtn-toss" href="' + esc(tUrl) + '" target="_blank" rel="noopener noreferrer sponsored" data-gid="' + esc(g.id) + '" data-gplatform="toss" data-gtitle="' + esc(g.title) + '">토스쇼핑 ↗</a>';
-    }
-    if (cUrl) {
-      acts += '<a class="gbtn gbtn-coupang" href="' + esc(cUrl) + '" target="_blank" rel="noopener noreferrer sponsored" data-gid="' + esc(g.id) + '" data-gplatform="coupang" data-gtitle="' + esc(g.title) + '">쿠팡 보기 ↗</a>';
-    } else {
-      // 제휴 링크가 아직 없을 때: 실제로 동작하는 쿠팡 일반 검색 (제휴 아님 → sponsored 미표시)
-      acts += '<a class="gbtn gbtn-search" href="' + esc(searchUrl(g)) + '" target="_blank" rel="noopener noreferrer" data-gid="' + esc(g.id) + '" data-gplatform="coupang_search" data-gtitle="' + esc(g.title) + '">쿠팡에서 보기 ↗</a>';
-    }
+    // 카드 전체(사진·제목·정보)를 하나의 <a class="glink">로 연결한다 — 하단 "쿠팡 보기" 버튼 없음.
+    // ♥ 찜하기 버튼은 <a> 바깥 형제(.gwish-ovl)로 띄워, 눌러도 쿠팡 링크가 열리지 않게 한다.
+    var href = cUrl || tUrl || searchUrl(g);
+    var sponsored = !!(cUrl || tUrl);
+    var platform = cUrl ? 'coupang' : (tUrl ? 'toss' : 'coupang_search');
+    var rel = sponsored ? 'noopener noreferrer sponsored' : 'noopener noreferrer';
+    var ariaTail = cUrl ? '쿠팡에서 보기 (새 창)' : (tUrl ? '토스쇼핑에서 보기 (새 창)' : '쿠팡에서 검색해 보기 (새 창)');
+    var aria = String(g.title || '생일 선물') + ' — ' + ariaTail;
     // 브랜드 줄: 실제 상품의 "브랜드: X"(무브랜드 구성품은 "구성: …") — 콜론 앞 라벨만 살짝 강조한다.
     var bHtml = '';
     if (brands) {
@@ -2698,15 +2695,20 @@ window.BPWish = (function () {
       bHtml = '<p class="gbrands">' + (bm ? '<span class="gbrands-k">' + esc(bm[1]) + esc(bm[2]) + '</span> ' + esc(bm[3]) : esc(brands)) + '</p>';
     }
     return '<article class="gcard" data-gid="' + esc(g.id) + '" data-budget="' + esc(g.budget) + '" data-situation="' + esc(situationOf(g)) + '">' +
-      '<div class="gphoto">' +
-        '<span class="gtag">' + esc(g.tag || '추천') + '</span>' +
-        (img ? '<img src="' + esc(img) + '" alt="' + esc(alt) + '" width="560" height="420" loading="lazy" decoding="async">' : '') +
-        '<button type="button" class="gwish' + (wished ? ' is-on' : '') + '" data-wish-gift="' + esc(g.id) + '" aria-pressed="' + (wished ? 'true' : 'false') + '" aria-label="' + esc(g.title) + ' 찜하기">' + HEART + '</button>' +
+      '<div class="gphoto-wrap">' +
+        '<a class="glink" href="' + esc(href) + '" target="_blank" rel="' + rel + '" data-gid="' + esc(g.id) + '" data-gplatform="' + platform + '" data-gtitle="' + esc(g.title) + '" aria-label="' + esc(aria) + '">' +
+          '<span class="gphoto">' +
+            '<span class="gtag">' + esc(g.tag || '추천') + '</span>' +
+            (img ? '<img src="' + esc(img) + '" alt="' + esc(alt) + '" width="560" height="420" loading="lazy" decoding="async">' : '') +
+          '</span>' +
+          '<h3 class="gtitle">' + esc(g.title) + '</h3>' +
+          bHtml +
+          '<p class="gsub">' + esc(g.sub || '') + '</p>' +
+        '</a>' +
+        '<span class="gwish-ovl">' +
+          '<button type="button" class="gwish' + (wished ? ' is-on' : '') + '" data-wish-gift="' + esc(g.id) + '" aria-pressed="' + (wished ? 'true' : 'false') + '" aria-label="' + esc(g.title) + ' 찜하기">' + HEART + '</button>' +
+        '</span>' +
       '</div>' +
-      '<h3 class="gtitle">' + esc(g.title) + '</h3>' +
-      bHtml +
-      '<p class="gsub">' + esc(g.sub || '') + '</p>' +
-      '<div class="gacts">' + acts + '</div>' +
     '</article>';
   }
 
@@ -2919,7 +2921,7 @@ window.BPWish = (function () {
         var tUrl = String(g.toss_url || '').trim();
         var href = /^https?:\/\//i.test(cUrl) ? cUrl : (/^https?:\/\//i.test(tUrl) ? tUrl : '');
         gh += '<li class="saved-row" data-saved-gift="' + esc(g.id) + '">' +
-          (giftImg(g.id) ? '<img class="saved-thumb" src="' + esc(giftImg(g.id)) + '" alt="' + esc(g.title) + ' 연출 사진" width="54" height="42">' : '') +
+          (giftImg(g.id) ? '<img class="saved-thumb" src="' + esc(giftImg(g.id)) + '" alt="' + esc(g.title) + ' 제품 사진" width="54" height="42">' : '') +
           '<div class="saved-info"><b>' + esc(g.title) + '</b><small>' + esc(g.budget) + ' · ' + esc(g.brands || '') + '</small></div>' +
           '<div class="saved-acts">' + (href ? '<a class="saved-open" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer sponsored">열기 ↗</a>' : '') + '<button type="button" class="saved-del" data-del-gift="' + esc(g.id) + '">삭제</button></div>' +
         '</li>';
