@@ -330,19 +330,24 @@ h1,h2,h3,p{margin:0}
 .award-wish.is-on{background:var(--coral-soft); border-color:var(--coral-line); color:var(--coral-deep)}
 
 /* ---------- BRANDS · 전국 생일 혜택 81곳 ---------- */
-.bcontrols{display:flex; flex-direction:column; gap:8px; margin-bottom:12px; min-width:0}
+#brandsSection .sec-head{flex-wrap:nowrap; align-items:center; gap:6px 10px; margin-bottom:10px}
+#brandsSection .sec-head h2{font-size:clamp(19px, 3.2vw, 24px); line-height:1.25; letter-spacing:-.035em; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+#brandsSection .pill-area.bmeta{flex:none; padding:4px 9px; font-size:11.5px; font-weight:600; color:var(--ink-3); background:var(--surface-2); letter-spacing:-.01em}
+.bcontrols{display:flex; flex-direction:column; gap:8px; min-width:0}
 .bsummary{display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px; min-width:0}
 .bsum-total{font-size:14px; font-weight:800; letter-spacing:-.02em; color:var(--ink); font-variant-numeric:tabular-nums; white-space:nowrap}
 .bsum-date{font-size:11px; font-weight:700; color:var(--ink-2); background:var(--surface-2); padding:2px 7px; border-radius:999px; white-space:nowrap}
 .bsum-line{order:4; flex:1 1 100%; min-width:0; font-size:12px; font-weight:500; color:var(--ink-mute); line-height:1.5}
 .bsum-line b{color:var(--ink-2); font-weight:700}
 @media (min-width:720px){ .bsum-line{order:0; flex:1 1 auto; font-size:12.5px} }
-.bshare{flex:none; display:inline-flex; align-items:center; justify-content:center; gap:4px; min-height:32px; margin-left:auto; padding:0 11px; border:0; border-radius:999px; background:var(--surface-2); color:var(--ink-2); font-size:12px; font-weight:700; cursor:pointer; white-space:nowrap; transition:background .15s, color .15s, transform .1s}
-.bshare svg{width:14px; height:14px; display:block}
+.bshare{flex:none; display:inline-flex; align-items:center; justify-content:center; gap:5px; width:32px; height:32px; padding:0; border:0; border-radius:999px; background:var(--surface-2); color:var(--ink-2); font-size:12px; font-weight:700; cursor:pointer; white-space:nowrap; transition:background .15s, color .15s, transform .1s}
+.bshare svg{width:15px; height:15px; display:block}
+.bshare-lbl{display:none}
+@media (min-width:720px){ .bshare{width:auto; padding:0 12px} .bshare-lbl{display:inline} }
 .bshare:hover{background:var(--line); color:var(--ink)}
 .bshare:active{transform:scale(.97)}
 
-.bclaimbar{display:flex; flex-direction:column; gap:6px; padding:10px 12px; border-radius:14px; background:var(--green-soft)}
+.bclaimbar{display:flex; flex-direction:column; gap:6px; margin-bottom:10px; padding:10px 12px; border-radius:14px; background:var(--green-soft)}
 .bclaimbar-top{display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px}
 .bclaim-txt{flex:1 1 auto; min-width:0; font-size:12.5px; font-weight:800; color:var(--green-deep); letter-spacing:-.01em}
 .bclaim-txt b{font-variant-numeric:tabular-nums}
@@ -382,35 +387,43 @@ h1,h2,h3,p{margin:0}
 .bcathint{margin:10px 2px 0; text-align:center; font-size:12px; font-weight:500; color:var(--ink-3); line-height:1.5}
 
 /* 빠른 전환 칩·필터 (목록 화면) */
-.bselect{display:flex; flex-direction:column; gap:10px; margin-bottom:12px; padding:0; border:0; background:transparent; min-width:0}
-.bsel-top{display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; min-width:0}
-.bsel-back{flex:none; display:inline-flex; align-items:center; gap:4px; min-height:34px; padding:0 12px; border:0; border-radius:999px; background:var(--surface-2); color:var(--ink); font-size:12.5px; font-weight:700; cursor:pointer; white-space:nowrap; transition:background .15s, transform .1s}
+.bselect{display:flex; flex-direction:column; gap:8px; margin-bottom:10px; padding:0; border:0; background:transparent; min-width:0}
+.bsel-top{display:flex; flex-wrap:nowrap; align-items:center; gap:6px 8px; min-width:0}
+.bsel-back{flex:none; display:inline-flex; align-items:center; gap:3px; min-height:30px; padding:0 10px; border:0; border-radius:999px; background:var(--surface-2); color:var(--ink); font-size:12.5px; font-weight:700; cursor:pointer; white-space:nowrap; transition:background .15s, transform .1s}
 .bsel-back:hover{background:var(--line)}
 .bsel-back:active{transform:scale(.97)}
-.bsel-title{flex:1 1 140px; font-size:18px; font-weight:800; letter-spacing:-.03em; line-height:1.3; color:var(--ink); min-width:0; overflow-wrap:anywhere}
-@media (min-width:720px){ .bsel-title{font-size:20px} }
+.bsel-title{flex:1 1 auto; font-size:16px; font-weight:800; letter-spacing:-.03em; line-height:1.3; color:var(--ink); min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.bsel-title.is-wrap{flex:1 1 140px; white-space:normal; overflow:visible; overflow-wrap:anywhere}
+@media (min-width:720px){ .bsel-title{font-size:19px} }
 .bsel-ico{margin-right:1px}
 .bsel-ico.svg{display:inline-flex; align-items:center; vertical-align:-.16em}
-.bsel-ico.svg svg{width:1.1em; height:1.1em; display:block}
+.bsel-ico.svg svg{width:1.05em; height:1.05em; display:block}
 .bsel-dot{color:var(--ink-3); font-weight:800}
-.bsel-cnt{color:var(--coral-deep); font-variant-numeric:tabular-nums}
-.bcats{display:flex; gap:6px; overflow-x:auto; padding:2px 0; margin:0; scrollbar-width:none; -webkit-overflow-scrolling:touch; min-width:0}
-.bcats::-webkit-scrollbar,.btypes::-webkit-scrollbar,.gbudgets::-webkit-scrollbar,.gsitu-chips::-webkit-scrollbar{display:none}
-.bchip{flex:none; display:inline-flex; align-items:center; gap:5px; min-height:36px; padding:0 12px; border:0; border-radius:999px; background:var(--surface-2); color:var(--ink-2); font-size:13px; font-weight:700; letter-spacing:-.01em; cursor:pointer; white-space:nowrap; transition:background .15s, color .15s}
+.bsel-cnt{color:var(--ink-3); font-weight:700; font-size:.8em; margin-left:2px; letter-spacing:-.01em; font-variant-numeric:tabular-nums}
+.bcats{display:flex; flex-wrap:nowrap; gap:6px; overflow-x:auto; padding:0; margin:0; scrollbar-width:none; -webkit-overflow-scrolling:touch; min-width:0}
+.bcats::-webkit-scrollbar,.btypes::-webkit-scrollbar,.bfilters::-webkit-scrollbar,.gbudgets::-webkit-scrollbar,.gsitu-chips::-webkit-scrollbar{display:none}
+.bchip{flex:none; display:inline-flex; align-items:center; gap:5px; min-height:32px; padding:0 11px; border:0; border-radius:999px; background:var(--surface-2); color:var(--ink-2); font-size:13px; font-weight:700; letter-spacing:-.01em; cursor:pointer; white-space:nowrap; transition:background .15s, color .15s}
 .bchip:hover{background:var(--line)}
 .bchip .cnt{font-size:11px; font-weight:700; color:var(--ink-3); font-variant-numeric:tabular-nums}
-.bchip .bico{width:16px; height:16px; flex:none; display:inline-block; color:var(--ico-fg)}
-.bchip .bico svg{width:16px; height:16px; display:block}
+.bchip .bico{width:15px; height:15px; flex:none; display:inline-block; color:var(--ico-fg)}
+.bchip .bico svg{width:15px; height:15px; display:block}
 .bchip.is-on{background:var(--ink); color:var(--bg); font-weight:800}
 .bchip.is-on .cnt{color:var(--bg); opacity:.7}
 .bchip.is-on .bico{color:var(--bg)}
 .bchip:focus-visible{outline:2px solid var(--coral); outline-offset:2px}
-.bfilters{display:flex; flex-wrap:wrap; align-items:center; gap:6px}
-.btypes{display:flex; gap:6px; flex:1 1 100%; overflow-x:auto; padding:0; scrollbar-width:none; -webkit-overflow-scrolling:touch; min-width:0}
-.bchip-type{min-height:34px; padding:0 12px; font-size:12.5px}
-.bchip-any{min-height:34px; font-size:12.5px; padding:0 12px; background:var(--surface-2)}
-.bchip-any .bchk{display:inline-grid; place-items:center; width:15px; height:15px; border-radius:5px; border:1.5px solid var(--line-strong); font-size:10px; color:transparent; background:var(--surface); flex:none}
-.bchip-any.is-on{background:var(--green-soft); color:var(--green-deep)}
+/* 줄 3 — 유형 필터 + 누구나만을 한 줄 가로 스크롤로 통합 (밑줄 탭 = 가벼운 위계) */
+.bfilters{display:flex; flex-wrap:nowrap; align-items:center; gap:0; overflow-x:auto; padding:0; scrollbar-width:none; -webkit-overflow-scrolling:touch; min-width:0}
+.btypes{display:flex; flex-wrap:nowrap; flex:none; gap:0; overflow:visible; padding:0; min-width:0}
+.bchip-type{min-height:32px; padding:0 7px; border-radius:8px; background:transparent; color:var(--ink-3); font-size:12.5px; font-weight:600; letter-spacing:-.02em; box-shadow:inset 0 -2px 0 0 transparent}
+.bchip-type:hover{background:transparent; color:var(--ink-2)}
+.bchip-type .cnt{font-size:11px; font-weight:600; color:var(--ink-3); opacity:.85}
+.bchip-type.is-on{background:transparent; color:var(--ink); font-weight:800; box-shadow:inset 0 -2px 0 0 var(--ink)}
+.bchip-type.is-on .cnt{color:var(--ink); opacity:.55}
+.bchip-any{position:relative; flex:none; min-height:28px; gap:4px; margin-left:7px; padding:0 8px; font-size:12px; font-weight:600; letter-spacing:-.02em; background:var(--surface-2); color:var(--ink-2)}
+.bchip-any::before{content:""; position:absolute; left:-4px; top:50%; transform:translateY(-50%); width:1px; height:14px; background:var(--line)}
+.bchip-any:hover{background:var(--line)}
+.bchip-any .bchk{display:inline-grid; place-items:center; width:14px; height:14px; border-radius:4px; border:1.5px solid var(--line-strong); font-size:9px; color:transparent; background:var(--surface); flex:none}
+.bchip-any.is-on{background:var(--green-soft); color:var(--green-deep); font-weight:700}
 .bchip-any.is-on .bchk{background:var(--green-deep); border-color:var(--green-deep); color:#fff}
 .bchip-ending.is-on{background:var(--amber-deep); color:#fff}
 .bchip-ending.is-on .cnt{color:#fff; opacity:.8}
@@ -885,17 +898,13 @@ h1,h2,h3,p{margin:0}
 
     <!-- 전국 생일 혜택 81곳 -->
     <section class="sec" id="brandsSection" aria-labelledby="brandsTitle">
-      <div class="sec-head">
-        <div>
-          <span class="step-no">전국 어디서나 · 가입 없이 바로 확인</span>
-          <h2 id="brandsTitle">전국 생일 혜택 81곳</h2>
-          <p class="sub">카페·외식·영화·레저·쇼핑·게임까지, 공식 안내 기준으로 정리했어요.</p>
-        </div>
-        <span class="pill-area" id="brandPill">🎁 2026.12 확인</span>
+      <div class="sec-head bsec-head">
+        <h2 id="brandsTitle">전국 생일 혜택 81곳</h2>
+        <span class="pill-area bmeta" id="brandPill">2026.12 기준</span>
       </div>
 
       <div class="bcontrols">
-        <div class="bsummary" aria-live="polite">
+        <div class="bsummary sr-only" aria-live="polite">
           <span class="bsum-total" id="brandTotal">총 0곳</span>
           <span class="bsum-date">2026.12 확인</span>
           <span class="bsum-line" id="brandSummaryLine"></span>
@@ -919,14 +928,14 @@ h1,h2,h3,p{margin:0}
 
       <div class="bselect" id="brandSelect" hidden>
         <div class="bsel-top">
-          <button type="button" class="bsel-back" id="brandBack"><span aria-hidden="true">←</span> 전체 카테고리</button>
+          <button type="button" class="bsel-back" id="brandBack"><span aria-hidden="true">←</span> 전체</button>
           <h3 class="bsel-title" id="brandSelTitle"></h3>
-          <button type="button" class="bshare" id="brandShareCat" aria-label="지금 보고 있는 생일 혜택 공유하기"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="18" cy="5.5" r="2.6" stroke="currentColor" stroke-width="1.8"/><circle cx="6" cy="12" r="2.6" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="18.5" r="2.6" stroke="currentColor" stroke-width="1.8"/><path d="M8.4 10.8l7.2-4M8.4 13.2l7.2 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>공유</button>
+          <button type="button" class="bshare" id="brandShareCat" aria-label="지금 보고 있는 생일 혜택 공유하기"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="18" cy="5.5" r="2.6" stroke="currentColor" stroke-width="1.8"/><circle cx="6" cy="12" r="2.6" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="18.5" r="2.6" stroke="currentColor" stroke-width="1.8"/><path d="M8.4 10.8l7.2-4M8.4 13.2l7.2 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="bshare-lbl">공유</span></button>
         </div>
         <div class="bcats bsel-chips" id="brandCats" role="group" aria-label="카테고리 빠른 전환"></div>
         <div class="bfilters">
           <div class="btypes" id="brandTypes" role="group" aria-label="혜택 유형"></div>
-          <button type="button" class="bchip bchip-any" id="brandAnyOnly" aria-pressed="false"><span class="bchk" aria-hidden="true">✓</span>누구나(가입·신분증)만</button>
+          <button type="button" class="bchip bchip-any" id="brandAnyOnly" aria-pressed="false" aria-label="가입·신분증만으로 누구나 받을 수 있는 혜택만 보기" title="가입·신분증만으로 누구나 받을 수 있는 혜택만 보기"><span class="bchk" aria-hidden="true">✓</span>누구나만</button>
         </div>
       </div>
 
@@ -1309,7 +1318,7 @@ window.BPWish = (function () {
   var TYPE_LABEL = { free: '무료', gift: '1+1·증정', discount: '할인·포인트' };
   var TYPES = [
     { id: 'all', label: '전체' },
-    { id: 'free', label: '무료만' },
+    { id: 'free', label: '무료' },
     { id: 'gift', label: '1+1·증정' },
     { id: 'discount', label: '할인·포인트' }
   ];
@@ -1733,12 +1742,12 @@ window.BPWish = (function () {
   }
 
   function titleHtml(listLen) {
-    var cnt = ' <span class="bsel-dot">·</span> <span class="bsel-cnt">' + listLen + '곳</span>';
+    var cnt = ' <span class="bsel-cnt">' + listLen + '곳</span>';
     if (state.cat === null) {
       return '<span class="bsel-ico" aria-hidden="true">🔍</span> “' + esc(searchEl.value.trim()) + '” 검색 결과 <span class="bsel-dot">·</span> 혜택 <span class="bsel-cnt">' + listLen + '곳</span> <span class="bsel-dot">·</span> 선물 <span class="bsel-cnt" id="selGiftCount">0</span>선';
     }
     if (state.cat === 'ending') {
-      return '<span class="bsel-ico" aria-hidden="true">🔥</span> 곧 끝나는 · 2027 바뀌는 혜택' + cnt;
+      return '<span class="bsel-ico" aria-hidden="true">🔥</span> 마감·변경 혜택' + cnt;
     }
     if (state.cat !== 'all') {
       var c = CAT_MAP[state.cat] || CATS[0];
@@ -1789,6 +1798,7 @@ window.BPWish = (function () {
       selectEl.hidden = false;
       renderControls();
       selTitle.innerHTML = titleHtml(list.length);
+      selTitle.classList.toggle('is-wrap', v === 'search');
       if (list.length) {
         grid.hidden = false;
         grid.innerHTML = shown.map(cardHtml).join('');
@@ -1816,7 +1826,7 @@ window.BPWish = (function () {
     }
     $('brandSummaryLine').innerHTML = '<b>무료 ' + cFree + '</b> · <b>1+1/증정 ' + cGift + '</b> · <b>할인/포인트 ' + cDisc + '</b> · <b>누구나 가능 ' + cAny + '</b>곳' +
       (v !== 'home' && list.length !== total ? ' — 지금 조건에 맞는 혜택 <b>' + list.length + '곳</b>' : '');
-    $('brandPill').textContent = '🎁 ' + total + '곳 · 2026.12 확인';
+    $('brandPill').textContent = '2026.12 기준';
     $('brandSearchClear').hidden = !state.q;
     grid.setAttribute('data-shown', String(shown.length));
     grid.setAttribute('data-total', String(list.length));
