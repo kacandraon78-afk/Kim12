@@ -4,7 +4,7 @@
  * - 아이콘·매니페스트는 캐시 우선 + 뒤에서 갱신
  * - 다른 출처(폰트 CDN, 폼 전송 등) 요청은 건드리지 않는다.
  */
-const CACHE = 'birthdaypick-shell-v12';
+const CACHE = 'birthdaypick-shell-v13';
 const SCOPE = '/Kim12/birthday/';
 const SHELL = [
   './',
