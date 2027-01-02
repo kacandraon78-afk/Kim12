@@ -358,9 +358,9 @@ input[type="date"].in{padding-right:6px}
 .ftr-in{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:5px}
 .ftr-brand{font-family:var(--title);font-size:19px;color:var(--coral-ink);line-height:1.2}
 .ftr p{font-size:12.5px;color:var(--ink-3);margin:0;line-height:1.55}
-#toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,14px);background:var(--toast-bg);color:var(--toast-ink);padding:11px 18px;border-radius:999px;font-size:14px;font-weight:700;box-shadow:0 12px 30px -12px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;z-index:120;max-width:calc(100vw - 32px);text-align:center;line-height:1.45}
+#toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,14px);background:var(--toast-bg);color:var(--toast-ink);padding:11px 18px;border-radius:999px;font-size:14px;font-weight:700;box-shadow:0 12px 30px -12px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;z-index:150;max-width:calc(100vw - 32px);text-align:center;line-height:1.45}
 #toast.is-on{opacity:1;transform:translate(-50%,0)}
-#fxCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:110}
+#fxCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:135}
 
 /* ══════ 우리 동네 축하 광장 ══════ */
 html[data-mode="pin"] .tabs{display:none}
@@ -412,6 +412,18 @@ html[data-mode="pin"] #creatorView,html[data-mode="pin"] #ownerPanel,html[data-m
 .pin.is-cluster .pin-bubble{background:var(--cta);color:var(--cta-ink);border:2px solid #fff;font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;box-shadow:0 2px 10px rgba(255,143,110,.45)}
 .pin.is-cluster .pin-tag{background:var(--surface);color:var(--ink-2);border-color:var(--line)}
 .pin.is-cluster.is-sel{transform:none}
+/* 쿠폰 가게 핀 — 에메랄드 잔디색 배지(🐶/🐱 생일 핀과 구분) */
+.pin.is-shop .pin-bubble{border-color:var(--sage);background:var(--sage-soft);font-size:19px}
+.pin.is-shop .pin-tail{border-top-color:var(--sage)}
+.pin.is-shop.is-sample .pin-bubble{border-style:dashed;border-color:var(--sage);background:var(--sage-soft)}
+.pin.is-shop.is-sample .pin-tail{border-top-color:var(--sage)}
+.pin.is-shop .pin-tag{background:var(--sage-soft);color:var(--sage-ink);border-color:var(--sage)}
+.pin.is-shop .pin-tag.pin-tag-me{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pin.is-shop.is-sel{transform:scale(1.14);z-index:6}
+.pin.is-shop.is-sel .pin-bubble{box-shadow:0 0 0 4px rgba(45,122,86,.3),0 6px 14px rgba(25,31,40,.28)}
+.pin.is-shop.is-cluster .pin-bubble{background:var(--sage);color:#fff;border:2px solid #fff;font-size:15px;font-weight:800}
+:root[data-theme="dark"] .pin.is-shop.is-cluster .pin-bubble{color:#0E1F16}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .pin.is-shop.is-cluster .pin-bubble{color:#0E1F16}}
 @media (prefers-reduced-motion: reduce){.pin-pulse{animation:none;display:none}}
 
 /* 동네 고르기 (검색 + 시·도 묶음) */
@@ -526,6 +538,82 @@ html.pin-open,html.pin-open body{overflow:hidden}
 .pg-count{margin:10px 0 0;font-size:13.5px;font-weight:700;color:var(--ink-2);min-height:22px;line-height:1.45}
 .pg-count b{color:var(--coral-ink)}
 .pg-count small{display:block;font-size:11.5px;font-weight:600;color:var(--ink-3);margin-top:2px}
+/* ══════ 동네 펫업체 생일 쿠폰 · 사장님 발행기 ══════ */
+.subsw{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 8px;margin:0 -2px;max-width:calc(100% + 4px);-webkit-overflow-scrolling:touch}
+.subsw::-webkit-scrollbar{display:none}
+.subbtn{flex:0 0 auto;min-height:44px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink-2);font-size:13.5px;font-weight:800;white-space:nowrap;line-height:1.2;letter-spacing:-.01em}
+.subbtn[aria-pressed="true"]{border-color:var(--sage-ink);background:var(--sage-soft);color:var(--sage-ink)}
+.mshop-cta{display:flex;align-items:center;gap:10px;width:100%;min-height:58px;margin-top:8px;padding:9px 12px;border-radius:18px;border:1.5px solid var(--line-strong);background:var(--surface-2);text-align:left;color:var(--ink)}
+.mshop-cta:hover{border-color:var(--coral-ink)}
+.mshop-ico{flex:0 0 auto;font-size:22px;line-height:1}
+.mshop-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;line-height:1.3}
+.mshop-tx b{font-size:14px;font-weight:800;color:var(--ink)}
+.mshop-tx small{font-size:12px;font-weight:700;color:var(--ink-2)}
+.mshop-arrow{flex:0 0 auto;font-size:20px;font-weight:800;color:var(--coral-ink);line-height:1}
+.csec{min-width:0}
+.csec.is-after{margin-top:16px}
+.csec-note{margin:0 0 8px;font-size:12.5px;font-weight:600;color:var(--ink-3);line-height:1.55}
+.ccard{display:flex;flex-direction:column;gap:8px;padding:13px;border-radius:22px;border:1.5px solid var(--line);background:var(--surface);box-shadow:var(--shadow-sm);scroll-margin-top:120px;transition:border-color .15s, box-shadow .15s}
+.ccard.is-sel{border-color:var(--sage-ink);box-shadow:0 0 0 3px var(--sage-soft),var(--shadow-sm)}
+.ccard-top{display:flex;align-items:center;gap:10px}
+.ccard-ico{flex:0 0 auto;width:52px;height:52px;border-radius:16px;background:var(--sage-soft);display:grid;place-items:center;font-size:26px;line-height:1}
+.ccard-who{flex:1;min-width:0}
+.ccard-shop{font-family:var(--title);font-weight:400;font-size:18.5px;line-height:1.25;color:var(--ink);overflow-wrap:anywhere}
+.ccard-region{font-size:12px;font-weight:700;color:var(--ink-3);line-height:1.4;margin-top:1px}
+.cbadge{display:inline-flex;align-items:center;padding:1px 8px;border-radius:999px;background:var(--surface-2);color:var(--ink-2);font-size:11px;font-weight:800;line-height:1.6;white-space:nowrap}
+.ccard-offer{padding:9px 12px;border-radius:14px;background:var(--sage-soft);color:var(--ink);font-size:16px;font-weight:800;line-height:1.4;letter-spacing:-.01em}
+.ccard-cond{margin:0;font-size:13px;font-weight:600;color:var(--ink-2);line-height:1.5}
+.ccard-code{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:15px;font-weight:800;color:var(--ink);letter-spacing:.04em}
+.cbox-st{display:inline-flex;align-items:center;padding:1px 9px;border-radius:999px;font-family:var(--font);font-size:11.5px;font-weight:800;line-height:1.6;letter-spacing:0}
+.cbox-st.is-active{background:var(--sage-soft);color:var(--sage-ink)}
+.cbox-st.is-done{background:var(--surface-2);color:var(--ink-3)}
+.cbox-st.is-exp{background:var(--surface-2);color:var(--danger)}
+.ccard-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:1px}
+.ccard-qty{flex:1 1 auto;font-size:12.5px;font-weight:700;color:var(--ink-3);line-height:1.4}
+.ccard-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 15px;border-radius:14px;border:1.5px solid transparent;background:var(--sage);color:#fff;font-size:14px;font-weight:800;white-space:nowrap;line-height:1.2;transition:transform .08s, filter .15s}
+.ccard-btn:active{transform:scale(.97)}
+.ccard-btn:hover{filter:brightness(1.06)}
+.ccard-btn.is-claimed{background:var(--surface);border-color:var(--sage-ink);color:var(--sage-ink)}
+.ccard-btn.is-done{background:var(--surface-2);border-color:var(--line);color:var(--ink-3)}
+:root[data-theme="dark"] .ccard-btn{color:#0E1F16}
+:root[data-theme="dark"] .ccard-btn.is-claimed{color:var(--sage-ink)}
+:root[data-theme="dark"] .ccard-btn.is-done{color:var(--ink-3)}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .ccard-btn{color:#0E1F16}
+  :root:not([data-theme="light"]) .ccard-btn.is-claimed{color:var(--sage-ink)}
+  :root:not([data-theme="light"]) .ccard-btn.is-done{color:var(--ink-3)}
+}
+.ccard-confirm{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 10px;border-radius:14px;background:var(--surface-2);font-size:13px;font-weight:700}
+.ccard-confirm b{flex:1 1 100%;color:var(--ink)}
+.ccard-del{align-self:flex-start}
+/* 쿠폰 패스(확인 코드) 창 */
+.cmodal-back{z-index:125}
+.cpass-head{display:flex;align-items:center;gap:10px;margin:2px 0 10px}
+.cpass-ico{width:58px;height:58px;border-radius:18px;font-size:30px}
+.cpass-who{flex:1;min-width:0}
+.cpass-shop{font-family:var(--title);font-weight:400;font-size:21px;line-height:1.25;color:var(--ink);overflow-wrap:anywhere}
+.cpass-region{font-size:12.5px;font-weight:700;color:var(--ink-3);line-height:1.45;margin-top:2px}
+.cpass-offer{padding:11px 13px;border-radius:16px;background:var(--sage-soft);color:var(--ink);font-size:18px;font-weight:800;line-height:1.4;margin-bottom:6px}
+.cpass-cond{margin:0 0 8px;font-size:13.5px;font-weight:600;color:var(--ink-2);line-height:1.5}
+.cpass-meta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.cpass-codebox{border-radius:20px;background:var(--surface-2);padding:12px;text-align:center;margin-bottom:10px}
+.cpass-codelbl{font-size:12px;font-weight:800;color:var(--ink-3);letter-spacing:.02em}
+.cpass-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:31px;font-weight:800;letter-spacing:.08em;color:var(--ink);line-height:1.25;margin:2px 0 8px}
+.cp-matrix-wrap{position:relative;display:inline-block;margin:0 auto;line-height:0}
+#cpMatrix{width:216px;height:216px;border-radius:14px;border:1.5px solid var(--line);background:#fff;display:block}
+.cpass.is-used #cpMatrix{opacity:.6}
+.cp-stamp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-12deg);padding:4px 14px;border-radius:10px;border:3px solid #B3261E;background:#FFFFFF;color:#B3261E;font-size:21px;font-weight:900;letter-spacing:.02em;line-height:1.3;white-space:nowrap}
+.cpass-note{margin:8px 0 0;font-size:12.5px;font-weight:800;color:var(--sage-ink);line-height:1.5}
+.cpass-done{margin:0 0 10px;padding:9px 12px;border-radius:14px;background:var(--surface-2);color:var(--ink);font-size:13.5px;font-weight:800;text-align:center;line-height:1.5}
+/* 사장님 발행기 */
+.mopts{display:flex;flex-wrap:wrap;gap:6px}
+.mopt{min-height:44px;padding:0 12px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface-2);color:var(--ink-2);font-size:13.5px;font-weight:800;line-height:1.2;white-space:nowrap}
+.mopt[aria-pressed="true"]{border-color:var(--coral-ink);background:var(--coral-soft);color:var(--coral-ink)}
+.mshop-prevlbl{display:block;font-size:13px;font-weight:700;color:var(--ink-2);margin:0 0 6px}
+.mshop-prevbox{pointer-events:none;margin-bottom:12px}
+.mshop-info{padding:11px 12px;border-radius:16px;background:var(--sage-soft);color:var(--sage-ink);font-size:12.5px;line-height:1.55;margin:0 0 12px}
+.mshop-info b{display:block;font-size:13.5px;font-weight:800}
+.mshop-info p{margin:4px 0 0}
 /* 좁은 화면 탭 5개: 한 줄 유지 + 넘침 방지 */
 @media (max-width:480px){
   .tabs-in{padding:0 6px}
@@ -743,7 +831,7 @@ html.pin-open,html.pin-open body{overflow:hidden}
                 <div class="local-map" id="localMap" aria-label="우리 동네 생일 지도"></div>
                 <p class="local-map-fallback" id="localMapFallback" hidden>지도를 불러오지 못했어요. 아래 축하 광장에서 같은 소식을 볼 수 있어요.</p>
               </div>
-              <p class="hint local-map-note" id="localMapNote" hidden>지도에는 동네 중심만 보여요 · 정확한 위치는 쓰지 않아요 · 핀을 누르면 아래 축하 카드로 이동해요</p>
+              <p class="hint local-map-note" id="localMapNote" hidden>지도에는 동네 중심만 보여요 · 정확한 위치는 쓰지 않아요 · 핀을 누르면 아래 카드(생일·🎟️ 쿠폰)로 이동해요</p>
               <p class="local-mini-note" id="localMiniNote" hidden>🗺️ 지도 그림은 웹 버전에서 볼 수 있어요 — <a href="https://kacandraon78-afk.github.io/Kim12/meongnyang/?tab=local" target="_blank" rel="noopener">kacandraon78-afk.github.io/Kim12/meongnyang/?tab=local</a></p>
 
               <div class="nsel" id="myNhoodSel">
@@ -764,14 +852,33 @@ html.pin-open,html.pin-open body{overflow:hidden}
                 <button type="button" class="fchip" id="chipToday" aria-pressed="false">🎂 오늘 생일만</button>
                 <button type="button" class="linkbtn" id="btnUnhide" hidden>숨긴 예시 핀 되돌리기</button>
               </div>
+              <button type="button" class="mshop-cta" id="btnMerchantOpen">
+                <span class="mshop-ico" aria-hidden="true">🏪</span>
+                <span class="mshop-tx"><b>펫업체 사장님이신가요?</b><small>무료 생일 쿠폰 올려보기 · 문자 발송비 0원</small></span>
+                <span class="mshop-arrow" aria-hidden="true">›</span>
+              </button>
             </section>
           </div>
           <div class="local-right">
-            <div class="feed-head">
+            <div class="subsw" id="localSub" role="group" aria-label="우리 동네 보기 전환">
+              <button type="button" class="subbtn" data-sub="all" aria-pressed="true">전체</button>
+              <button type="button" class="subbtn" data-sub="pins" aria-pressed="false">🎂 생일 친구들</button>
+              <button type="button" class="subbtn" data-sub="coupons" aria-pressed="false">🎟️ 펫 쿠폰</button>
+              <button type="button" class="subbtn" data-sub="box" aria-pressed="false" id="subBox">내 쿠폰함 (0)</button>
+            </div>
+            <div class="feed-head" id="pinFeedHead">
               <h3 class="feed-title">축하 광장</h3>
               <span class="feed-count" id="localCount" role="status">내 동네 0마리</span>
             </div>
             <div class="feed" id="localFeed"></div>
+            <div class="csec" id="couponSec" hidden>
+              <div class="feed-head csec-head">
+                <h3 class="feed-title" id="couponTitle">🎟️ 동네 생일 쿠폰</h3>
+                <span class="feed-count" id="couponCount" role="status">0개</span>
+              </div>
+              <p class="csec-note" id="couponNote"></p>
+              <div class="feed" id="couponFeed"></div>
+            </div>
           </div>
         </div>
 
@@ -862,6 +969,131 @@ html.pin-open,html.pin-open body{overflow:hidden}
           </div>
         </div>
       </div>
+
+      <!-- 생일 쿠폰 패스 (확인 코드) -->
+      <div class="sheet-back cmodal-back" id="couponModalBack" hidden>
+        <div class="pin-sheet cpass" id="couponModal" role="dialog" aria-modal="true" aria-labelledby="cpTitle" tabindex="-1">
+          <div class="pin-sheet-head">
+            <h2 class="sheet-title" id="cpTitle">🎟️ 생일 쿠폰</h2>
+            <button type="button" class="icon-btn" id="btnCouponClose" aria-label="쿠폰 창 닫기">✕</button>
+          </div>
+          <div class="cpass-head">
+            <span class="ccard-ico cpass-ico" id="cpIco" aria-hidden="true">☕</span>
+            <div class="cpass-who">
+              <span class="pbadge pbadge-demo" id="cpBadge">예시 제휴점</span>
+              <div class="cpass-shop" id="cpShop"></div>
+              <div class="cpass-region" id="cpRegion"></div>
+            </div>
+          </div>
+          <div class="cpass-offer" id="cpOffer"></div>
+          <p class="cpass-cond" id="cpCond"></p>
+          <div class="cpass-meta"><span class="cbadge" id="cpTarget"></span><span class="cbadge" id="cpValid"></span></div>
+          <div class="cpass-codebox">
+            <div class="cpass-codelbl">쿠폰 코드</div>
+            <div class="cpass-code" id="cpCode">MN-0000</div>
+            <div class="cp-matrix-wrap">
+              <canvas id="cpMatrix" width="528" height="528" aria-label="시연용 확인 코드 그림"></canvas>
+              <span class="cp-stamp" id="cpStamp" hidden aria-hidden="true">사용 완료</span>
+            </div>
+            <p class="cpass-note">시연용 확인 코드 · 매장 직원에게 이 화면을 보여 주세요</p>
+          </div>
+          <p class="cpass-done" id="cpDone" hidden></p>
+          <div class="pin-sheet-actions">
+            <button type="button" class="btn btn-primary btn-wide" id="btnRedeem">✅ 매장 확인 · 사용 완료</button>
+            <div class="confirm-row" id="redeemConfirm" hidden>
+              <span>직원이 확인했나요? 사용 완료하면 되돌릴 수 없어요.</span>
+              <button type="button" class="btn btn-danger btn-sm" id="btnRedeemYes">확인</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btnRedeemNo">취소</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 사장님 쿠폰 발행 시뮬레이터 -->
+      <div class="sheet-back" id="mshopSheetBack" hidden>
+        <div class="pin-sheet" id="mshopSheet" role="dialog" aria-modal="true" aria-labelledby="mshopTitle" tabindex="-1">
+          <div class="pin-sheet-head">
+            <h2 class="sheet-title" id="mshopTitle">🏪 사장님 쿠폰 발행 시뮬레이터</h2>
+            <button type="button" class="icon-btn" id="btnMshopClose" aria-label="발행기 창 닫기">✕</button>
+          </div>
+          <p class="sheet-note">우리 가게 생일 쿠폰을 동네 지도와 목록에 올려 보세요. 지금은 <b>시연 모드</b>라 이 기기에만 저장되고 다른 사람에게는 보이지 않아요.</p>
+          <p class="pin-safe-note">🔒 가게 이름·혜택·조건만 보여요 · 전화번호·이메일·링크는 넣을 수 없어요</p>
+          <div class="field">
+            <div class="lbl-row"><label class="lbl" for="mshopName">가게 이름 <em>2~16자</em></label><span class="hint" id="mshopNameCount" style="margin:0">0/16</span></div>
+            <input class="in" id="mshopName" type="text" maxlength="16" placeholder="예: 달콤멍 수제베이커리" autocomplete="off" enterkeyhint="done">
+          </div>
+          <div class="field">
+            <span class="lbl" id="lblMshopCat">업종</span>
+            <div class="mopts" role="group" aria-labelledby="lblMshopCat" id="mshopCat">
+              <button type="button" class="mopt" data-cat="cafe" aria-pressed="true">☕ 애견카페</button>
+              <button type="button" class="mopt" data-cat="groom" aria-pressed="false">✂️ 미용·스파</button>
+              <button type="button" class="mopt" data-cat="bakery" aria-pressed="false">🧁 수제케이크·간식</button>
+              <button type="button" class="mopt" data-cat="hotel" aria-pressed="false">🏠 펫호텔·놀이터</button>
+              <button type="button" class="mopt" data-cat="shop" aria-pressed="false">🛍️ 용품·병원</button>
+            </div>
+          </div>
+          <div class="field">
+            <span class="lbl" id="lblMshopNhood">동네</span>
+            <div class="nsel" id="mshopNhoodSel">
+              <button type="button" class="nsel-btn" id="mshopNhoodBtn" aria-expanded="false" aria-controls="mshopNhoodPanel" aria-labelledby="lblMshopNhood mshopNhoodVal">
+                <span class="nsel-v" id="mshopNhoodVal">경기도 화성시 동탄</span>
+                <span class="nsel-caret" aria-hidden="true">▾</span>
+              </button>
+              <div class="nsel-panel" id="mshopNhoodPanel" hidden>
+                <label class="sr-only" for="mshopNhoodSearch">동네 이름으로 찾기</label>
+                <input class="in nsel-search" id="mshopNhoodSearch" type="search" placeholder="동네 이름으로 찾기 (예: 동탄, 강남)" autocomplete="off" enterkeyhint="search">
+                <div class="nsel-list" id="mshopNhoodList"></div>
+              </div>
+            </div>
+          </div>
+          <div class="field">
+            <div class="lbl-row"><label class="lbl" for="mshopOffer">생일 혜택 <em>1~26자</em></label><span class="hint" id="mshopOfferCount" style="margin:0">0/26</span></div>
+            <input class="in" id="mshopOffer" type="text" maxlength="26" placeholder="예: 생일 간식 1팩 무료" autocomplete="off" enterkeyhint="done">
+          </div>
+          <div class="field">
+            <span class="lbl" id="lblMshopTarget">받을 수 있는 손님</span>
+            <div class="mopts" role="group" aria-labelledby="lblMshopTarget" id="mshopTarget">
+              <button type="button" class="mopt" data-target="bd7" aria-pressed="true">생일 ±7일</button>
+              <button type="button" class="mopt" data-target="month" aria-pressed="false">생일 당월</button>
+              <button type="button" class="mopt" data-target="adopt" aria-pressed="false">입양 기념일</button>
+              <button type="button" class="mopt" data-target="all" aria-pressed="false">전체 멍냥이</button>
+            </div>
+          </div>
+          <div class="field">
+            <div class="lbl-row"><label class="lbl" for="mshopCond">이용 조건 <em>선택 · 40자</em></label><span class="hint" id="mshopCondCount" style="margin:0">0/40</span></div>
+            <input class="in" id="mshopCond" type="text" maxlength="40" placeholder="예: 2만원 이상 구매 시" autocomplete="off" enterkeyhint="done">
+          </div>
+          <div class="field">
+            <span class="lbl" id="lblMshopValid">유효기간</span>
+            <div class="mopts" role="group" aria-labelledby="lblMshopValid" id="mshopValid">
+              <button type="button" class="mopt" data-valid="14" aria-pressed="true">14일</button>
+              <button type="button" class="mopt" data-valid="30" aria-pressed="false">30일</button>
+              <button type="button" class="mopt" data-valid="60" aria-pressed="false">60일</button>
+            </div>
+          </div>
+          <div class="field">
+            <span class="lbl" id="lblMshopQty">발행 수량</span>
+            <div class="mopts" role="group" aria-labelledby="lblMshopQty" id="mshopQty">
+              <button type="button" class="mopt" data-qty="10" aria-pressed="false">10매</button>
+              <button type="button" class="mopt" data-qty="30" aria-pressed="true">30매</button>
+              <button type="button" class="mopt" data-qty="100" aria-pressed="false">100매</button>
+              <button type="button" class="mopt" data-qty="-1" aria-pressed="false">무제한</button>
+            </div>
+          </div>
+          <span class="mshop-prevlbl">손님에게 보이는 카드 미리보기</span>
+          <div class="mshop-prevbox" id="mshopPreview"></div>
+          <div class="mshop-info">
+            <b>문자 발송비 0원 · 수수료 0원 시연 구조</b>
+            <p>손님은 앱에서 쿠폰 코드와 확인 그림을 받고, 매장 직원이 그 화면을 확인해요. 문자를 보내지 않으니 발송비가 들지 않아요.</p>
+            <p>수익 구조(사장님용 메모): 무료 입점 → 월 구독 · 상단 노출 · 건당 정산.</p>
+          </div>
+          <p class="pin-err" id="mshopErr" role="alert" hidden></p>
+          <div class="pin-sheet-actions">
+            <button type="button" class="btn btn-primary btn-wide" id="btnMshopPublish">🎟️ 동네에 쿠폰 발행하기</button>
+            <button type="button" class="btn btn-ghost btn-wide" id="btnMshopCancel">취소</button>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- 위시리스트 -->
@@ -912,6 +1144,11 @@ html.pin-open,html.pin-open body{overflow:hidden}
             <a class="btn btn-ghost btn-sm" href="https://m.pet-friends.co.kr/" target="_blank" rel="noopener">펫프렌즈 열어보기 ↗</a>
           </div>
           <p class="hint">브랜드별 펫 생일 쿠폰은 시기·회원 등급·앱 등록 여부에 따라 자주 바뀌어요. 주문 전에 각 앱에서 꼭 확인해 주세요. 멍냥생일은 어떤 브랜드와도 광고·제휴 관계가 없고, 확인된 안내만 담아요.</p>
+        </section>
+        <section class="sheet">
+          <h2 class="sheet-title">🏪 펫업체 사장님이신가요?</h2>
+          <p class="sheet-note" style="margin-top:8px">우리 가게 생일 쿠폰을 ‘우리 동네’ 지도와 목록에 올려 보세요. 문자 발송비 0원 시연 구조라 부담 없어요.</p>
+          <button type="button" class="btn btn-primary btn-wide" id="btnMoreMerchant">🎟️ 사장님 쿠폰 발행 시뮬레이터 열기</button>
         </section>
       </div>
     </section>
@@ -2499,22 +2736,38 @@ function nRenderChips(){
 }
 function nRenderLocal(){
   nRenderChips();
-  const vis = nVisiblePins();
-  $('#localFeed').innerHTML = vis.length ? vis.map(nCardHtml).join('') :
-    '<div class="pempty"><b>아직 보여 줄 소식이 없어요</b><span>' +
-      (nTodayOnly ? '오늘 생일인 아이가 없어요. ‘오늘 생일만’을 끄면 곧 생일인 친구를 볼 수 있어요.' : '다른 지역 칩을 눌러 보거나, 우리 아이를 첫 핀으로 올려 보세요 🐾') +
-    '</span></div>';
-  $('#localCount').textContent = (nFilter === 'mine' ? '내 동네 ' : '') + vis.length + '마리';
+  const sub = nSub;
+  const showPins = sub === 'all' || sub === 'pins';
+  const showCoupons = sub === 'all' || sub === 'coupons' || sub === 'box';
+  $('#pinFeedHead').hidden = !showPins;
+  $('#localFeed').hidden = !showPins;
+  if (showPins){
+    const vis = nVisiblePins();
+    $('#localFeed').innerHTML = vis.length ? vis.map(nCardHtml).join('') :
+      '<div class="pempty"><b>아직 보여 줄 소식이 없어요</b><span>' +
+        (nTodayOnly ? '오늘 생일인 아이가 없어요. ‘오늘 생일만’을 끄면 곧 생일인 친구를 볼 수 있어요.' : '다른 지역 칩을 눌러 보거나, 우리 아이를 첫 핀으로 올려 보세요 🐾') +
+      '</span></div>';
+    $('#localCount').textContent = (nFilter === 'mine' ? '내 동네 ' : '') + vis.length + '마리';
+  } else {
+    $('#localFeed').innerHTML = '';
+  }
   const ub = $('#btnUnhide');
   ub.hidden = nHidden.length === 0;
   ub.textContent = '숨긴 예시 핀 ' + nHidden.length + '개 되돌리기';
   $('#localModePill').textContent = HAS_SB ? '실시간 공유 중 · 예시 아이 포함' : '시연 모드 · 예시 아이 포함';
+  // 보기 전환(전체 · 생일 친구들 · 펫 쿠폰 · 내 쿠폰함) + 동네 쿠폰 영역
+  $$('#localSub .subbtn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sub === sub)));
+  const boxBtn = $('#subBox');
+  if (boxBtn) boxBtn.textContent = '내 쿠폰함 (' + nActiveClaimCount() + ')';
+  const csec = $('#couponSec');
+  if (csec){ csec.hidden = !showCoupons; csec.classList.toggle('is-after', sub === 'all'); }
+  if (showCoupons) nRenderCoupons();
   if (lmap) refreshLocalMarkers();
   if (nLinkPinId){ const inp = $('#pinLinkInput'); if (inp){ try { inp.focus(); inp.select(); inp.setSelectionRange(0, inp.value.length); } catch(e){} } }
 }
 function nSetFilter(id){
   if (!NRCHIPS.some(c => c.id === id)) return;
-  nFilter = id; nSelectedId = null; nLinkPinId = null; nConfirmDelId = null;
+  nFilter = id; nSelectedId = null; nLinkPinId = null; nConfirmDelId = null; nSelectedShop = null; nDelShopId = null;
   nRenderLocal();
   nApplyMapView(true);
 }
@@ -2522,7 +2775,7 @@ function nSetHood(id, announce){
   const r = NREGION_BY_ID[id]; if (!r) return;
   nhood = id; store.set('mn.nhood', id);
   nCloseNsel();
-  if (nFilter === 'mine'){ nSelectedId = null; nRenderLocal(); nApplyMapView(true); }
+  if (nFilter === 'mine'){ nSelectedId = null; nSelectedShop = null; nRenderLocal(); nApplyMapView(true); }
   else nRenderChips();
   if (announce) toast('내 동네 → ' + nRegionLabel(r));
 }
@@ -2540,24 +2793,30 @@ function nRenderNsel(listEl, selectedId){
   });
   listEl.innerHTML = html || '<p class="nempty">찾는 동네가 없어요. ‘동탄’, ‘강남’처럼 짧게 검색해 보세요.</p>';
 }
+function nSelRefs(which){
+  if (which === 'my') return { panel:'#myNhoodPanel', btn:'#myNhoodBtn', list:'#myNhoodList', search:'#myNhoodSearch', cur: () => nhood };
+  if (which === 'mshop') return { panel:'#mshopNhoodPanel', btn:'#mshopNhoodBtn', list:'#mshopNhoodList', search:'#mshopNhoodSearch', cur: () => mshopDraft.nhoodId };
+  return { panel:'#pinNhoodPanel', btn:'#pinNhoodBtn', list:'#pinNhoodList', search:'#pinNhoodSearch', cur: () => pinDraft.nhoodId };
+}
 function nCloseNsel(){
-  if (nOpenSel === 'my'){ $('#myNhoodPanel').hidden = true; $('#myNhoodBtn').setAttribute('aria-expanded', 'false'); }
-  if (nOpenSel === 'pin'){ $('#pinNhoodPanel').hidden = true; $('#pinNhoodBtn').setAttribute('aria-expanded', 'false'); }
+  if (!nOpenSel) return;
+  const R = nSelRefs(nOpenSel);
+  const p = $(R.panel), b = $(R.btn);
+  if (p) p.hidden = true;
+  if (b) b.setAttribute('aria-expanded', 'false');
   nOpenSel = null;
 }
 function nToggleNsel(which){
-  const isMy = which === 'my';
-  const panel = isMy ? $('#myNhoodPanel') : $('#pinNhoodPanel');
-  const btn = isMy ? $('#myNhoodBtn') : $('#pinNhoodBtn');
-  const list = isMy ? $('#myNhoodList') : $('#pinNhoodList');
-  const search = isMy ? $('#myNhoodSearch') : $('#pinNhoodSearch');
+  const R = nSelRefs(which);
+  const panel = $(R.panel), btn = $(R.btn), list = $(R.list), search = $(R.search);
+  if (!panel || !btn || !list || !search) return;
   const opening = panel.hidden || nOpenSel !== which;
   nCloseNsel();
   if (!opening){ panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); return; }
   nOpenSel = which;
   panel.hidden = false; btn.setAttribute('aria-expanded', 'true');
   list._q = ''; search.value = '';
-  nRenderNsel(list, isMy ? nhood : pinDraft.nhoodId);
+  nRenderNsel(list, R.cur());
   try { search.focus(); } catch(e){}
 }
 
@@ -2631,7 +2890,7 @@ function nSubmitPin(){
   else if (N_YEONGNAM.indexOf(r.s) >= 0) nFilter = 'yeongnam';
   else nFilter = 'etc';
   if (nTodayOnly && !(nDaysTo(p) === 0 && p.ev === 'bd')) nTodayOnly = false;
-  nSelectedId = id; nLinkPinId = null; nConfirmDelId = null;
+  nSelectedId = id; nLinkPinId = null; nConfirmDelId = null; nSub = 'all'; nSelectedShop = null;
   nRenderLocal();
   nApplyMapView(true);
   const card = document.querySelector('#localFeed .pcard[data-pin="' + id + '"]');
@@ -2782,6 +3041,464 @@ function nExitPinGuest(){
   document.documentElement.dataset.mode = 'creator';
   $('#creatorView').hidden = false;
   switchTab('local');
+}
+
+/* ═════════ 동네 펫업체 생일 쿠폰 · 사장님 발행기 ═════════
+   - 예시 제휴점 6곳(모두 ‘(예시)’ 이름 + ‘예시 제휴점’ 배지)은 지도·목록에 둘러보기용으로 기본 제공.
+   - 사장님 발행 시뮬레이터로 올린 쿠폰은 ‘내가 발행 · 시연’ 배지로 이 기기(mn.mshop.<id>)에만 저장.
+   - 받은 쿠폰은 가게별 키 mn.coupon.<shopId> 에 코드(MN-XXXX)·유효기간·상태(active/redeemed)를 저장.
+   - 문자 발송 0원 구조: 쿠폰 코드 + 캔버스 확인 그림을 매장 직원이 눈으로 확인한다.
+   - 지도 핀은 웹 빌드에서만(Leaflet). 미니앱은 목록·쿠폰함·발행기·패스 창 모두 그대로 동작. */
+const NCATS = [
+  { k:'cafe',   e:'☕', t:'애견카페' },
+  { k:'groom',  e:'✂️', t:'미용·스파' },
+  { k:'bakery', e:'🧁', t:'수제케이크·간식' },
+  { k:'hotel',  e:'🏠', t:'펫호텔·놀이터' },
+  { k:'shop',   e:'🛍️', t:'용품·병원' }
+];
+const NSHOP_CAT_KEY = ['cafe','groom','bakery','hotel','shop'];
+const NSHOP_TARGETS = [
+  { k:'bd7', t:'생일 ±7일' },
+  { k:'month', t:'생일 당월' },
+  { k:'adopt', t:'입양 기념일' },
+  { k:'all', t:'전체 멍냥이' }
+];
+/* 예시 제휴점 6곳 — 실제 가게가 아님. 동탄 3곳은 기본 동네라 첫 화면이 풍성해요.
+   ang(도)·rad(도)는 동네 중심에서 ≈420~490m 자리(생일 핀과 겹치지 않게 정해 둔 값). */
+const NDEMO_SHOPS = [
+  { id:'shop-dt-cafe',   regionId:'gyeonggi-dongtan', name:'동탄멍멍 카페 (예시)',        cat:'cafe',   offer:'퍼푸치노 1잔 무료',        target:'생일 ±7일',     cond:'음료 1잔 이상 주문 시',     validDays:14, qty:30, ang:230, rad:0.0044 },
+  { id:'shop-dt-bakery', regionId:'gyeonggi-dongtan', name:'달콤멍 수제베이커리 (예시)', cat:'bakery', offer:'미니 컵케이크 1개 증정',   target:'생일 당월',     cond:'2만원 이상 구매 시',        validDays:30, qty:20, ang:355, rad:0.0044 },
+  { id:'shop-dt-groom',  regionId:'gyeonggi-dongtan', name:'포근하냥 미용실 (예시)',      cat:'groom',  offer:'부분 미용·스파 15% 할인',  target:'생일 ±14일',    cond:'예약 전에 화면을 보여 주세요', validDays:30, qty:15, ang:110, rad:0.0044 },
+  { id:'shop-gn-lounge', regionId:'seoul-gangnam',    name:'테일즈 펫라운지 (예시)',      cat:'hotel',  offer:'입장료 1마리 무료',        target:'생일 당일~7일', cond:'2마리 이상 함께 방문 시',   validDays:30, qty:10, ang:230, rad:0.0044 },
+  { id:'shop-gg-bowls',  regionId:'gyeonggi-gwanggyo', name:'호수펫 용품점 (예시)',       cat:'shop',   offer:'전 품목 5,000원 할인',     target:'생일 ±7일',     cond:'2만원 이상 구매 시',        validDays:14, qty:25, ang:85,  rad:0.0044 },
+  { id:'shop-hd-care',   regionId:'busan-haeundae',   name:'바다멍 케어하우스 (예시)',    cat:'groom',  offer:'수제 간식 트릿 1팩 증정',  target:'입양·생일',     cond:'',                         validDays:60, qty:12, ang:355, rad:0.0044 }
+];
+const CP_ALPH = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const NSUB_KEYS = ['all', 'pins', 'coupons', 'box'];
+const MSHOP_DEFAULT = { name:'', cat:'cafe', nhoodId: N_DEFAULT_HOOD, offer:'', target:'bd7', cond:'', validDays:14, qty:30 };
+
+let nSub = 'all';
+let nSelectedShop = null;
+let nDelShopId = null;
+let nOpenClaimShop = null;
+let nShops = [];
+let nMyShops = [];
+let mshopDraft = Object.assign({}, MSHOP_DEFAULT);
+
+function nShopCat(k){ for (let i = 0; i < NCATS.length; i++) if (NCATS[i].k === k) return NCATS[i]; return NCATS[0]; }
+function nShopLatLng(s){
+  const r = NREGION_BY_ID[s.regionId]; if (!r) return null;
+  if (typeof s.ang === 'number' && typeof s.rad === 'number'){
+    const a = s.ang * Math.PI / 180;
+    return [r.la + Math.sin(a) * s.rad, r.ln + (Math.cos(a) * s.rad) / Math.cos(r.la * Math.PI / 180)];
+  }
+  const h = nHash32('shop|' + s.id + '|' + s.regionId);
+  const ang = ((h & 0xffff) / 65536) * Math.PI * 2;
+  const rad = 0.0032 + (((h >>> 16) & 0xffff) / 65536) * 0.0012;   // ≈ 350~490m
+  return [r.la + Math.sin(ang) * rad, r.ln + (Math.cos(ang) * rad) / Math.cos(r.la * Math.PI / 180)];
+}
+function nFindShop(id){ for (let i = 0; i < nShops.length; i++) if (nShops[i].id === id) return nShops[i]; return null; }
+function nSanitizeShop(o){
+  if (!o || typeof o !== 'object') return null;
+  if (!NREGION_BY_ID[o.regionId]) return null;
+  if (NSHOP_CAT_KEY.indexOf(o.cat) < 0) return null;
+  const name = String(o.name || '').trim();
+  if (nCharLen(name) < 2 || nCharLen(name) > 16 || nHasContact(name)) return null;
+  const offer = String(o.offer || '').trim();
+  if (nCharLen(offer) < 1 || nCharLen(offer) > 26 || nHasContact(offer)) return null;
+  const cond = String(o.cond || '').trim();
+  if (nCharLen(cond) > 40 || (cond && nHasContact(cond))) return null;
+  const validDays = [14, 30, 60].indexOf(Number(o.validDays)) >= 0 ? Number(o.validDays) : 14;
+  const qty = Number(o.qty);
+  if (!(qty === -1 || qty === 10 || qty === 30 || qty === 100)) return null;
+  return { id: String(o.id || ''), regionId: o.regionId, name: name, cat: o.cat, offer: offer,
+           target: String(o.target || '생일 ±7일').slice(0, 16), cond: cond, validDays: validDays, qty: qty,
+           demo: false, mine: true, createdAt: Number(o.createdAt) || 0 };
+}
+function nLoadMyShops(){
+  const out = [];
+  store.keys().forEach(k => {
+    if (k.indexOf('mn.mshop.') !== 0) return;
+    let o; try { o = JSON.parse(store.get(k) || 'null'); } catch(e){ return; }
+    if (!o || typeof o !== 'object' || o.id !== k.slice(9)) return;
+    const s = nSanitizeShop(o);
+    if (s) out.push(s);
+  });
+  out.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+  return out;
+}
+function nRefreshShops(){
+  nMyShops = nLoadMyShops();
+  nShops = nMyShops.concat(NDEMO_SHOPS.map(d => Object.assign({ demo:true, mine:false, createdAt:0 }, d)));
+}
+function nVisibleShops(){ return nShops.filter(s => nPassRegion(s)); }
+
+/* ── 받은 쿠폰 (mn.coupon.<shopId>) ── */
+function nGetClaim(shopId){
+  let o; try { o = JSON.parse(store.get('mn.coupon.' + shopId) || 'null'); } catch(e){ return null; }
+  if (!o || typeof o !== 'object' || o.id !== shopId) return null;
+  if (!/^MN-[A-Z0-9]{4}$/.test(String(o.code || ''))) return null;
+  if (o.status !== 'active' && o.status !== 'redeemed') return null;
+  if (!validDate(o.exp)) return null;
+  const sn = o.snap;
+  if (!sn || typeof sn !== 'object' || !NREGION_BY_ID[sn.regionId]) return null;
+  const name = String(sn.name || '').trim().slice(0, 24);
+  const offer = String(sn.offer || '').trim().slice(0, 30);
+  if (!name || !offer) return null;
+  return { v:1, id: shopId, code: String(o.code), claimedAt: Number(o.claimedAt) || 0, exp: o.exp, status: o.status,
+           redeemedAt: Number(o.redeemedAt) || 0,
+           snap: { name: name, offer: offer, target: String(sn.target || '').slice(0, 16), cond: String(sn.cond || '').slice(0, 40),
+                   regionId: sn.regionId, cat: NSHOP_CAT_KEY.indexOf(sn.cat) >= 0 ? sn.cat : 'cafe', demo: !!sn.demo, mine: !!sn.mine } };
+}
+function nClaimExpired(c){ return dayNum(today0()) > dayNum(parseYMD(c.exp)); }
+function nAllClaims(){
+  const out = [];
+  store.keys().forEach(k => {
+    if (k.indexOf('mn.coupon.') !== 0) return;
+    const c = nGetClaim(k.slice(10));
+    if (c) out.push(c);
+  });
+  return out;
+}
+function nActiveClaimCount(){ return nAllClaims().filter(c => c.status === 'active' && !nClaimExpired(c)).length; }
+function nRemaining(s){
+  if (s.qty < 0) return -1;
+  const used = nGetClaim(s.id) ? 1 : 0;
+  return Math.max(0, (Number(s.qty) || 0) - used);
+}
+function nFmtDateTime(ts){ const d = new Date(ts || Date.now()); return fmtDot(d) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
+function nNewCouponCode(shopId){
+  let r = 0;
+  if (window.crypto && crypto.getRandomValues){ const a = new Uint32Array(1); crypto.getRandomValues(a); r = a[0] >>> 0; }
+  else r = Math.floor(Math.random() * 4294967296) >>> 0;
+  let x = nHash32(String(shopId) + '|' + r + '|' + Date.now()) >>> 0;
+  let s = '';
+  for (let i = 0; i < 4; i++){ x = (Math.imul(x, 1664525) + 1013904223) >>> 0; s += CP_ALPH.charAt((x >>> 16) % CP_ALPH.length); }
+  return 'MN-' + s;
+}
+
+/* ── 시연용 확인 그림 (순수 캔버스 · QR 느낌의 25×25 매트릭스) ── */
+function nDrawMatrix(cv, code, used){
+  if (!cv || !cv.getContext) return;
+  const N = 25, Q = 4, M = 16, S = (N + Q * 2) * M;   // 528×528
+  cv.width = S; cv.height = S;
+  const c = cv.getContext('2d');
+  c.fillStyle = '#FFFFFF'; c.fillRect(0, 0, S, S);
+  c.fillStyle = used ? '#A89A8E' : '#241C17';
+  let st = nHash32('mx|' + code + '|v1') >>> 0;
+  const rnd = () => { st ^= st << 13; st >>>= 0; st ^= st >>> 17; st ^= st << 5; st >>>= 0; return st; };
+  const inBox = (x, y, x0, y0, w) => x >= x0 && x < x0 + w && y >= y0 && y < y0 + w;
+  const finderVal = (x, y, x0, y0) => {
+    const lx = x - x0, ly = y - y0;
+    if (lx === 0 || lx === 6 || ly === 0 || ly === 6) return true;
+    if (lx >= 2 && lx <= 4 && ly >= 2 && ly <= 4) return true;
+    return false;
+  };
+  for (let y = 0; y < N; y++){
+    for (let x = 0; x < N; x++){
+      let on = false;
+      if (inBox(x, y, 0, 0, 7)) on = finderVal(x, y, 0, 0);
+      else if (inBox(x, y, N - 7, 0, 7)) on = finderVal(x, y, N - 7, 0);
+      else if (inBox(x, y, 0, N - 7, 7)) on = finderVal(x, y, 0, N - 7);
+      else if (inBox(x, y, N - 9, N - 9, 5)){
+        const lx = x - (N - 9), ly = y - (N - 9);
+        on = (lx === 0 || lx === 4 || ly === 0 || ly === 4) || (lx === 2 && ly === 2);
+      }
+      else if (x === 7 && y <= 7) on = false;
+      else if (y === 7 && x <= 7) on = false;
+      else if (x === N - 8 && y <= 7) on = false;
+      else if (y === 7 && x >= N - 8) on = false;
+      else if (x === 7 && y >= N - 8) on = false;
+      else if (y === N - 8 && x <= 7) on = false;
+      else if (x === 6 || y === 6) on = ((x + y) % 2 === 0);
+      else on = ((rnd() >>> 9) & 1) === 1;
+      if (on) c.fillRect((x + Q) * M, (y + Q) * M, M, M);
+    }
+  }
+}
+
+/* ── 쿠폰 카드 · 쿠폰함 카드 ── */
+function nCouponCardHtml(s, preview){
+  const r = NREGION_BY_ID[s.regionId] || { n:'', s:'', sh:'' };
+  const cat = nShopCat(s.cat);
+  const claim = preview ? null : nGetClaim(s.id);
+  const expired = !!claim && claim.status === 'active' && nClaimExpired(claim);
+  const rem = preview ? (s.qty < 0 ? -1 : Number(s.qty) || 0) : nRemaining(s);
+  const sel = !preview && s.id === nSelectedShop;
+  const badges = (s.mine ? '<span class="pbadge pbadge-mine">내가 발행 · 시연</span>' : '<span class="pbadge pbadge-demo">예시 제휴점</span>') +
+    '<span class="cbadge">' + esc(cat.e + ' ' + cat.t) + '</span>' +
+    (s.target ? '<span class="cbadge">' + esc(s.target) + '</span>' : '');
+  let qtyTxt;
+  if (rem < 0) qtyTxt = '수량 제한 없음';
+  else if (rem <= 0) qtyTxt = '남은 쿠폰 없음 · 수량 마감';
+  else qtyTxt = '남은 쿠폰 ' + rem + '매';
+  let btn;
+  if (preview) btn = '<span class="ccard-btn">🎟️ 생일 쿠폰 받기</span>';
+  else if (claim && claim.status === 'redeemed') btn = '<span class="ccard-btn is-done">사용 완료 ✓</span>';
+  else if (claim && expired) btn = '<span class="ccard-btn is-done">기간 만료</span>';
+  else if (claim) btn = '<button type="button" class="ccard-btn is-claimed" data-sact="open" data-shop="' + esc(s.id) + '">🎟️ 쿠폰 보기</button>';
+  else if (rem === 0) btn = '<span class="ccard-btn is-done">수량 마감</span>';
+  else btn = '<button type="button" class="ccard-btn" data-sact="claim" data-shop="' + esc(s.id) + '">🎟️ 생일 쿠폰 받기</button>';
+  const expNote = (claim && claim.status === 'active') ? ' · ' + esc(fmtDot(parseYMD(claim.exp))) + '까지' : '';
+  const delBlock = (!preview && s.mine) ? (
+    '<div class="ccard-foot">' +
+      (nDelShopId === s.id
+        ? '<span class="ccard-confirm" role="group" aria-label="쿠폰 내리기 확인"><b>이 쿠폰을 내릴까요? 지도와 목록에서 사라져요.</b>' +
+            '<button type="button" class="btn btn-danger btn-sm" data-sact="del-yes" data-shop="' + esc(s.id) + '">내리기</button>' +
+            '<button type="button" class="btn btn-ghost btn-sm" data-sact="del-no" data-shop="' + esc(s.id) + '">취소</button></span>'
+        : '<button type="button" class="linkbtn linkbtn-del ccard-del" data-sact="del" data-shop="' + esc(s.id) + '">쿠폰 내리기</button>') +
+    '</div>') : '';
+  return '<article class="ccard' + (sel ? ' is-sel' : '') + (s.mine ? ' is-mine' : '') + '"' + (preview ? '' : ' data-shop="' + esc(s.id) + '"') + '>' +
+    '<div class="ccard-top">' +
+      '<span class="ccard-ico" aria-hidden="true">' + cat.e + '</span>' +
+      '<div class="ccard-who">' +
+        '<div class="ccard-shop">' + esc(s.name || '가게 이름') + '</div>' +
+        '<div class="ccard-region">📍 ' + esc(nRegionLabel(r)) + '</div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="pcard-meta">' + badges + '</div>' +
+    '<div class="ccard-offer">' + esc(s.offer || '생일 혜택을 적어 주세요') + '</div>' +
+    (s.cond ? '<p class="ccard-cond">이용 조건 · ' + esc(s.cond) + '</p>' : '') +
+    '<div class="ccard-foot">' +
+      '<span class="ccard-qty">' + esc(qtyTxt) + ' · 받은 날부터 ' + (Number(s.validDays) || 14) + '일' + expNote + '</span>' +
+      btn +
+    '</div>' +
+    delBlock +
+  '</article>';
+}
+function nClaimCardHtml(c){
+  const s = c.snap;
+  const r = NREGION_BY_ID[s.regionId] || { n:'', s:'', sh:'' };
+  const cat = nShopCat(s.cat);
+  const expired = c.status === 'active' && nClaimExpired(c);
+  const stTxt = c.status === 'redeemed' ? '사용 완료' : (expired ? '기간 만료' : '사용 가능');
+  const stCls = c.status === 'redeemed' ? 'is-done' : (expired ? 'is-exp' : 'is-active');
+  const badges = (s.mine ? '<span class="pbadge pbadge-mine">내가 발행 · 시연</span>' : '<span class="pbadge pbadge-demo">예시 제휴점</span>') +
+    '<span class="cbadge">' + esc(cat.e + ' ' + cat.t) + '</span>' +
+    (s.target ? '<span class="cbadge">' + esc(s.target) + '</span>' : '');
+  return '<article class="ccard is-box' + (c.status === 'active' ? '' : ' is-used') + '" data-claim="' + esc(c.id) + '">' +
+    '<div class="ccard-top">' +
+      '<span class="ccard-ico" aria-hidden="true">' + cat.e + '</span>' +
+      '<div class="ccard-who">' +
+        '<div class="ccard-shop">' + esc(s.name) + '</div>' +
+        '<div class="ccard-region">📍 ' + esc(nRegionLabel(r)) + '</div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="pcard-meta">' + badges + '</div>' +
+    '<div class="ccard-offer">' + esc(s.offer) + '</div>' +
+    (s.cond ? '<p class="ccard-cond">이용 조건 · ' + esc(s.cond) + '</p>' : '') +
+    '<div class="ccard-code">' + esc(c.code) + '<span class="cbox-st ' + stCls + '">' + stTxt + '</span></div>' +
+    '<div class="ccard-foot">' +
+      '<span class="ccard-qty">유효기간 ' + esc(fmtDot(parseYMD(c.exp))) + '까지' + (c.status === 'redeemed' && c.redeemedAt ? ' · 사용 ' + esc(nFmtDateTime(c.redeemedAt)) : '') + '</span>' +
+      (c.status === 'active' && !expired ? '<button type="button" class="ccard-btn" data-sact="open" data-shop="' + esc(c.id) + '">🎟️ 쿠폰 보기</button>' : '') +
+    '</div>' +
+  '</article>';
+}
+
+/* ── 목록 그리기 ── */
+function nSetSub(sub){
+  if (NSUB_KEYS.indexOf(sub) < 0) return;
+  nSub = sub; nDelShopId = null;
+  nRenderLocal();
+}
+function nRenderCoupons(){
+  const feed = $('#couponFeed'), title = $('#couponTitle'), count = $('#couponCount'), note = $('#couponNote');
+  if (!feed) return;
+  if (nSub === 'box'){
+    const claims = nAllClaims().sort((a, b) => (b.claimedAt || 0) - (a.claimedAt || 0));
+    const active = claims.filter(c => c.status === 'active' && !nClaimExpired(c));
+    const done = claims.filter(c => c.status === 'redeemed');
+    const exp = claims.filter(c => c.status === 'active' && nClaimExpired(c));
+    title.textContent = '🎫 내 쿠폰함';
+    count.textContent = '사용 가능 ' + active.length + ' · 사용 완료 ' + done.length + (exp.length ? ' · 기간 만료 ' + exp.length : '');
+    note.textContent = '받은 쿠폰은 이 기기에만 저장돼요 · 매장에서 직원에게 코드와 그림을 보여 주세요';
+    const ordered = active.concat(exp).concat(done);
+    feed.innerHTML = ordered.length ? ordered.map(nClaimCardHtml).join('') :
+      '<div class="pempty"><b>아직 받은 쿠폰이 없어요</b><span>‘🎟️ 펫 쿠폰’에서 동네 가게의 생일 쿠폰을 받아 보세요.</span></div>';
+    return;
+  }
+  const vis = nVisibleShops();
+  title.textContent = '🎟️ 동네 생일 쿠폰';
+  count.textContent = vis.length + '개';
+  note.textContent = '예시 제휴점은 둘러보기용 가게예요 · 받은 쿠폰과 내가 올린 쿠폰은 이 기기에만 저장돼요';
+  feed.innerHTML = vis.length ? vis.map(s => nCouponCardHtml(s, false)).join('') :
+    '<div class="pempty"><b>이 동네엔 아직 쿠폰이 없어요</b><span>다른 지역 칩을 눌러 보거나, 사장님이라면 ‘펫업체 사장님이신가요?’로 첫 쿠폰을 올려 보세요 🎟️</span></div>';
+}
+
+/* ── 받기 → 쿠폰 패스 창 → 사용 완료 ── */
+function nClaimShop(shopId){
+  const s = nFindShop(shopId); if (!s) return;
+  const have = nGetClaim(shopId);
+  if (have){ nOpenCouponPass(shopId); return; }
+  if (nRemaining(s) === 0){ toast('이 쿠폰은 수량이 모두 나갔어요'); return; }
+  const claim = { v:1, id: shopId, code: nNewCouponCode(shopId), claimedAt: Date.now(),
+    exp: ymd(addDays(today0(), Number(s.validDays) || 14)), status: 'active', redeemedAt: 0,
+    snap: { name: s.name, offer: s.offer, target: s.target, cond: s.cond || '', regionId: s.regionId, cat: s.cat, demo: !!s.demo, mine: !!s.mine } };
+  store.set('mn.coupon.' + shopId, JSON.stringify(claim));
+  nRenderLocal();
+  nOpenCouponPass(shopId);
+  toast('🎟️ 생일 쿠폰을 받았어요 · 내 쿠폰함에 저장했어요');
+}
+function nOpenCouponPass(shopId){
+  const c = nGetClaim(shopId); if (!c) return;
+  nOpenClaimShop = shopId;
+  const s = c.snap, r = NREGION_BY_ID[s.regionId] || { n:'', s:'', sh:'' }, cat = nShopCat(s.cat);
+  const expired = c.status === 'active' && nClaimExpired(c);
+  const used = c.status === 'redeemed' || expired;
+  const badge = $('#cpBadge');
+  if (s.mine){ badge.textContent = '내가 발행 · 시연'; badge.className = 'pbadge pbadge-mine'; }
+  else { badge.textContent = '예시 제휴점'; badge.className = 'pbadge pbadge-demo'; }
+  $('#cpIco').textContent = cat.e;
+  $('#cpShop').textContent = s.name;
+  $('#cpRegion').textContent = '📍 ' + nRegionLabel(r) + (s.demo ? ' · 예시 제휴점' : ' · 내가 발행한 시연 쿠폰');
+  $('#cpOffer').textContent = s.offer;
+  $('#cpCond').textContent = s.cond ? ('이용 조건 · ' + s.cond) : '이용 조건 없음';
+  $('#cpTarget').textContent = s.target || '전체 멍냥이';
+  $('#cpValid').textContent = '유효기간 ' + fmtDot(parseYMD(c.exp)) + '까지';
+  $('#cpCode').textContent = c.code;
+  nDrawMatrix($('#cpMatrix'), c.code, used);
+  $('#couponModal').classList.toggle('is-used', used);
+  $('#cpStamp').hidden = !used;
+  const done = $('#cpDone');
+  if (c.status === 'redeemed'){ done.textContent = '✅ 사용 완료 · ' + nFmtDateTime(c.redeemedAt || c.claimedAt) + ' 매장 확인'; done.hidden = false; }
+  else if (expired){ done.textContent = '기간 만료 · 유효기간이 지났어요 (' + fmtDot(parseYMD(c.exp)) + ')'; done.hidden = false; }
+  else { done.hidden = true; }
+  $('#btnRedeem').hidden = used;
+  $('#redeemConfirm').hidden = true;
+  $('#couponModalBack').hidden = false;
+  document.documentElement.classList.add('pin-open');
+  try { $('#couponModal').scrollTop = 0; $('#couponModal').focus(); } catch(e){}
+}
+function nCloseCouponPass(){
+  nOpenClaimShop = null;
+  $('#couponModalBack').hidden = true;
+  $('#redeemConfirm').hidden = true;
+  document.documentElement.classList.remove('pin-open');
+}
+function nAskRedeem(){
+  if (!nOpenClaimShop) return;
+  const c = nGetClaim(nOpenClaimShop);
+  if (!c || c.status !== 'active' || nClaimExpired(c)) return;
+  $('#btnRedeem').hidden = true;
+  $('#redeemConfirm').hidden = false;
+}
+function nCancelRedeem(){
+  $('#redeemConfirm').hidden = true;
+  if (nOpenClaimShop){
+    const c = nGetClaim(nOpenClaimShop);
+    if (c && c.status === 'active' && !nClaimExpired(c)) $('#btnRedeem').hidden = false;
+  }
+}
+function nDoRedeem(){
+  if (!nOpenClaimShop) return;
+  const id = nOpenClaimShop;
+  const c = nGetClaim(id);
+  if (!c || c.status !== 'active'){ nCloseCouponPass(); return; }
+  if (nClaimExpired(c)){ nOpenCouponPass(id); return; }
+  const next = Object.assign({}, c, { status: 'redeemed', redeemedAt: Date.now() });
+  store.set('mn.coupon.' + id, JSON.stringify({ v:1, id: id, code: next.code, claimedAt: next.claimedAt, exp: next.exp, status: next.status, redeemedAt: next.redeemedAt, snap: next.snap }));
+  nRenderLocal();
+  nOpenCouponPass(id);
+  burst(window.innerWidth / 2, Math.max(110, window.innerHeight * 0.34), 64);
+  toast('✅ 사용 완료로 바꿨어요 · 즐거운 생일 보내세요 🐾');
+}
+function nSelectShop(id, fromMap){
+  nSelectedShop = id;
+  if (nSub !== 'coupons' && nSub !== 'all') nSub = 'coupons';
+  nRenderLocal();
+  const card = document.querySelector('#couponFeed .ccard[data-shop="' + id + '"]');
+  if (card && fromMap){ try { card.scrollIntoView({ behavior:'smooth', block:'center' }); } catch(e){} }
+}
+function nRemoveShop(id){
+  store.remove('mn.mshop.' + id);
+  if (nSelectedShop === id) nSelectedShop = null;
+  nDelShopId = null;
+  nRefreshShops();
+  nRenderLocal();
+  toast('쿠폰을 내렸어요');
+}
+function onShopAction(el){
+  const id = el.dataset.shop, act = el.dataset.sact;
+  if (act === 'claim'){ nClaimShop(id); return; }
+  if (act === 'open'){ nOpenCouponPass(id); return; }
+  if (act === 'del'){ nDelShopId = id; nRenderLocal(); return; }
+  if (act === 'del-no'){ nDelShopId = null; nRenderLocal(); return; }
+  if (act === 'del-yes'){ nRemoveShop(id); return; }
+}
+
+/* ── 사장님 쿠폰 발행 시뮬레이터 ── */
+function nOpenMshop(){
+  nCloseNsel();
+  mshopDraft = Object.assign({}, MSHOP_DEFAULT, { nhoodId: NREGION_BY_ID[nhood] ? nhood : N_DEFAULT_HOOD });
+  $('#mshopName').value = '';
+  $('#mshopOffer').value = '';
+  $('#mshopCond').value = '';
+  $('#mshopErr').hidden = true;
+  nMshopSync();
+  $('#mshopSheetBack').hidden = false;
+  document.documentElement.classList.add('pin-open');
+  try { $('#mshopSheet').scrollTop = 0; $('#mshopSheet').focus(); } catch(e){}
+}
+function nCloseMshop(){
+  nCloseNsel();
+  $('#mshopSheetBack').hidden = true;
+  document.documentElement.classList.remove('pin-open');
+  try { $('#btnMerchantOpen').focus(); } catch(e){}
+}
+function nMshopSync(){
+  $$('#mshopCat .mopt').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cat === mshopDraft.cat)));
+  $$('#mshopTarget .mopt').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.target === mshopDraft.target)));
+  $$('#mshopValid .mopt').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.valid) === mshopDraft.validDays)));
+  $$('#mshopQty .mopt').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.qty) === mshopDraft.qty)));
+  $('#mshopNameCount').textContent = nCharLen($('#mshopName').value) + '/16';
+  $('#mshopOfferCount').textContent = nCharLen($('#mshopOffer').value) + '/26';
+  $('#mshopCondCount').textContent = nCharLen($('#mshopCond').value) + '/40';
+  $('#mshopNhoodVal').textContent = nRegionLabel(NREGION_BY_ID[mshopDraft.nhoodId] || NREGION_BY_ID[N_DEFAULT_HOOD]);
+  nMshopPreview();
+}
+function nMshopPreview(){
+  const box = $('#mshopPreview'); if (!box) return;
+  const t = NSHOP_TARGETS.find(x => x.k === mshopDraft.target) || NSHOP_TARGETS[0];
+  const s = { id: '', regionId: mshopDraft.nhoodId, name: (mshopDraft.name || '').trim() || '우리 가게 이름', cat: mshopDraft.cat,
+              offer: (mshopDraft.offer || '').trim() || '생일 혜택을 적어 주세요', target: t.t, cond: (mshopDraft.cond || '').trim(),
+              validDays: mshopDraft.validDays, qty: mshopDraft.qty, mine: true, demo: false };
+  box.innerHTML = nCouponCardHtml(s, true);
+}
+function nMshopSubmit(){
+  const err = $('#mshopErr');
+  const fail = (msg, sel) => { err.textContent = msg; err.hidden = false; if (sel){ const el = $(sel); if (el){ try { el.focus(); } catch(e){} } } return false; };
+  const name = $('#mshopName').value.trim();
+  const offer = $('#mshopOffer').value.trim();
+  const cond = $('#mshopCond').value.trim();
+  if (nCharLen(name) < 2 || nCharLen(name) > 16) return fail('가게 이름은 2~16자로 넣어 주세요 🏪', '#mshopName');
+  if (nHasContact(name)) return fail('가게 이름에는 전화번호·이메일·링크를 넣을 수 없어요.', '#mshopName');
+  if (nCharLen(offer) < 1 || nCharLen(offer) > 26) return fail('생일 혜택은 1~26자로 넣어 주세요 🎟️', '#mshopOffer');
+  if (nHasContact(offer)) return fail('생일 혜택에는 전화번호·이메일·링크를 넣을 수 없어요.', '#mshopOffer');
+  if (nCharLen(cond) > 40) return fail('이용 조건은 40자까지 쓸 수 있어요.', '#mshopCond');
+  if (cond && nHasContact(cond)) return fail('이용 조건에는 전화번호·이메일·링크를 넣을 수 없어요.', '#mshopCond');
+  if (!NREGION_BY_ID[mshopDraft.nhoodId]) return fail('동네를 골라 주세요.', '#mshopNhoodBtn');
+  const t = NSHOP_TARGETS.find(x => x.k === mshopDraft.target) || NSHOP_TARGETS[0];
+  let id;
+  do { id = 'ms' + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36); } while (nFindShop(id));
+  const shop = { id: id, regionId: mshopDraft.nhoodId, name: name, cat: mshopDraft.cat, offer: offer, target: t.t, targetKey: t.k,
+                 cond: cond, validDays: mshopDraft.validDays, qty: mshopDraft.qty, createdAt: Date.now() };
+  store.set('mn.mshop.' + id, JSON.stringify(shop));
+  nRefreshShops();
+  nCloseMshop();
+  const r = NREGION_BY_ID[shop.regionId];
+  if (shop.regionId === nhood) nFilter = 'mine';
+  else if (r.s === 'seoul') nFilter = 'seoul';
+  else if (r.s === 'gyeonggi') nFilter = 'gyeonggi';
+  else if (N_YEONGNAM.indexOf(r.s) >= 0) nFilter = 'yeongnam';
+  else nFilter = 'etc';
+  nSub = 'coupons';
+  nSelectedShop = id; nSelectedId = null; nDelShopId = null;
+  nRenderLocal();
+  nApplyMapView(true);
+  const card = document.querySelector('#couponFeed .ccard[data-shop="' + id + '"]');
+  if (card){ try { card.scrollIntoView({ behavior:'smooth', block:'center' }); } catch(e){} }
+  toast('🎟️ ‘' + name + '’ 쿠폰을 동네에 올렸어요');
+  return true;
 }
 
 
@@ -2950,10 +3667,13 @@ function nAddClusterMarker(g){
   lmarkers.push(m);
 }
 function nClusterByPixel(pins, z){
+  return nClusterEntries(pins.map(p => ({ item: p, ll: nPinLatLng(p) })), z);
+}
+function nClusterEntries(entries, z){
   const out = [];
-  pins.forEach(p => {
-    const ll = nPinLatLng(p); if (!ll) return;
-    const pt = lmap.project(ll, z);
+  entries.forEach(e => {
+    if (!e.ll) return;
+    const pt = lmap.project(e.ll, z);
     let best = null, bd = N_CLUSTER_PX;
     for (let j = 0; j < out.length; j++){
       const c = out[j];
@@ -2961,15 +3681,59 @@ function nClusterByPixel(pins, z){
       const d = Math.sqrt(dx * dx + dy * dy);
       if (d < bd){ bd = d; best = c; }
     }
-    if (best){ best.x += pt.x; best.y += pt.y; best.n++; best.items.push(p); }
-    else out.push({ x:pt.x, y:pt.y, n:1, items:[p] });
+    if (best){ best.x += pt.x; best.y += pt.y; best.n++; best.items.push(e.item); }
+    else out.push({ x:pt.x, y:pt.y, n:1, items:[e.item] });
   });
   return out.map(c => ({ items:c.items, latlng: lmap.unproject(L.point(c.x / c.n, c.y / c.n), z) }));
+}
+/* 쿠폰 가게 핀 (에메랄드 🎟️) — 펫 핀과 따로 셈·따로 묶음. data-shop 속성을 쓴다(data-pin 아님). */
+function nShopIconHtml(s, selected){
+  const cls = ['pin', 'is-shop'];
+  if (s.demo) cls.push('is-sample');
+  if (s.mine) cls.push('is-mine');
+  if (selected) cls.push('is-sel');
+  const tag = s.mine ? '<span class="pin-tag pin-tag-me">내 쿠폰</span>' : '<span class="pin-tag">쿠폰</span>';
+  return '<div class="' + cls.join(' ') + '">' +
+    '<span class="pin-bubble" aria-hidden="true">🎟️</span><span class="pin-tail" aria-hidden="true"></span>' + tag + '</div>';
+}
+function nShopAria(s){
+  return nRegionLabel(NREGION_BY_ID[s.regionId]) + ' · ' + s.name + ' · ' + s.offer + (s.demo ? ' · 예시 제휴점' : (s.mine ? ' · 내가 발행' : '')) + ' — 눌러서 쿠폰 카드 보기';
+}
+function nAddShopMarker(s){
+  const ll = nShopLatLng(s); if (!ll) return;
+  const ic = nShopIconHtml(s, s.id === nSelectedShop);
+  const m = L.marker(ll, {
+    icon: L.divIcon({ className:'pin-anchor', html: ic, iconSize:[52, 66], iconAnchor:[26, 64] }),
+    keyboard:true, title: nRegionLabel(NREGION_BY_ID[s.regionId]) + ' · ' + s.name,
+    riseOnHover:true, zIndexOffset: (s.id === nSelectedShop ? 450 : -20)
+  });
+  m.on('click', () => nSelectShop(s.id, true));
+  m.addTo(lmarkerLayer);
+  const el = m.getElement();
+  if (el){ el.setAttribute('data-shop', s.id); el.setAttribute('role', 'button'); el.setAttribute('aria-label', nShopAria(s)); }
+  lmarkers.push(m);
+}
+function nAddShopClusterMarker(g){
+  const items = g.items;
+  const html = '<div class="pin is-shop is-cluster">' +
+    '<span class="pin-bubble"><span class="cl-n">' + items.length + '</span></span><span class="pin-tail" aria-hidden="true"></span><span class="pin-tag">쿠폰</span></div>';
+  const m = L.marker(g.latlng, {
+    icon: L.divIcon({ className:'pin-anchor', html: html, iconSize:[52, 66], iconAnchor:[26, 64] }),
+    keyboard:true, title:'쿠폰 핀 ' + items.length + '개 모음', riseOnHover:true, zIndexOffset:-30
+  });
+  m.on('click', () => {
+    const pts = items.map(nShopLatLng).filter(Boolean);
+    if (pts.length) lmap.flyToBounds(L.latLngBounds(pts), { padding:[70, 70], maxZoom:15, duration:0.6 });
+  });
+  m.addTo(lmarkerLayer);
+  const el = m.getElement();
+  if (el){ el.setAttribute('data-shop-cluster', String(items.length)); el.setAttribute('role', 'button'); el.setAttribute('aria-label', '쿠폰 핀 ' + items.length + '개 모음 — 눌러서 확대'); }
+  lmarkers.push(m);
 }
 function refreshLocalMarkers(){
   if (!lmap || !lmarkerLayer) return;
   lmarkerLayer.clearLayers(); lmarkers = [];
-  lLastRender = { clusters:0, singles:0, pins:0 };
+  lLastRender = { clusters:0, singles:0, pins:0, shops:0, shopSingles:0, shopClusters:0 };
   const vis = nVisiblePins();
   const z = lmap.getZoom();
   let sel = null;
@@ -2981,10 +3745,22 @@ function refreshLocalMarkers(){
     if (g.items.length === 1){ nAddPinMarker(g.items[0]); lLastRender.singles++; lLastRender.pins++; }
     else { nAddClusterMarker(g); lLastRender.clusters++; lLastRender.pins += g.items.length; }
   });
+  // 쿠폰 가게 핀 — 펫 핀 통계에는 넣지 않는다. 선택한 가게는 클러스터에서 빼고 따로 보여 준다.
+  const shops = nVisibleShops();
+  let ssel = null;
+  for (let i = 0; i < shops.length; i++) if (shops[i].id === nSelectedShop){ ssel = shops[i]; break; }
+  const sRest = ssel ? shops.filter(s => s !== ssel) : shops;
+  const sGroups = nClusterEntries(sRest.map(s => ({ item: s, ll: nShopLatLng(s) })), z);
+  if (ssel) sGroups.unshift({ items:[ssel], latlng: nShopLatLng(ssel) });
+  sGroups.forEach(g => {
+    if (g.items.length === 1){ nAddShopMarker(g.items[0]); lLastRender.shopSingles++; lLastRender.shops++; }
+    else { nAddShopClusterMarker(g); lLastRender.shopClusters++; lLastRender.shops += g.items.length; }
+  });
 }
 function nSelectPin(id, fromMap){
   nSelectedId = id;
-  if (lmap) refreshLocalMarkers();
+  if (nSub === 'coupons' || nSub === 'box'){ nSub = 'pins'; nRenderLocal(); }
+  else if (lmap) refreshLocalMarkers();
   $$('#localFeed .pcard').forEach(c => c.classList.toggle('is-sel', c.dataset.pin === id));
   const card = document.querySelector('#localFeed .pcard[data-pin="' + id + '"]');
   if (card && fromMap){ try { card.scrollIntoView({ behavior:'smooth', block:'center' }); } catch(e){} }
@@ -3003,6 +3779,7 @@ function initNeighbor(){
   const saved = store.get('mn.nhood');
   nhood = (saved && NREGION_BY_ID[saved]) ? saved : N_DEFAULT_HOOD;
   nRefreshPins();
+  nRefreshShops();
   nRenderLocal();
   if (CFG.isMini) $('#localMiniNote').hidden = false;
   if (HAS_SB) nLoadServerPins();
@@ -3040,14 +3817,51 @@ function bindNeighborEvents(){
   $('#pinName').addEventListener('input', () => { $('#pinErr').hidden = true; });
   $('#pinDate').addEventListener('change', () => { $('#pinErr').hidden = true; });
   $('#btnPinSubmit').addEventListener('click', nSubmitPin);
+  // 동네 생일 쿠폰 · 사장님 발행기
+  const subWrap = $('#localSub');
+  if (subWrap) subWrap.addEventListener('click', e => { const b = e.target.closest('.subbtn'); if (b) nSetSub(b.dataset.sub); });
+  const btnMshop = $('#btnMerchantOpen');
+  if (btnMshop) btnMshop.addEventListener('click', nOpenMshop);
+  const btnMoreMshop = $('#btnMoreMerchant');
+  if (btnMoreMshop) btnMoreMshop.addEventListener('click', function(){ switchTab('local'); nOpenMshop(); });
+  const mBack = $('#mshopSheetBack');
+  if (mBack) mBack.addEventListener('click', e => { if (e.target === mBack) nCloseMshop(); });
+  $('#btnMshopClose').addEventListener('click', nCloseMshop);
+  $('#btnMshopCancel').addEventListener('click', nCloseMshop);
+  $('#mshopCat').addEventListener('click', e => { const b = e.target.closest('.mopt'); if (!b) return; mshopDraft.cat = b.dataset.cat; $('#mshopErr').hidden = true; nMshopSync(); });
+  $('#mshopTarget').addEventListener('click', e => { const b = e.target.closest('.mopt'); if (!b) return; mshopDraft.target = b.dataset.target; $('#mshopErr').hidden = true; nMshopSync(); });
+  $('#mshopValid').addEventListener('click', e => { const b = e.target.closest('.mopt'); if (!b) return; mshopDraft.validDays = Number(b.dataset.valid) || 14; $('#mshopErr').hidden = true; nMshopSync(); });
+  $('#mshopQty').addEventListener('click', e => { const b = e.target.closest('.mopt'); if (!b) return; mshopDraft.qty = Number(b.dataset.qty); $('#mshopErr').hidden = true; nMshopSync(); });
+  $('#mshopName').addEventListener('input', function(){ mshopDraft.name = this.value.slice(0, 16); $('#mshopErr').hidden = true; nMshopSync(); });
+  $('#mshopOffer').addEventListener('input', function(){ mshopDraft.offer = this.value.slice(0, 26); $('#mshopErr').hidden = true; nMshopSync(); });
+  $('#mshopCond').addEventListener('input', function(){ mshopDraft.cond = this.value.slice(0, 40); $('#mshopErr').hidden = true; nMshopSync(); });
+  $('#mshopNhoodBtn').addEventListener('click', () => nToggleNsel('mshop'));
+  $('#mshopNhoodSearch').addEventListener('input', function(){ const l = $('#mshopNhoodList'); l._q = this.value; nRenderNsel(l, mshopDraft.nhoodId); });
+  $('#mshopNhoodList').addEventListener('click', e => {
+    const b = e.target.closest('.nopt'); if (!b) return;
+    mshopDraft.nhoodId = b.dataset.region;
+    $('#mshopErr').hidden = true;
+    nCloseNsel(); nMshopSync();
+  });
+  $('#btnMshopPublish').addEventListener('click', nMshopSubmit);
+  $('#btnCouponClose').addEventListener('click', nCloseCouponPass);
+  const cBack = $('#couponModalBack');
+  if (cBack) cBack.addEventListener('click', e => { if (e.target === cBack) nCloseCouponPass(); });
+  $('#btnRedeem').addEventListener('click', nAskRedeem);
+  $('#btnRedeemNo').addEventListener('click', nCancelRedeem);
+  $('#btnRedeemYes').addEventListener('click', nDoRedeem);
   document.addEventListener('click', e => {
     const st = e.target.closest('.stamp[data-pin][data-stamp]');
     if (st){ onStampTap(st); return; }
+    const sact = e.target.closest('[data-sact][data-shop]');
+    if (sact){ onShopAction(sact); return; }
     const act = e.target.closest('[data-act][data-pin]');
     if (act){ onCardAction(act); return; }
   });
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
+    if (!$('#couponModalBack').hidden){ nCloseCouponPass(); return; }
+    if (!$('#mshopSheetBack').hidden){ nCloseMshop(); return; }
     if (!$('#pinSheetBack').hidden) nCloseSheet();
     else if (nOpenSel) nCloseNsel();
   });
@@ -3120,10 +3934,14 @@ const MnNeighborStore = {
 /* QA·디버그용 읽기 전용 창구 */
 window.MNLocal = {
   tile: () => ({ loaded: ltileState.loaded, errors: ltileState.errors, source: ltileState.source, fallback: ltileState.fallback }),
-  stats: () => ({ clusters: lLastRender.clusters, singles: lLastRender.singles, pins: lLastRender.pins, map: !!lmap }),
+  stats: () => ({ clusters: lLastRender.clusters, singles: lLastRender.singles, pins: lLastRender.pins, map: !!lmap,
+                  shops: lLastRender.shops || 0, shopSingles: lLastRender.shopSingles || 0, shopClusters: lLastRender.shopClusters || 0 }),
   view: () => (lmap ? { lat: lmap.getCenter().lat, lng: lmap.getCenter().lng, zoom: lmap.getZoom() } : null),
-  state: () => ({ filter: nFilter, todayOnly: nTodayOnly, nhood: nhood, selected: nSelectedId, pins: nPins.length, hidden: nHidden.slice(), sb: HAS_SB, mini: !!CFG.isMini }),
+  state: () => ({ filter: nFilter, todayOnly: nTodayOnly, nhood: nhood, selected: nSelectedId, pins: nPins.length, hidden: nHidden.slice(), sb: HAS_SB, mini: !!CFG.isMini,
+                  sub: nSub, selectedShop: nSelectedShop, shops: nShops.length, myShops: nMyShops.length }),
   pins: () => nPins.map(p => ({ id:p.id, regionId:p.regionId, name:p.name, species:p.species, ev:p.ev, date:p.date, d:nDaysTo(p), demo:!!p.demo, mine:!!p.mine, base:(p.base || []).slice(), msg:p.msg || '' })),
+  shops: () => nShops.map(s => ({ id:s.id, regionId:s.regionId, name:s.name, cat:s.cat, offer:s.offer, target:s.target, cond:s.cond || '', validDays:s.validDays, qty:s.qty, demo:!!s.demo, mine:!!s.mine })),
+  coupons: () => nAllClaims().map(c => ({ id:c.id, code:c.code, status:c.status, exp:c.exp, claimedAt:c.claimedAt, redeemedAt:c.redeemedAt, name:c.snap.name, mine:!!c.snap.mine })),
   counts: (id) => { const p = nFindPin(id); const o = {}; if (p) STAMPS.forEach(s => { o[s.k] = nCount(p, s.k); }); return o; }
 };
 
@@ -3346,12 +4164,16 @@ function init(){
   if (isOwner) showOwner();
   selectPet(activeId);
   loadAssets();
+  const viewQ = String(q.get('view') || '').trim();
+  const viewMap = { all:'all', pins:'pins', friends:'pins', coupons:'coupons', coupon:'coupons', box:'box', my:'box' };
+  if (viewMap[viewQ]) nSub = viewMap[viewQ];
   initNeighbor();
   if (sharedPin){
     nRenderPinGuest(sharedPin);
   } else {
     const tabQ = q.get('tab');
     if (tabQ && N_TABS.indexOf(tabQ) >= 0) switchTab(tabQ);
+    else if (viewMap[viewQ]) nRenderLocal();
   }
   if (document.fonts && document.fonts.load){
     try {
