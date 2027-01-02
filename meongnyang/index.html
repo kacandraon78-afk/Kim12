@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-wide data-mode="creator">
+<html lang="ko" data-wide data-mode="creator" data-tab="home">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -17,6 +17,8 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
@@ -359,6 +361,181 @@ input[type="date"].in{padding-right:6px}
 #toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,14px);background:var(--toast-bg);color:var(--toast-ink);padding:11px 18px;border-radius:999px;font-size:14px;font-weight:700;box-shadow:0 12px 30px -12px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;z-index:120;max-width:calc(100vw - 32px);text-align:center;line-height:1.45}
 #toast.is-on{opacity:1;transform:translate(-50%,0)}
 #fxCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:110}
+
+/* ══════ 우리 동네 축하 광장 ══════ */
+html[data-mode="pin"] .tabs{display:none}
+html[data-mode="pin"] #creatorView,html[data-mode="pin"] #ownerPanel,html[data-mode="pin"] #guestView{display:none !important}
+.local{display:flex;flex-direction:column;gap:14px;padding-bottom:92px}
+.local-cols{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.local-left,.local-right{min-width:0}
+@media (min-width:920px){
+  .local-cols{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:start;gap:22px}
+  .local-left{position:sticky;top:126px}
+}
+.local-head .sheet-note{margin-bottom:10px}
+.local-headrow{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.mode-pill{display:inline-flex;align-items:center;min-height:26px;padding:2px 10px;border-radius:999px;background:var(--sage-soft);color:var(--sage-ink);font-size:11.5px;font-weight:800;line-height:1.35;white-space:nowrap}
+.local-demo-note{margin:0 0 12px;padding:9px 12px;border-radius:14px;background:var(--surface-2);color:var(--ink-2);font-size:12.5px;line-height:1.55}
+.local-demo-note b{color:var(--ink)}
+.local-map-wrap{position:relative;margin:0 0 6px}
+.local-map{width:100%;height:250px;border-radius:20px;overflow:hidden;border:1.5px solid var(--line);background:#E8EEF2;z-index:0}
+@media (min-width:920px){.local-map{height:330px}}
+.local-map-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;border-radius:20px;border:1.5px dashed var(--line-strong);background:var(--surface-2);color:var(--ink-2);font-size:13px;font-weight:700;line-height:1.55;margin:0}
+.local-map-note{margin:0 0 10px}
+.local-mini-note{margin:0 0 10px;padding:9px 12px;border-radius:14px;background:var(--surface-2);color:var(--ink-2);font-size:12.5px;line-height:1.55}
+.local-mini-note a{color:var(--coral-ink);font-weight:700;overflow-wrap:anywhere}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .local-map{background:#1B2428}}
+:root[data-theme="dark"] .local-map{background:#1B2428}
+
+/* Leaflet 컨트롤을 멍냥생일 팔레트로 */
+.leaflet-container{font-family:var(--font);font-size:12px;background:#E8EEF2}
+.leaflet-control-zoom{border:0 !important;border-radius:12px !important;overflow:hidden;box-shadow:0 4px 14px rgba(25,31,40,.18) !important;margin:10px 8px !important}
+.leaflet-container .leaflet-control-zoom a,.leaflet-touch .leaflet-control-zoom a{width:40px;height:40px;line-height:40px;font-size:19px;font-weight:700;background:var(--surface);color:var(--ink);border-bottom:1px solid var(--line)}
+.leaflet-container .leaflet-control-zoom a:hover{background:var(--surface-2)}
+.leaflet-control-attribution{font-size:9px;padding:1px 6px;background:rgba(255,255,255,.82);color:#3D4753;border-radius:8px 0 0 0;line-height:1.5}
+.leaflet-control-attribution a{color:#3D4753}
+/* 지도 핀 마커 */
+.pin-anchor{background:none !important;border:0 !important}
+.pin{position:absolute;left:0;top:0;width:52px;height:66px;transform-origin:50% 97%;transition:transform .12s ease}
+.pin-bubble{position:absolute;left:50%;top:14px;width:42px;height:42px;margin-left:-21px;border-radius:50%;display:grid;place-items:center;font-size:20px;line-height:1;background:var(--surface);border:2px solid var(--coral-ink);box-shadow:0 2px 6px rgba(25,31,40,.22);z-index:2}
+.pin-tail{position:absolute;left:50%;top:53px;margin-left:-6px;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:11px solid var(--coral-ink);z-index:1}
+.pin-tag{position:absolute;left:50%;top:-1px;transform:translateX(-50%);height:16px;line-height:14px;padding:0 5px;border-radius:999px;font-size:9.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;background:#FFF0CC;color:#7A5413;border:1px solid #F2D3A2;z-index:3}
+.pin-tag-me{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pin.is-sample .pin-bubble{border-style:dashed;border-color:#E39A2D;background:#FFFDF6}
+.pin.is-sample .pin-tail{border-top-color:#E39A2D}
+.pin-pulse{position:absolute;left:50%;top:14px;width:42px;height:42px;margin-left:-21px;border-radius:50%;background:rgba(240,68,82,.42);z-index:0;pointer-events:none;animation:pinPulse 1.9s cubic-bezier(.2,.6,.4,1) infinite}
+@keyframes pinPulse{0%{transform:scale(.85);opacity:.9}70%{transform:scale(2);opacity:0}100%{transform:scale(2);opacity:0}}
+.pin.is-today .pin-bubble{background:var(--cta);border-color:#fff;box-shadow:0 0 0 2px var(--coral-ink),0 4px 10px rgba(240,68,82,.4)}
+.pin.is-today.is-sample .pin-bubble{border-style:dashed;border-color:#fff;background:var(--cta)}
+.pin.is-sel{transform:scale(1.14);z-index:6}
+.pin.is-sel .pin-bubble{box-shadow:0 0 0 4px rgba(240,68,82,.28),0 6px 14px rgba(25,31,40,.28)}
+.pin.is-cluster .pin-bubble{background:var(--cta);color:var(--cta-ink);border:2px solid #fff;font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;box-shadow:0 2px 10px rgba(255,143,110,.45)}
+.pin.is-cluster .pin-tag{background:var(--surface);color:var(--ink-2);border-color:var(--line)}
+.pin.is-cluster.is-sel{transform:none}
+@media (prefers-reduced-motion: reduce){.pin-pulse{animation:none;display:none}}
+
+/* 동네 고르기 (검색 + 시·도 묶음) */
+.nsel{position:relative;min-width:0}
+.nsel-btn{display:flex;align-items:center;gap:8px;width:100%;min-height:48px;padding:0 12px;border-radius:16px;border:1.5px solid var(--line);background:var(--surface-2);text-align:left;font-weight:800;font-size:14.5px;color:var(--ink);line-height:1.3}
+.nsel-btn:hover{border-color:var(--line-strong)}
+.nsel-k{flex:0 0 auto;font-size:12px;font-weight:800;color:var(--ink-3);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:2px 8px;line-height:1.4}
+.nsel-v{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nsel-caret{flex:0 0 auto;color:var(--ink-3);font-size:13px}
+.nsel-panel{margin-top:8px;border:1.5px solid var(--line);border-radius:16px;background:var(--surface);padding:8px;box-shadow:var(--shadow-sm)}
+.nsel-search{height:46px;margin-bottom:6px;font-size:15px}
+.nsel-list{max-height:232px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.ngroup{font-size:11.5px;font-weight:800;color:var(--ink-3);padding:8px 8px 3px}
+.nopt{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:44px;padding:0 10px;border:0;border-radius:12px;background:none;text-align:left;font-size:14px;font-weight:700;color:var(--ink)}
+.nopt:hover{background:var(--surface-2)}
+.nopt[aria-pressed="true"]{background:var(--coral-soft);color:var(--coral-ink);font-weight:800}
+.nopt-check{visibility:hidden;font-weight:900}
+.nopt[aria-pressed="true"] .nopt-check{visibility:visible}
+.nempty{margin:8px 6px;font-size:13px;color:var(--ink-2);line-height:1.55}
+/* 지역 칩 */
+.rchips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 2px;margin:0 -2px 8px;max-width:calc(100% + 4px);-webkit-overflow-scrolling:touch}
+.rchips::-webkit-scrollbar{display:none}
+.rchips .fchip{flex:0 0 auto;white-space:nowrap}
+.rchips-sub{align-items:center;margin-bottom:0}
+.linkbtn{background:none;border:0;padding:8px 6px;min-height:44px;font-size:13px;font-weight:800;color:var(--coral-ink);text-decoration:underline;text-underline-offset:3px}
+.linkbtn-del{color:var(--ink-3);text-decoration:none}
+/* 축하 광장 피드 */
+.feed-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:2px 2px 8px}
+.feed-title{font-family:var(--title);font-weight:400;font-size:21px;margin:0;color:var(--ink)}
+.feed-count{font-size:13px;font-weight:800;color:var(--ink-3);white-space:nowrap}
+.feed{display:flex;flex-direction:column;gap:10px}
+.pcard{display:flex;flex-direction:column;gap:9px;padding:13px;border-radius:22px;border:1.5px solid var(--line);background:var(--surface);box-shadow:var(--shadow-sm);scroll-margin-top:120px;transition:border-color .15s, box-shadow .15s}
+.pcard.is-sel{border-color:var(--coral-ink);box-shadow:0 0 0 3px var(--coral-soft),var(--shadow-sm)}
+.pcard-top{display:flex;align-items:center;gap:10px}
+.pcard-ava{flex:0 0 auto;width:52px;height:52px;border-radius:50%;padding:2px;background:var(--pbr);display:block}
+.pcard-ava img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;border:2px solid var(--surface);background:var(--surface-2)}
+.pcard-who{flex:1;min-width:0}
+.pcard-name{font-family:var(--title);font-weight:400;font-size:19px;line-height:1.25;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pcard-name small{font-family:var(--font);font-size:11.5px;font-weight:700;color:var(--ink-3);margin-left:3px}
+.pcard-region{font-size:12px;font-weight:700;color:var(--ink-3);line-height:1.4;margin-top:1px}
+.pcard-dday{flex:0 0 auto;align-self:flex-start;padding:4px 10px;border-radius:999px;background:var(--coral-soft);color:var(--coral-ink);font-size:12.5px;font-weight:800;line-height:1.4;white-space:nowrap}
+.pcard-dday.is-today{background:var(--cta);color:var(--cta-ink)}
+.pcard.is-mine .pcard-dday{background:var(--pbbg);color:var(--pbink)}
+.pcard.is-mine .pcard-dday.is-today{background:var(--cta);color:var(--cta-ink)}
+.pcard-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pbadge{display:inline-flex;align-items:center;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:800;line-height:1.6;white-space:nowrap}
+.pbadge-demo{background:var(--sage-soft);color:var(--sage-ink)}
+.pbadge-mine{background:var(--coral-soft);color:var(--coral-ink)}
+.pcard-age{padding:1px 8px;border-radius:999px;background:var(--surface-2);color:var(--ink-2);font-size:11px;font-weight:800;line-height:1.6}
+.pcard-msg{margin:0;font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.55}
+.stamp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+@media (min-width:560px){.stamp-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.stamp{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:44px;padding:0 6px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface-2);color:var(--ink);font-size:13px;font-weight:800;line-height:1.2;white-space:nowrap;transition:transform .08s, background .15s, border-color .15s}
+.stamp:active{transform:scale(.96)}
+.stamp-e{font-size:15px;line-height:1}
+.stamp-t{overflow:hidden;text-overflow:ellipsis}
+.stamp-n{font-variant-numeric:tabular-nums;font-weight:800;min-width:1ch}
+.stamp.is-on{border-color:var(--coral-ink);background:var(--coral-soft);color:var(--coral-ink)}
+.stamp.is-pop{animation:pop .32s}
+.pcard-foot{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:-2px}
+.pcard-foot .linkbtn{padding:6px 6px}
+.pcard-confirm{display:flex;align-items:center;gap:6px;flex-wrap:wrap;flex:1 1 100%;padding:8px 10px;border-radius:14px;background:var(--surface-2);font-size:13px;font-weight:700}
+.pcard-confirm b{flex:1 1 100%;color:var(--ink)}
+.plink{margin-top:2px}
+.plink .in{height:44px;font-size:12.5px;font-weight:500;color:var(--ink-2);user-select:text;-webkit-user-select:text}
+.pempty{display:flex;flex-direction:column;gap:4px;padding:22px 16px;border-radius:20px;border:1.5px dashed var(--line-strong);background:var(--surface-2);text-align:center}
+.pempty b{font-size:15px;font-weight:800;color:var(--ink)}
+.pempty span{font-size:13px;color:var(--ink-2);line-height:1.55}
+/* 카드 색 4종 */
+.pb-0{--pbr:#F4A28C;--pbbg:#FFE3D6;--pbink:#A9381F}
+.pb-1{--pbr:#8FC7A9;--pbbg:#E3F1E8;--pbink:#256A4B}
+.pb-2{--pbr:#93C5EA;--pbbg:#E2F0FB;--pbink:#1F5482}
+.pb-3{--pbr:#F2C879;--pbbg:#FFF0CC;--pbink:#7A5413}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .pb-0{--pbr:#FF9E7A;--pbbg:#3D251C;--pbink:#FFA184}
+  :root:not([data-theme="light"]) .pb-1{--pbr:#6FBF95;--pbbg:#1E3328;--pbink:#86CFA9}
+  :root:not([data-theme="light"]) .pb-2{--pbr:#79B6E6;--pbbg:#15324A;--pbink:#9CCBF0}
+  :root:not([data-theme="light"]) .pb-3{--pbr:#E8BC6A;--pbbg:#3A2E16;--pbink:#F2D08A}
+}
+:root[data-theme="dark"] .pb-0{--pbr:#FF9E7A;--pbbg:#3D251C;--pbink:#FFA184}
+:root[data-theme="dark"] .pb-1{--pbr:#6FBF95;--pbbg:#1E3328;--pbink:#86CFA9}
+:root[data-theme="dark"] .pb-2{--pbr:#79B6E6;--pbbg:#15324A;--pbink:#9CCBF0}
+:root[data-theme="dark"] .pb-3{--pbr:#E8BC6A;--pbbg:#3A2E16;--pbink:#F2D08A}
+/* 하단 고정 올리기 바 + 그 위로 올라가는 토스트 */
+.local-bar{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);box-shadow:0 -8px 24px -16px rgba(90,45,20,.35)}
+.local-bar .btn{max-width:560px;margin:0 auto;display:flex}
+@media (min-width:920px){
+  .local-bar{left:50%;right:auto;transform:translateX(-50%);width:min(1080px,100%);border:1px solid var(--line);border-radius:22px;bottom:14px;padding:10px 16px}
+}
+html[data-tab="local"] #toast{bottom:calc(98px + env(safe-area-inset-bottom))}
+html[data-mode="pin"] #toast{bottom:calc(22px + env(safe-area-inset-bottom))}
+/* 올리기 바텀 시트 */
+.sheet-back{position:fixed;inset:0;z-index:130;background:rgba(30,16,8,.55);display:flex;align-items:flex-end;justify-content:center}
+.pin-sheet{width:100%;max-width:560px;max-height:92vh;max-height:92dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:var(--surface);border-radius:24px 24px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -18px 50px -12px rgba(0,0,0,.4);outline:none}
+.pin-sheet-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.pin-sheet-head .sheet-title{font-size:21px}
+.pin-sheet .sheet-note{margin-bottom:8px}
+.pin-safe-note{margin:0 0 12px;padding:8px 12px;border-radius:14px;background:var(--sage-soft);color:var(--sage-ink);font-size:12.5px;font-weight:700;line-height:1.5}
+html.pin-open,html.pin-open body{overflow:hidden}
+.pin-date-row{display:flex;gap:8px;align-items:center}
+.pin-date-row .in{flex:1;min-width:0}
+.pin-date-row .btn{flex:0 0 auto}
+.consent{display:flex;align-items:flex-start;gap:10px;min-height:44px;padding:8px 10px;border-radius:14px;background:var(--surface-2);font-size:13px;font-weight:700;color:var(--ink);line-height:1.5;cursor:pointer;margin:2px 0 8px}
+.consent input{flex:0 0 auto;width:22px;height:22px;margin:1px 0 0;accent-color:var(--cta)}
+.pin-err{margin:0 0 10px;padding:9px 12px;border-radius:14px;background:var(--surface-2);color:var(--danger);font-size:13px;font-weight:800;line-height:1.5}
+.pin-sheet-actions{display:flex;flex-direction:column;gap:8px}
+.pin-sheet-actions .btn{min-height:52px}
+.pbadges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.pbsw{min-height:44px;border-radius:14px;border:2px solid transparent;background:var(--pbbg);color:var(--pbink);font-size:12.5px;font-weight:800;line-height:1.2}
+.pbsw[aria-pressed="true"]{border-color:var(--pbink)}
+/* 핀 손님 화면 (?pin=) */
+.pg-count{margin:10px 0 0;font-size:13.5px;font-weight:700;color:var(--ink-2);min-height:22px;line-height:1.45}
+.pg-count b{color:var(--coral-ink)}
+.pg-count small{display:block;font-size:11.5px;font-weight:600;color:var(--ink-3);margin-top:2px}
+/* 좁은 화면 탭 5개: 한 줄 유지 + 넘침 방지 */
+@media (max-width:480px){
+  .tabs-in{padding:0 6px}
+  .tab{padding:0 7px;font-size:13.5px}
+  .tab[aria-pressed="true"]::after{left:7px;right:7px}
+}
+@media (max-width:344px){
+  .tab{padding:0 5px;font-size:12.5px}
+  .tab[aria-pressed="true"]::after{left:5px;right:5px}
+}
 </style>
 </head>
 <body>
@@ -378,6 +555,7 @@ input[type="date"].in{padding-right:6px}
     <div class="tabs-in">
       <button type="button" class="tab" data-tab="home" aria-pressed="true">기념일</button>
       <button type="button" class="tab" data-tab="card" aria-pressed="false">케이크 카드</button>
+      <button type="button" class="tab" data-tab="local" aria-pressed="false">우리 동네</button>
       <button type="button" class="tab" data-tab="wish" aria-pressed="false">위시리스트</button>
       <button type="button" class="tab" data-tab="more" aria-pressed="false">알림·혜택</button>
     </div>
@@ -393,6 +571,8 @@ input[type="date"].in{padding-right:6px}
     </div>
     <p class="sheet-note">pet-affiliate-links.json에 실제 쿠팡 파트너스 링크를 넣으면 위시리스트 카드에 ‘쿠팡에서 보기’ 버튼과 쿠팡 파트너스 고지가 자동으로 나타나요. 링크가 없는 상품에는 아무 버튼도, 가짜 쿠폰도 붙지 않아요.</p>
     <p class="owner-stat" id="ownerStat">연결된 링크 0 / 12</p>
+    <p class="owner-stat" id="ownerNeighbor">우리 동네 DB: 시연 모드 (Supabase 미연결)</p>
+    <p class="hint" id="ownerNeighborHint" style="margin:0 0 8px">우리 동네 핀·스탬프는 이 기기에만 저장돼요. work/meongnyang-src/supabase-schema.sql 로 무료 Supabase를 연결하면 전국 실시간 공유로 바뀌어요.</p>
     <ul class="owner-list" id="ownerList"></ul>
     <details>
       <summary>pet-affiliate-links.json 넣는 형식 보기</summary>
@@ -545,6 +725,145 @@ input[type="date"].in{padding-right:6px}
       </div>
     </section>
 
+    <!-- 우리 동네 축하 광장 -->
+    <section class="panel" data-panel="local" hidden aria-labelledby="localTitle">
+      <h2 class="sr-only" id="localTitle">우리 동네 축하 광장</h2>
+      <div class="local">
+        <div class="local-cols">
+          <div class="local-left">
+            <section class="sheet local-head">
+              <div class="local-headrow">
+                <h3 class="sheet-title">🏘️ 우리 동네 축하 광장</h3>
+                <span class="mode-pill" id="localModePill">시연 모드 · 예시 아이 포함</span>
+              </div>
+              <p class="sheet-note">동네를 고르면 근처 아이들의 생일·입양일 소식을 보고 원탭으로 축하 스탬프를 보낼 수 있어요. 위치 권한은 쓰지 않고, 핀은 동네 중심에서 ±300~500m 안에서만 보여요.</p>
+              <p class="local-demo-note" id="localDemoNote">지금은 <b>시연 모드</b>예요. 새로 올린 핀과 축하 스탬프는 <b>이 기기에만</b> 저장되고 다른 사람에게는 보이지 않아요. 무료 Supabase를 연결하면 전국 실시간 공유로 바뀌어요.</p>
+
+              <div class="local-map-wrap" id="localMapWrap" hidden>
+                <div class="local-map" id="localMap" aria-label="우리 동네 생일 지도"></div>
+                <p class="local-map-fallback" id="localMapFallback" hidden>지도를 불러오지 못했어요. 아래 축하 광장에서 같은 소식을 볼 수 있어요.</p>
+              </div>
+              <p class="hint local-map-note" id="localMapNote" hidden>지도에는 동네 중심만 보여요 · 정확한 위치는 쓰지 않아요 · 핀을 누르면 아래 축하 카드로 이동해요</p>
+              <p class="local-mini-note" id="localMiniNote" hidden>🗺️ 지도 그림은 웹 버전에서 볼 수 있어요 — <a href="https://kacandraon78-afk.github.io/Kim12/meongnyang/?tab=local" target="_blank" rel="noopener">kacandraon78-afk.github.io/Kim12/meongnyang/?tab=local</a></p>
+
+              <div class="nsel" id="myNhoodSel">
+                <button type="button" class="nsel-btn" id="myNhoodBtn" aria-expanded="false" aria-controls="myNhoodPanel" aria-label="내 동네 고르기">
+                  <span class="nsel-k">내 동네</span>
+                  <span class="nsel-v" id="myNhoodVal">경기도 화성시 동탄</span>
+                  <span class="nsel-caret" aria-hidden="true">▾</span>
+                </button>
+                <div class="nsel-panel" id="myNhoodPanel" hidden>
+                  <label class="sr-only" for="myNhoodSearch">동네 이름으로 찾기</label>
+                  <input class="in nsel-search" id="myNhoodSearch" type="search" placeholder="동네 이름으로 찾기 (예: 동탄, 강남)" autocomplete="off" enterkeyhint="search">
+                  <div class="nsel-list" id="myNhoodList"></div>
+                </div>
+              </div>
+
+              <div class="rchips" id="regionChips" role="group" aria-label="지역으로 거르기"></div>
+              <div class="rchips rchips-sub">
+                <button type="button" class="fchip" id="chipToday" aria-pressed="false">🎂 오늘 생일만</button>
+                <button type="button" class="linkbtn" id="btnUnhide" hidden>숨긴 예시 핀 되돌리기</button>
+              </div>
+            </section>
+          </div>
+          <div class="local-right">
+            <div class="feed-head">
+              <h3 class="feed-title">축하 광장</h3>
+              <span class="feed-count" id="localCount" role="status">내 동네 0마리</span>
+            </div>
+            <div class="feed" id="localFeed"></div>
+          </div>
+        </div>
+
+        <div class="local-bar">
+          <button type="button" class="btn btn-primary btn-wide" id="btnAddPin">🐾 우리 아이 동네에 올리기</button>
+        </div>
+      </div>
+
+      <!-- 우리 아이 동네에 올리기 (바텀 시트) -->
+      <div class="sheet-back" id="pinSheetBack" hidden>
+        <div class="pin-sheet" id="pinSheet" role="dialog" aria-modal="true" aria-labelledby="pinSheetTitle" tabindex="-1">
+          <div class="pin-sheet-head">
+            <h2 class="sheet-title" id="pinSheetTitle">🐾 우리 아이 동네에 올리기</h2>
+            <button type="button" class="icon-btn" id="btnSheetClose" aria-label="올리기 창 닫기">✕</button>
+          </div>
+          <p class="sheet-note">우리 아이의 생일·입양일 소식을 동네 광장에 올려요. <b>실제 사진은 올리지 않고, 내 기기에만 보관해요.</b></p>
+          <p class="pin-safe-note">🔒 이름·동네·한마디만 보여요 · 전화번호·이메일·링크는 넣을 수 없어요</p>
+
+          <div class="field">
+            <span class="lbl" id="lblPinNhood">동네</span>
+            <div class="nsel" id="pinNhoodSel">
+              <button type="button" class="nsel-btn" id="pinNhoodBtn" aria-expanded="false" aria-controls="pinNhoodPanel" aria-labelledby="lblPinNhood pinNhoodVal">
+                <span class="nsel-v" id="pinNhoodVal">경기도 화성시 동탄</span>
+                <span class="nsel-caret" aria-hidden="true">▾</span>
+              </button>
+              <div class="nsel-panel" id="pinNhoodPanel" hidden>
+                <label class="sr-only" for="pinNhoodSearch">동네 이름으로 찾기</label>
+                <input class="in nsel-search" id="pinNhoodSearch" type="search" placeholder="동네 이름으로 찾기 (예: 동탄, 강남)" autocomplete="off" enterkeyhint="search">
+                <div class="nsel-list" id="pinNhoodList"></div>
+              </div>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label class="lbl" for="pinName">이름 <em>2~10자</em></label>
+              <input class="in" id="pinName" type="text" maxlength="10" placeholder="예: 콩이" autocomplete="off" enterkeyhint="done">
+            </div>
+            <div class="field">
+              <label class="lbl" for="pinBreed">품종 <em>선택</em></label>
+              <input class="in" id="pinBreed" type="text" maxlength="12" placeholder="예: 말티즈" autocomplete="off" enterkeyhint="done">
+            </div>
+          </div>
+          <div class="field">
+            <span class="lbl" id="lblPinSpecies">종류</span>
+            <div class="seg" role="group" aria-labelledby="lblPinSpecies" id="pinSpecies">
+              <button type="button" class="seg-btn" data-species="dog" aria-pressed="true">🐶 강아지</button>
+              <button type="button" class="seg-btn" data-species="cat" aria-pressed="false">🐱 고양이</button>
+            </div>
+          </div>
+          <div class="field">
+            <span class="lbl" id="lblPinEv">기념일</span>
+            <div class="seg" role="group" aria-labelledby="lblPinEv" id="pinEv">
+              <button type="button" class="seg-btn" data-ev="bd" aria-pressed="true">🎂 생일</button>
+              <button type="button" class="seg-btn" data-ev="ad" aria-pressed="false">🏠 입양일</button>
+            </div>
+          </div>
+          <div class="field">
+            <label class="lbl" for="pinDate">날짜 <em>오늘까지</em></label>
+            <div class="pin-date-row">
+              <input class="in" id="pinDate" type="date" min="1990-01-01" max="2100-12-31">
+              <button type="button" class="btn btn-ghost btn-sm" id="btnPinToday">오늘</button>
+            </div>
+          </div>
+          <div class="field">
+            <div class="lbl-row">
+              <label class="lbl" for="pinMsg">한마디 <em>선택 · 35자</em></label>
+              <span class="hint" id="pinMsgCount" style="margin:0">0/35</span>
+            </div>
+            <textarea class="in ta" id="pinMsg" maxlength="35" rows="2" placeholder="동네 이웃에게 전하고 싶은 한마디"></textarea>
+          </div>
+          <div class="field">
+            <span class="lbl" id="lblPinBadge">카드 색</span>
+            <div class="pbadges" role="group" aria-labelledby="lblPinBadge" id="pinBadge">
+              <button type="button" class="pbsw pb-0" data-badge="0" aria-pressed="true">코랄</button>
+              <button type="button" class="pbsw pb-1" data-badge="1" aria-pressed="false">세이지</button>
+              <button type="button" class="pbsw pb-2" data-badge="2" aria-pressed="false">하늘</button>
+              <button type="button" class="pbsw pb-3" data-badge="3" aria-pressed="false">노랑</button>
+            </div>
+          </div>
+          <label class="consent" for="pinConsent">
+            <input type="checkbox" id="pinConsent">
+            <span>동네 단위(±300~500m 오차)로 표시되며 내 기기에 저장됩니다.</span>
+          </label>
+          <p class="pin-err" id="pinErr" role="alert" hidden></p>
+          <div class="pin-sheet-actions">
+            <button type="button" class="btn btn-primary btn-wide" id="btnPinSubmit">🐾 광장에 올리기</button>
+            <button type="button" class="btn btn-ghost btn-wide" id="btnPinCancel">취소</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 위시리스트 -->
     <section class="panel" data-panel="wish" hidden aria-labelledby="wishTitle">
       <div class="wish">
@@ -623,6 +942,39 @@ input[type="date"].in{padding-right:6px}
         <section class="guest-cta">
           <p>우리 아이도 이렇게 생일을 챙겨 주세요!</p>
           <a class="btn btn-primary btn-wide" id="btnGuestStart" href="./">🎂 나도 우리 아이 카드 만들기</a>
+        </section>
+      </div>
+    </section>
+  </div>
+
+  <!-- ══ 우리 동네 핀 손님 화면 (?pin=) ══ -->
+  <div id="pinGuestView" hidden>
+    <section class="guest" aria-labelledby="pgTitle">
+      <div class="guest-card pin-gcard" id="pgCard">
+        <p class="guest-kicker">🏘️ 우리 동네 생일 소식</p>
+        <div class="guest-photo"><img id="pgPhoto" src="" alt="예시 사진" width="148" height="184"></div>
+        <p class="guest-photo-note">대표 사진은 예시예요 · 실제 사진은 올리지 않아요</p>
+        <h1 class="guest-title" id="pgTitle"><span id="pgName">콩이</span>의 <span id="pgEvWord">생일</span>을<br>축하해 주세요! 🎂</h1>
+        <p class="guest-meta" id="pgMeta"></p>
+        <p class="guest-dday" id="pgDday"></p>
+        <p class="guest-msg" id="pgMsg"></p>
+        <p class="guest-date" id="pgDate"></p>
+      </div>
+      <div class="guest-side">
+        <section class="sheet">
+          <h2 class="sheet-title">🎉 축하 스탬프 보내기</h2>
+          <p class="sheet-note" style="margin-top:8px">마음에 드는 스탬프를 눌러 주세요. 누른 횟수는 내 기기에만 저장돼요.</p>
+          <div class="stamp-grid" id="pgStamps" role="group" aria-label="축하 스탬프"></div>
+          <p class="pg-count" id="pgCount" role="status"></p>
+        </section>
+        <section class="sheet">
+          <h2 class="sheet-title">📍 동네 정보</h2>
+          <p class="sheet-note" id="pgRegionNote" style="margin-top:8px"></p>
+          <p class="hint">동네 이름만 보여요. 정확한 위치는 어디에도 저장하지 않아요. 이 핀은 링크를 받은 사람만 볼 수 있어요.</p>
+        </section>
+        <section class="guest-cta">
+          <p>우리 아이도 동네에 자랑해 보세요!</p>
+          <a class="btn btn-primary btn-wide" id="btnPinGuestStart" href="?tab=local">🐾 우리 동네 광장 가기</a>
         </section>
       </div>
     </section>
@@ -858,9 +1210,11 @@ function setWish(id, arr){ store.set('mn.wish.' + id, JSON.stringify(arr.slice(0
 /* ───────── 탭 ───────── */
 function switchTab(name){
   activeTab = name;
+  document.documentElement.dataset.tab = name;
   $$('.panel').forEach(p => { p.hidden = p.dataset.panel !== name; });
   $$('.tab').forEach(t => t.setAttribute('aria-pressed', String(t.dataset.tab === name)));
   if (name === 'wish') renderGifts();
+  if (name === 'local') showLocalTab();
   window.scrollTo(0, 0);
 }
 
@@ -1771,6 +2125,1009 @@ function exitGuestPreview(){
   window.scrollTo(0, 0);
 }
 
+/* ═════════ 우리 동네 축하 광장 (MnNeighbor) ═════════
+   - GPS 없음: 사용자는 동네만 고르고 좌표는 동네 중심 + id 해시 흔들기(±300~500m)로만 만든다.
+   - 시연 모드(기본): 예시 핀 12 + 내가 올린 핀·스탬프 = 이 기기 localStorage 에만 저장.
+   - 아래 SUPABASE_URL · SUPABASE_ANON_KEY 를 채우면 실시간 공유(mn_pet_pins · mn_pet_cheers)로 전환.
+   - 지도(Leaflet)는 웹 빌드에서만 그린다. 미니앱 빌드에서는 네트워크 요청 0 을 지키려고 광장 피드만 그린다. */
+const SUPABASE_URL = '';
+const SUPABASE_ANON_KEY = '';
+const HAS_SB = /^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/i.test(SUPABASE_URL) && SUPABASE_ANON_KEY.length > 20;
+const N_DEFAULT_HOOD = 'gyeonggi-dongtan';
+const N_CLUSTER_PX = 46;
+const N_TABS = ['home', 'card', 'local', 'wish', 'more'];
+
+const N_SIDO = [
+  ['seoul','서울특별시'], ['gyeonggi','경기도'], ['incheon','인천광역시'], ['busan','부산광역시'],
+  ['daegu','대구광역시'], ['gwangju','광주광역시'], ['daejeon','대전광역시'], ['ulsan','울산광역시'],
+  ['sejong','세종특별자치시'], ['gangwon','강원특별자치도'], ['chungbuk','충청북도'], ['chungnam','충청남도'],
+  ['jeonbuk','전북특별자치도'], ['jeonnam','전라남도'], ['gyeongbuk','경상북도'], ['gyeongnam','경상남도'],
+  ['jeju','제주특별자치도']
+];
+const N_SIDO_BY_ID = {}; N_SIDO.forEach(s => { N_SIDO_BY_ID[s[0]] = s[1]; });
+const N_SIDO_SHORT = { seoul:'서울', gyeonggi:'경기', incheon:'인천', busan:'부산', daegu:'대구', gwangju:'광주', daejeon:'대전', ulsan:'울산', sejong:'세종', gangwon:'강원', chungbuk:'충북', chungnam:'충남', jeonbuk:'전북', jeonnam:'전남', gyeongbuk:'경북', gyeongnam:'경남', jeju:'제주' };
+
+const NREGIONS = [
+  /* 서울특별시 25 */
+  {s:'seoul', id:'seoul-jongno', n:'종로구', sh:'종로', la:37.5735, ln:126.9790},
+  {s:'seoul', id:'seoul-jung', n:'중구', sh:'서울중구', la:37.5636, ln:126.9976},
+  {s:'seoul', id:'seoul-yongsan', n:'용산구', sh:'용산', la:37.5324, ln:126.9900},
+  {s:'seoul', id:'seoul-seongdong', n:'성동구 성수', sh:'성수', la:37.5446, ln:127.0557},
+  {s:'seoul', id:'seoul-gwangjin', n:'광진구', sh:'광진', la:37.5385, ln:127.0823},
+  {s:'seoul', id:'seoul-dongdaemun', n:'동대문구', sh:'동대문', la:37.5744, ln:127.0396},
+  {s:'seoul', id:'seoul-jungnang', n:'중랑구', sh:'중랑', la:37.6063, ln:127.0927},
+  {s:'seoul', id:'seoul-seongbuk', n:'성북구', sh:'성북', la:37.5894, ln:127.0167},
+  {s:'seoul', id:'seoul-gangbuk', n:'강북구', sh:'강북', la:37.6396, ln:127.0257},
+  {s:'seoul', id:'seoul-dobong', n:'도봉구', sh:'도봉', la:37.6688, ln:127.0471},
+  {s:'seoul', id:'seoul-nowon', n:'노원구', sh:'노원', la:37.6542, ln:127.0568},
+  {s:'seoul', id:'seoul-eunpyeong', n:'은평구', sh:'은평', la:37.6027, ln:126.9291},
+  {s:'seoul', id:'seoul-seodaemun', n:'서대문구', sh:'서대문', la:37.5791, ln:126.9368},
+  {s:'seoul', id:'seoul-mapo', n:'마포구 홍대', sh:'홍대', la:37.5563, ln:126.9236},
+  {s:'seoul', id:'seoul-yangcheon', n:'양천구', sh:'양천', la:37.5170, ln:126.8664},
+  {s:'seoul', id:'seoul-gangseo', n:'강서구', sh:'강서', la:37.5509, ln:126.8495},
+  {s:'seoul', id:'seoul-guro', n:'구로구', sh:'구로', la:37.4954, ln:126.8874},
+  {s:'seoul', id:'seoul-geumcheon', n:'금천구', sh:'금천', la:37.4569, ln:126.8956},
+  {s:'seoul', id:'seoul-yeongdeungpo', n:'영등포구', sh:'영등포', la:37.5264, ln:126.8963},
+  {s:'seoul', id:'seoul-dongjak', n:'동작구', sh:'동작', la:37.5124, ln:126.9393},
+  {s:'seoul', id:'seoul-gwanak', n:'관악구', sh:'관악', la:37.4784, ln:126.9516},
+  {s:'seoul', id:'seoul-seocho', n:'서초구', sh:'서초', la:37.4837, ln:127.0324},
+  {s:'seoul', id:'seoul-gangnam', n:'강남구', sh:'강남', la:37.5172, ln:127.0473},
+  {s:'seoul', id:'seoul-songpa', n:'송파구', sh:'송파', la:37.5145, ln:127.1059},
+  {s:'seoul', id:'seoul-gangdong', n:'강동구', sh:'강동', la:37.5301, ln:127.1238},
+  /* 경기도 22 */
+  {s:'gyeonggi', id:'gyeonggi-dongtan', n:'화성시 동탄', sh:'동탄', la:37.2004, ln:127.0994},
+  {s:'gyeonggi', id:'gyeonggi-yeongtong', n:'수원시 영통', sh:'영통', la:37.2596, ln:127.0460},
+  {s:'gyeonggi', id:'gyeonggi-gwanggyo', n:'수원시 광교', sh:'광교', la:37.2886, ln:127.0517},
+  {s:'gyeonggi', id:'gyeonggi-bundang', n:'성남시 분당', sh:'분당', la:37.3595, ln:127.1052},
+  {s:'gyeonggi', id:'gyeonggi-pangyo', n:'성남시 판교', sh:'판교', la:37.3947, ln:127.1112},
+  {s:'gyeonggi', id:'gyeonggi-suji', n:'용인시 수지', sh:'수지', la:37.3224, ln:127.0960},
+  {s:'gyeonggi', id:'gyeonggi-giheung', n:'용인시 기흥', sh:'기흥', la:37.2756, ln:127.1158},
+  {s:'gyeonggi', id:'gyeonggi-ilsan', n:'고양시 일산', sh:'일산', la:37.6585, ln:126.7747},
+  {s:'gyeonggi', id:'gyeonggi-bucheon', n:'부천시', sh:'부천', la:37.5035, ln:126.7660},
+  {s:'gyeonggi', id:'gyeonggi-anyang', n:'안양시', sh:'안양', la:37.3925, ln:126.9269},
+  {s:'gyeonggi', id:'gyeonggi-ansan', n:'안산시', sh:'안산', la:37.3219, ln:126.8309},
+  {s:'gyeonggi', id:'gyeonggi-pyeongtaek', n:'평택시', sh:'평택', la:36.9921, ln:127.1129},
+  {s:'gyeonggi', id:'gyeonggi-namyangju', n:'남양주시', sh:'남양주', la:37.6360, ln:127.2165},
+  {s:'gyeonggi', id:'gyeonggi-uijeongbu', n:'의정부시', sh:'의정부', la:37.7381, ln:127.0337},
+  {s:'gyeonggi', id:'gyeonggi-siheung', n:'시흥시', sh:'시흥', la:37.3800, ln:126.8030},
+  {s:'gyeonggi', id:'gyeonggi-gimpo', n:'김포시', sh:'김포', la:37.6153, ln:126.7156},
+  {s:'gyeonggi', id:'gyeonggi-gwangmyeong', n:'광명시', sh:'광명', la:37.4786, ln:126.8646},
+  {s:'gyeonggi', id:'gyeonggi-hanam', n:'하남시', sh:'하남', la:37.5393, ln:127.2148},
+  {s:'gyeonggi', id:'gyeonggi-paju', n:'파주시', sh:'파주', la:37.7598, ln:126.7802},
+  {s:'gyeonggi', id:'gyeonggi-gunpo', n:'군포시', sh:'군포', la:37.3616, ln:126.9352},
+  {s:'gyeonggi', id:'gyeonggi-osan', n:'오산시', sh:'오산', la:37.1499, ln:127.0699},
+  {s:'gyeonggi', id:'gyeonggi-guri', n:'구리시', sh:'구리', la:37.5943, ln:127.1296},
+  /* 인천광역시 4 */
+  {s:'incheon', id:'incheon-songdo', n:'연수구 송도', sh:'송도', la:37.3925, ln:126.6390},
+  {s:'incheon', id:'incheon-namdong', n:'남동구', sh:'남동', la:37.4483, ln:126.7315},
+  {s:'incheon', id:'incheon-bupyeong', n:'부평구', sh:'부평', la:37.5070, ln:126.7219},
+  {s:'incheon', id:'incheon-seogu', n:'서구', sh:'인천서구', la:37.5455, ln:126.6759},
+  /* 부산광역시 5 */
+  {s:'busan', id:'busan-haeundae', n:'해운대구', sh:'해운대', la:35.1631, ln:129.1636},
+  {s:'busan', id:'busan-suyeong', n:'수영구', sh:'수영', la:35.1456, ln:129.1131},
+  {s:'busan', id:'busan-busanjin', n:'부산진구', sh:'서면', la:35.1629, ln:129.0532},
+  {s:'busan', id:'busan-dongnae', n:'동래구', sh:'동래', la:35.2049, ln:129.0785},
+  {s:'busan', id:'busan-jung', n:'중구', sh:'부산중구', la:35.1062, ln:129.0324},
+  /* 대구광역시 3 */
+  {s:'daegu', id:'daegu-suseong', n:'수성구', sh:'수성', la:35.8581, ln:128.6309},
+  {s:'daegu', id:'daegu-jung', n:'중구', sh:'대구중구', la:35.8694, ln:128.6064},
+  {s:'daegu', id:'daegu-dalseo', n:'달서구', sh:'달서', la:35.8299, ln:128.5326},
+  /* 광주광역시 3 */
+  {s:'gwangju', id:'gwangju-dong', n:'동구', sh:'광주동구', la:35.1460, ln:126.9230},
+  {s:'gwangju', id:'gwangju-seogu', n:'서구 상무', sh:'상무', la:35.1518, ln:126.8486},
+  {s:'gwangju', id:'gwangju-gwangsan', n:'광산구', sh:'광산', la:35.1395, ln:126.7937},
+  /* 대전광역시 3 */
+  {s:'daejeon', id:'daejeon-yuseong', n:'유성구', sh:'유성', la:36.3623, ln:127.3564},
+  {s:'daejeon', id:'daejeon-seogu', n:'서구', sh:'대전서구', la:36.3510, ln:127.3847},
+  {s:'daejeon', id:'daejeon-jung', n:'중구', sh:'대전중구', la:36.3255, ln:127.4214},
+  /* 울산광역시 2 */
+  {s:'ulsan', id:'ulsan-nam', n:'남구', sh:'울산남구', la:35.5438, ln:129.3297},
+  {s:'ulsan', id:'ulsan-jung', n:'중구', sh:'울산중구', la:35.5693, ln:129.3328},
+  /* 세종특별자치시 1 */
+  {s:'sejong', id:'sejong-city', n:'세종시', sh:'세종', la:36.4801, ln:127.2890},
+  /* 강원특별자치도 4 */
+  {s:'gangwon', id:'gangwon-chuncheon', n:'춘천시', sh:'춘천', la:37.8813, ln:127.7298},
+  {s:'gangwon', id:'gangwon-gangneung', n:'강릉시', sh:'강릉', la:37.7519, ln:128.8761},
+  {s:'gangwon', id:'gangwon-wonju', n:'원주시', sh:'원주', la:37.3422, ln:127.9202},
+  {s:'gangwon', id:'gangwon-sokcho', n:'속초시', sh:'속초', la:38.2070, ln:128.5918},
+  /* 충청북도 2 */
+  {s:'chungbuk', id:'chungbuk-cheongju', n:'청주시', sh:'청주', la:36.6424, ln:127.4890},
+  {s:'chungbuk', id:'chungbuk-chungju', n:'충주시', sh:'충주', la:36.9910, ln:127.9259},
+  /* 충청남도 2 */
+  {s:'chungnam', id:'chungnam-cheonan', n:'천안시', sh:'천안', la:36.8151, ln:127.1139},
+  {s:'chungnam', id:'chungnam-asan', n:'아산시', sh:'아산', la:36.7898, ln:127.0018},
+  /* 전북특별자치도 2 */
+  {s:'jeonbuk', id:'jeonbuk-jeonju', n:'전주시', sh:'전주', la:35.8242, ln:127.1480},
+  {s:'jeonbuk', id:'jeonbuk-gunsan', n:'군산시', sh:'군산', la:35.9676, ln:126.7369},
+  /* 전라남도 3 */
+  {s:'jeonnam', id:'jeonnam-yeosu', n:'여수시', sh:'여수', la:34.7604, ln:127.6622},
+  {s:'jeonnam', id:'jeonnam-suncheon', n:'순천시', sh:'순천', la:34.9506, ln:127.4872},
+  {s:'jeonnam', id:'jeonnam-mokpo', n:'목포시', sh:'목포', la:34.8118, ln:126.3922},
+  /* 경상북도 3 */
+  {s:'gyeongbuk', id:'gyeongbuk-pohang', n:'포항시', sh:'포항', la:36.0190, ln:129.3435},
+  {s:'gyeongbuk', id:'gyeongbuk-gyeongju', n:'경주시', sh:'경주', la:35.8562, ln:129.2247},
+  {s:'gyeongbuk', id:'gyeongbuk-gumi', n:'구미시', sh:'구미', la:36.1195, ln:128.3446},
+  /* 경상남도 3 */
+  {s:'gyeongnam', id:'gyeongnam-changwon', n:'창원시', sh:'창원', la:35.2280, ln:128.6811},
+  {s:'gyeongnam', id:'gyeongnam-gimhae', n:'김해시', sh:'김해', la:35.2342, ln:128.8894},
+  {s:'gyeongnam', id:'gyeongnam-jinju', n:'진주시', sh:'진주', la:35.1800, ln:128.1076},
+  /* 제주특별자치도 3 */
+  {s:'jeju', id:'jeju-jeju', n:'제주시', sh:'제주', la:33.4996, ln:126.5312},
+  {s:'jeju', id:'jeju-aelwal', n:'제주시 애월', sh:'애월', la:33.4629, ln:126.3300},
+  {s:'jeju', id:'jeju-seogwipo', n:'서귀포시', sh:'서귀포', la:33.2541, ln:126.5601}
+];
+
+const NREGION_BY_ID = {};
+NREGIONS.forEach(r => { NREGION_BY_ID[r.id] = r; });
+function nRegionLabel(r){ if (!r) return ''; return r.s === 'sejong' ? N_SIDO_BY_ID[r.s] : (N_SIDO_BY_ID[r.s] + ' ' + r.n); }
+
+const STAMPS = [
+  { k:'hooray', e:'🎉', t:'축하해요' },
+  { k:'snack',  e:'🍖', t:'간식길만!' },
+  { k:'health', e:'💚', t:'건강하개!' },
+  { k:'happy',  e:'🐾', t:'행복하냥!' }
+];
+
+/* 예시 핀 12마리 — 실제 사람이 아님(항상 '예시' 배지). 날짜는 오늘 기준 상대값이라 언제 열어도 살아 있어요.
+   오늘 생일 3(콩이·보리·바다) · 7일 안 생일 5(치즈·하루·두부·초코·모모) · 입양일 4(두부·밤이·유자·감귤) */
+const NDEMO_DEFS = [
+  { id:'demo-dt-kong9', regionId:'gyeonggi-dongtan', name:'콩이', species:'dog', breed:'말티즈', ev:'bd', off:0, yrs:4, msg:'오늘 콩이 생일! 호수공원에서 같이 산책해요', badge:0, base:[6,4,3,2] },
+  { id:'demo-dt-bori5', regionId:'gyeonggi-dongtan', name:'보리', species:'cat', breed:'코리안 숏헤어', ev:'bd', off:0, yrs:2, msg:'보리가 오늘 두 살! 츄르 한 개씩 축하해 주세요', badge:2, base:[5,3,2,4] },
+  { id:'demo-dt-dubu7', regionId:'gyeonggi-dongtan', name:'두부', species:'dog', breed:'푸들', ev:'ad', off:3, yrs:3, msg:'두부가 우리 가족이 된 지 3년이에요', badge:1, base:[4,3,2,1] },
+  { id:'demo-gn-cheese', regionId:'seoul-gangnam', name:'치즈', species:'cat', breed:'러시안 블루', ev:'bd', off:1, yrs:3, msg:'치즈 생일이 내일이에요. 같이 축하해 주세요', badge:3, base:[3,2,1,3] },
+  { id:'demo-gg-haru', regionId:'gyeonggi-gwanggyo', name:'하루', species:'dog', breed:'골든두들', ev:'bd', off:2, yrs:1, msg:'광교호수공원에서 냄새 맡으며 산책해요', badge:1, base:[4,2,2,1] },
+  { id:'demo-mp-choco', regionId:'seoul-mapo', name:'초코', species:'dog', breed:'시바', ev:'bd', off:4, yrs:5, msg:'홍대입구 산책 친구를 기다려요', badge:0, base:[2,2,1,1] },
+  { id:'demo-sp-momo', regionId:'seoul-songpa', name:'모모', species:'cat', breed:'페르시안', ev:'bd', off:6, yrs:2, msg:'모모가 곧 생일이에요. 조용히 축하해 주세요', badge:2, base:[2,1,1,2] },
+  { id:'demo-sd-bada', regionId:'incheon-songdo', name:'바다', species:'dog', breed:'비숑', ev:'bd', off:0, yrs:2, msg:'오늘 바다 생일! 송도 센트럴파크에서 봐요', badge:2, base:[5,3,2,2] },
+  { id:'demo-bd-bam', regionId:'gyeonggi-bundang', name:'밤이', species:'cat', breed:'코리안 숏헤어', ev:'ad', off:8, yrs:1, msg:'밤이가 가족이 된 날 1주년이에요', badge:3, base:[2,1,1,1] },
+  { id:'demo-hd-pado', regionId:'busan-haeundae', name:'파도', species:'dog', breed:'진돗개', ev:'bd', off:11, yrs:6, msg:'해운대 바람 맞으며 생일을 기다려요', badge:1, base:[1,1,1,0] },
+  { id:'demo-ss-yuja', regionId:'daegu-suseong', name:'유자', species:'cat', breed:'랙돌', ev:'ad', off:9, yrs:2, msg:'유자와 함께한 지 2년, 축하해 주세요', badge:0, base:[2,1,1,1] },
+  { id:'demo-jj-gamgyul', regionId:'jeju-aelwal', name:'감귤', species:'dog', breed:'시추', ev:'ad', off:14, yrs:2, msg:'애월 바다 보며 가족이 된 날을 기념해요', badge:3, base:[3,1,1,1] }
+];
+
+const NRCHIPS = [
+  { id:'all', label:'전체' },
+  { id:'mine', label:'내 동네' },
+  { id:'seoul', label:'서울' },
+  { id:'gyeonggi', label:'경기' },
+  { id:'yeongnam', label:'부산·영남' },
+  { id:'etc', label:'기타' }
+];
+const N_YEONGNAM = ['busan','daegu','ulsan','gyeongbuk','gyeongnam'];
+
+let nhood = N_DEFAULT_HOOD;
+let nFilter = 'mine';
+let nTodayOnly = false;
+let nSelectedId = null;
+let nConfirmDelId = null;
+let nLinkPinId = null;
+let nMyPins = [];
+let nHidden = [];
+let nPins = [];
+let nServerPins = [];
+let nOpenSel = null;
+let pinDraft = { nhoodId: N_DEFAULT_HOOD, name:'', species:'dog', breed:'', ev:'bd', date:'', msg:'', badge:0 };
+let nSharedPin = null;
+
+function nCharLen(s){ return Array.from(String(s == null ? '' : s)).length; }
+/* 전화번호·이메일·링크 패턴 차단 (이름·품종·한마디 공통) */
+function nHasContact(raw){
+  const s = String(raw || '');
+  if (!s) return false;
+  if (s.indexOf('@') >= 0) return true;
+  const t = s.replace(/[\s.\-()]/g, '');
+  if (/01[016789]\d{7,8}/.test(t)) return true;
+  if (/0[2-6]\d{7,8}/.test(t)) return true;
+  if (/\d{8,}/.test(t)) return true;
+  if (/\d{3,4}[-.\s]\d{4}/.test(s)) return true;
+  if (/(https?:|www\.|\.com|\.kr|\.net|카톡|오픈채팅|텔레그램)/i.test(s)) return true;
+  return false;
+}
+function nHash32(str){ let h = 2166136261; for (let i = 0; i < str.length; i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+function nPinLatLng(p){
+  const r = NREGION_BY_ID[p.regionId]; if (!r) return null;
+  const h = nHash32(p.id + '|' + p.regionId);
+  const ang = ((h & 0xffff) / 65536) * Math.PI * 2;
+  const rad = 0.0027 + (((h >>> 16) & 0xffff) / 65536) * 0.0018;   // 도(°) 단위 ≈ 300~500m
+  return [r.la + Math.sin(ang) * rad, r.ln + (Math.cos(ang) * rad) / Math.cos(r.la * Math.PI / 180)];
+}
+function nDaysTo(p){
+  const dt = parseYMD(p.date);
+  if (!dt) return 999;
+  return diffDays(today0(), nextAnniversary(dt, today0()));
+}
+
+/* ── 데이터 ── */
+function nBuildDemo(){
+  const t = today0();
+  return NDEMO_DEFS.map(d => {
+    const dt = addDays(addYearsClamped(t, -d.yrs), d.off);
+    return { id:d.id, regionId:d.regionId, name:d.name, species:d.species, breed:d.breed, ev:d.ev, date:ymd(dt), msg:d.msg, badge:d.badge, base:d.base.slice(), demo:true, mine:false, shared:false, createdAt:0 };
+  });
+}
+function nLoadMyPins(){
+  const out = [];
+  store.keys().forEach(k => {
+    if (k.indexOf('mn.npin.') !== 0) return;
+    let o; try { o = JSON.parse(store.get(k) || 'null'); } catch(e){ return; }
+    if (!o || typeof o !== 'object' || o.id !== k.slice(8)) return;
+    if (!NREGION_BY_ID[o.regionId]) return;
+    if (o.species !== 'dog' && o.species !== 'cat') return;
+    if (o.ev !== 'bd' && o.ev !== 'ad') return;
+    if (!validDate(o.date)) return;
+    const name = String(o.name || '').trim();
+    if (nCharLen(name) < 1 || nCharLen(name) > 10) return;
+    out.push({ id:o.id, regionId:o.regionId, name:name, species:o.species, breed:String(o.breed || '').slice(0,12), ev:o.ev, date:o.date,
+               msg:String(o.msg || '').slice(0,35), badge:[0,1,2,3].indexOf(Number(o.badge)) >= 0 ? Number(o.badge) : 0,
+               base:[0,0,0,0], demo:false, mine:true, shared:false, createdAt:Number(o.createdAt) || 0 });
+  });
+  out.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+  return out;
+}
+function nRefreshPins(){
+  nHidden = store.keys().filter(k => k.indexOf('mn.nhidden.') === 0).map(k => k.slice(11));
+  nMyPins = nLoadMyPins();
+  nPins = nBuildDemo().concat(nMyPins);
+  if (HAS_SB && nServerPins.length){
+    const have = {}; nPins.forEach(p => { have[p.id] = 1; });
+    nPins = nPins.concat(nServerPins.filter(p => !have[p.id]));
+  }
+}
+function nLoadServerPins(){
+  if (!HAS_SB) return;
+  MnNeighborStore.fetchPins().then(rows => {
+    nServerPins = rows || [];
+    nRefreshPins(); nRenderLocal();
+  }).catch(() => {});
+}
+function nFindPin(id){ for (let i = 0; i < nPins.length; i++) if (nPins[i].id === id) return nPins[i]; return nSharedPin && nSharedPin.id === id ? nSharedPin : null; }
+function nAllPins(){ return nSharedPin ? [nSharedPin] : nPins; }
+
+/* ── 축하 스탬프 ── */
+function nLocalCheer(pinId, k){
+  const v = parseInt(store.get('mn.ncheer.' + pinId + '.' + k) || '0', 10);
+  return isNaN(v) || v < 0 ? 0 : Math.min(v, 9999);
+}
+function nBaseIdx(k){ for (let i = 0; i < STAMPS.length; i++) if (STAMPS[i].k === k) return i; return -1; }
+function nCount(pin, k){
+  const i = nBaseIdx(k); if (i < 0) return 0;
+  const base = (pin.base && pin.base[i]) || 0;
+  return Math.max(0, Math.min(9999, base + nLocalCheer(pin.id, k)));
+}
+function nStampBtnHtml(pin, s){
+  const n = nCount(pin, s.k), on = nLocalCheer(pin.id, s.k) > 0;
+  return '<button type="button" class="stamp' + (on ? ' is-on' : '') + '" data-pin="' + esc(pin.id) + '" data-stamp="' + s.k + '" aria-pressed="' + on + '">' +
+    '<span class="stamp-e" aria-hidden="true">' + s.e + '</span><span class="stamp-t">' + s.t + '</span><span class="stamp-n">' + n + '</span></button>';
+}
+function onStampTap(btn){
+  const id = btn.dataset.pin, k = btn.dataset.stamp;
+  let def = null; STAMPS.forEach(s => { if (s.k === k) def = s; });
+  const pin = nFindPin(id);
+  if (!def || !pin) return;
+  const next = nLocalCheer(id, k) + 1;
+  store.set('mn.ncheer.' + id + '.' + k, String(next));
+  $$('.stamp[data-pin="' + id + '"][data-stamp="' + k + '"]').forEach(b => {
+    b.classList.add('is-on'); b.setAttribute('aria-pressed', 'true');
+    const num = b.querySelector('.stamp-n'); if (num) num.textContent = String(nCount(pin, k));
+  });
+  btn.classList.remove('is-pop'); void btn.offsetWidth; btn.classList.add('is-pop');
+  const r = btn.getBoundingClientRect();
+  burst(r.left + r.width / 2, r.top + r.height / 2, 38);
+  toast(def.e + ' ' + def.t + ' 보냈어요 · ' + pin.name);
+  if (nSharedPin && pin.shared) nUpdatePinGuestCount();
+  if (HAS_SB && !pin.demo && !pin.mine && !pin.shared && MnNeighborStore.cheer) MnNeighborStore.cheer(pin.id, k).catch(() => {});
+}
+
+/* ── 거르기 ── */
+function nPassRegion(p){
+  const r = NREGION_BY_ID[p.regionId]; if (!r) return false;
+  if (nFilter === 'mine') return p.regionId === nhood;
+  if (nFilter === 'seoul') return r.s === 'seoul';
+  if (nFilter === 'gyeonggi') return r.s === 'gyeonggi';
+  if (nFilter === 'yeongnam') return N_YEONGNAM.indexOf(r.s) >= 0;
+  if (nFilter === 'etc') return !(r.s === 'seoul' || r.s === 'gyeonggi' || N_YEONGNAM.indexOf(r.s) >= 0);
+  return true;
+}
+function nVisiblePins(){
+  return nPins.filter(p => {
+    if (nHidden.indexOf(p.id) >= 0) return false;
+    if (!nPassRegion(p)) return false;
+    if (nTodayOnly && !(nDaysTo(p) === 0 && p.ev === 'bd')) return false;
+    return true;
+  }).sort((a, b) => nDaysTo(a) - nDaysTo(b) || (b.mine ? 1 : 0) - (a.mine ? 1 : 0) || String(a.name).localeCompare(String(b.name), 'ko'));
+}
+
+/* ── 피드 그리기 ── */
+function nCardHtml(p){
+  const r = NREGION_BY_ID[p.regionId] || { n:'', s:'', sh:'' };
+  const d = nDaysTo(p);
+  const sp = p.species === 'cat' ? 'cat' : 'dog';
+  const spTxt = (sp === 'cat' ? '고양이' : '강아지') + (p.breed ? ' · ' + p.breed : '');
+  const ico = p.ev === 'ad' ? '🏠' : '🎂';
+  const ddayTxt = d === 0 ? (p.ev === 'ad' ? '오늘 입양일!' : '오늘 생일!') : (p.ev === 'ad' ? '입양 D-' + d : '생일 D-' + d);
+  const badges = [];
+  if (p.demo) badges.push('<span class="pbadge pbadge-demo">예시</span>');
+  if (p.mine) badges.push('<span class="pbadge pbadge-mine">내 핀</span>');
+  let ageTxt = '';
+  const dt = parseYMD(p.date);
+  if (dt && dayNum(dt) <= dayNum(today0())){
+    const a = ageFrom(dt, today0());
+    if (p.ev === 'bd'){ if (a.years >= 1) ageTxt = '만 ' + a.years + '살'; else if (a.months >= 1) ageTxt = '만 ' + a.months + '개월'; }
+    else { const yrs = a.years + (d > 0 ? 1 : 0); if (yrs >= 1) ageTxt = '가족 ' + yrs + '주년'; else if (a.months >= 1) ageTxt = '함께한 지 ' + a.months + '개월'; }
+  }
+  const sel = p.id === nSelectedId;
+  let foot = '';
+  if (p.mine){
+    foot = '<div class="pcard-foot">' +
+      '<button type="button" class="linkbtn" data-act="link" data-pin="' + esc(p.id) + '">🔗 핀 링크</button>' +
+      (nConfirmDelId === p.id
+        ? '<span class="pcard-confirm" role="group" aria-label="삭제 확인"><b>이 핀을 지울까요? 지우면 광장에서 사라져요.</b>' +
+            '<button type="button" class="btn btn-danger btn-sm" data-act="del-yes" data-pin="' + esc(p.id) + '">지우기</button>' +
+            '<button type="button" class="btn btn-ghost btn-sm" data-act="del-no" data-pin="' + esc(p.id) + '">취소</button></span>'
+        : '<button type="button" class="linkbtn linkbtn-del" data-act="del" data-pin="' + esc(p.id) + '">삭제</button>') +
+      '</div>' +
+      (nLinkPinId === p.id
+        ? '<div class="plink"><label class="lbl" for="pinLinkInput">핀 링크</label><input class="in" id="pinLinkInput" type="text" readonly value="' + esc(nPinShareUrl(p)) + '"><p class="hint">이 주소를 받은 사람만 우리 아이 핀을 볼 수 있어요. 길게 눌러 복사해 주세요.</p></div>'
+        : '');
+  } else {
+    foot = '<div class="pcard-foot"><button type="button" class="linkbtn linkbtn-del" data-act="hide" data-pin="' + esc(p.id) + '">숨기기</button></div>';
+  }
+  const stamps = STAMPS.map(s => nStampBtnHtml(p, s)).join('');
+  return '<article class="pcard pb-' + p.badge + (sel ? ' is-sel' : '') + (p.mine ? ' is-mine' : '') + (p.demo ? ' is-demo' : '') + '" data-pin="' + esc(p.id) + '">' +
+    '<div class="pcard-top">' +
+      '<span class="pcard-ava"><img src="' + esc(ASSETS[sp]) + '" alt="" width="52" height="52"></span>' +
+      '<div class="pcard-who">' +
+        '<div class="pcard-name">' + esc(p.name) + ' <small>' + esc(spTxt) + '</small></div>' +
+        '<div class="pcard-region">📍 ' + esc(nRegionLabel(r)) + '</div>' +
+      '</div>' +
+      '<span class="pcard-dday' + (d === 0 ? ' is-today' : '') + '">' + ico + ' ' + ddayTxt + '</span>' +
+    '</div>' +
+    '<div class="pcard-meta">' + badges.join('') + (ageTxt ? '<span class="pcard-age">' + esc(ageTxt) + '</span>' : '') + '</div>' +
+    (p.msg ? '<p class="pcard-msg">' + esc(p.msg) + '</p>' : '') +
+    '<div class="stamp-grid" role="group" aria-label="' + esc(p.name) + '에게 축하 스탬프 보내기">' + stamps + '</div>' +
+    foot +
+  '</article>';
+}
+function nRenderChips(){
+  const hood = NREGION_BY_ID[nhood] || NREGION_BY_ID[N_DEFAULT_HOOD];
+  $('#regionChips').innerHTML = NRCHIPS.map(c => {
+    const lbl = c.id === 'mine' ? ('📍 내 동네 · ' + hood.sh) : c.label;
+    return '<button type="button" class="fchip rchip" data-rfilter="' + c.id + '" aria-pressed="' + (nFilter === c.id) + '">' + esc(lbl) + '</button>';
+  }).join('');
+  $('#chipToday').setAttribute('aria-pressed', String(nTodayOnly));
+  $('#myNhoodVal').textContent = nRegionLabel(hood);
+}
+function nRenderLocal(){
+  nRenderChips();
+  const vis = nVisiblePins();
+  $('#localFeed').innerHTML = vis.length ? vis.map(nCardHtml).join('') :
+    '<div class="pempty"><b>아직 보여 줄 소식이 없어요</b><span>' +
+      (nTodayOnly ? '오늘 생일인 아이가 없어요. ‘오늘 생일만’을 끄면 곧 생일인 친구를 볼 수 있어요.' : '다른 지역 칩을 눌러 보거나, 우리 아이를 첫 핀으로 올려 보세요 🐾') +
+    '</span></div>';
+  $('#localCount').textContent = (nFilter === 'mine' ? '내 동네 ' : '') + vis.length + '마리';
+  const ub = $('#btnUnhide');
+  ub.hidden = nHidden.length === 0;
+  ub.textContent = '숨긴 예시 핀 ' + nHidden.length + '개 되돌리기';
+  $('#localModePill').textContent = HAS_SB ? '실시간 공유 중 · 예시 아이 포함' : '시연 모드 · 예시 아이 포함';
+  if (lmap) refreshLocalMarkers();
+  if (nLinkPinId){ const inp = $('#pinLinkInput'); if (inp){ try { inp.focus(); inp.select(); inp.setSelectionRange(0, inp.value.length); } catch(e){} } }
+}
+function nSetFilter(id){
+  if (!NRCHIPS.some(c => c.id === id)) return;
+  nFilter = id; nSelectedId = null; nLinkPinId = null; nConfirmDelId = null;
+  nRenderLocal();
+  nApplyMapView(true);
+}
+function nSetHood(id, announce){
+  const r = NREGION_BY_ID[id]; if (!r) return;
+  nhood = id; store.set('mn.nhood', id);
+  nCloseNsel();
+  if (nFilter === 'mine'){ nSelectedId = null; nRenderLocal(); nApplyMapView(true); }
+  else nRenderChips();
+  if (announce) toast('내 동네 → ' + nRegionLabel(r));
+}
+
+/* ── 동네 고르기 (검색 + 시·도 묶음, 90곳) ── */
+function nRenderNsel(listEl, selectedId){
+  const q = String(listEl._q || '').trim().toLowerCase();
+  let html = '';
+  N_SIDO.forEach(sd => {
+    const items = NREGIONS.filter(r => r.s === sd[0] && (!q || (nRegionLabel(r) + ' ' + r.n + ' ' + r.sh + ' ' + sd[1]).toLowerCase().indexOf(q) >= 0));
+    if (!items.length) return;
+    html += '<div class="ngroup">' + esc(sd[1]) + '</div>' + items.map(r =>
+      '<button type="button" class="nopt" data-region="' + r.id + '" aria-pressed="' + (r.id === selectedId) + '" aria-label="' + esc(nRegionLabel(r)) + '">' + esc(r.n) + '<span class="nopt-check" aria-hidden="true">✓</span></button>'
+    ).join('');
+  });
+  listEl.innerHTML = html || '<p class="nempty">찾는 동네가 없어요. ‘동탄’, ‘강남’처럼 짧게 검색해 보세요.</p>';
+}
+function nCloseNsel(){
+  if (nOpenSel === 'my'){ $('#myNhoodPanel').hidden = true; $('#myNhoodBtn').setAttribute('aria-expanded', 'false'); }
+  if (nOpenSel === 'pin'){ $('#pinNhoodPanel').hidden = true; $('#pinNhoodBtn').setAttribute('aria-expanded', 'false'); }
+  nOpenSel = null;
+}
+function nToggleNsel(which){
+  const isMy = which === 'my';
+  const panel = isMy ? $('#myNhoodPanel') : $('#pinNhoodPanel');
+  const btn = isMy ? $('#myNhoodBtn') : $('#pinNhoodBtn');
+  const list = isMy ? $('#myNhoodList') : $('#pinNhoodList');
+  const search = isMy ? $('#myNhoodSearch') : $('#pinNhoodSearch');
+  const opening = panel.hidden || nOpenSel !== which;
+  nCloseNsel();
+  if (!opening){ panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); return; }
+  nOpenSel = which;
+  panel.hidden = false; btn.setAttribute('aria-expanded', 'true');
+  list._q = ''; search.value = '';
+  nRenderNsel(list, isMy ? nhood : pinDraft.nhoodId);
+  try { search.focus(); } catch(e){}
+}
+
+/* ── 우리 아이 올리기 시트 ── */
+function nSyncSheetSegs(){
+  $$('#pinSpecies .seg-btn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.species === pinDraft.species)));
+  $$('#pinEv .seg-btn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.ev === pinDraft.ev)));
+  $$('#pinBadge .pbsw').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.badge) === pinDraft.badge)));
+}
+function nOpenSheet(){
+  const saved = savedPets.find(p => p.id === activeId) || null;
+  pinDraft = {
+    nhoodId: NREGION_BY_ID[nhood] ? nhood : N_DEFAULT_HOOD,
+    name: saved ? (saved.name || '') : '',
+    species: saved ? saved.species : 'dog',
+    breed: saved ? (saved.breed || '') : '',
+    ev: (saved && saved.ad && !saved.bd) ? 'ad' : 'bd',
+    date: saved ? (saved.bd || saved.ad || '') : '',
+    msg: '', badge: 0
+  };
+  nCloseNsel();
+  $('#pinNhoodVal').textContent = nRegionLabel(NREGION_BY_ID[pinDraft.nhoodId]);
+  $('#pinName').value = pinDraft.name;
+  $('#pinBreed').value = pinDraft.breed;
+  $('#pinMsg').value = '';
+  $('#pinMsgCount').textContent = '0/35';
+  $('#pinDate').value = validDate(pinDraft.date) ? pinDraft.date : '';
+  $('#pinConsent').checked = false;
+  $('#pinErr').hidden = true;
+  nSyncSheetSegs();
+  $('#pinSheetBack').hidden = false;
+  document.documentElement.classList.add('pin-open');
+  try { $('#pinSheet').focus(); } catch(e){}
+}
+function nCloseSheet(){
+  nCloseNsel();
+  $('#pinSheetBack').hidden = true;
+  document.documentElement.classList.remove('pin-open');
+  try { $('#btnAddPin').focus(); } catch(e){}
+}
+function nSubmitPin(){
+  const err = $('#pinErr');
+  const fail = (msg, sel) => { err.textContent = msg; err.hidden = false; if (sel){ const el = $(sel); if (el){ try { el.focus(); } catch(e){} } } return false; };
+  const regionId = pinDraft.nhoodId;
+  if (!NREGION_BY_ID[regionId]) return fail('동네를 골라 주세요.', '#pinNhoodBtn');
+  const name = $('#pinName').value.trim();
+  const breed = $('#pinBreed').value.trim();
+  const date = $('#pinDate').value;
+  const msg = $('#pinMsg').value.trim();
+  if (nCharLen(name) < 2 || nCharLen(name) > 10) return fail('이름은 2~10자로 넣어 주세요 🐾', '#pinName');
+  if (nHasContact(name)) return fail('이름에는 전화번호·이메일을 넣을 수 없어요.', '#pinName');
+  if (nCharLen(breed) > 12) return fail('품종은 12자까지 쓸 수 있어요.', '#pinBreed');
+  if (breed && nHasContact(breed)) return fail('품종에는 전화번호·이메일을 넣을 수 없어요.', '#pinBreed');
+  if (!validDate(date)) return fail('날짜를 골라 주세요 📅', '#pinDate');
+  if (dayNum(parseYMD(date)) > dayNum(today0())) return fail('날짜는 오늘까지만 넣을 수 있어요 📅', '#pinDate');
+  if (nCharLen(msg) > 35) return fail('한마디는 35자까지 쓸 수 있어요.', '#pinMsg');
+  if (msg && nHasContact(msg)) return fail('한마디에는 전화번호·이메일·링크를 넣을 수 없어요.', '#pinMsg');
+  if (!$('#pinConsent').checked) return fail('동네 단위로 표시되고 내 기기에 저장되는 것에 동의해 주세요.', '#pinConsent');
+  let id;
+  do { id = 'm' + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36); } while (nFindPin(id));
+  const pin = { id: id, regionId: regionId, name: name, species: pinDraft.species === 'cat' ? 'cat' : 'dog', breed: breed, ev: pinDraft.ev === 'ad' ? 'ad' : 'bd',
+                date: date, msg: msg, badge: Math.min(3, Math.max(0, Number(pinDraft.badge) || 0)), createdAt: Date.now() };
+  store.set('mn.npin.' + id, JSON.stringify(pin));
+  nRefreshPins();
+  nCloseSheet();
+  const p = nFindPin(id);
+  const r = NREGION_BY_ID[regionId];
+  if (regionId === nhood) nFilter = 'mine';
+  else if (r.s === 'seoul') nFilter = 'seoul';
+  else if (r.s === 'gyeonggi') nFilter = 'gyeonggi';
+  else if (N_YEONGNAM.indexOf(r.s) >= 0) nFilter = 'yeongnam';
+  else nFilter = 'etc';
+  if (nTodayOnly && !(nDaysTo(p) === 0 && p.ev === 'bd')) nTodayOnly = false;
+  nSelectedId = id; nLinkPinId = null; nConfirmDelId = null;
+  nRenderLocal();
+  nApplyMapView(true);
+  const card = document.querySelector('#localFeed .pcard[data-pin="' + id + '"]');
+  if (card){ try { card.scrollIntoView({ behavior:'smooth', block:'center' }); } catch(e){} }
+  toast('‘' + name + '’를 우리 동네 광장에 올렸어요 🐾');
+  if (HAS_SB && MnNeighborStore.addPin){
+    MnNeighborStore.addPin(pin).then(row => {
+      if (!row || !row.id) return;
+      const lid = pin.id;
+      const copy = Object.assign({}, pin, { id: row.id, createdAt: Date.parse(row.created_at) || Date.now() });
+      store.set('mn.npin.' + row.id, JSON.stringify(copy));
+      store.remove('mn.npin.' + lid);
+      STAMPS.forEach(st => {
+        const v = store.get('mn.ncheer.' + lid + '.' + st.k);
+        if (v !== null){ store.set('mn.ncheer.' + row.id + '.' + st.k, v); store.remove('mn.ncheer.' + lid + '.' + st.k); }
+      });
+      if (nSelectedId === lid) nSelectedId = row.id;
+      nRefreshPins(); nRenderLocal();
+    }).catch(() => {});
+  }
+  return true;
+}
+function onCardAction(el){
+  const id = el.dataset.pin, act = el.dataset.act;
+  const pin = nFindPin(id); if (!pin) return;
+  if (act === 'hide'){
+    store.set('mn.nhidden.' + id, '1');
+    if (HAS_SB && MnNeighborStore.hidePin && /^[0-9a-f-]{36}$/.test(id)) MnNeighborStore.hidePin(id).catch(() => {});
+    nRefreshPins(); nRenderLocal();
+    toast('예시 핀을 숨겼어요. ‘되돌리기’로 다시 볼 수 있어요');
+    return;
+  }
+  if (act === 'del'){ nConfirmDelId = id; nLinkPinId = null; nRenderLocal(); return; }
+  if (act === 'del-no'){ nConfirmDelId = null; nRenderLocal(); return; }
+  if (act === 'del-yes'){
+    store.remove('mn.npin.' + id);
+    STAMPS.forEach(s => store.remove('mn.ncheer.' + id + '.' + s.k));
+    if (HAS_SB && MnNeighborStore.removePin && /^[0-9a-f-]{36}$/.test(id)) MnNeighborStore.removePin(id).catch(() => {});
+    nConfirmDelId = null; nLinkPinId = null; if (nSelectedId === id) nSelectedId = null;
+    nRefreshPins(); nRenderLocal();
+    toast('핀을 지웠어요');
+    return;
+  }
+  if (act === 'link'){
+    nLinkPinId = (nLinkPinId === id) ? null : id;
+    nConfirmDelId = null;
+    nRenderLocal();
+    const inp = $('#pinLinkInput');
+    let ok = false;
+    if (inp){ try { inp.focus(); inp.select(); inp.setSelectionRange(0, inp.value.length); ok = document.execCommand('copy'); } catch(e){} }
+    toast(nLinkPinId ? (ok ? '핀 링크를 복사했어요 🔗 카카오톡으로 보내 보세요' : '핀 링크를 만들었어요. 길게 눌러 복사해 주세요 🔗') : '핀 링크를 접었어요');
+    return;
+  }
+}
+
+/* ── 핀 공유 링크 (?pin=<base64url>) ── */
+function nB64uEnc(bytes){
+  let bin = '';
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function nB64uDec(str){
+  let b = String(str).replace(/-/g, '+').replace(/_/g, '/');
+  while (b.length % 4) b += '=';
+  const bin = atob(b);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+function nEncodePin(pin){
+  const c = [0,1,2,3].map(i => Math.max(0, Math.min(999, (pin.base && pin.base[i]) || 0)));
+  const payload = { v:1, r:pin.regionId, n:pin.name, s:pin.species, b:pin.breed || '', e:pin.ev, d:pin.date, m:pin.msg || '', g:pin.badge || 0, c:c };
+  return nB64uEnc(new TextEncoder().encode(JSON.stringify(payload)));
+}
+function nDecodePin(str){
+  try {
+    if (!str || !/^[A-Za-z0-9_-]{16,1600}$/.test(str)) return null;
+    const j = JSON.parse(new TextDecoder().decode(nB64uDec(str)));
+    if (!j || j.v !== 1) return null;
+    const r = NREGION_BY_ID[j.r]; if (!r) return null;
+    const name = String(j.n || '').trim(); const cn = nCharLen(name);
+    if (cn < 2 || cn > 10 || nHasContact(name)) return null;
+    const msg = String(j.m || '').trim();
+    if (nCharLen(msg) > 35 || nHasContact(msg)) return null;
+    const breed = String(j.b || '').trim();
+    if (nCharLen(breed) > 12 || (breed && nHasContact(breed))) return null;
+    if (j.s !== 'dog' && j.s !== 'cat') return null;
+    if (j.e !== 'bd' && j.e !== 'ad') return null;
+    if (!validDate(j.d)) return null;
+    if (dayNum(parseYMD(j.d)) > dayNum(today0())) return null;
+    const badge = Math.min(3, Math.max(0, Number(j.g) || 0));
+    const base = [0,1,2,3].map(i => Math.max(0, Math.min(999, (Array.isArray(j.c) && Number(j.c[i])) || 0)));
+    return { id: 'sh' + hash36(str), regionId: r.id, name: name, species: j.s, breed: breed, ev: j.e, date: j.d, msg: msg, badge: badge,
+             base: base, demo: false, mine: false, shared: true, createdAt: 0 };
+  } catch(e){ return null; }
+}
+function nPinShareUrl(pin){ return shareBase() + '?pin=' + nEncodePin(pin); }
+
+let pinGuest = null;
+function parsePinShare(){
+  let raw = null;
+  try { raw = new URLSearchParams(location.search).get('pin'); } catch(e){}
+  return raw ? nDecodePin(raw) : null;
+}
+function nUpdatePinGuestCount(){
+  const pin = nSharedPin; if (!pin) return;
+  let total = 0; STAMPS.forEach(s => { total += nCount(pin, s.k); });
+  const el = $('#pgCount'); if (!el) return;
+  el.innerHTML = total > 0 ? '지금까지 축하 스탬프 <b>' + fmtN(total) + '</b>개<small>스탬프는 내 기기에만 저장돼요</small>' : '첫 번째 축하 스탬프를 보내 주세요!<small>스탬프는 내 기기에만 저장돼요</small>';
+}
+function nRenderPinGuest(pin){
+  pinGuest = pin; nSharedPin = pin;
+  document.documentElement.dataset.mode = 'pin';
+  $('#creatorView').hidden = true;
+  $('#guestView').hidden = true;
+  $('#pinGuestView').hidden = false;
+  $('#pgCard').className = 'guest-card pin-gcard pb-' + pin.badge;
+  const sp = pin.species === 'cat' ? 'cat' : 'dog';
+  $('#pgPhoto').src = ASSETS[sp];
+  $('#pgPhoto').alt = pin.name + ' 예시 사진';
+  $('#pgName').textContent = pin.name;
+  $('#pgEvWord').textContent = pin.ev === 'ad' ? '입양일' : '생일';
+  const lifePet = { name: pin.name, species: pin.species, size:'small', bd: pin.ev === 'bd' ? pin.date : '', ad: pin.ev === 'ad' ? pin.date : '' };
+  const L = computeLife(lifePet);
+  const meta = [sp === 'cat' ? '고양이' : '강아지'];
+  if (pin.breed) meta.push(pin.breed);
+  if (pin.ev === 'bd' && L.age){
+    if (L.age.years >= 1) meta.push('만 ' + L.age.years + '살');
+    else if (L.age.months >= 1) meta.push('만 ' + L.age.months + '개월');
+    else meta.push('태어난 지 ' + L.age.days + '일');
+  }
+  if (pin.ev === 'ad' && L.ad) meta.push('함께한 지 ' + fmtN(L.togetherDays) + '일');
+  $('#pgMeta').textContent = meta.join(' · ');
+  const dd = $('#pgDday');
+  let dtxt = '', today = false;
+  if (pin.ev === 'ad' && L.dToAd != null){ today = L.dToAd === 0; dtxt = today ? '🏠 오늘이 가족이 된 날!' : '🏠 가족 기념일까지 D-' + L.dToAd + ' · ' + fmtDot(L.nextAd); }
+  else if (L.dToBd != null){ today = L.dToBd === 0; dtxt = today ? '🎂 오늘이 생일! 축하해 주세요' : '🎂 생일까지 D-' + L.dToBd + ' · ' + fmtDot(L.nextBd); }
+  dd.textContent = dtxt; dd.classList.toggle('is-today', today);
+  $('#pgMsg').textContent = '“' + (pin.msg ? pin.msg : defaultMessage(lifePet)) + '”';
+  $('#pgDate').textContent = fmtDot(L.today) + ' · 멍냥생일';
+  $('#pgRegionNote').textContent = '📍 ' + nRegionLabel(NREGION_BY_ID[pin.regionId]) + ' · 동네 중심 기준(±300~500m)';
+  $('#pgStamps').innerHTML = STAMPS.map(s => nStampBtnHtml(pin, s)).join('');
+  nUpdatePinGuestCount();
+}
+function nExitPinGuest(){
+  nSharedPin = null; pinGuest = null;
+  $('#pinGuestView').hidden = true;
+  document.documentElement.dataset.mode = 'creator';
+  $('#creatorView').hidden = false;
+  switchTab('local');
+}
+
+
+/* ── 지도 (웹 전용 · Leaflet) ──
+   무료·무키 타일 3구간: 저배율(전국, z4~8) OpenStreetMap 독일(한국어 지명) · 중배율(z9~13) Esri World Street Map ·
+   고배율(z14~19) OpenStreetMap 독일. (실측: Esri World Street Map 은 한국에서 z13까지만 데이터가 있고 z14부터는
+   'Map data not available' 자리표시 타일이 와서, 동네 확대(z14)는 OSM 독일 타일로 그린다.)
+   타일 오류가 3장 이상 나면 그 구간을 다른 소스로 자동 폴백. 미니앱 빌드에서는 이 블록이 실행되지 않는다. */
+let lmap = null, lmarkerLayer = null, lmarkers = [];
+let lLastRender = { clusters: 0, singles: 0, pins: 0 };
+const LTILE = {
+  osmde: { url:'https://tile.openstreetmap.de/{z}/{x}/{y}.png', attr:'&copy; OpenStreetMap contributors' },
+  esri:  { url:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', attr:'&copy; Esri' },
+  osm:   { url:'https://tile.openstreetmap.org/{z}/{x}/{y}.png', attr:'&copy; OpenStreetMap contributors' }
+};
+const LTILE_ROLES = ['low', 'mid', 'top'];
+const LTILE_IDEAL = { low:'osmde', mid:'esri', top:'osmde' };
+const ltileRole = {
+  low: { src:'osmde', layer:null, err:0, min:4,  max:8,  order:['osmde','esri','osm'] },
+  mid: { src:'esri',  layer:null, err:0, min:9,  max:13, order:['esri','osmde','osm'] },
+  top: { src:'osmde', layer:null, err:0, min:14, max:19, order:['osmde','esri','osm'] }
+};
+const ltileBanned = {};
+const ltileState = { loaded:0, errors:0, source:'osmde+esri', fallback:false };
+
+function lTileRefreshState(){
+  const seen = [];
+  LTILE_ROLES.forEach(k => { const src = ltileRole[k].src; if (seen.indexOf(src) < 0) seen.push(src); });
+  ltileState.source = seen.join('+');
+  ltileState.fallback = LTILE_ROLES.some(k => ltileRole[k].src !== LTILE_IDEAL[k]);
+}
+function lTileLayerBuild(role){
+  const R = ltileRole[role], cfg = LTILE[R.src];
+  const layer = L.tileLayer(cfg.url, { minZoom: R.min, maxZoom: R.max, attribution: cfg.attr, detectRetina: false, crossOrigin: false });
+  layer.on('tileload', () => { ltileState.loaded++; });
+  layer.on('tileerror', () => { ltileState.errors++; R.err++; if (R.err >= 3) lTileDegrade(role); });
+  layer.addTo(lmap);
+  R.layer = layer;
+  lTileRefreshState();
+}
+function lTileDegrade(role){
+  const R = ltileRole[role], cur = R.src;
+  if (R.layer){ try { lmap.removeLayer(R.layer); } catch(e){} R.layer = null; }
+  ltileBanned[cur] = true;
+  let next = null;
+  for (let i = 0; i < R.order.length; i++){ if (!ltileBanned[R.order[i]]){ next = R.order[i]; break; } }
+  if (!next){ toast('지도 타일을 불러오지 못했어요. 아래 광장에서 같은 소식을 볼 수 있어요'); return; }
+  R.src = next; R.err = 0;
+  lTileLayerBuild(role);
+  toast('지도 타일을 다른 소스(' + (next === 'esri' ? 'Esri' : next === 'osmde' ? 'OpenStreetMap 독일' : 'OpenStreetMap') + ')로 바꿨어요');
+}
+function lInitMap(){
+  if (lmap) return true;
+  if (!window.L) return false;
+  $('#localMap').style.display = '';
+  $('#localMapFallback').hidden = true;
+  $('#localMapWrap').hidden = false;
+  $('#localMapNote').hidden = false;
+  lmap = L.map('localMap', { center:[36.35, 127.8], zoom:7, minZoom:5, maxZoom:16, zoomSnap:1, zoomDelta:1, wheelPxPerZoomLevel:90, attributionControl:true, worldCopyJump:false });
+  lTileLayerBuild('low'); lTileLayerBuild('mid'); lTileLayerBuild('top');
+  lmarkerLayer = L.layerGroup().addTo(lmap);
+  lmap.on('zoomend', refreshLocalMarkers);
+  nApplyMapView(false);
+  refreshLocalMarkers();
+  try { lmap.invalidateSize(); } catch(e){}
+  return true;
+}
+function lEnsureMap(){
+  if (lmap) return true;
+  if (window.L){ return lInitMap(); }
+  $('#localMapWrap').hidden = false; $('#localMapNote').hidden = true;
+  $('#localMap').style.display = 'none'; $('#localMapFallback').hidden = false;
+  if (!lEnsureMap._wait){
+    lEnsureMap._wait = true;
+    window.addEventListener('load', () => {
+      if (document.documentElement.dataset.tab === 'local' && !lmap && window.L){
+        if (lInitMap()){ try { lmap.invalidateSize(); } catch(e){} }
+      }
+    });
+  }
+  return false;
+}
+function nApplyMapView(animate){
+  if (!lmap) return;
+  if (nFilter === 'mine'){
+    const r = NREGION_BY_ID[nhood] || NREGION_BY_ID[N_DEFAULT_HOOD];
+    if (animate) lmap.flyTo([r.la, r.ln], 14, { duration: 0.55 });
+    else lmap.setView([r.la, r.ln], 14, { animate:false });
+    return;
+  }
+  const pts = nVisiblePins().map(nPinLatLng).filter(Boolean);
+  if (nFilter === 'all'){
+    const b = pts.length ? L.latLngBounds(pts) : L.latLngBounds([[33.15, 125.85], [38.30, 129.75]]);
+    if (animate) lmap.flyToBounds(b, { padding:[36, 36], maxZoom:12, duration:0.55 });
+    else lmap.fitBounds(b, { padding:[36, 36], maxZoom:12, animate:false });
+    return;
+  }
+  if (pts.length){
+    const b = L.latLngBounds(pts);
+    if (animate) lmap.flyToBounds(b, { padding:[56, 56], maxZoom:13, duration:0.55 });
+    else lmap.fitBounds(b, { padding:[56, 56], maxZoom:13, animate:false });
+  }
+}
+function nPinIconHtml(p, selected){
+  const d = nDaysTo(p);
+  const cls = ['pin'];
+  if (p.demo) cls.push('is-sample');
+  if (p.mine) cls.push('is-mine');
+  if (d === 0) cls.push('is-today');
+  if (selected) cls.push('is-sel');
+  const ico = p.species === 'cat' ? '🐱' : '🐶';
+  const tag = p.demo ? '<span class="pin-tag">예시</span>' : (p.mine ? '<span class="pin-tag pin-tag-me">내 핀</span>' : '');
+  return '<div class="' + cls.join(' ') + '">' +
+    (d === 0 ? '<span class="pin-pulse" aria-hidden="true"></span>' : '') +
+    '<span class="pin-bubble" aria-hidden="true">' + ico + '</span><span class="pin-tail" aria-hidden="true"></span>' + tag + '</div>';
+}
+function nPinAria(p){
+  const r = NREGION_BY_ID[p.regionId], d = nDaysTo(p);
+  const when = d === 0 ? ('오늘 ' + (p.ev === 'ad' ? '입양일' : '생일')) : ((p.ev === 'ad' ? '입양일 D-' : '생일 D-') + d);
+  return nRegionLabel(r) + ' · ' + p.name + ' · ' + when + (p.demo ? ' · 예시 핀' : '') + (p.mine ? ' · 내 핀' : '') + ' — 눌러서 축하 카드 열기';
+}
+function nAddPinMarker(p){
+  const ll = nPinLatLng(p); if (!ll) return;
+  const ic = nPinIconHtml(p, p.id === nSelectedId);
+  const m = L.marker(ll, {
+    icon: L.divIcon({ className:'pin-anchor', html: ic, iconSize:[52, 66], iconAnchor:[26, 64] }),
+    keyboard:true, title: nRegionLabel(NREGION_BY_ID[p.regionId]) + ' · ' + p.name,
+    riseOnHover:true, zIndexOffset: (nDaysTo(p) === 0 ? 400 : 0)
+  });
+  m.on('click', () => nSelectPin(p.id, true));
+  m.addTo(lmarkerLayer);
+  const el = m.getElement();
+  if (el){ el.setAttribute('data-pin', p.id); el.setAttribute('role', 'button'); el.setAttribute('aria-label', nPinAria(p)); }
+  lmarkers.push(m);
+}
+function nClusterTag(items){
+  const sidoCount = {};
+  items.forEach(p => { const sd = NREGION_BY_ID[p.regionId].s; sidoCount[sd] = (sidoCount[sd] || 0) + 1; });
+  const sidos = Object.keys(sidoCount);
+  if (sidos.length === 1){
+    const regCount = {};
+    items.forEach(p => { const sh = NREGION_BY_ID[p.regionId].sh; regCount[sh] = (regCount[sh] || 0) + 1; });
+    const regs = Object.keys(regCount);
+    if (regs.length === 1) return regs[0];
+  }
+  sidos.sort((a, b) => sidoCount[b] - sidoCount[a]);
+  return N_SIDO_SHORT[sidos[0]] || N_SIDO_BY_ID[sidos[0]].slice(0, 2);
+}
+function nAddClusterMarker(g){
+  const items = g.items, tag = nClusterTag(items);
+  const anyToday = items.some(p => nDaysTo(p) === 0);
+  const html = '<div class="pin is-cluster' + (anyToday ? ' is-today' : '') + '">' +
+    (anyToday ? '<span class="pin-pulse" aria-hidden="true"></span>' : '') +
+    '<span class="pin-bubble"><span class="cl-n">' + items.length + '</span></span><span class="pin-tail" aria-hidden="true"></span><span class="pin-tag">' + esc(tag) + '</span></div>';
+  const m = L.marker(g.latlng, {
+    icon: L.divIcon({ className:'pin-anchor', html: html, iconSize:[52, 66], iconAnchor:[26, 64] }),
+    keyboard:true, title: tag + ' 핀 ' + items.length + '개 모음', riseOnHover:true
+  });
+  m.on('click', () => {
+    const pts = items.map(nPinLatLng).filter(Boolean);
+    if (pts.length) lmap.flyToBounds(L.latLngBounds(pts), { padding:[70, 70], maxZoom:15, duration:0.6 });
+  });
+  m.addTo(lmarkerLayer);
+  const el = m.getElement();
+  if (el){ el.setAttribute('data-cluster', String(items.length)); el.setAttribute('role', 'button'); el.setAttribute('aria-label', tag + ' 핀 ' + items.length + '개 모음 — 눌러서 확대'); }
+  lmarkers.push(m);
+}
+function nClusterByPixel(pins, z){
+  const out = [];
+  pins.forEach(p => {
+    const ll = nPinLatLng(p); if (!ll) return;
+    const pt = lmap.project(ll, z);
+    let best = null, bd = N_CLUSTER_PX;
+    for (let j = 0; j < out.length; j++){
+      const c = out[j];
+      const dx = c.x / c.n - pt.x, dy = c.y / c.n - pt.y;
+      const d = Math.sqrt(dx * dx + dy * dy);
+      if (d < bd){ bd = d; best = c; }
+    }
+    if (best){ best.x += pt.x; best.y += pt.y; best.n++; best.items.push(p); }
+    else out.push({ x:pt.x, y:pt.y, n:1, items:[p] });
+  });
+  return out.map(c => ({ items:c.items, latlng: lmap.unproject(L.point(c.x / c.n, c.y / c.n), z) }));
+}
+function refreshLocalMarkers(){
+  if (!lmap || !lmarkerLayer) return;
+  lmarkerLayer.clearLayers(); lmarkers = [];
+  lLastRender = { clusters:0, singles:0, pins:0 };
+  const vis = nVisiblePins();
+  const z = lmap.getZoom();
+  let sel = null;
+  for (let i = 0; i < vis.length; i++) if (vis[i].id === nSelectedId){ sel = vis[i]; break; }
+  const rest = sel ? vis.filter(p => p !== sel) : vis;
+  const groups = nClusterByPixel(rest, z);
+  if (sel) groups.unshift({ items:[sel], latlng: nPinLatLng(sel) });
+  groups.forEach(g => {
+    if (g.items.length === 1){ nAddPinMarker(g.items[0]); lLastRender.singles++; lLastRender.pins++; }
+    else { nAddClusterMarker(g); lLastRender.clusters++; lLastRender.pins += g.items.length; }
+  });
+}
+function nSelectPin(id, fromMap){
+  nSelectedId = id;
+  if (lmap) refreshLocalMarkers();
+  $$('#localFeed .pcard').forEach(c => c.classList.toggle('is-sel', c.dataset.pin === id));
+  const card = document.querySelector('#localFeed .pcard[data-pin="' + id + '"]');
+  if (card && fromMap){ try { card.scrollIntoView({ behavior:'smooth', block:'center' }); } catch(e){} }
+}
+
+function showLocalTab(){
+  nRenderLocal();
+  if (CFG.isMini) return;
+  lEnsureMap();
+  if (lmap){
+    requestAnimationFrame(() => { try { lmap.invalidateSize(); } catch(e){} refreshLocalMarkers(); });
+    setTimeout(() => { try { lmap.invalidateSize(); } catch(e){} }, 90);
+  }
+}
+function initNeighbor(){
+  const saved = store.get('mn.nhood');
+  nhood = (saved && NREGION_BY_ID[saved]) ? saved : N_DEFAULT_HOOD;
+  nRefreshPins();
+  nRenderLocal();
+  if (CFG.isMini) $('#localMiniNote').hidden = false;
+  if (HAS_SB) nLoadServerPins();
+}
+function bindNeighborEvents(){
+  const reg = $('#regionChips');
+  if (!reg) return;
+  reg.addEventListener('click', e => { const b = e.target.closest('.rchip'); if (b) nSetFilter(b.dataset.rfilter); });
+  $('#chipToday').addEventListener('click', () => { nTodayOnly = !nTodayOnly; nSelectedId = null; nRenderLocal(); });
+  $('#btnUnhide').addEventListener('click', () => {
+    nHidden.slice().forEach(id => store.remove('mn.nhidden.' + id));
+    nRefreshPins(); nRenderLocal();
+    toast('숨긴 예시 핀을 다시 보여 줄게요');
+  });
+  $('#myNhoodBtn').addEventListener('click', () => nToggleNsel('my'));
+  $('#pinNhoodBtn').addEventListener('click', () => nToggleNsel('pin'));
+  $('#myNhoodSearch').addEventListener('input', function(){ const l = $('#myNhoodList'); l._q = this.value; nRenderNsel(l, nhood); });
+  $('#pinNhoodSearch').addEventListener('input', function(){ const l = $('#pinNhoodList'); l._q = this.value; nRenderNsel(l, pinDraft.nhoodId); });
+  $('#myNhoodList').addEventListener('click', e => { const b = e.target.closest('.nopt'); if (b) nSetHood(b.dataset.region, true); });
+  $('#pinNhoodList').addEventListener('click', e => {
+    const b = e.target.closest('.nopt'); if (!b) return;
+    pinDraft.nhoodId = b.dataset.region;
+    $('#pinNhoodVal').textContent = nRegionLabel(NREGION_BY_ID[pinDraft.nhoodId]);
+    nCloseNsel(); $('#pinErr').hidden = true;
+  });
+  $('#btnAddPin').addEventListener('click', nOpenSheet);
+  $('#btnSheetClose').addEventListener('click', nCloseSheet);
+  $('#btnPinCancel').addEventListener('click', nCloseSheet);
+  $('#pinSheetBack').addEventListener('click', e => { if (e.target === $('#pinSheetBack')) nCloseSheet(); });
+  $('#pinSpecies').addEventListener('click', e => { const b = e.target.closest('.seg-btn'); if (!b) return; pinDraft.species = b.dataset.species === 'cat' ? 'cat' : 'dog'; nSyncSheetSegs(); $('#pinErr').hidden = true; });
+  $('#pinEv').addEventListener('click', e => { const b = e.target.closest('.seg-btn'); if (!b) return; pinDraft.ev = b.dataset.ev === 'ad' ? 'ad' : 'bd'; nSyncSheetSegs(); $('#pinErr').hidden = true; });
+  $('#btnPinToday').addEventListener('click', () => { $('#pinDate').value = ymd(today0()); $('#pinErr').hidden = true; });
+  $('#pinBadge').addEventListener('click', e => { const b = e.target.closest('.pbsw'); if (!b) return; pinDraft.badge = Number(b.dataset.badge) || 0; nSyncSheetSegs(); });
+  $('#pinMsg').addEventListener('input', function(){ const v = this.value.slice(0, 35); $('#pinMsgCount').textContent = nCharLen(v) + '/35'; $('#pinErr').hidden = true; });
+  $('#pinName').addEventListener('input', () => { $('#pinErr').hidden = true; });
+  $('#pinDate').addEventListener('change', () => { $('#pinErr').hidden = true; });
+  $('#btnPinSubmit').addEventListener('click', nSubmitPin);
+  document.addEventListener('click', e => {
+    const st = e.target.closest('.stamp[data-pin][data-stamp]');
+    if (st){ onStampTap(st); return; }
+    const act = e.target.closest('[data-act][data-pin]');
+    if (act){ onCardAction(act); return; }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (!$('#pinSheetBack').hidden) nCloseSheet();
+    else if (nOpenSel) nCloseNsel();
+  });
+  const pgBtn = $('#btnPinGuestStart');
+  if (pgBtn) pgBtn.addEventListener('click', function(e){ if (CFG.isMini){ e.preventDefault(); nExitPinGuest(); } });
+}
+
+/* ── Supabase 어댑터 (준비만 · 키를 채우면 HAS_SB=true 로 켜짐) ── */
+function nRandToken(){
+  const a = new Uint8Array(24);
+  if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(a);
+  else for (let i = 0; i < a.length; i++) a[i] = Math.floor(Math.random() * 256);
+  return Array.from(a).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+function nSha256Hex(s){
+  if (!(window.crypto && crypto.subtle && crypto.subtle.digest)) return Promise.resolve(nHash32(s).toString(16).padStart(8, '0').repeat(8));
+  return crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)).then(buf => Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join(''));
+}
+const MnNeighborStore = {
+  mode: HAS_SB ? 'supabase' : 'demo',
+  _base(){ return SUPABASE_URL.replace(/\/+$/, '') + '/rest/v1/'; },
+  _req(path, opts){
+    opts = opts || {};
+    const headers = { apikey: SUPABASE_ANON_KEY, Authorization: 'Bearer ' + SUPABASE_ANON_KEY, 'Content-Type': 'application/json' };
+    if (opts.headers) Object.keys(opts.headers).forEach(k => { headers[k] = opts.headers[k]; });
+    return fetch(this._base() + path, { method: opts.method || 'GET', headers: headers, body: opts.body }).then(res => {
+      if (!res.ok) throw new Error('supabase ' + res.status);
+      if (res.status === 204) return null;
+      return res.text().then(t => (t ? JSON.parse(t) : null));
+    });
+  },
+  fetchPins(){
+    if (!HAS_SB) return Promise.resolve([]);
+    const cols = 'id,region_id,pet_name,species,breed,event_type,event_date,message,badge,cheer_hooray,cheer_snack,cheer_health,cheer_happy,created_at';
+    const q = 'mn_pet_pins?select=' + cols + '&expires_at=gt.' + encodeURIComponent(new Date().toISOString()) + '&report_count=lt.3&order=created_at.desc&limit=300';
+    return this._req(q).then(rows => (rows || []).filter(r => NREGION_BY_ID[r.region_id]).map(r => ({
+      id:r.id, regionId:r.region_id, name:r.pet_name, species:r.species, breed:r.breed || '', ev:r.event_type, date:r.event_date, msg:r.message || '', badge:r.badge || 0,
+      base:[r.cheer_hooray || 0, r.cheer_snack || 0, r.cheer_health || 0, r.cheer_happy || 0], demo:false, mine:false, shared:true, createdAt:Date.parse(r.created_at) || 0
+    })));
+  },
+  addPin(pin){
+    if (!HAS_SB) return Promise.resolve(null);
+    const token = nRandToken();
+    return nSha256Hex(token).then(hash => this._req('mn_pet_pins', { method:'POST', headers:{ Prefer:'return=representation' }, body: JSON.stringify({
+      region_id:pin.regionId, pet_name:pin.name, species:pin.species, breed:pin.breed || '', event_type:pin.ev, event_date:pin.date, message:pin.msg || '', badge:pin.badge || 0, delete_token_hash: hash
+    }) }).then(rows => {
+      const row = rows && rows[0];
+      if (row && row.id) store.set('mn.sbtok.' + row.id, token);
+      return row;
+    }));
+  },
+  cheer(pinId, stamp){
+    if (!HAS_SB) return Promise.resolve(null);
+    return this._req('rpc/mn_cheer_pet_pin', { method:'POST', body: JSON.stringify({ p_pin_id: pinId, p_stamp: stamp }) });
+  },
+  removePin(pinId){
+    if (!HAS_SB) return Promise.resolve(null);
+    const token = store.get('mn.sbtok.' + pinId) || '';
+    return this._req('rpc/mn_delete_pet_pin', { method:'POST', body: JSON.stringify({ p_pin_id: pinId, p_token: token }) }).then(ok => {
+      if (ok === true) store.remove('mn.sbtok.' + pinId);
+      return ok;
+    });
+  },
+  hidePin(pinId){
+    if (!HAS_SB) return Promise.resolve(null);
+    return this._req('rpc/mn_report_pet_pin', { method:'POST', body: JSON.stringify({ p_pin_id: pinId }) });
+  }
+};
+
+/* QA·디버그용 읽기 전용 창구 */
+window.MNLocal = {
+  tile: () => ({ loaded: ltileState.loaded, errors: ltileState.errors, source: ltileState.source, fallback: ltileState.fallback }),
+  stats: () => ({ clusters: lLastRender.clusters, singles: lLastRender.singles, pins: lLastRender.pins, map: !!lmap }),
+  view: () => (lmap ? { lat: lmap.getCenter().lat, lng: lmap.getCenter().lng, zoom: lmap.getZoom() } : null),
+  state: () => ({ filter: nFilter, todayOnly: nTodayOnly, nhood: nhood, selected: nSelectedId, pins: nPins.length, hidden: nHidden.slice(), sb: HAS_SB, mini: !!CFG.isMini }),
+  pins: () => nPins.map(p => ({ id:p.id, regionId:p.regionId, name:p.name, species:p.species, ev:p.ev, date:p.date, d:nDaysTo(p), demo:!!p.demo, mine:!!p.mine, base:(p.base || []).slice(), msg:p.msg || '' })),
+  counts: (id) => { const p = nFindPin(id); const o = {}; if (p) STAMPS.forEach(s => { o[s.k] = nCount(p, s.k); }); return o; }
+};
+
+
 /* ───────── 컨페티 ───────── */
 let fxParticles = [], fxRunning = false;
 function burst(x, y, n){
@@ -1809,6 +3166,7 @@ function showOwner(){
   const panel = $('#ownerPanel');
   panel.hidden = false;
   $('#ownerStat').textContent = '연결된 링크 ' + AFF.length + ' / ' + GIFTS.length;
+  $('#ownerNeighbor').textContent = '우리 동네 DB: ' + (HAS_SB ? '실시간 연결됨 (Supabase)' : '시연 모드 (Supabase 미연결)');
   $('#ownerList').innerHTML = GIFTS.map(g => {
     const a = affFor(g.id);
     return '<li><span>' + g.emoji + ' <b>' + esc(g.id) + '</b> ' + esc(g.title) + '</span>' + (a ? '<span class="st-ok">연결됨 ↗</span>' : '<span class="st-no">링크 없음</span>') + '</li>';
@@ -1868,7 +3226,9 @@ function bindEvents(){
   $$('.tab').forEach(t => t.addEventListener('click', () => switchTab(t.dataset.tab)));
   $('#goCard').addEventListener('click', () => switchTab('card'));
   $('#brandBtn').addEventListener('click', function(){
-    if (document.documentElement.dataset.mode === 'guest'){ $('#btnGuestStart').click(); return; }
+    const md = document.documentElement.dataset.mode;
+    if (md === 'guest'){ $('#btnGuestStart').click(); return; }
+    if (md === 'pin'){ nExitPinGuest(); return; }
     hideOwner(); switchTab('home');
   });
   $('#btnOwnerClose').addEventListener('click', hideOwner);
@@ -1960,6 +3320,7 @@ function bindEvents(){
 function init(){
   initTheme();
   bindEvents();
+  bindNeighborEvents();
   setupShare();
   if (CFG.isMini){
     $('#miniShareNote').hidden = false;
@@ -1976,6 +3337,7 @@ function init(){
     loadAssets();
     return;
   }
+  const sharedPin = parsePinShare();
   loadSavedPets();
   // 샘플 칩 그림은 예시 사진, 저장된 아이는 종류별 예시 사진
   const savedActive = store.get('mn.activePet');
@@ -1984,6 +3346,13 @@ function init(){
   if (isOwner) showOwner();
   selectPet(activeId);
   loadAssets();
+  initNeighbor();
+  if (sharedPin){
+    nRenderPinGuest(sharedPin);
+  } else {
+    const tabQ = q.get('tab');
+    if (tabQ && N_TABS.indexOf(tabQ) >= 0) switchTab(tabQ);
+  }
   if (document.fonts && document.fonts.load){
     try {
       document.fonts.load('400 60px Jua').then(() => drawCard()).catch(() => {});
