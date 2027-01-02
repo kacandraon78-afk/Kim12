@@ -870,7 +870,7 @@ function initMap(){
   if (!window.L) { $('mapFallback').hidden = false; return false; }
   map = L.map('map', {
     center: [36.35, 127.8], zoom: 7, minZoom: 5, maxZoom: 16,
-    zoomSnap: 0.25, zoomDelta: 1, wheelPxPerZoomLevel: 90,
+    zoomSnap: 1, zoomDelta: 1, wheelPxPerZoomLevel: 90,
     attributionControl: true, worldCopyJump: false
   });
   tileLayerBuild('low');
@@ -1132,7 +1132,7 @@ function setFilter(f){
     for (var i = 0; i < vis.length; i++) { var ll = pinLatLng(vis[i]); if (ll && bnds.contains(ll)) { inside = true; break; } }
     if (!inside) {
       var pts = vis.map(pinLatLng).filter(Boolean);
-      if (pts.length === 1) map.flyTo(pts[0], Math.max(map.getZoom(), 12.5), { duration: 0.7 });
+      if (pts.length === 1) map.flyTo(pts[0], Math.max(map.getZoom(), 12), { duration: 0.7 });
       else if (pts.length > 1) map.flyToBounds(L.latLngBounds(pts), { padding: [60, 60], maxZoom: 12, duration: 0.7 });
     }
   }
@@ -1548,7 +1548,7 @@ function bindEvents(){
     if (!b) return;
     var r = REGION_BY_ID[b.getAttribute('data-region')];
     closeTown();
-    if (r && map) map.flyTo([r.la, r.ln], 12.5, { duration: 0.7 });
+    if (r && map) map.flyTo([r.la, r.ln], 12, { duration: 0.7 });
   });
 
   $('addPinBtn').addEventListener('click', openSheet);
@@ -1679,7 +1679,7 @@ window.BPMap = {
   regionCount: function(){ return REGIONS.length; },
   selectPin: function(id){ selectPin(id); },
   setFilter: function(f){ setFilter(f); },
-  flyToRegion: function(id){ var r = REGION_BY_ID[id]; if (r && map) map.flyTo([r.la, r.ln], 12.5, { duration: 0.5 }); },
+  flyToRegion: function(id){ var r = REGION_BY_ID[id]; if (r && map) map.flyTo([r.la, r.ln], 12, { duration: 0.5 }); },
   decodeSharePin: decodeSharePin,
   encodeSharePin: encodeSharePin
 };
