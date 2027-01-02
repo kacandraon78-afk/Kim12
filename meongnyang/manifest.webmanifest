@@ -1,0 +1,20 @@
+{
+  "id": "/Kim12/meongnyang/",
+  "name": "멍냥생일 — 강아지·고양이 생일",
+  "short_name": "멍냥생일",
+  "description": "강아지·고양이 생일·입양일 D-day, 케이크 사진 카드(1080×1350), 생일 위시리스트와 축하 링크, 달력 알림(.ics)까지 한 곳에서. 사진은 폰 안에서만 합성돼요.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/Kim12/meongnyang/",
+  "scope": "/Kim12/meongnyang/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFFBF4",
+  "theme_color": "#FFFBF4",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
