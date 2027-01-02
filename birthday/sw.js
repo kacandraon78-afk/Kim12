@@ -4,7 +4,7 @@
  * - 아이콘·매니페스트는 캐시 우선 + 뒤에서 갱신
  * - 다른 출처(폰트 CDN, 폼 전송 등) 요청은 건드리지 않는다.
  */
-const CACHE = 'birthdaypick-shell-v15';
+const CACHE = 'birthdaypick-shell-v16';
 const SCOPE = '/Kim12/birthday/';
 const SHELL = [
   './',
@@ -51,10 +51,12 @@ self.addEventListener('fetch', (event) => {
 
   if (isHTML) {
     // 네트워크 우선: 최신 HTML을 받아 캐시에 덮어쓰고, 실패하면 캐시로 폴백
+    // (하위 페이지 /map/ 등은 홈 캐시 키(SCOPE)를 덮어쓰지 않고 네트워크 응답만 돌려준다)
+    const isMain = url.pathname === SCOPE || url.pathname === SCOPE + 'index.html';
     event.respondWith((async () => {
       try {
         const res = await fetch(req);
-        if (res && res.ok) {
+        if (res && res.ok && isMain) {
           const cache = await caches.open(CACHE);
           await cache.put(SCOPE, res.clone());
         }
