@@ -267,7 +267,7 @@ input[type="date"].in{padding-right:6px}
 .share-bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
 .share-bar .btn{flex:1 1 160px}
 .share-url{margin-top:10px}
-.share-url .in{height:46px;font-size:13px;font-weight:500;color:var(--ink-2)}
+.share-url .in{height:46px;font-size:13px;font-weight:500;color:var(--ink-2);user-select:text;-webkit-user-select:text}
 .wish-filter{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .fchip{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);font-weight:700;font-size:13.5px;color:var(--ink-2)}
 .fchip[aria-pressed="true"]{border-color:var(--coral-ink);background:var(--coral-soft);color:var(--coral-ink)}
@@ -622,7 +622,7 @@ input[type="date"].in{padding-right:6px}
         </section>
         <section class="guest-cta">
           <p>우리 아이도 이렇게 생일을 챙겨 주세요!</p>
-          <button type="button" class="btn btn-primary btn-wide" id="btnGuestStart">🎂 나도 우리 아이 카드 만들기</button>
+          <a class="btn btn-primary btn-wide" id="btnGuestStart" href="./">🎂 나도 우리 아이 카드 만들기</a>
         </section>
       </div>
     </section>
@@ -1570,7 +1570,7 @@ function shareCard(){
 function shareBase(){
   if (location.protocol === 'http:' || location.protocol === 'https:') return location.origin + location.pathname;
   if (CFG.webBase) return CFG.webBase;
-  return location.href.split('#')[0].split('?')[0];
+  return document.URL.split('#')[0].split('?')[0];
 }
 function buildShareUrl(pet){
   pet = pet || draft;
@@ -1589,21 +1589,14 @@ function buildShareUrl(pet){
   q.set('k', keyOf(pet));
   return shareBase() + '?' + q.toString();
 }
-async function copyShareLink(){
+function copyShareLink(){
   const url = buildShareUrl(draft);
+  const box = $('#shareUrl'), inp = $('#shareUrlInput');
+  box.hidden = false;
+  inp.value = url;
   let ok = false;
-  try { if (navigator.clipboard && window.isSecureContext){ await navigator.clipboard.writeText(url); ok = true; } } catch(e){}
-  if (!ok){
-    try {
-      const ta = document.createElement('textarea');
-      ta.value = url; ta.setAttribute('readonly', '');
-      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
-      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, url.length);
-      ok = document.execCommand('copy'); ta.remove();
-    } catch(e){}
-  }
-  $('#shareUrl').hidden = false;
-  $('#shareUrlInput').value = url;
+  try { inp.focus(); inp.select(); inp.setSelectionRange(0, url.length); ok = document.execCommand('copy'); } catch(e){}
+  if (!CFG.isMini && !ok && document.activeElement !== inp) inp.focus();
   toast(ok ? '축하 링크를 복사했어요! 카카오톡·문자로 보내 보세요 💌' : '축하 링크를 만들었어요. 아래 주소를 길게 눌러 복사해 주세요 💌');
 }
 
@@ -1751,9 +1744,31 @@ function onCheer(){
   const r = btn.getBoundingClientRect();
   burst(r.left + r.width/2, r.top + r.height/2, 70);
 }
-function goCreator(){
-  const base = shareBase().split('#')[0].split('?')[0];
-  location.href = location.protocol === 'file:' ? (location.pathname) : (location.pathname + location.hash);
+function enterGuestPreview(){
+  const pet = draft;
+  const cs = getCard(pet.id);
+  guestState = {
+    name: (pet.name || '우리 아이').trim() || '우리 아이',
+    species: pet.species === 'cat' ? 'cat' : 'dog',
+    size: pet.size || 'small',
+    breed: pet.breed || '',
+    bd: validDate(pet.bd) ? pet.bd : '',
+    ad: validDate(pet.ad) ? pet.ad : '',
+    msg: (cs.msg != null && cs.msg.trim()) ? cs.msg.trim() : defaultMessage(pet),
+    wish: getWish(pet.id),
+    key: keyOf(pet),
+    preview: true
+  };
+  renderGuest();
+  window.scrollTo(0, 0);
+}
+function exitGuestPreview(){
+  guestState = null;
+  $('#guestView').hidden = true;
+  document.documentElement.dataset.mode = 'creator';
+  $('#creatorView').hidden = false;
+  drawCard();
+  window.scrollTo(0, 0);
 }
 
 /* ───────── 컨페티 ───────── */
@@ -1853,7 +1868,7 @@ function bindEvents(){
   $$('.tab').forEach(t => t.addEventListener('click', () => switchTab(t.dataset.tab)));
   $('#goCard').addEventListener('click', () => switchTab('card'));
   $('#brandBtn').addEventListener('click', function(){
-    if (document.documentElement.dataset.mode === 'guest'){ goCreator(); return; }
+    if (document.documentElement.dataset.mode === 'guest'){ $('#btnGuestStart').click(); return; }
     hideOwner(); switchTab('home');
   });
   $('#btnOwnerClose').addEventListener('click', hideOwner);
@@ -1929,14 +1944,16 @@ function bindEvents(){
     if (g) toggleGift(g.dataset.id);
   });
   $('#btnCopyLink').addEventListener('click', copyShareLink);
-  $('#btnPreviewGuest').addEventListener('click', function(){ location.href = buildShareUrl(draft); });
+  $('#btnPreviewGuest').addEventListener('click', enterGuestPreview);
+  $('#btnGuestStart').addEventListener('click', function(e){
+    if (CFG.isMini || (guestState && guestState.preview)){ e.preventDefault(); exitGuestPreview(); }
+  });
 
   // 알림·혜택
   $('#btnIcs').addEventListener('click', downloadIcs);
 
   // 손님 화면
   $('#btnCheer').addEventListener('click', onCheer);
-  $('#btnGuestStart').addEventListener('click', goCreator);
 }
 
 /* ───────── 시작 ───────── */
@@ -1944,7 +1961,10 @@ function init(){
   initTheme();
   bindEvents();
   setupShare();
-  if (CFG.isMini) $('#miniShareNote').hidden = false;
+  if (CFG.isMini){
+    $('#miniShareNote').hidden = false;
+    $('#btnCopyLink').textContent = '🔗 축하 링크 만들기';
+  }
 
   const q = new URLSearchParams(location.search);
   const guest = parseGuest();
